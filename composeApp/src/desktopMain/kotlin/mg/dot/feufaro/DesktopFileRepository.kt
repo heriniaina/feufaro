@@ -24,7 +24,10 @@ class DesktopFileRepository : FileRepository { // IMPORTS AND IMPLEMENTS THE com
              throw IOException("Failed to read file or asset '$filePath'")
          }
      }
-     override suspend fun readFileContent(filePath: String): String = withContext(Dispatchers.IO) { "" }
+     override suspend fun readFileContent(filePath: String): String = withContext(Dispatchers.IO) {
+         val lines = readFileLines(filePath)
+         lines.joinToString("\n") { it }
+     }
     private fun readAssetFileLines(assetFileName: String): List<String> {
         return try {
             //myApplicationContext.assets.open(filename.removePrefix("assets://")).bufferedReader().use {

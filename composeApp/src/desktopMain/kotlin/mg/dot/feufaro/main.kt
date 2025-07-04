@@ -5,7 +5,9 @@ import androidx.compose.ui.window.application
 import mg.dot.feufaro.di.commonModule
 import mg.dot.feufaro.di.desktopModule
 import org.koin.core.context.GlobalContext.startKoin
+import org.koin.core.context.KoinContext
 import org.koin.core.logger.Level
+import org.koin.compose.KoinContext
 
 fun main() = application {
     startKoin {
@@ -21,6 +23,8 @@ fun main() = application {
         onCloseRequest = ::exitApplication,
         title = "Feufaro",
     ) {
-        App()
+        KoinContext {
+            App()
+        }
     }
 }

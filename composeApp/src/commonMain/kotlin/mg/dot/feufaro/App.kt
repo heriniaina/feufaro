@@ -17,10 +17,21 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 
 import feufaro.composeapp.generated.resources.Res
 import feufaro.composeapp.generated.resources.compose_multiplatform
+import org.koin.compose.koinInject
 
 @Composable
 @Preview
 fun App() {
+    val fileRepository = koinInject<FileRepository>()
+    var fileContent by remember { mutableStateOf("Chargement asset ....") }
+    LaunchedEffect(Unit) {
+        try {
+            fileContent = "xxx"+ fileRepository.readFileContent("assets://ews-1.txt")
+        }catch (e: Exception) {
+            fileContent = "Erreur : ${e.message}"
+            e.printStackTrace()
+        }
+    }
     MaterialTheme {
         var showContent by remember { mutableStateOf(false) }
         Column(
@@ -29,6 +40,7 @@ fun App() {
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            Text(text = fileContent)
             Button(onClick = { showContent = !showContent }) {
                 Text("Click me!")
             }

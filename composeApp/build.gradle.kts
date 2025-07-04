@@ -42,7 +42,9 @@ kotlin {
             implementation(libs.koin.core) // Koin core for shared logic
             implementation(libs.koin.compose) // Koin for Compose Multiplatform UI
             implementation(libs.koin.core.viewmodel) // Koin for KMP ViewModels
-
+            implementation(libs.core) // Dépendance sous-jacente pour XML
+            implementation(libs.serialization)
+            api(libs.kmp.observableviewmodel.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

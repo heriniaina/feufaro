@@ -1,0 +1,391 @@
+package mg.dot.feufaro.solfa
+
+import androidx.compose.foundation.background
+import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material.LocalTextStyle
+import androidx.compose.material.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
+import mg.dot.feufaro.SharedViewModel
+import kotlin.math.min
+
+//import androidx.compose.ui.unit.times
+
+class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
+    var mutableNoteVersion: Int by mutableStateOf(0)
+    private var lyrics: MutableList<POneStanzaLyrics> = mutableListOf()
+    var sep0: String = ""
+    val tuNotes: MutableList<TUNote> = mutableListOf()
+    val numBlock: Int
+    var markerBefore: String = ""
+    private var annotated : Boolean
+    companion object {
+        var nbBlock: Int = 0
+        var sep1: String = ""
+        var _hasmarker: Boolean by mutableStateOf(false)
+        var nbStanzas: Int = 0
+        fun hasMarker(yes: Boolean) {
+            _hasmarker = yes
+        }
+    }
+    init {
+        nbBlock++
+        numBlock = nbBlock
+        sep0 = sep1
+        sep1 = pTemplate.separatorAfter
+        nbStanzas = 0
+        annotated = false
+    }
+    fun addLyrics(lyricsIn: POneStanzaLyrics) {
+        lyrics.add(lyricsIn)
+    }
+    private fun addNote(voiceNumber: Int, noteString: String, nextMarker: Char) {
+        val tuNote = tuNotes.getOrNull(voiceNumber)?.addNote(noteString)
+        if (tuNote == null) {
+            val prevTUNote: TUNote? = prevTUO?.tuNotes?.getOrNull(voiceNumber)
+            val newNote = TUNote()
+            newNote.prevTUNote = prevTUNote
+            newNote.prevTUO = prevTUO
+            newNote.addNote(noteString)
+            newNote.addMarker('0', markerBefore)
+            tuNotes.add(voiceNumber, newNote)
+        }
+        tuNotes[voiceNumber].addMarker(nextMarker)
+    }
+    fun addNote(voiceNumber: Int, oneVoiceNote: MutableList<PNotes>, nIndex: Int, nextMarker: Char) {
+        val thisNote: Note? = oneVoiceNote.getOrNull(nIndex)?.toNote()
+        val tuNote = tuNotes.getOrNull(voiceNumber)
+        if (tuNote == null) {
+            val newTUNote = newTUNote(voiceNumber, thisNote, nextMarker, markerBefore)
+            tuNotes.add(voiceNumber, newTUNote)
+        } else {
+            tuNote.from(thisNote)
+        }
+    }
+    private fun newTUNote(voiceNumber: Int, thisNote: Note?, newMarker: Char, markerBefore: String): TUNote {
+        val prevTUNote: TUNote? = prevTUO?.tuNotes?.getOrNull(voiceNumber)
+        val newNote = TUNote()
+        newNote.prevTUNote = prevTUNote
+        newNote.prevTUO = prevTUO
+        newNote.from(thisNote)
+        if (newMarker != ' ') {
+            newNote.addMarker(newMarker, markerBefore)
+        }
+        return newNote
+    }
+    fun markBefore(newMarker: Char) {
+        markerBefore += newMarker
+    }
+    fun addMarker(newMarker: Char) {
+        if (tuNotes.size == 0) {
+            markBefore(newMarker)
+        }
+        tuNotes.forEach {
+            it.addMarker(newMarker)
+        }
+    }
+    fun addBlank(voiceNumber: Int, blank: Char) {
+        val blankString = if (blank == '-') "-" else ""
+        addNote(voiceNumber, blankString, '0')
+    }
+    fun getNum(): Int {
+        return numBlock
+    }
+    fun noteAsMultiString(): String {
+        val separatorBefore = when (sep0) {
+            ":" -> sep0
+            "!" -> "|"
+            else -> ""
+        }
+        val markersBefore = ""//pTemplate.template.replace(Regex("[a-yA-Y\\(\\[].*"), "")
+        return tuNotes.drop(1).joinToString (separator = "\n"){
+            separatorBefore + markersBefore + it.toString().replace(Regex("[\\(\\)\\[\\]]"), "")
+        }
+    }
+    fun annotate() {
+        // We must annotate once, because, annotations can be called asynchronously after first filling
+        if (!annotated) {
+            tuNotes.forEachIndexed { voiceNumber, tuNote ->
+                tuNote.annotate(voiceNumber)
+            }
+            annotated = true
+        }
+    }
+    fun annotations(): List<AnnotatedTUO> {
+        val xreturn = tuNotes.mapNotNull {
+            it.annotations
+        }
+        return xreturn
+    }
+
+    fun lyricsAsMultiString(stanzaNumber: Int): String {
+        var result: MutableList<String> = emptyList<String>().toMutableList()
+        lyrics.forEach {
+            val byLines = it.toList(stanzaNumber)
+            byLines.forEachIndexed { i, v ->
+                while(result.size <= i) {
+                    result.add(i, "")
+                }
+                result[i] += "\u00A0$v"
+            }
+        }
+        return result.joinToString(separator = "\n") { it }
+    }
+}
+
+@Composable
+fun TimeUnitComposable(
+    tuo: TimeUnitObject,
+    stanzaNumber: Int
+) {
+    val col = if (tuo.getNum() % 2 == 0) Color(0xff, 0xfa, 0xf7) else  Color(0xfb, 0xf3, 0xff)
+    Column(
+        modifier = Modifier
+            .background(col)
+    ) {
+        if (TimeUnitObject._hasmarker) {
+            AutoResizingText(
+                text = tuo.pTemplate.markerToString(),
+                minFontSize = 8.sp,
+                maxFontSize = 18.sp,
+                maxLines = 1,
+                modifier = Modifier.fillMaxWidth())
+        }
+        Row (modifier = Modifier.height(IntrinsicSize.Min)){
+            if (tuo.sep0 == "/" || tuo.sep0 == "|") {
+                Box(
+                    modifier = Modifier
+                        .width(1.dp)
+                        .fillMaxHeight()
+                        .background(Color.Black)
+                )
+                if (tuo.sep0 == "/") {
+                    Box(modifier = Modifier.width(2.dp))
+                    Box(
+                        modifier = Modifier
+                            .width(1.dp)
+                            .fillMaxHeight()
+                            .background(Color.Black)
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .width(4.dp)
+                        .fillMaxHeight()
+                )
+            }
+            tuo.annotate()
+            // Utile pour que Compose recalcule la cellule. La valeur sera toutefois toujours égale à ""
+            val mutableNoteVersionX = if (tuo.mutableNoteVersion == -1) "7" else ""
+            val multiLineText = tuo.noteAsMultiString()
+            var textLayoutResult: TextLayoutResult? by remember { mutableStateOf(null) }
+            Box (modifier = Modifier.fillMaxWidth()
+                .drawBehind {
+                    tuo.annotations().mapNotNull { ta ->
+                        ta.underlineSpec.mapNotNull { us ->
+                            var xStart = 0f
+                            val separatorLength = if (tuo.sep0 in listOf(":", "!")) 1 else 0
+                            if (us.x > -1) {
+                                val lineGlobalStartOffset = textLayoutResult?.getLineStart(ta.voiceNumber - 1) ?: 0
+                                val globalStartIndex = lineGlobalStartOffset + us.x + separatorLength
+                                xStart = textLayoutResult?.getCursorRect(globalStartIndex)?.left ?: 0f
+                            }
+                            var xEnd = size.width
+                            if (us.y > -1 ) {
+                                val lineGlobalStartOffset = textLayoutResult?.getLineStart(ta.voiceNumber - 1) ?: 0
+                                // don't ask me why + 1 here makes it work, but it works.
+                                val globalEndIndex = min(lineGlobalStartOffset + us.y + separatorLength + 1, multiLineText.length)
+
+                                xEnd = textLayoutResult?.getCursorRect(globalEndIndex)?.right ?: size.width
+                            }
+                        //if (it.underlineSpec.size > 0) {
+                            var colorUnderline = when (tuo.mutableNoteVersion) {
+                                0 -> Color.Red
+                                1 -> Color.Yellow
+                                2 -> Color.Magenta
+                                3 -> Color.Blue
+                                4 -> Color.Green
+                                else -> Color.Black
+                            }
+                            val totalHeight = textLayoutResult?.size?.height ?: 0
+                            val nbNotes = (multiLineText + mutableNoteVersionX).split("\n").size
+                            val yPos = ta.voiceNumber * totalHeight.toFloat() / nbNotes
+                            drawLine(
+                                colorUnderline,
+                                start = Offset(xStart, yPos),
+                                end = Offset(xEnd, yPos)
+                            )
+                        }
+                    }
+                }
+            ){
+                Text(
+                    text = multiLineText + mutableNoteVersionX,
+                    onTextLayout = { result ->
+                        textLayoutResult = result
+                    }
+                 )
+            }
+        }
+        AutoResizingText(
+            text = tuo.lyricsAsMultiString(stanzaNumber),
+            minFontSize = 8.sp,
+            maxFontSize = 16.sp,
+            maxLines = 1,
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@Composable
+fun bestTUOWidth(items: List<TimeUnitObject>): Dp {
+    val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    var maxWidth by remember { mutableStateOf(0.dp) }
+    LaunchedEffect(items) {
+        maxWidth = 0.dp
+        items.forEach {
+                val textLayoutResult: TextLayoutResult = textMeasurer.measure(
+                    text = it.noteAsMultiString(),
+                    maxLines = 1
+                )
+            val textWidth = with(density) {
+                textLayoutResult.size.width.toDp()
+            }
+            if (textWidth > maxWidth) {
+                maxWidth = textWidth
+            }
+        }
+    }
+    return maxWidth + 13.dp
+}
+@Composable
+fun AutoResizingText(
+    text: String,
+    modifier: Modifier = Modifier,
+    maxFontSize: TextUnit = 24.sp, // Taille de police maximale de référence
+    minFontSize: TextUnit = 10.sp, // Taille de police minimale autorisée
+    textStyle: TextStyle = LocalTextStyle.current,
+    maxLines: Int = 1 // Pour s'assurer que le texte ne déborde jamais sur deux lignes
+) {
+    var fontSize by remember { mutableStateOf(maxFontSize) }
+    val textMeasurer = rememberTextMeasurer() // Mesure le texte hors de la composition
+    val density = LocalDensity.current
+
+    BoxWithConstraints(modifier = modifier) {
+        // La largeur disponible pour le texte
+        val maxWidthPx = with(density) { maxWidth.toPx() }
+
+        // Un Text() invisible ou non affiché pour mesurer le texte sans le dessiner directement
+        // Vous pouvez aussi utiliser textMeasurer.measure() directement
+        // On rend le texte visible une fois la taille ajustée pour éviter les clignotements
+        var readyToDraw by remember { mutableStateOf(false) }
+        val textLinesCount = text.split("\n").size * maxLines
+
+        Text(
+            text = text,
+            // Utiliser le même style que le Text final, mais ajuster la taille
+            style = textStyle.copy(fontSize = fontSize),
+            maxLines = textLinesCount, // Très important pour qu'il ne déborde pas en hauteur
+            overflow = TextOverflow.Clip, // Masque si ça déborde encore (ne devrait pas si le calcul est bon)
+            // onTextLayout est appelé après que le texte ait été mesuré
+            onTextLayout = { textLayoutResult: TextLayoutResult ->
+                if (textLayoutResult.hasVisualOverflow && fontSize > minFontSize) {
+                    // Si le texte déborde en largeur, réduisez la taille de la police
+                    // Vous pouvez utiliser un pas plus fin ou une méthode de recherche binaire pour optimiser
+                    fontSize *= 0.9f // Réduire de 10% à chaque fois
+                } else {
+                    readyToDraw = true // La taille est stable ou min atteinte, on peut dessiner
+                }
+            },
+            // Le modificateur drawWithContent est utilisé pour retarder le dessin
+            // jusqu'à ce que la taille de police finale soit déterminée.
+            modifier = Modifier.fillMaxWidth() // Le modifier du Text interne peut être ajusté
+                .drawWithContent {
+                    if (readyToDraw) {
+                        drawContent()
+                    }
+                }
+        )
+    }
+}
+@Composable
+fun LazyVerticalGridTUO(
+    viewModel: SharedViewModel,
+    gridWidthPx: Int,
+    onGridWidthMeasured: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val regexMeasure = Regex("(\\d)/\\d").find(viewModel.measure.value)
+    val tuoList by viewModel.tuoList.collectAsState()
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .onSizeChanged { size ->
+                onGridWidthMeasured(size.width)
+            }
+    ) {
+        val density = LocalDensity.current
+        val horizontalArrangementSpacing: Dp = 0.dp
+        val columnGroupString = regexMeasure?.groupValues?.get(1) ?: "1"
+        val columnGroup = columnGroupString.toInt().coerceAtLeast(1)
+        val itemMinBaseWidth = bestTUOWidth(tuoList)
+        val gridWidthDp = with(density) { gridWidthPx.toDp() }
+
+        val actualColumns = remember(gridWidthDp, itemMinBaseWidth, columnGroup) {
+            if (gridWidthDp == 0.dp) return@remember GridCells.Fixed(columnGroup)
+            var calculatedCols =
+                (gridWidthDp / (itemMinBaseWidth + horizontalArrangementSpacing)).toInt()
+            if (calculatedCols == 0) calculatedCols = columnGroup
+            if (calculatedCols % columnGroup != 0) {
+                calculatedCols = (calculatedCols / columnGroup) * columnGroup
+                if (calculatedCols == 0) calculatedCols = columnGroup
+            }
+            GridCells.Fixed(calculatedCols.coerceAtLeast(columnGroup))
+
+        }
+        val currentStanza by viewModel.stanza.collectAsState()
+
+        LazyVerticalGrid(
+            columns = actualColumns,
+            modifier = Modifier.fillMaxWidth().heightIn(max = 800.dp),
+
+            horizontalArrangement = Arrangement.spacedBy(horizontalArrangementSpacing),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(8.dp) // c'est juste le padding exterieur de toute la liste
+        ) {
+            items(items = tuoList.drop(1), key = { it.numBlock }) { oneTUO ->
+                TimeUnitComposable(
+                    tuo = oneTUO,
+                    currentStanza
+                )
+            }
+        }
+    }
+}
+
+
