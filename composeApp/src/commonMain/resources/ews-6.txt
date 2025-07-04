@@ -1,0 +1,10 @@
+M0:|c:E|m:4/4|r:12.13.11.11.|t:6 - Holy, Holy, Holy|n:15|l:12.5|a:John B. Dykes, 1823-1876|h:Reginald Heber, 1783-1826
+T0:{|D:R!M:F|(D:R)!(M:F)/[D:S.L]!M:F|(D:R)!M:-/D:(S.L)!M:F|D:R!M:F|D:R!M:-.F|(D:-!F):-/D:R!M:F|(D:R)!(M:F)/D:(S.L)!M:F|(D:R)!M:-/(D:R)!M:F|D:-!(M:F)/D:R!M:-.F|D:-!-:}
+N1:ddmms-s-/l-llls-m/s-sssd'd'tsrslss-/ddmms-s-/l-llls-s/d'-sslm-/frrdd
+N2:s,s,ddt,rdt,/l,t,-drm-d/rr-mrdrrmrt,dt,t,-/s,s,ddt,rdt,/l,t,-drm-d/d-ddddT,l,l,t,dd
+N3:mmddrfms/fs-ltd'ss/ss-ssmFsstsFssf/mmddrfms/fs-ltd'sm/mfsTls-/fffmm
+N4:ddl,l,s,-d-/f,-f,ffd-d/t,-t,dt,l,l,t,drrrs,s,-/ddl,l,s,-d-/f,-f,ffd-d/l,-m,m,f,d-/f,f,s,ddf,f,-s,f,m,m,f,s,l,l,l,r,t,,/t,,t,,m,m,r,f,m,r,/d,r,-m,f,
+E1:Ho_ly, ho_ly, ho_ly! /Lord God Al_mi_ghty!/Ear_ly in the morn_ing our 2song shall rise to thee /Ho_ly, ho_ly, ho_ly, /mer_ci_ful and mi_ghty! /God in three per_sons, /ble_ssed Tri_ni_ty!
+E2:Ho_ly, ho_ly, ho_ly! /All\ the saints a_dore thee,/cast_ing down their gol_den crowns a_round the gla_ssy sea;/che_ru_bim and sera_phim /fall_ing down be_fore thee,/which wert and art and /e_ver_more shalt be.
+E3:Ho_ly, ho_ly, ho_ly! /Though\ the dark_ness hide thee,/though the eye of sin_ful man thy glo_ry may not see,/on_ly thou art ho_ly;/there is none be_side thee,/per_fect in pow’r, in /love, and pu_ri_ty.
+E4:Ho_ly, ho_ly, ho_ly! /Lord God Al_mi_ghty!/All thy works shall praise thy name in earth, and sky and sea./Ho_ly, ho_ly, ho_ly, /mer_ci_ful and mi_ghty! /God in three per_sons,/ble_ssed Tri_ni_ty!

@@ -1,0 +1,11 @@
+M0:|c:D|m:3/4|r:8.7.8.7.4.7|t:5 - Praise, My Soul, The King Of Heaven|n:15|l:11.5|a:Thomas Hastings (1830: 1784-1872)|h:Henry Francis Lyte (1834: 1793-1847)|x:https://hymnary.org/page/fetch/OLOF2018/345/high|b:ZION
+T0:{:S.,S|S:M:D.,S|L:S/D.,D|R.,R:D:T|D:-/S.,S|S:M:D.,S|L:S/D.,D|R.,R:D:T|D:-/M.,M|M:D/M.,M|R.,R:D:T|D:-/S.,S|S:M/S.,S|F.,F:M:R|M:-/}
+N1:sssmd'sls/d'd'r'r'd'td'/sssmd'sls/d'd'r'r'd'td'/mmmd/mmrrdt,d/sssm/ssffmrm
+N2:mmmdmmfm/ssffmrm/mmmdmmfm/ssffmrm/dddd/ddl,l,s,s,s,/mmmd/ddrrdt,d
+N3:d'd'd'ssd'd'd'/ssllsss/d'd'd'ssd'd'd'/ssllsss/sssm/ssffmrm/d'd'd's/d'd'llsss
+N4:ddddddfd/mmffss,d/ddddddfd/mmffss,d/dddd/ddf,f,s,s,d/dddd/mmffss,d
+E1:Praise, my soul, the King of hea_ven;/to his feet your tri_bute bring./Ran_somed, healed, res_tored, for_gi_ven,/e_ver_more his prai_ses sing./Al_le_lu_ia,/Praise the e_ver_las_ting King!/al_le_lu_ia!/Praise the e_ver_las_ting King!/
+E2:Praise him for his grace and fa_vor/to his peo_ple in dis_tress./Praise him, still the same as e_ver,/slow to chide, and swift to bless./Al_le_lu_ia,/Glo_rious in his faith_ful_ness!/al_le_lu_ia!/Glo_rious in his faith_ful_ness!/
+E3:Fa_ther_like he tends and spares us;/well our fee_ble frame he knows./In his hand he gent_ly bears us,/res_cues us from all our foes./Al_le_lu_ia,/Wide_ly yet his mer_cy flows!/al_le_lu_ia!/Wide_ly yet his mer_cy flows!/
+E4:Frail as sum_mer's flow'r we flou_rish;/blows the wind and it is gone;/but, while mor_tals rise and pe_rish,/God en_dures un_chan_ging on:/Al_le_lu_ia,/praise the high e_ter_nal One./al_le_lu_ia,/praise the high e_ter_nal One./
+E5:An_gels, help us to a_dore him;/you be_hold him face to face./Sun and moon, bow down be_fore him,/dwel_lers all in time and space./Al_le_lu_ia,/Praise with us the God of grace!/al_le_lu_ia!/Praise with us the God of grace!/

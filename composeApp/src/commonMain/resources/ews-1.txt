@@ -1,0 +1,11 @@
+M0:|c:D|m:4/4|r:8.8 L.M.|t:1 - From all that dwell below the sky|n:15|l:10|a:John Warrington Hatton (1793: 1710-1793)|h:Isaac Watts (1719)|x:https://hymnary.org/tune/duke_street_hatton
+T0:{|D:-!M:F|S:-!(L:T)|D:-!(T:L)|S:-!-:-/S:-!S:S|L:-!(S:S)|(F:T)!M:-|R:-!-:-/M:-!M:R|(D:M)!(S:D)|(L:R)!(F:M)|R:-!-:-/S:-!L:T|(D:-.F!S):D|D:-!T:-|D:-!-:-}
+N1:dmfsltd'tls/sssls-f-mr/mmrdmsd'lsfmr/sltd'--fmrd
+N2:ddt,ddfmrdt,/d5s,l,t,dt,/ddt,s,dd-d-t,dt,/ddrmrdrdt,d
+N3:msssf-ssFs/mmsfsmf-ss/ssfmsd'sfss-s/sffmfslsfm
+N4:ddrmfrdr-s,/ddmfm-r-ds,/dds,d-m-fmrds,/mfrdrmfss,d
+E1:From all that dwell be_low the Skies/Let the Cre_a_tor's Praise a_rise;/Let the Re_deem_er's Name be sung/Thro' ev'_ry Land, by ev'_ry Tongue,
+E2:E_ter_nal are Thy mer_cies Lord;/E_ter_nal truth a_ttends Thy Word;/Thy praise shall sound from shore to shore/Till suns shall rise and set no more.
+E3:Your lof_ty themes, ye mor_tals, bring;/In songs of praise di_vine_ly sing./The great sal_va_tion loud pro_claim,/And shout for joy the Sa_vior’s name.
+E4:In ev’_ry land be_gin the song;/To ev’_ry land the strains be_long./In cheer_ful sounds all voi_ces raise/And fill the world with lou_dest praise.
+

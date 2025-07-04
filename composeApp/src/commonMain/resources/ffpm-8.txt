@@ -1,0 +1,8 @@
+M0:|c:E|m:4/4|r:8.7.8.7.DP|t:FFPM 8 - Dera Laza, Hery, Haja|a:R.G. Hartley 1836-1870|h:(Union Harmonist, p95)
+U0:z0:${x3}62446244/6262448/${x0}6244624(22)/6262444/z22 ${m:2/4}422(2z11)4 422(2z11)4/ 422(22)(22)(22)2z11(44) 2z1122 211 22 2z112221122 (22)(22)(22)4 (22)(22)(22)4 (22)(22)(22)4 (22)(22)(22)22/(2z11)2244(2z11)2244 (2z11)22(22)(22)42z116
+N1:drmdrmfr/mfsslrr/drmdrmfr/mfsfmrd/mrddfmrr/sfld'tls/mrddfmrr-/sslr'd'td'/sd'd'd'tls lllsfm/fmrmsd'tlsfmmrrmfrmm-zz rmfrmm-zz d'ltslFs lfsmfrm d'ltslFs lfsmfrms/sfmd'lsfmrsfm/sfmd'tlsfmrrd
+N2:s,tds,t,drt,/dt,ddddt,/s,t,ds,t,drt,/dt,drdt,d/dt,l,l,rdt,t,/mrdrrdt,/dt,l,l,rdt,t,-/dddfmrm/dmmmrdt,dddd-s,/ddt,d-d- d-t,ddt,t,drt,dd-zz t,drt,dd-zzmdrt,dl,t,frmdrt,d mdrt,dl,t, frmdrt,ddddddddd-t,rrdd-ddd-drdt,t,d
+N3:mssmssss/srsmfls/mssmssss/srslsfm/sslllltt/ttd'lsFs/sslllltt-/ssflsss/mssss-rfffmrd/lsssms- fssss- s-zzzsssms- zzzsssm zzzzzzzzzzzzzzzzzzzzzzzzzzzz/mmfssfm l-ttssmfsmf-sls-fm
+N4:ds,dds,s,s,s,/drmdf,F,s,/ds,dds,s,s,s,/drmfss,d/ddffrrss/mmlFsrs,/ddffrrssf/mmfrss,d/ddmds-s,f,l,f,d-d/f,s,s,d-m- fmrds,-s-zzzssmds-zzzssmd z28/dd-dmfdr-s,s,ddd-dmf-mfss,s,d
+Y1:Dera, laza, hery, haja,/Ho an’Andriamanitra/Tompon’aina, Zanahary,/Rain’ny voninahitra!/Izy no mpanao antsika/Sady ivelomana;/Fototr’aina, foto-tso_a,/Izy ivavahana/Hihira isika hoe: Halelo_ia,/Dera ho an’Andriamanitra!/Di_a Halelo_ia,_4Di_a Halelo_ia_4Halelo_ia Halelo_ia Halelo_ia Halelo_ia_/Hihira isika hoe: Halelo_ia,/Dera ho an’Andriamanitra!/
+Y2:Ray Tsitoha, tsy mi_ova,/Ti_a sy mamindra fo,/Mahaso_a isan’andro,/Izy no isaorana!/Vatolampy tsy mifindra,/Tokin’olombelona;/Fi_arova-mahavonjy,/Izy itoki_ana/

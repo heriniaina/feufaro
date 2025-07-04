@@ -1,0 +1,9 @@
+M0:|c:D|m:3/4|r:P.M.|t:FFPM 14 - O, Ry Tany Rehetra Avia Izao|a:Stef. Ramaka, 1874-1957|h:(Pilgrimssonger 1859)
+U0:z8:2z114444444448/4 444 444 444 8/(2z11) 444 444 444 8/2z11(22)(22)(22) 44(22) 444 8/2z11 442z11 6z2/2z11 442z11 8/2z11 442z11 442z11 84 8
+N1:sssmfsmdrdrm/mfflssmrfmr/mfsmfsd'slfls/mmrmfsltd'dsfmmrd/sssmmmf/fffrrrm/sd'tlflsmdrmrd
+N2:mmmdrmddt,l,t,d/dddfmmdt,rdt,/drmdrmmmfffm/ddt,drmfrdddrddt,d/mmmdddr/rrrt,t,t,d/mmffdfmddddt,d
+N3:sssssssmfmss/slld'd'd'sssss/sssssssd'd'd'd'd'/sss-s-s-mml-ssfm/sssssss/s7/d,7smlsfm
+N4:d8s,3d/df,3d3s,t,ds,/d8flfd3s,-s,-s,-l,2f,-s,3d/d6t,/t,l,s,s,d3/ddfflfdddf,s,s,d
+Y1:O ry tany rehetra, avi_a izao/Hidera ny Tompo Mpanavotra\ anao/Ny Tompo mi_antso antsika hankao/Anatrehany mba hohasoaviny ao!/Dera, laza ani_e, voninahi-dehibe/Ho Anao, ry Tomponay Tsitoha ô! Ame\n/
+Y2:He, Jehova\h mi_antra antsika izao/Ka di_a manolotra\ antsika indray/Ny endriny mbamin’ny aina vaovao;/Eny, Izy manaiky toko_a ho Ray!
+Y3:Asandrato ny fe_o hihoby ho_e:/Isaorana mandrakizay I_anao,/Ry Tompo mahery Izay manome/Ho anay olom-bery ny aina vaovao!

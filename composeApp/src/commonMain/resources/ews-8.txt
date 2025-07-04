@@ -1,0 +1,9 @@
+M0:|c:F|m:4/4|r:6.7.6.7.6.6.6.6|t:8 - Now thank we all our God|n:15|l:11.5|b:NUN DANKET|a:Johann Crüger, 1598-1662; harm. Felix Mendelssohn, 1809-1847|h:Martin Rinkart, 1586-1649; tr. Catherine Winkworth, 1827-1878|x:https://hymnary.org/tune/nun_danket_cruger_555665
+T0:{:S|S:S!S:(D.R)|S:-!Z/(D.M)|(D.F):(D.S)!R:M|(D:L)!$QD/S|S:S!(D.T):L|S:-!Z/(R.D)|(R.M):M!(R.F):(R.S)|(R.L:T.D)!$QD/R|R:(R.T)!(M.D):(M.R)|R:-!Z/R|(M.F):S!(M.S):(M.L)|S:-!Z/(M.T)|L:(F.D)!F:M|F:-!Z/(F.R)|R:(F.M)!R:(F.F)|D:-|}
+N1:sssll-s/s-f-m-rmr-d/sssl-ls/s-f-mr-m-r---d/rrr-m-m-r/rmFsl-f-s/s-ls-fmf/m-rd-dt,-d
+N2:drddl,t,d/dt,l,t,d-t,ddt,d/drdd-dd/r-rdrrdt,T,t,-l,s,f,/s,l,t,l,s,-d-t,/rd-rd-t,-t,/t,-l,l,-l,Dr/dt,l,m,f,s,s,f,m,
+N3:mrmfdrm/m-f-s-ssf-m/mrmf-fm/m-f-sr-t,-rdt,-d/t,rsfm-s-s/ss-ssfmRm/s-mrmfll/s-fdrmr-m
+N4:dt,dff-d/d-r-mfsds,-d,/dT,T,l,s,f,d,/dt,l,-s,f,-m,-f,-s,-d,/s,f,s,-d,r,m,f,s,/t,d-t,l,-t,-m,/mrdt,drl,r,/m,-f,l,-s,s,-d,
+E1:Now thank we all our God/with heart and hands and voi_ces,/who won_drous things has done,/in whom his world re_joi_ces;/who from our mo_thers' arms/has blessed us on our way/with count_less gifts of love,/and still is ours to_day./
+E2:O may this boun_teous God/through all our life be near us,/with e_ver joy_ful hearts/and bles_sed peace to cheer us,/to keep us in his grace,/and guide us when per_plexed,/and free us from all ills/of this world in the next./
+E3:All praise and thanks to God/the Fa_ther now be gi_ven,/the Son and Spi_rit blest,/who reign in high_est hea_ven/the one e_ter_nal God,/whom heaven and earth a_dore;/for thus it was, is now,/and shall be e_ver_more./
