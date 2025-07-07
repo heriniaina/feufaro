@@ -1,4 +1,4 @@
-package mg.dot.feufaroo.musicXML
+package mg.dot.feufaro.musicXML
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

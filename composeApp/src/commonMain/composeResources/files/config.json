@@ -1,0 +1,19 @@
+{
+  "themeMode": "DARK",
+  "fontSize": 18.5,
+  "playlist": [
+    "assets://ews-456.txt",
+    "assets://ews-1.txt",
+    "assets://ews-2.txt",
+    "assets://ews-3.txt",
+    "assets://ews-4.txt",
+    "assets://ews-5.txt",
+    "assets://ews-6.txt",
+    "assets://ews-7.txt",
+    "assets://ews-8.txt"
+  ],
+  "buttonContainerColorHex": "#FFFF8855",
+  "buttonContentColorHex": "#FF000055",
+  "buttonDisabledContainerColorHex": "#FF888888",
+  "buttonDisabledContentColorHex": "#FF5555AA"
+}

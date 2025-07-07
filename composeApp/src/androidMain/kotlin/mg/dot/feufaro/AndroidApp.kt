@@ -24,4 +24,5 @@ class AndroidApp: Application {
         // val fileRepository = org.koin.core.context.GlobalContext.get().get<FileRepository>()
         // println("Koin et FileRepository initialisés dans AndroidApp: $fileRepository")
     }
+
 }
