@@ -29,6 +29,8 @@ open class SharedViewModel(): ViewModel() {
     val tuoList: StateFlow<List<TimeUnitObject>> = _tuoList.asStateFlow()
     private var _playlist = MutableStateFlow<List<String>>(viewModelScope, emptyList())
     val playlist: StateFlow<List<String>> = _playlist.asStateFlow()
+    private var _nextPlayed = MutableStateFlow(viewModelScope, -1)
+    val nextPlayed: StateFlow<Int> = _nextPlayed.asStateFlow()
     private val tempTimeUnitObjectList = mutableListOf<TimeUnitObject>()
     var _hasMarker = MutableStateFlow<Boolean>(viewModelScope, false)
     val hasMarker: StateFlow<Boolean> = _hasMarker.asStateFlow()
@@ -82,5 +84,13 @@ open class SharedViewModel(): ViewModel() {
     fun setHasMarker(theHasMarker: Boolean) {
         _hasMarker.value = theHasMarker
 
+    }
+    fun playNext() {
+        val nextIndex = (_nextPlayed.value + 1) % _playlist.value.size
+        _nextPlayed.value = nextIndex
+    }
+    fun currentPlayed(): String {
+        val playlistIndex = _nextPlayed.value
+        return _playlist.value[playlistIndex]
     }
 }

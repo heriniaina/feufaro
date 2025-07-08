@@ -9,6 +9,7 @@ import org.koin.core.context.KoinContext
 import org.koin.core.logger.Level
 import org.koin.compose.KoinContext
 
+
 fun main() = application {
     startKoin {
         printLogger(Level.INFO) // Mettez Level.INFO pour voir les logs de Koin
@@ -24,7 +25,8 @@ fun main() = application {
         title = "Feufaro",
     ) {
         KoinContext {
-            App()
+            val sharedViewModel: SharedViewModel = SharedViewModel()
+            App(sharedViewModel = sharedViewModel)
         }
     }
 }

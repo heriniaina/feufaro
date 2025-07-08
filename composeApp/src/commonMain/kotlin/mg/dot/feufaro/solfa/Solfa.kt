@@ -36,7 +36,6 @@ class Solfa(val sharedViewModel: SharedViewModel, private val fileRepository: Fi
     var nextLIndex: Int = -1
     var inGroup: Boolean = false
     var templateString: String = ""
-    var nextPlayed = -1
 
     private val meta: MutableMap<String, String> = mutableMapOf()
     private val lyricsComment: MutableList<String> = mutableListOf()
@@ -94,15 +93,16 @@ class Solfa(val sharedViewModel: SharedViewModel, private val fileRepository: Fi
         }
         nextTimeUnitObject()
     }
-    fun loadSolfa(sourceFileName: String) {
+    fun loadSolfa() {
+        val sourceFileName: String = sharedViewModel.currentPlayed()
         sharedViewModel.reset()
         parse(sourceFileName)
     }
     fun loadNextInPlaylist() {
-        val playlist = sharedViewModel?.playlist?.value ?: listOf()
+        val playlist = sharedViewModel.playlist.value
         if (playlist.isNotEmpty()) {
-            nextPlayed = (nextPlayed + 1) % playlist.size
-            loadSolfa(playlist[nextPlayed])
+            sharedViewModel.playNext()
+            loadSolfa()
         }
     }
     fun parse(sourceFile: String) {

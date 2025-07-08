@@ -8,7 +8,7 @@ import org.koin.android.ext.koin.androidLogger
 import org.koin.core.logger.Level
 import mg.dot.feufaro.di.androidModule
 
-class AndroidApp: Application {
+class AndroidApp: Application() {
     override fun onCreate() {
         super.onCreate()
         startKoin {

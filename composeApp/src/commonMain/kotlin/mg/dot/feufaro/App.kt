@@ -3,6 +3,7 @@ package mg.dot.feufaro
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -26,6 +27,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -41,7 +43,10 @@ import kotlinx.coroutines.launch
 import mg.dot.feufaro.solfa.LazyVerticalGridTUO
 import mg.dot.feufaro.solfa.Solfa
 import org.koin.compose.koinInject
-
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.window.Popup
+import kotlin.math.roundToInt
 
 @Composable
 @Preview
@@ -53,6 +58,8 @@ fun App(sharedViewModel: SharedViewModel = SharedViewModel()
     val currentDisplayConfig by displayConfigManager.displayConfig.collectAsState()
     // Load Configurations
     val configScope = CoroutineScope(Dispatchers.Default)
+    var showContextualMenu by remember { mutableStateOf(false)}
+    var menuPosition by remember { mutableStateOf(Offset.Zero)}
 
     LaunchedEffect(Unit) {
         configScope.launch {
@@ -82,7 +89,34 @@ fun App(sharedViewModel: SharedViewModel = SharedViewModel()
         MaterialTheme {
             var showContent by remember { mutableStateOf(false) }
             var gridWidthPx by remember { mutableStateOf(0) }
-            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                Modifier.fillMaxSize()
+                    .pointerInput(Unit) {
+                        detectTapGestures(
+                            onDoubleTap = {
+                                offset ->
+                                    menuPosition = offset
+                                    showContextualMenu = true
+                            }
+                        )
+                    },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                if (showContextualMenu) {
+                    Popup(
+                        alignment = Alignment.TopStart,
+                        offset = IntOffset(menuPosition.x.roundToInt(),
+                            menuPosition.y.roundToInt()),
+                        onDismissRequest = {
+                            showContextualMenu = false
+                        }
+                    ) {
+                        ContextualMenu(onMenuItemClick = { item ->
+                            println("Clicked: $item")
+                            showContextualMenu = false
+                        })
+                    }
+                }
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()

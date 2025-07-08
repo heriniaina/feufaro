@@ -29,6 +29,7 @@ kotlin {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.koin.android) // Koin Android-specific extensions
+            implementation(libs.koin.androidx.compose)
 
         }
         commonMain.dependencies {
@@ -48,6 +49,11 @@ kotlin {
             implementation(libs.serialization)
             api(libs.kmp.observableviewmodel.core)
             implementation(libs.kotlinx.serialization.json)
+            implementation(libs.androidx.material3)
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
+            implementation(libs.koin.compose.viewmodel.navigation)
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -56,7 +62,6 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
         }
-        //androidMain.dependsOn(androidAndJvmMain)
     }
 }
 
