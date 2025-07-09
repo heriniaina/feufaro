@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.ui.Modifier
@@ -334,7 +335,8 @@ fun LazyVerticalGridTUO(
     viewModel: GridTUOData,
     gridWidthPx: Int,
     onGridWidthMeasured: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    lazyGridState: LazyGridState
 ) {
     val regexMeasure = Regex("(\\d)/\\d").find(viewModel.measure)
     val tuoList  = viewModel.tuoList
@@ -373,7 +375,8 @@ fun LazyVerticalGridTUO(
 
             horizontalArrangement = Arrangement.spacedBy(horizontalArrangementSpacing),
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(8.dp) // c'est juste le padding exterieur de toute la liste
+            contentPadding = PaddingValues(8.dp), // c'est juste le padding exterieur de toute la liste
+            state = lazyGridState
         ) {
             items(items = tuoList.drop(1), key = { it.numBlock }) { oneTUO ->
                 TimeUnitComposable(
