@@ -10,4 +10,7 @@ class SolfaScreenModel (
     fun loadNextInPlaylist() {
         solfa.loadNextInPlaylist()
     }
+    fun reload() {
+        solfa.loadSolfa()
+    }
 }

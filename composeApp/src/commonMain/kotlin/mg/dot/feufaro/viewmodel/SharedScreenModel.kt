@@ -5,19 +5,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import mg.dot.feufaro.solfa.TimeUnitObject
 
-// Supposons que vous ayez une autre dépendance, par exemple pour gérer les données de la playlist
-class PlaylistRepository {
-    private val _playlists = MutableStateFlow(listOf("Playlist par défaut 1", "Playlist par défaut 2"))
-    val playlists: StateFlow<List<String>> = _playlists.asStateFlow()
-
-    fun addPlaylist(name: String) {
-        _playlists.value = _playlists.value + name
-    }
-}
-
-class SharedScreenModel(
-    private val playlistRepository: PlaylistRepository // Exemple de dépendance partagée
-) : ScreenModel {
+class SharedScreenModel() : ScreenModel {
     private val _data = MutableStateFlow<String>("Next ...")
     val data: StateFlow<String> = _data.asStateFlow()
     private val _measure = MutableStateFlow<String>("")
@@ -42,7 +30,7 @@ class SharedScreenModel(
     private var _playlist =
         MutableStateFlow<List<String>>(emptyList())
     val playlist: StateFlow<List<String>> = _playlist.asStateFlow()
-    private var _nextPlayed = MutableStateFlow(-1)
+    private var _nextPlayed = MutableStateFlow(0)
     val nextPlayed: StateFlow<Int> = _nextPlayed.asStateFlow()
     private val tempTimeUnitObjectList = mutableListOf<TimeUnitObject>()
     var _hasMarker = MutableStateFlow<Boolean>( false)
@@ -69,9 +57,9 @@ class SharedScreenModel(
     fun setSongTitle(theTitle: String) {
         _songTitle.value = theTitle
     }
-    fun setStanza(theStanza: String) {
+    fun setStanza(theStanza: Int) {
         try {
-            _stanza.value = theStanza.toInt()
+            _stanza.value = theStanza
         } catch(e: NumberFormatException) {
             _stanza.value = 0
         }
@@ -101,23 +89,11 @@ class SharedScreenModel(
     fun playNext() {
         val nextIndex = (_nextPlayed.value + 1) % _playlist.value.size
         _nextPlayed.value = nextIndex
+        setStanza(1)
     }
     fun currentPlayed(): String {
         val playlistIndex = _nextPlayed.value
         return _playlist.value[playlistIndex]
     }
-    private val _sharedData = MutableStateFlow("Donnée partagée initiale")
-    val sharedData: StateFlow<String> = _sharedData.asStateFlow()
 
-    val playlists: StateFlow<List<String>> = playlistRepository.playlists
-
-    fun updateSharedData(newData: String) {
-        _sharedData.value = newData
-    }
-
-    fun addNewPlaylist(name: String) {
-        playlistRepository.addPlaylist(name)
-    }
-
-    // Vous pouvez ajouter d'autres fonctions pour interagir avec les données partagées
 }

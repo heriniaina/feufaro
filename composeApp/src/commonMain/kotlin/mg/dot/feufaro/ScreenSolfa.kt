@@ -21,6 +21,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,7 +47,7 @@ object ScreenSolfa : Screen {
         val solfaScreenModel = koinScreenModel<SolfaScreenModel>()
         var menuPosition by remember { mutableStateOf(Offset.Zero)}
         var showContextualMenu by remember { mutableStateOf(false)}
-        var gridWidthPx by remember { mutableStateOf(0) }
+        var gridWidthPx by rememberSaveable { mutableStateOf(0) }
         val sharedScreenModel = koinScreenModel<SharedScreenModel>()
         val tuoList by sharedScreenModel.tuoList.collectAsState()
         val measure by sharedScreenModel.measure.collectAsState()
@@ -86,7 +87,6 @@ object ScreenSolfa : Screen {
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
             ) {
-                val stanza: Int by sharedScreenModel.stanza.collectAsState()
                 FlowRow(
                     modifier = Modifier.fillMaxWidth()
                         .windowInsetsPadding(WindowInsets.safeDrawing)
@@ -130,7 +130,7 @@ object ScreenSolfa : Screen {
                         MGButton(
                             enabled = (i != stanza.toInt()),
                             onClick = {
-                                sharedScreenModel.setStanza(i.toString())
+                                sharedScreenModel.setStanza(i)
                             },
                             modifier = Modifier.padding(horizontal = 4.dp)
                         ) {

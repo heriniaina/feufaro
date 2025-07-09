@@ -13,6 +13,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private val N: MutableList<POneVoiceNote> = mutableListOf()
     private val L: MutableList<POneStanzaLyrics> = mutableListOf()
     private val unparsedNote = mutableListOf<String>()
+    private var refrainBeginsAt = -1
     companion object {
         val REGEX_SHIFT_PAREN_UPWARD    = Regex("([^a-yA-Y\\(\\[]+)([\\)\\]])")
         val REGEX_SHIFT_PAREN_DOWNWARD  = Regex("([\\(\\[])([^a-yA-y\\)\\]]+)")
@@ -23,7 +24,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_TEMPLATE_COMMENT      = Regex("(\\$[A-Z]|\\$\\{[^\\}]*\\})")
         val REGEX_REPETITION            = Regex("([zdrmfslt-](?>[',]*))([1-9][0-9]*)")
         val REGEX_PARSE_META            = Regex("\\|(?=[a-z]:)")
-        val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}]*)\\}")
+        val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}]:[^\\}]*)\\}")
         val REGEX_LYRICS_REPETITION     = Regex("_(\\d)")
         val REGEX_VOWELS_STAGE1         = Regex("[aeiouyàéỳ,;\\.\\-:!](?![ aeiouyàéỳ,;\\.\\-:!])", RegexOption.IGNORE_CASE)
         val REGEX_VOWELS_STAGE2         = Regex("([aeiouyàéỳ,;\\.\\-:!])__", RegexOption.IGNORE_CASE)
@@ -122,7 +123,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             nextNIndex = -1
             nextLIndex = -1
             lyricsComment.clear()
-            sharedScreenModel.setStanza("1")
+            if (sharedScreenModel.stanza.value == 0) {
+                sharedScreenModel.setStanza(1)
+            }
             sharedScreenModel.setNbStanzas(0)
             TimeUnitObject.hasMarker(false)
             lines.forEach { line ->
@@ -449,11 +452,16 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             arrayLyrics.forEachIndexed { i, lyricsItem ->
                 addLyricsItem(stanzaNumber, i, lyricsItem)
             }
+            if (refrainBeginsAt > 0 && stanzaNumber > 1) {
+                copyRefrainToStanza(stanzaNumber)
+            }
+
             if (lyricsComment.isNotEmpty()) {
                 val lyricsIterator = lyricsComment.iterator()
                 while (lyricsIterator.hasNext()) {
                     val item = lyricsIterator.next()
-                    if (item.substring(0, 4) == "\${D:") {
+                    // ${D:xxx} lyrics of DC and DSs
+                    if (item.substring(0, 4) == $$"${D:") {
                         item.replace(REGEX_LYRICS_COMMENT, "$1").addHyphens().split(Regex("[_/]")).drop(1).forEachIndexed { i, xval ->
                             appendLyricsItem(stanzaNumber, i, xval)
                         }
@@ -502,11 +510,28 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             lyricsComment.addAll(matchResult)
         }
     }
+    private fun defineRefrainFrom(tuoNumber: Int) {
+        refrainBeginsAt = tuoNumber
+    }
+    private fun copyRefrainToStanza(stanzaNumber: Int) {
+        for (i in refrainBeginsAt..L.size-1) {
+            L[i].setLyrics(stanzaNumber, L[i].getLyrics(1))
+        }
+    }
     private fun addLyricsItem(stanzaNumber: Int, i: Int, lyricsItem: String) {
         while (L.size <= i) {
             L.add(POneStanzaLyrics())
         }
-        L[i].setLyrics(stanzaNumber, lyricsItem)
+        val strippedLyrics =
+        if (lyricsItem.contains($$"${R=}")) {
+            if (stanzaNumber == 1) {
+                defineRefrainFrom(i)
+            }
+            lyricsItem.replace($$"${R=}", "")
+        } else {
+            lyricsItem
+        }
+        L[i].setLyrics(stanzaNumber, strippedLyrics)
     }
     private fun appendLyricsItem(stanzaNumber: Int, i: Int, lyricsItem: String) {
         if (L.size > i) {

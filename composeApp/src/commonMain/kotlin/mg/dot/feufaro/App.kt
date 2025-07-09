@@ -46,7 +46,7 @@ fun App() {
         if (currentDisplayConfig.playlist.isNotEmpty()) {
             try {
                 sharedScreenModel.setPlaylist(currentDisplayConfig.playlist)
-                solfaScreenModel.loadNextInPlaylist()
+                solfaScreenModel.reload()
             } catch (e: Exception) {
                 println("Error loading playlist : ${e.message}")
             }
