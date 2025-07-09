@@ -1,11 +1,14 @@
 package mg.dot.feufaro.di
 
+import PlaylistRepository
+import SharedScreenModel
 import mg.dot.feufaro.CommonFileRepository
 import mg.dot.feufaro.FileRepository
-import mg.dot.feufaro.SharedViewModel
 import mg.dot.feufaro.DisplayConfigManager // Importez DisplayConfigManager
 import mg.dot.feufaro.config.AppConfig
 import mg.dot.feufaro.musicXML.MusicXML
+import mg.dot.feufaro.solfa.Solfa
+import mg.dot.feufaro.viewmodel.SolfaScreenModel
 import org.koin.dsl.module
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.Module
@@ -18,5 +21,9 @@ val commonModule = module {
     singleOf(::MusicXML)
     single<FileRepository> { CommonFileRepository() }
     single { DisplayConfigManager(fileRepository = get())}
-    viewModel { SharedViewModel() }
+    single { SharedScreenModel(get()) }
+    //viewModel { SharedViewModel() }
+    single { PlaylistRepository() }
+    single { Solfa(get(), get()) }
+    single { SolfaScreenModel(get()) }
 }

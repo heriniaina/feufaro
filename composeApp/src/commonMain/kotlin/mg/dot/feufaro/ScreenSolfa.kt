@@ -1,0 +1,156 @@
+package mg.dot.feufaro
+
+import SharedScreenModel
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Popup
+import mg.dot.feufaro.solfa.LazyVerticalGridTUO
+import kotlin.math.roundToInt
+import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.koin.koinScreenModel
+import mg.dot.feufaro.data.GridTUOData
+import mg.dot.feufaro.viewmodel.SolfaScreenModel
+import java.io.ObjectStreamException
+
+object ScreenSolfa : Screen {
+    @Composable
+    override fun Content() {
+        val solfaScreenModel = koinScreenModel<SolfaScreenModel>()
+        var menuPosition by remember { mutableStateOf(Offset.Zero)}
+        var showContextualMenu by remember { mutableStateOf(false)}
+        var gridWidthPx by remember { mutableStateOf(0) }
+        val sharedScreenModel = koinScreenModel<SharedScreenModel>()
+        val tuoList by sharedScreenModel.tuoList.collectAsState()
+        val measure by sharedScreenModel.measure.collectAsState()
+        val stanza by sharedScreenModel.stanza.collectAsState()
+        val gridTUOData = GridTUOData(measure, tuoList, stanza)
+        Column(
+            Modifier.fillMaxSize()
+                .pointerInput(Unit) {
+                    detectTapGestures(
+                        onDoubleTap = {
+                                offset ->
+                            menuPosition = offset
+                            showContextualMenu = true
+                        }
+                    )
+                },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (showContextualMenu) {
+                Popup(
+                    alignment = Alignment.TopStart,
+                    offset = IntOffset(menuPosition.x.roundToInt(),
+                        menuPosition.y.roundToInt()),
+                    onDismissRequest = {
+                        showContextualMenu = false
+                    }
+                ) {
+                    ContextualMenu(onMenuItemClick = { item ->
+                        println("Clicked: $item")
+                        showContextualMenu = false
+                    })
+                }
+            }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                val stanza: Int by sharedScreenModel.stanza.collectAsState()
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth()
+                        .windowInsetsPadding(WindowInsets.safeDrawing)
+                        .padding(start = 8.dp, end = 8.dp, top = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    val measureString: String by sharedScreenModel.measure.collectAsState()
+                    val songTitle: String by sharedScreenModel.songTitle.collectAsState()
+                    val songKey: String by sharedScreenModel.songKey.collectAsState()
+                    Text(text = songTitle, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = songKey,
+                        modifier = Modifier.background(Color(0xff, 0xea, 0xe7))
+                            .padding(horizontal = 4.dp)
+                    )
+                    Text(text = measureString)
+                }
+                LazyVerticalGridTUO(
+                    gridTUOData,
+                    gridWidthPx = gridWidthPx,
+                    onGridWidthMeasured = { width -> gridWidthPx = width }
+                )
+                MGButton(onClick = {
+                    //showContent = !showContent
+
+                    solfaScreenModel.loadNextInPlaylist()
+                }, modifier = Modifier.height(40.dp)) {
+                    val debugData: String by sharedScreenModel.data.collectAsState()
+                    Text(debugData)
+                }
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth()
+                        .windowInsetsPadding(WindowInsets.safeDrawing)
+                        .padding(start = 8.dp, end = 8.dp, top = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    val nbStanzas: Int by sharedScreenModel.nbStanzas.collectAsState()
+                    for (i in 1..nbStanzas) {
+                        MGButton(
+                            enabled = (i != stanza.toInt()),
+                            onClick = {
+                                sharedScreenModel.setStanza(i.toString())
+                            },
+                            modifier = Modifier.padding(horizontal = 4.dp)
+                        ) {
+                            Text("$i")
+                        }
+                    }
+                    Text(text = "Stanza: $stanza")
+                    val songAuthor: String by sharedScreenModel.songAuthor.collectAsState()
+                    val songComposer: String by sharedScreenModel.songComposer.collectAsState()
+                    val songRhythm: String by sharedScreenModel.songRhythm.collectAsState()
+                    Text(text = songAuthor, fontStyle = FontStyle.Italic)
+                    Text(text = songRhythm)
+                    Text(text = songComposer)
+
+                }
+            }
+        }
+    }
+    @Throws(ObjectStreamException::class) // C'est une méthode de sérialisation Java, donc l'exception est nécessaire
+    private fun readResolve(): Any {
+        return this // Toujours retourner l'instance unique de ce singleton
+    }
+}

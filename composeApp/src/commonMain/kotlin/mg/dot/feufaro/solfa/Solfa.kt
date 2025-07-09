@@ -1,15 +1,14 @@
 package mg.dot.feufaro.solfa
 
+import SharedScreenModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.CommonTools
-import mg.dot.feufaro.SharedViewModel
-//import mg.dot.feufaro.getOpt
 
-class Solfa(val sharedViewModel: SharedViewModel, private val fileRepository: FileRepository) {
+class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository: FileRepository) {
     private val T: MutableList<PTemplate> = mutableListOf()
     private val N: MutableList<POneVoiceNote> = mutableListOf()
     private val L: MutableList<POneStanzaLyrics> = mutableListOf()
@@ -40,13 +39,13 @@ class Solfa(val sharedViewModel: SharedViewModel, private val fileRepository: Fi
     private val meta: MutableMap<String, String> = mutableMapOf()
     private val lyricsComment: MutableList<String> = mutableListOf()
     suspend fun nextTimeUnitObject() {
-        val lastTUO = sharedViewModel.lastTUO()
+        val lastTUO = sharedScreenModel.lastTUO()
         nextTIndex++
         if (nextTIndex == 5) {
-            sharedViewModel.doneTUOList()
+            sharedScreenModel.doneTUOList()
         }
         if (T.getOrNull(nextTIndex) == null) {
-            sharedViewModel.doneTUOList()
+            sharedScreenModel.doneTUOList()
             return
         }
         val pTemplate = T[nextTIndex]
@@ -89,19 +88,19 @@ class Solfa(val sharedViewModel: SharedViewModel, private val fileRepository: Fi
             }
         }
         withContext(Dispatchers.Main) {
-            sharedViewModel.addTUO(unitObject)
+            sharedScreenModel.addTUO(unitObject)
         }
         nextTimeUnitObject()
     }
     fun loadSolfa() {
-        val sourceFileName: String = sharedViewModel.currentPlayed()
-        sharedViewModel.reset()
+        val sourceFileName: String = sharedScreenModel.currentPlayed()
+        sharedScreenModel.reset()
         parse(sourceFileName)
     }
     fun loadNextInPlaylist() {
-        val playlist = sharedViewModel.playlist.value
+        val playlist = sharedScreenModel.playlist.value
         if (playlist.isNotEmpty()) {
-            sharedViewModel.playNext()
+            sharedScreenModel.playNext()
             loadSolfa()
         }
     }
@@ -123,8 +122,8 @@ class Solfa(val sharedViewModel: SharedViewModel, private val fileRepository: Fi
             nextNIndex = -1
             nextLIndex = -1
             lyricsComment.clear()
-            sharedViewModel.setStanza("1")
-            sharedViewModel.setNbStanzas(0)
+            sharedScreenModel.setStanza("1")
+            sharedScreenModel.setNbStanzas(0)
             TimeUnitObject.hasMarker(false)
             lines.forEach { line ->
                 run {
@@ -264,11 +263,11 @@ class Solfa(val sharedViewModel: SharedViewModel, private val fileRepository: Fi
                 val metaChunks: List<String> = value.split(REGEX_PARSE_META)
                 metaChunks.forEach { parseMeta(it) }
                 parseMeta(value)
-                sharedViewModel.setMeasure(meta["m"] ?: "")
-                sharedViewModel.setSongTitle(meta["t"] ?: "")
-                sharedViewModel.setSongAuthor(meta["a"] ?: "")
-                sharedViewModel.setSongComposer(meta["h"] ?: "")
-                sharedViewModel.setSongRhythm(meta["r"] ?: "")
+                sharedScreenModel.setMeasure(meta["m"] ?: "")
+                sharedScreenModel.setSongTitle(meta["t"] ?: "")
+                sharedScreenModel.setSongAuthor(meta["a"] ?: "")
+                sharedScreenModel.setSongComposer(meta["h"] ?: "")
+                sharedScreenModel.setSongRhythm(meta["r"] ?: "")
             } else if (key == "L") {
                 loadL(index, value)
             } else if (key == "Y") {
@@ -383,7 +382,7 @@ class Solfa(val sharedViewModel: SharedViewModel, private val fileRepository: Fi
         if ("c" == subKey) {
             val tonality = line.uppercaseFirstMeta()
             meta["C"] = tonality
-            sharedViewModel.setSongKey(tonality)
+            sharedScreenModel.setSongKey(tonality)
             val keyOrigin = CommonTools.tonalityToNumber(tonality)
             val transposeTo = getOpt("transposeto")
             val transposeAsIf = getOpt("transposeasif")
@@ -463,10 +462,10 @@ class Solfa(val sharedViewModel: SharedViewModel, private val fileRepository: Fi
                 }
             }
         } catch (e: Exception) {
-            sharedViewModel.appendData("\nErr: $e")
+            sharedScreenModel.appendData("\nErr: $e")
         }
-        if (stanzaNumber > sharedViewModel.nbStanzas.value) {
-            sharedViewModel.setNbStanzas(stanzaNumber)
+        if (stanzaNumber > sharedScreenModel.nbStanzas.value) {
+            sharedScreenModel.setNbStanzas(stanzaNumber)
         }
     }
     // loadY is a smart lyrics parser for Malagasy language

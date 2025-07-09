@@ -25,8 +25,7 @@ fun main() = application {
         title = "Feufaro",
     ) {
         KoinContext {
-            val sharedViewModel: SharedViewModel = SharedViewModel()
-            App(sharedViewModel = sharedViewModel)
+            App()
         }
     }
 }

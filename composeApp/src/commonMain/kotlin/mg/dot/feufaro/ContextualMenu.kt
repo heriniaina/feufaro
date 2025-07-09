@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -26,7 +27,7 @@ fun ContextualMenu (onMenuItemClick: (String) -> Unit){
     ) {
         MenuItem(icon = Icons.Default.Add, text = "+") { onMenuItemClick("Ajouter")}
         MenuItem(icon = Icons.Default.Edit, text = "!") { onMenuItemClick("Modifier")}
-        MenuItem(icon = Icons.Default.List, text = "-") { onMenuItemClick("Liste")}
+        MenuItem(icon = Icons.AutoMirrored.Filled.List, text = "-") { onMenuItemClick("Liste")}
     }
 }
 

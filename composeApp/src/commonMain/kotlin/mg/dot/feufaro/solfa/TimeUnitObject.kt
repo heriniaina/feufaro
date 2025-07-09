@@ -12,7 +12,6 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,10 +28,8 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
-import mg.dot.feufaro.SharedViewModel
+import mg.dot.feufaro.data.GridTUOData
 import kotlin.math.min
-
-//import androidx.compose.ui.unit.times
 
 class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
     var mutableNoteVersion: Int by mutableStateOf(0)
@@ -334,13 +331,13 @@ fun AutoResizingText(
 }
 @Composable
 fun LazyVerticalGridTUO(
-    viewModel: SharedViewModel,
+    viewModel: GridTUOData,
     gridWidthPx: Int,
     onGridWidthMeasured: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val regexMeasure = Regex("(\\d)/\\d").find(viewModel.measure.value)
-    val tuoList by viewModel.tuoList.collectAsState()
+    val regexMeasure = Regex("(\\d)/\\d").find(viewModel.measure)
+    val tuoList  = viewModel.tuoList
 
     Column(
         modifier = Modifier
@@ -368,7 +365,7 @@ fun LazyVerticalGridTUO(
             GridCells.Fixed(calculatedCols.coerceAtLeast(columnGroup))
 
         }
-        val currentStanza by viewModel.stanza.collectAsState()
+        val currentStanza = viewModel.stanza
 
         LazyVerticalGrid(
             columns = actualColumns,

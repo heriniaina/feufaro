@@ -6,7 +6,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import org.koin.androidx.compose.koinViewModel
 import androidx.core.view.WindowCompat
 import android.view.WindowManager
 import androidx.core.view.WindowInsetsCompat
@@ -21,8 +20,7 @@ class MainActivity : ComponentActivity() {
 
 
         setContent {
-            val sharedViewModel: SharedViewModel = koinViewModel()
-            App(sharedViewModel = sharedViewModel)
+            App()
         }
     }
     private fun hideSystemBar() {

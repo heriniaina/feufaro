@@ -1,38 +1,51 @@
-package mg.dot.feufaro
-
+// commonMain/kotlin/mg/dot/feufaro/viewmodel/SharedScreenModel.kt
+import cafe.adriel.voyager.core.model.ScreenModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import com.rickclephas.kmp.observableviewmodel.ViewModel
-import com.rickclephas.kmp.observableviewmodel.MutableStateFlow
 import mg.dot.feufaro.solfa.TimeUnitObject
 
-open class SharedViewModel(): ViewModel() {
-    private val _data = MutableStateFlow<String>(viewModelScope, "Next ...")
+// Supposons que vous ayez une autre dépendance, par exemple pour gérer les données de la playlist
+class PlaylistRepository {
+    private val _playlists = MutableStateFlow(listOf("Playlist par défaut 1", "Playlist par défaut 2"))
+    val playlists: StateFlow<List<String>> = _playlists.asStateFlow()
+
+    fun addPlaylist(name: String) {
+        _playlists.value = _playlists.value + name
+    }
+}
+
+class SharedScreenModel(
+    private val playlistRepository: PlaylistRepository // Exemple de dépendance partagée
+) : ScreenModel {
+    private val _data = MutableStateFlow<String>("Next ...")
     val data: StateFlow<String> = _data.asStateFlow()
-    private val _measure = MutableStateFlow<String>(viewModelScope, "")
+    private val _measure = MutableStateFlow<String>("")
     val measure: StateFlow<String> = _measure.asStateFlow()
-    private val _songTitle = MutableStateFlow<String>(viewModelScope, "")
+    private val _songTitle = MutableStateFlow<String>("")
     val songTitle: StateFlow<String> = _songTitle.asStateFlow()
-    private val _stanza = MutableStateFlow<Int>(viewModelScope, 0)
+    private val _stanza = MutableStateFlow<Int>( 0)
     val stanza: StateFlow<Int> = _stanza.asStateFlow()
-    private val _songKey = MutableStateFlow<String>(viewModelScope, "")
+    private val _songKey = MutableStateFlow<String>("")
     val songKey: StateFlow<String> = _songKey.asStateFlow()
-    private val _songAuthor = MutableStateFlow<String>(viewModelScope,"")
+    private val _songAuthor = MutableStateFlow<String>("")
     val songAuthor: StateFlow<String> = _songAuthor.asStateFlow()
-    private val _songComposer = MutableStateFlow<String>(viewModelScope,"")
+    private val _songComposer = MutableStateFlow<String>("")
     val songComposer: StateFlow<String> = _songComposer.asStateFlow()
-    private val _songRhythm = MutableStateFlow<String>(viewModelScope,"")
+    private val _songRhythm = MutableStateFlow<String>("")
     val songRhythm: StateFlow<String> = _songRhythm.asStateFlow()
-    private val _nbStanzas = MutableStateFlow<Int>(viewModelScope,0)
+    private val _nbStanzas = MutableStateFlow<Int>(0)
     val nbStanzas: StateFlow<Int> = _nbStanzas.asStateFlow()
-    private var _tuoList = MutableStateFlow<List<TimeUnitObject>>(viewModelScope, emptyList())
+    private var _tuoList =
+        MutableStateFlow<List<TimeUnitObject>>(emptyList())
     val tuoList: StateFlow<List<TimeUnitObject>> = _tuoList.asStateFlow()
-    private var _playlist = MutableStateFlow<List<String>>(viewModelScope, emptyList())
+    private var _playlist =
+        MutableStateFlow<List<String>>(emptyList())
     val playlist: StateFlow<List<String>> = _playlist.asStateFlow()
-    private var _nextPlayed = MutableStateFlow(viewModelScope, -1)
+    private var _nextPlayed = MutableStateFlow(-1)
     val nextPlayed: StateFlow<Int> = _nextPlayed.asStateFlow()
     private val tempTimeUnitObjectList = mutableListOf<TimeUnitObject>()
-    var _hasMarker = MutableStateFlow<Boolean>(viewModelScope, false)
+    var _hasMarker = MutableStateFlow<Boolean>( false)
     val hasMarker: StateFlow<Boolean> = _hasMarker.asStateFlow()
 
     fun appendData(otherData: String) {
@@ -93,4 +106,18 @@ open class SharedViewModel(): ViewModel() {
         val playlistIndex = _nextPlayed.value
         return _playlist.value[playlistIndex]
     }
+    private val _sharedData = MutableStateFlow("Donnée partagée initiale")
+    val sharedData: StateFlow<String> = _sharedData.asStateFlow()
+
+    val playlists: StateFlow<List<String>> = playlistRepository.playlists
+
+    fun updateSharedData(newData: String) {
+        _sharedData.value = newData
+    }
+
+    fun addNewPlaylist(name: String) {
+        playlistRepository.addPlaylist(name)
+    }
+
+    // Vous pouvez ajouter d'autres fonctions pour interagir avec les données partagées
 }
