@@ -1,0 +1,10 @@
+M0:|c:Eb|m:4/4|r:P.M.|t:FF 43. Aiza Moa Ianao?|a:Heritsimba A.R.|h:
+U0:z0:242422242422242(22)222428/242422242422242(22)222422222242222224222222422222(24)222222422222242222224222222428
+N1:mmrmmsssfmmsssfm-dmmmrd/mmrmmsssfmmsssfm-dmmmrd---/z14/sslsmdmmrmr-/z16/sslsmdmmrmd
+N2:#s,ddtddmmmrddmmmrdlsdddtd/ddtddmmmrddmmmrdlsdddtd---/m4-zzd4-zz/mmfmdsddtdt-3/m4-zzd4-zz/mmfmdsddttd-3
+N3:#mssFssdddlssdddlsd,msssfm/ssFssdddlssdddlsd,msssfm---/ddddsmfssls---/d4sms5-3/ddddsmfssls---/d4smssffm-3/
+N4:#m,d16smdsssd/d16smdsssdslt/dz9-sltd4smds5lt/dz9-sltd4smds3d
+Y1:Jesosy Tompo mi_antso anao/Manontany izao:/«Aiza moa i_anao?»/Ny ondrikeliko noana indreo/Miandry\ anao re ireo/«Aiza moa i_anao?»/${R=}‘Ty a\ho, Je'Ty a\ho Jeso, (ekeo mba) ho irakao/Raiso ha Raiso hanao ny sitrakao tokoa/Jesosy Jesosy ô! (omeko) mba ho Anao/Ny foko, Ny foko, tenako sy fanahiko
+Y2:E! làlan-tsarotra\ ilàna anao/Ady mafy no ao:/«Aiza moa i_anao?»/Reseonao ’zao tontolo izao/Mba ho Ahy re izao/«Aiza moa i_anao?»/
+Y3:Ny hery, aina sy fanananao/No ilaiko izao:/«Aiza moa i_anao»/Ny tenanao sy ny fanahinao/No takiako izao/«Aiza moa i_anao»?/
+Y4:Ny sandriko no hi_aro anao/Hisakambina\ anao/«Aiza moa i_anao?»/Ra\ha ny Fana\hy no hitantana\ anao/Vonona ve ianao?/«Aiza moa i_anao?»/

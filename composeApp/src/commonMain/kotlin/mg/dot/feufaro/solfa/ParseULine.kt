@@ -26,6 +26,12 @@ class ParseULine (var line: String, var measure: Int) {
             }
             line = matchResult.groups[2]!!.value
             parsedString = ":"
+            if (capturedChar == "0") {
+                parsedString = "|"
+            }
+            if (capturedChar == "8") {
+                parsedString = "!"
+            }
         }
         parseUStage1()
         parseUStage3()

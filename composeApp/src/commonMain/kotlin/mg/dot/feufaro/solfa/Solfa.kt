@@ -22,14 +22,16 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_SINGLETON_PAREN       = Regex("[\\(\\[](.[¹²³₁₂₃]?)?[\\)\\]]") // @todo
         val REGEX_SHIFT_COMMA_UPWARD    = Regex("([^a-zA-Z]+)([',])")
         val REGEX_TEMPLATE_COMMENT      = Regex("(\\$[A-Z]|\\$\\{[^\\}]*\\})")
-        val REGEX_REPETITION            = Regex("([zdrmfslt-](?>[',]*))([1-9][0-9]*)")
+        val REGEX_REPETITION            = Regex("([zdrmfslt-](?>[',]*))([1-9][0-9]*)", RegexOption.IGNORE_CASE)
         val REGEX_PARSE_META            = Regex("\\|(?=[a-z]:)")
         val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}]:[^\\}]*)\\}")
         val REGEX_LYRICS_REPETITION     = Regex("_(\\d)")
-        val REGEX_VOWELS_STAGE1         = Regex("[aeiouyàéỳ,;\\.\\-:!](?![ aeiouyàéỳ,;\\.\\-:!])", RegexOption.IGNORE_CASE)
+        val REGEX_VOWELS_STAGE1         = Regex("[aeiouyàéỳ,;\\.\\-:!\\)](?![ aeiouyàéỳ,;\\.\\-:!\\)])", RegexOption.IGNORE_CASE)
         val REGEX_VOWELS_STAGE2         = Regex("([aeiouyàéỳ,;\\.\\-:!])__", RegexOption.IGNORE_CASE)
+        val REGEX_VOWELS_STAGE3         = Regex("_([\\?\\!:,;\\.»\\)]+)")
         val REGEX_MALAGASY_MN           = Regex("([aeio])_([nm])([tdjkbp])")
         val REGEX_MALAGASY_MN_DASHED    = Regex("([aeio][nm])\\-([tdjkbp])")
+        val REGEX_MALAGASY_MN_STAGE2    = Regex("_([mn])-")
     }
     var nextTIndex: Int = -1
     var nextNIndex: Int = -1
@@ -72,7 +74,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 }
                 '.', ',', ->
                     unitObject.addMarker(it)
-                '-', 'Z' ->
+                '-', 'Z', 'z' ->
                     N.indices.forEach { voiceNumber ->
                         unitObject.addBlank(voiceNumber, it)
                     }
@@ -426,7 +428,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         return this
             .replace("_/", "/")
             //.also { println ("1 $it")}
-            .replace("_", "-_")
+            .replace(Regex("(?<![\\?:,\\.;])_"), "-_")
             //.also { println ("2 $it")}
             .replace(Regex("_-(?=_)"), "_")
             //.also { println ("3 $it")}
@@ -482,12 +484,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             .replace(REGEX_MALAGASY_MN_DASHED, "$1-\\\\$2")
             .replace(REGEX_VOWELS_STAGE1, "$0_")
             .replace(REGEX_VOWELS_STAGE2,   "$1_")
+            .replace(REGEX_VOWELS_STAGE3, "$1_")
             .replace(" ", " _")
             .replace("_\\ _", " ")
             .replace("_\\", "")
             .replace("_/", "/")
             .replace("_0", "")
             .replace(REGEX_MALAGASY_MN, "$1$2_$3")
+            .replace(REGEX_MALAGASY_MN_STAGE2, "$1-_")
             .replace("_n'", "n'_")
         getLyricsComments(loadedLyrics)
         loadL(intKey, loadedLyrics.replace(REGEX_LYRICS_COMMENT, ""))

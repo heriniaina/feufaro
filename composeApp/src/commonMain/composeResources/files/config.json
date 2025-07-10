@@ -2,6 +2,7 @@
   "themeMode": "DARK",
   "fontSize": 18.5,
   "playlist": [
+    "assets://ffpm-38.txt",
     "assets://ews-456.txt",
     "assets://ews-1.txt",
     "assets://ews-2.txt",
