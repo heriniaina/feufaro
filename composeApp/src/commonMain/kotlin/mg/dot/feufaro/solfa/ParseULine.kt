@@ -45,7 +45,7 @@ class ParseULine (var line: String, var measure: Int) {
                 val (nbIteration, iterable) = matchResult.destructured
                 val nTimes = nbIteration.toInt()
                 iterable.repeat(nTimes)
-            }.toCharArray()
+            }.replace("y", "2z11").toCharArray()
         var actualComment = ""
         parsedChars.forEach {
             if (inComment) {
@@ -85,7 +85,7 @@ class ParseULine (var line: String, var measure: Int) {
                 'G' -> repeat(4) { parseUStage2('4')  }
                 'C' -> repeat(3) { parseUStage2('4') }
                 '8' -> repeat(2) { parseUStage2('4') }
-                '4', '3', '2', '1', 'y' -> parseUStage2(it)
+                '4', '3', '2', '1' -> parseUStage2(it)
                 '6' -> repeat(2) { parseUStage2('3')}
                 '9' -> repeat(3) { parseUStage2('3')}
                 'A' -> run {
