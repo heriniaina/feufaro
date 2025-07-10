@@ -165,12 +165,18 @@ fun TimeUnitComposable(
             .background(col)
     ) {
         if (TimeUnitObject._hasmarker) {
+            val lineHeight = 20.sp
+            val density = LocalDensity.current
+            val lineHeightDp : Dp = with(density) {
+                lineHeight.toDp()
+            }
             AutoResizingText(
                 text = tuo.pTemplate.markerToString(),
                 minFontSize = 8.sp,
                 maxFontSize = 18.sp,
                 maxLines = 1,
-                modifier = Modifier.fillMaxWidth())
+                modifier = Modifier.fillMaxWidth()
+                    .height(lineHeightDp))
         }
         Row (modifier = Modifier.height(IntrinsicSize.Min)){
             if (tuo.sep0 == "/" || tuo.sep0 == "|") {
