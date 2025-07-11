@@ -34,7 +34,10 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import mg.dot.feufaro.data.GridTUOData
 import kotlin.math.min
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 
+val FEUFAROO_TRIOLET_COLOR = Color.DarkGray
 class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
     var mutableNoteVersion: Int by mutableStateOf(0)
     private var lyrics: MutableList<POneStanzaLyrics> = mutableListOf()
@@ -81,6 +84,9 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
             return '='
         }
         return null
+    }
+    fun isTriolet(): Boolean {
+        return pTemplate.hasMarker($$"$T")
     }
     fun addLyrics(lyricsIn: POneStanzaLyrics) {
         lyrics.add(lyricsIn)
@@ -206,6 +212,23 @@ fun TimeUnitComposable(
                 fontWeight = FontWeight.Bold
             }
             val hairPinSymbol = tuo.hasHairPin()
+            val yHeight = with(density) { lineHeightDp.toPx()}
+
+            if (tuo.isTriolet()) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val arcWidth = with(density) { size.width * 0.75f}
+                    drawArc(
+                        color = FEUFAROO_TRIOLET_COLOR,
+                        startAngle = 200f,
+                        sweepAngle = 140f,
+                        useCenter = false,
+                        topLeft = Offset(0f, yHeight / 2),
+                        size = Size(arcWidth, yHeight),
+                        style = Stroke(width = 2f)
+
+                    )
+                }
+            }
             if ((hairPinSymbol == '=') && (TimeUnitObject.lastHairPinSymbol != null)) {
                 println("LastHairpin: ${TimeUnitObject.lastHairPinSymbol} ${TimeUnitObject.lastHairPinStart}")
                 val hairPinStart = TimeUnitObject.lastHairPinStart
@@ -218,7 +241,6 @@ fun TimeUnitComposable(
                     ) {
                         val xStart = if (lastHairPinSymbol == '>') -size.width * (tuo.numBlock - hairPinStart) else size.width/2
                         val xEnd = if (lastHairPinSymbol == '>') size.width/2 else -size.width * (tuo.numBlock - hairPinStart)
-                        val yHeight = with(density) { lineHeightDp.toPx()}
                     drawLine(
                         Color.DarkGray,
                         start = Offset(x=xStart, y=0f),

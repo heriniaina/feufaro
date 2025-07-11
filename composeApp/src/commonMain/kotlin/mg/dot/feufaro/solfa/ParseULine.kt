@@ -12,7 +12,8 @@ class ParseULine (var line: String, var measure: Int) {
             '2' to listOf("."   , ".-,"   , ":"   , ":-,"),
             '3' to listOf(".-," , ".-:"   , ":-," , ":-."),
             '4' to listOf(":"   , ".-;-," , ":-." , ":-.-,"),
-            'y' to listOf(".,D:", ".-,:D,", ":,D.", ":-,.D,")
+            'y' to listOf(".,D:", ".-,:D,", ":,D.", ":-,.D,"),
+            't' to listOf("DD", "DD", "DD", "DD")
         )
     }
 
@@ -46,6 +47,7 @@ class ParseULine (var line: String, var measure: Int) {
                 val nTimes = nbIteration.toInt()
                 iterable.repeat(nTimes)
             }.replace("y", "2z11").toCharArray()
+
         var actualComment = ""
         parsedChars.forEach {
             if (inComment) {
@@ -85,7 +87,7 @@ class ParseULine (var line: String, var measure: Int) {
                 'G' -> repeat(4) { parseUStage2('4')  }
                 'C' -> repeat(3) { parseUStage2('4') }
                 '8' -> repeat(2) { parseUStage2('4') }
-                '4', '3', '2', '1' -> parseUStage2(it)
+                '4', '3', '2', '1', 't' -> parseUStage2(it)
                 '6' -> repeat(2) { parseUStage2('3')}
                 '9' -> repeat(3) { parseUStage2('3')}
                 'A' -> run {
@@ -103,7 +105,12 @@ class ParseULine (var line: String, var measure: Int) {
         if (charX == 'z') {
             sequence = sequence.replace('-', charX)
         }
-        cursorX += codeChar.toString().toInt()
+        if (codeChar == 't') {
+            cursorX += 4
+            sequence = $$"$TDD:"
+        } else {
+            cursorX += codeChar.toString().toInt()
+        }
         if (sequence.contains(':')) {
             val bar: Int = (cursorX / 4) % measure
             var replacement = ':'

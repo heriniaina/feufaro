@@ -12,6 +12,7 @@ class PTemplate (val template: String, val separatorAfter: String, private val m
             it.replace(Regex("^\\$\\{([a-z]:)?(.*)\\}"), "$2")
                 .replace("\$Q", "\uD834\uDD10")
                 .replace(Regex("^[<=>]$"), "")
+                .replace($$"$T", "")
         }
     }
 
