@@ -20,11 +20,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
@@ -48,6 +51,16 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
         fun hasMarker(yes: Boolean) {
             _hasmarker = yes
         }
+        var lastHairPinStart: Int = -1
+        var lastHairPinSymbol: Char? = null
+        fun startHairPin(hairPinSymbol: Char, hairPinBlock: Int) {
+            lastHairPinSymbol = hairPinSymbol
+            lastHairPinStart = hairPinBlock
+        }
+        fun endHairPin() {
+            lastHairPinStart = -1
+            lastHairPinSymbol = null
+        }
     }
     init {
         nbBlock++
@@ -56,6 +69,18 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
         sep1 = pTemplate.separatorAfter
         nbStanzas = 0
         annotated = false
+    }
+    fun hasHairPin(): Char? {
+        if (pTemplate.hasMarker($$"${<}")) {
+            return '<'
+        }
+        if (pTemplate.hasMarker($$"${>}")) {
+            return '>'
+        }
+        if (pTemplate.hasMarker($$"${=}")) {
+            return '='
+        }
+        return null
     }
     fun addLyrics(lyricsIn: POneStanzaLyrics) {
         lyrics.add(lyricsIn)
@@ -98,7 +123,7 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
         markerBefore += newMarker
     }
     fun addMarker(newMarker: Char) {
-        if (tuNotes.size == 0) {
+        if (tuNotes.isEmpty()) {
             markBefore(newMarker)
         }
         tuNotes.forEach {
@@ -157,7 +182,8 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
 @Composable
 fun TimeUnitComposable(
     tuo: TimeUnitObject,
-    stanzaNumber: Int
+    stanzaNumber: Int,
+    gridColumnCount: Int
 ) {
     val col = if (tuo.getNum() % 2 == 0) Color(0xff, 0xfa, 0xf7) else  Color(0xfb, 0xf3, 0xff)
     Column(
@@ -170,13 +196,58 @@ fun TimeUnitComposable(
             val lineHeightDp : Dp = with(density) {
                 lineHeight.toDp()
             }
+            var fontStyle = FontStyle.Normal
+            var fontWeight = FontWeight.Normal
+            val text = tuo.pTemplate.markerToString()
+            if (text.contains(Regex("^([mfp]+|[rR]it.*)$"))) {
+                fontStyle = FontStyle.Italic
+            }
+            if (text.contains("p")) {
+                fontWeight = FontWeight.Bold
+            }
+            val hairPinSymbol = tuo.hasHairPin()
+            if ((hairPinSymbol == '=') && (TimeUnitObject.lastHairPinSymbol != null)) {
+                println("LastHairpin: ${TimeUnitObject.lastHairPinSymbol} ${TimeUnitObject.lastHairPinStart}")
+                val hairPinStart = TimeUnitObject.lastHairPinStart
+                val lastHairPinSymbol = TimeUnitObject.lastHairPinSymbol
+                val hairPinStartLine: Int  = (hairPinStart - 1) / gridColumnCount
+                val hairPinEndLine: Int = (tuo.numBlock - 1) / gridColumnCount
+                if (hairPinStartLine == hairPinEndLine) {
+                    Canvas(
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        val xStart = if (lastHairPinSymbol == '>') -size.width * (tuo.numBlock - hairPinStart) else size.width/2
+                        val xEnd = if (lastHairPinSymbol == '>') size.width/2 else -size.width * (tuo.numBlock - hairPinStart)
+                        val yHeight = with(density) { lineHeightDp.toPx()}
+                    drawLine(
+                        Color.DarkGray,
+                        start = Offset(x=xStart, y=0f),
+                        end = Offset(xEnd, yHeight/2)
+                    )
+                        drawLine(
+                            Color.DarkGray,
+                            start = Offset(xStart, yHeight),
+                            end = Offset(xEnd, yHeight/2)
+                        )
+                    }
+                    TimeUnitObject.endHairPin()
+                }
+
+            }
+            if (hairPinSymbol != null && hairPinSymbol != '=') {
+                TimeUnitObject.startHairPin(hairPinSymbol, tuo.numBlock)
+            }
             AutoResizingText(
-                text = tuo.pTemplate.markerToString(),
+                text = text,
                 minFontSize = 8.sp,
                 maxFontSize = 18.sp,
                 maxLines = 1,
+                fontStyle = fontStyle,
+                fontWeight = fontWeight,
                 modifier = Modifier.fillMaxWidth()
                     .height(lineHeightDp))
+
+
         }
         Row (modifier = Modifier.height(IntrinsicSize.Min)){
             if (tuo.sep0 == "/" || tuo.sep0 == "|") {
@@ -227,7 +298,7 @@ fun TimeUnitComposable(
                             }
                         //if (it.underlineSpec.size > 0) {
                             var colorUnderline = when (tuo.mutableNoteVersion) {
-                                0 -> Color.Red
+                                0 -> Color.DarkGray
                                 1 -> Color.Yellow
                                 2 -> Color.Magenta
                                 3 -> Color.Blue
@@ -293,6 +364,8 @@ fun AutoResizingText(
     maxFontSize: TextUnit = 24.sp, // Taille de police maximale de référence
     minFontSize: TextUnit = 10.sp, // Taille de police minimale autorisée
     textStyle: TextStyle = LocalTextStyle.current,
+    fontStyle: FontStyle? = null,
+    fontWeight: FontWeight? = null,
     maxLines: Int = 1 // Pour s'assurer que le texte ne déborde jamais sur deux lignes
 ) {
     var fontSize by remember { mutableStateOf(maxFontSize) }
@@ -325,6 +398,8 @@ fun AutoResizingText(
                     readyToDraw = true // La taille est stable ou min atteinte, on peut dessiner
                 }
             },
+            fontStyle  = fontStyle,
+            fontWeight = fontWeight,
             // Le modificateur drawWithContent est utilisé pour retarder le dessin
             // jusqu'à ce que la taille de police finale soit déterminée.
             modifier = Modifier.fillMaxWidth() // Le modifier du Text interne peut être ajusté
@@ -361,8 +436,8 @@ fun LazyVerticalGridTUO(
         val itemMinBaseWidth = bestTUOWidth(tuoList)
         val gridWidthDp = with(density) { gridWidthPx.toDp() }
 
-        val actualColumns = remember(gridWidthDp, itemMinBaseWidth, columnGroup) {
-            if (gridWidthDp == 0.dp) return@remember GridCells.Fixed(columnGroup)
+        val (gridCells: GridCells, gridColumnCount: Int) = remember(gridWidthDp, itemMinBaseWidth, columnGroup) {
+            if (gridWidthDp == 0.dp) return@remember Pair(GridCells.Fixed(columnGroup), columnGroup)
             var calculatedCols =
                 (gridWidthDp / (itemMinBaseWidth + horizontalArrangementSpacing)).toInt()
             if (calculatedCols == 0) calculatedCols = columnGroup
@@ -370,13 +445,14 @@ fun LazyVerticalGridTUO(
                 calculatedCols = (calculatedCols / columnGroup) * columnGroup
                 if (calculatedCols == 0) calculatedCols = columnGroup
             }
-            GridCells.Fixed(calculatedCols.coerceAtLeast(columnGroup))
-
+            val actualColumnCount: Int = calculatedCols.coerceAtLeast(columnGroup)
+            Pair(GridCells.Fixed(actualColumnCount), actualColumnCount)
         }
+
         val currentStanza = viewModel.stanza
 
         LazyVerticalGrid(
-            columns = actualColumns,
+            columns = gridCells,
             modifier = Modifier.fillMaxWidth().heightIn(max = 800.dp),
 
             horizontalArrangement = Arrangement.spacedBy(horizontalArrangementSpacing),
@@ -387,7 +463,8 @@ fun LazyVerticalGridTUO(
             items(items = tuoList.drop(1), key = { it.numBlock }) { oneTUO ->
                 TimeUnitComposable(
                     tuo = oneTUO,
-                    currentStanza
+                    currentStanza,
+                    gridColumnCount
                 )
             }
         }

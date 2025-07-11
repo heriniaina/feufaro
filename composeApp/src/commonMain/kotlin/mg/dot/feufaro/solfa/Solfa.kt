@@ -369,9 +369,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
   'h' => 'composer',
   'i' => 'interline',
   'l' => 'lyrics font size',
-  'm' => 'rhythm',
+  'm' => 'measure',
   'n' => 'note font size',
-  'r' => 'speed',
+  'r' => 'rhythm',
   't' => 'title',
 );*/
         if (line.trim() == "") {
