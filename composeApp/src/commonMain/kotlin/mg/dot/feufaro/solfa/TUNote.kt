@@ -32,13 +32,16 @@ class TUNote (private val detailNote: MutableList<Note> = mutableListOf()){
     }
     fun annotate(voiceNumber: Int) {
         val annotatedTUO = AnnotatedTUO(this.toString(), voiceNumber)
-        annotations = if (annotatedTUO.underlineSpec.size > 0) {
+        annotations = if (annotatedTUO.underlineSpec.isNotEmpty()) {
             annotatedTUO
         } else {
             null
         }
     }
     override fun toString() : String {
+        return toString("", "")
+    }
+    fun toString(fromKey: String = "", toKey: String = "") : String {
         var result = detailNote.joinToString (separator = ""){ it.toString() }
             .replace(Regex("\\. *,-$"), "")
             .replace(Regex(",-$"), "")
@@ -57,6 +60,9 @@ class TUNote (private val detailNote: MutableList<Note> = mutableListOf()){
             .replace("-", "―")
             .replace(".", "\u2022")
             .replace("z", "")
+        if ((fromKey != "") && (toKey != "")) {
+            result = ">" + Transpose.transpose(result, fromKey, toKey) + ">" + result
+        }
         return result
     }
 }

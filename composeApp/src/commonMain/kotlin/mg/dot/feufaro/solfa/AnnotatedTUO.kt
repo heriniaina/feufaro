@@ -71,6 +71,7 @@ class AnnotatedTUO (originalString: String, val voiceNumber: Int){
                     '[' -> toggleInSquareParen(voiceNumber, true, x)
                     ')' -> toggleInRoundParen(voiceNumber, false, x)
                     ']' -> toggleInSquareParen(voiceNumber, false, x)
+                    '>' -> {}
                     else -> {
                         x++
                         finalText += it

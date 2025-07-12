@@ -36,6 +36,10 @@ import mg.dot.feufaro.data.GridTUOData
 import kotlin.math.min
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.BaselineShift
+import androidx.compose.ui.text.withStyle
 
 val FEUFAROO_TRIOLET_COLOR = Color.DarkGray
 class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
@@ -46,6 +50,9 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
     val numBlock: Int
     var markerBefore: String = ""
     private var annotated : Boolean
+    var transposeNewKey: String = ""
+    var transposeOldKey: String = ""
+
     companion object {
         var nbBlock: Int = 0
         var sep1: String = ""
@@ -150,9 +157,18 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
             else -> ""
         }
         val markersBefore = ""//pTemplate.template.replace(Regex("[a-yA-Y\\(\\[].*"), "")
-        return tuNotes.drop(1).joinToString (separator = "\n"){
-            separatorBefore + markersBefore + it.toString().replace(Regex("[\\(\\)\\[\\]]"), "")
+        val transposeFrom = pTemplate.hasKeyChange()
+        val transposeTo = if (transposeFrom != "") {
+            transposeOldKey = transposeFrom
+            prevTUO?.transposeOldKey ?: "Bb"
+        } else {
+            transposeOldKey = prevTUO?.transposeOldKey ?: "Bb"
+            "" }
+
+        val retour = tuNotes.drop(1).joinToString (separator = "\n"){
+            separatorBefore + markersBefore + it.toString(transposeFrom, transposeTo).replace(Regex("[\\(\\)\\[\\]]"), "")
         }
+        return retour
     }
     fun annotate() {
         // We must annotate once, because, annotations can be called asynchronously after first filling
@@ -339,8 +355,26 @@ fun TimeUnitComposable(
                     }
                 }
             ){
+                val annotatedText = buildAnnotatedString {
+                    multiLineText.split(">").mapIndexed { index, text ->
+                        if (index %2 == 0) {
+                            append(text)
+                        } else {
+                            withStyle(
+                                style = SpanStyle(
+                                    fontSize = 10.sp,
+                                    baselineShift = BaselineShift.Superscript,
+                                    //fontStyle = FontStyle.Italic,
+                                    color = Color.Blue
+                                )) {
+                                    append(text+" ")
+                                }
+                        }
+
+                    }
+                }
                 Text(
-                    text = multiLineText + mutableNoteVersionX,
+                    text = annotatedText,
                     onTextLayout = { result ->
                         textLayoutResult = result
                     }
