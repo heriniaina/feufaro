@@ -53,7 +53,7 @@ class TUNote (private val detailNote: MutableList<Note> = mutableListOf()){
             .replace("'''", "³")
             .replace("''", "²")
             .replace("'", "¹")
-            .replace(Regex("[zZ][zZ\\.,]+"), "")
+            .replace(Regex("[zZ][zZ\\.,]+(?![drmfslt])"), "")
             .replace(Regex("^-\\.,"), "")
             .replace(Regex("\\.-$"), "")
             .replace(Regex("\\((-[\\.,;][a-zA-Z][ia]*[¹²³₁₂₃]?)\\)"), "$1")
