@@ -1,5 +1,23 @@
 package mg.dot.feufaro.solfa
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.ExperimentalMaterial3Api // Nécessaire pour ExposedDropdownMenuBox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.unit.dp
+
 class Transpose {
     companion object {
         val noteToNumber = listOf("d", "di", "r", "ri", "m", "f", "fi", "s", "si", "l", "ta", "t")
@@ -37,6 +55,38 @@ class Transpose {
                 .replace("₃'", "₂")
                 .replace(",", "₁")
                 .replace("'", "¹")  + regexFound.groupValues[3]
+        }
+        @OptIn(ExperimentalMaterial3Api::class) // Ajoutez cette annotation pour utiliser ExposedDropdownMenuBox
+        @Composable
+        fun chooseKey(
+            modifier: Modifier = Modifier,
+            label: String = "Choose a key",
+            menuItemData: List<String> = keyToNumber,
+            onOptionSelected: (String) -> Unit
+        ) {
+            var expanded by remember { mutableStateOf(false) }
+            Box(
+                modifier = modifier
+                    .padding(0.dp)
+            ) {
+                IconButton(onClick = {expanded = !expanded}) {
+                    Icon(Icons.Default.ArrowDropDown, contentDescription = label)
+                }
+                DropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = { expanded = false}
+                ) {
+                    menuItemData.forEach { option ->
+                        DropdownMenuItem(
+                            text = { Text(option)},
+                            onClick = {
+                                onOptionSelected(option)
+                                expanded = false
+                            }
+                        )
+                    }
+                }
+            }
         }
     }
 }

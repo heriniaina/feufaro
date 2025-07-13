@@ -55,6 +55,8 @@ kotlin {
             implementation(libs.koin.compose.viewmodel.navigation)
             implementation(libs.bundles.voyager)
             implementation(libs.cafe.voyager.koin)
+            implementation(libs.androidx.material.icons.extended)
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

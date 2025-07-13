@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.withStyle
 
 val FEUFAROO_TRIOLET_COLOR = Color.DarkGray
+val FEUFAROO_KEY_CHANGE_COLOR = Color.Blue
 class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
     var mutableNoteVersion: Int by mutableStateOf(0)
     private var lyrics: MutableList<POneStanzaLyrics> = mutableListOf()
@@ -70,6 +71,14 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
         fun endHairPin() {
             lastHairPinStart = -1
             lastHairPinSymbol = null
+        }
+        var transposeAsIf: String = ""
+        var transposeTo: String = ""
+        fun changeTransposeAsIf(asIf: String) {
+            transposeAsIf = asIf
+        }
+        fun changeTransposeTo(to: String) {
+            transposeTo = to
         }
     }
     init {
@@ -164,7 +173,9 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
         } else {
             transposeOldKey = prevTUO?.transposeOldKey ?: "Bb"
             "" }
-
+        if (pTemplate.template == "z") {
+            return "$separatorBefore\n$separatorBefore\n$separatorBefore\n$separatorBefore"
+        }
         val retour = tuNotes.drop(1).joinToString (separator = "\n"){
             separatorBefore + markersBefore + it.toString(transposeFrom, transposeTo).replace(Regex("[\\(\\)\\[\\]]"), "")
         }
@@ -365,7 +376,7 @@ fun TimeUnitComposable(
                                     fontSize = 10.sp,
                                     baselineShift = BaselineShift.Superscript,
                                     //fontStyle = FontStyle.Italic,
-                                    color = Color.Blue
+                                    color = FEUFAROO_KEY_CHANGE_COLOR
                                 )) {
                                     append(text+" ")
                                 }

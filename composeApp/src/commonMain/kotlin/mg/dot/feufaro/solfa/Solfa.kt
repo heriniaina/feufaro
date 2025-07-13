@@ -6,7 +6,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mg.dot.feufaro.FileRepository
-import mg.dot.feufaro.CommonTools
 
 class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository: FileRepository) {
     private val T: MutableList<PTemplate> = mutableListOf()
@@ -388,32 +387,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             val tonality = line.uppercaseFirstMeta()
             meta["C"] = tonality
             sharedScreenModel.setSongKey(tonality)
-            val keyOrigin = CommonTools.tonalityToNumber(tonality)
-            val transposeTo = getOpt("transposeto")
-            val transposeAsIf = getOpt("transposeasif")
-            val keyDest = if (transposeTo != "") {
-                CommonTools.tonalityToNumber(transposeTo)
-            } else {
-                keyOrigin
-            }
-            val keyAsIf = if (transposeAsIf != "") {
-                if (transposeAsIf.toIntOrNull() != null) {
-                    keyOrigin + transposeAsIf.toInt()
-                } else {
-                    CommonTools.tonalityToNumber(transposeAsIf)
-                }
-            } else {
-                keyOrigin
-            }
-            if (!meta.containsKey("transposeValue")) {
-                meta["transposeValue"] = (keyDest - keyAsIf).toString()
-            }
-            if (keyAsIf != keyOrigin) {
-                meta["C"] = CommonTools.numberToTonality(keyAsIf)
-            }
-            if (keyDest != keyOrigin) {
-                meta["C"] += " (" + CommonTools.numberToTonality(keyDest) + ")"
-            }
+            sharedScreenModel.setTransposeAsIf(tonality)
         }
     }
 

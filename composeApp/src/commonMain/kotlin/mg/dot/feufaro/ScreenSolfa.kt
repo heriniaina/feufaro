@@ -111,6 +111,7 @@ object ScreenSolfa : Screen {
                     )
                     Text(text = measureString)
                     Text(text = "Stanza: $stanza")
+                    ScreenTranspose.Content()
                 }
                 LazyVerticalGridTUO(
                     gridTUOData,
@@ -123,8 +124,8 @@ object ScreenSolfa : Screen {
 
                     solfaScreenModel.loadNextInPlaylist()
                 }, modifier = Modifier.height(40.dp)) {
-                    val debugData: String by sharedScreenModel.data.collectAsState()
-                    Text(debugData)
+                    val nextLabel: String by sharedScreenModel.nextLabel.collectAsState()
+                    Text(nextLabel)
                 }
                 FlowRow(
                     modifier = Modifier.fillMaxWidth()

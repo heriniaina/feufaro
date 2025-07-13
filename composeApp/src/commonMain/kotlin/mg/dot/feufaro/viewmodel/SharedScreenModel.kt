@@ -6,8 +6,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import mg.dot.feufaro.solfa.TimeUnitObject
 
 class SharedScreenModel() : ScreenModel {
-    private val _data = MutableStateFlow<String>("Next ...")
-    val data: StateFlow<String> = _data.asStateFlow()
+    private val _nextLabel = MutableStateFlow<String>("Next ...")
+    val nextLabel: StateFlow<String> = _nextLabel.asStateFlow()
     private val _measure = MutableStateFlow<String>("")
     val measure: StateFlow<String> = _measure.asStateFlow()
     private val _songTitle = MutableStateFlow<String>("")
@@ -16,6 +16,10 @@ class SharedScreenModel() : ScreenModel {
     val stanza: StateFlow<Int> = _stanza.asStateFlow()
     private val _songKey = MutableStateFlow<String>("")
     val songKey: StateFlow<String> = _songKey.asStateFlow()
+    private val _transposeTo = MutableStateFlow("")
+    val transposeTo: StateFlow<String> = _transposeTo.asStateFlow()
+    private val _transposeAsIf = MutableStateFlow("")
+    val transposeAsIf: StateFlow<String> = _transposeAsIf.asStateFlow()
     private val _songAuthor = MutableStateFlow<String>("")
     val songAuthor: StateFlow<String> = _songAuthor.asStateFlow()
     private val _songComposer = MutableStateFlow<String>("")
@@ -37,7 +41,7 @@ class SharedScreenModel() : ScreenModel {
     val hasMarker: StateFlow<Boolean> = _hasMarker.asStateFlow()
 
     fun appendData(otherData: String) {
-        _data.value += otherData
+        _nextLabel.value += otherData
     }
     fun reset() {
         tempTimeUnitObjectList.clear()
@@ -66,6 +70,12 @@ class SharedScreenModel() : ScreenModel {
     }
     fun setSongKey(theSongKey: String) {
         _songKey.value = theSongKey
+    }
+    fun setTransposeTo(key: String) {
+        _transposeTo.value = key
+    }
+    fun setTransposeAsIf(key: String) {
+        _transposeAsIf.value = key
     }
     fun setSongAuthor(theSongAuthor: String) {
         _songAuthor.value = theSongAuthor

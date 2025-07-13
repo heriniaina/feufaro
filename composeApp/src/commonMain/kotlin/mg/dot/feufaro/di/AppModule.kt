@@ -6,6 +6,7 @@ import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.DisplayConfigManager // Importez DisplayConfigManager
 import mg.dot.feufaro.musicXML.MusicXML
 import mg.dot.feufaro.solfa.Solfa
+import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
 import org.koin.dsl.module
 import org.koin.core.module.dsl.singleOf
