@@ -2,6 +2,7 @@
   "themeMode": "DARK",
   "fontSize": 18.5,
   "playlist": [
+    "assets://ffpm-16.txt",
     "assets://ffpm-428.txt",
     "assets://ffpm-449.txt",
     "assets://ffpm-489.txt",
@@ -10,17 +11,10 @@
     "assets://ff-33.txt",
     "assets://ffpm-297.txt",
     "assets://ffpm-33.txt",
+    "assets://ff-8.txt",
     "assets://ffpm-444-2.txt",
     "assets://ffpm-760.txt",
-    "assets://ews-456.txt",
-    "assets://ews-1.txt",
-    "assets://ews-2.txt",
-    "assets://ews-3.txt",
-    "assets://ews-4.txt",
-    "assets://ews-5.txt",
-    "assets://ews-6.txt",
-    "assets://ews-7.txt",
-    "assets://ews-8.txt"
+    "assets://ews-456.txt"
   ],
   "buttonContainerColorHex": "#FFFF8855",
   "buttonContentColorHex": "#FF000055",
