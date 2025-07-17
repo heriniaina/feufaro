@@ -53,5 +53,32 @@ data class MXNote (
 @Serializable
 @XmlElement
 @XmlSerialName("accidental", "", "")
-    var accidental: String? = null
+    var accidental: String? = null,
+@Serializable
+@XmlElement
+    var direction: MXDirection? = null,
+@Serializable
+@XmlElement
+@XmlSerialName("backup-duration", "", "")
+var backupDuration: Int? = null,
+@Serializable
+@XmlElement
+@XmlSerialName("forward-duration", "", "")
+var forwardDuration: Int? = null,
+@Serializable
+@XmlElement
+var grace: String? = null,
+@Serializable
+@XmlElement
+var cue: String? = null,
+@Serializable
+@XmlElement
+@XmlSerialName("time-modification", "", "")
+var timeModification: MXTimeModification? = null,
+@Serializable
+@XmlElement
+var unpitched: String? = null,
+@Serializable
+@XmlElement
+var rest: String? = null,
 )

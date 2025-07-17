@@ -5,6 +5,7 @@ import mg.dot.feufaro.CommonFileRepository
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.DisplayConfigManager // Importez DisplayConfigManager
 import mg.dot.feufaro.musicXML.MusicXML
+import mg.dot.feufaro.musicXML.SolfaXML
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
@@ -19,4 +20,5 @@ val commonModule = module {
 
     single { Solfa(get(), get()) }
     single { SolfaScreenModel(get()) }
+    single { MusicXML(get()) }
 }

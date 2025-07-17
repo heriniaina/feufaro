@@ -22,7 +22,7 @@ class Transpose {
     companion object {
         val noteToNumber = listOf("d", "di", "r", "ri", "m", "f", "fi", "s", "si", "l", "ta", "t")
         val keyToNumber = listOf("C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B" )
-        fun transpose(note: String, fromKey: String, toKey: String): String {
+        fun transpose(note: String, fromKey: String, toKey: String, alter: Int = 0): String {
             val regexFound = Regex("^([drmfslt][ia]?)([¹²³₁₂₃]?)(.*)").find(note)
             if (regexFound == null) {
                 return note
@@ -31,7 +31,7 @@ class Transpose {
             val noteNum = noteToNumber.indexOf(noteNaked)
             val oldKey = keyToNumber.indexOf(fromKey)
             val newKey = keyToNumber.indexOf(toKey)
-            var newNoteNum = noteNum - newKey + oldKey
+            var newNoteNum = noteNum - newKey + oldKey + alter
             var suffix = ""
             val noteSize = noteToNumber.size
             if (newNoteNum < 0) {
@@ -45,14 +45,19 @@ class Transpose {
             val newNote = noteToNumber[newNoteNum] + regexFound.groupValues[2] + suffix
             return newNote.replace("¹,", "")
                 .replace("¹'", "²")
-                .replace("²,", "¹")
-                .replace("²'", "³")
-                .replace("³,", "²")
+                .replace("¹,", "")
                 .replace("₁'", "")
                 .replace("₁,", "₂")
+                .replace("²,", "¹")
+                .replace("²'", "³")
                 .replace("₂'", "₁")
                 .replace("₂,", "₃")
+                .replace("³,", "²")
+                .replace("³'", "⁴")
                 .replace("₃'", "₂")
+                .replace("₃,", "₄")
+                .replace("₄'", "₃")
+                .replace("⁴,", "³")
                 .replace(",", "₁")
                 .replace("'", "¹")  + regexFound.groupValues[3]
         }

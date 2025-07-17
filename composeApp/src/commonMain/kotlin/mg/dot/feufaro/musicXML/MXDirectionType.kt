@@ -11,4 +11,16 @@ data class MXDirectionType (
 @XmlElement
 @XmlSerialName("words", "", "")
     var words: String? = null,
+@Serializable
+@XmlElement
+    var segno: String? = null,
+@Serializable
+@XmlElement
+var wedge: MXWedge? = null,
+@Serializable
+@XmlElement
+    var dynamics: List<MXDynamics> = listOf(),
+    @Serializable
+    @XmlElement
+    var bracket: MXBracket? = null
 )

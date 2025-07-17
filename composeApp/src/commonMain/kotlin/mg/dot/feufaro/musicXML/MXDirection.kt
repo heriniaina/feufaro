@@ -17,5 +17,5 @@ data class MXDirection (
 @Serializable
 @XmlElement
 @XmlSerialName("direction-type", "", "")
-    var directionType: MXDirectionType? = null
+    var directionType: List<MXDirectionType> = listOf()
 )

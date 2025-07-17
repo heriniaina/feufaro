@@ -52,7 +52,8 @@ fun App() {
         }
     }
 
-    val musicXML = MusicXML(fileRepository)
+    val musicXML: MusicXML = koinInject()
+
 }
 
 
