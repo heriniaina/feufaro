@@ -3,12 +3,18 @@ package mg.dot.feufaro.musicXML
 data class SolfaXMLTuo (
     var timeLapse: Int = 0,
     var duration: Int = 0,
-    var markers: MutableList<String> = mutableListOf(),
+    var markers: MutableList<MutableList<String>> = mutableListOf(),
     var oneNote: MutableList<String> = mutableListOf(),
     val lyrics: MutableList<String> = mutableListOf()
 ) {
-    fun addMarker(marker: String) {
-        markers += marker
+    fun resetMarkers() {
+        markers = mutableListOf()
+    }
+    fun addMarker(voiceNumber: Int, marker: String) {
+        while (markers.size <= voiceNumber) {
+            markers.add(mutableListOf())
+        }
+        markers[voiceNumber].add(marker)
     }
     fun setTime(newTimeLapse: Int?, newDuration: Int?): SolfaXMLTuo {
         if (newTimeLapse != null) timeLapse = newTimeLapse
@@ -28,7 +34,7 @@ data class SolfaXMLTuo (
     fun clone(
         timeLapse: Int = this.timeLapse,
         duration: Int = this.duration,
-        markers: MutableList<String> = this.markers.toMutableList(),
+        markers: MutableList<MutableList<String>> = this.markers.toMutableList(),
         oneNote: MutableList<String> = this.oneNote.toMutableList(),
         newNote: String? = null
     ): SolfaXMLTuo {
@@ -42,9 +48,12 @@ data class SolfaXMLTuo (
     }
     fun addLyrics(mxLyrics: MXLyric) {
         val number = mxLyrics.number ?: -1
-        val text = mxLyrics.text ?: ""
+        var text = mxLyrics.text ?: ""
         while(lyrics.size <= number) {
             lyrics.add(lyrics.size, "")
+        }
+        if (mxLyrics.syllabic in listOf("begin", "middle")) {
+            text += "-"
         }
         lyrics[number] = text
     }

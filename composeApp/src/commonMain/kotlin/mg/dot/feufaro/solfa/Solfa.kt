@@ -23,13 +23,12 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_TEMPLATE_COMMENT      = Regex("(\\$[A-Z]|\\$\\{[^\\}]*\\})")
         val REGEX_REPETITION            = Regex("([zdrmfslt-](?>[',]*))([1-9][0-9]*)", RegexOption.IGNORE_CASE)
         val REGEX_PARSE_META            = Regex("\\|(?=[a-z]:)")
-        val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}]:[^\\}]*)\\}")
+        val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}]:[^\\}]*)\\}|\\$\\{R!\\}")
         val REGEX_LYRICS_REPETITION     = Regex("_(\\d)")
-        val REGEX_VOWELS_STAGE1         = Regex("[aeiouyòàéỳ,;\\.\\-:!\\)](?![ aeiouyòàéỳ,;\\.\\-:!\\)])", RegexOption.IGNORE_CASE)
-        val REGEX_VOWELS_STAGE2         = Regex("([aeiouyòàéỳ,;\\.\\-:!])__", RegexOption.IGNORE_CASE)
+        val REGEX_VOWELS_STAGE1         = Regex("[aeiouyòàéỳ](?![,;\\.\\-:!\\?\\}»_]*([ aeiouyòàéỳ/]|_[1-9]))", RegexOption.IGNORE_CASE)
+        val REGEX_VOWELS_STAGE2         = Regex("(?<=[aeiouyòàéỳ])_([,;\\.\\-:!\\?\\}»_]+)", RegexOption.IGNORE_CASE)
         val REGEX_VOWELS_STAGE3         = Regex("_([\\?\\!:,;\\.»\\)]+)")
         val REGEX_MALAGASY_MN           = Regex("([aeio])_([nm])([tdjkbp])")
-        val REGEX_MALAGASY_MN_DASHED    = Regex("([aeio][nm])\\-([tdjkbp])")
         val REGEX_MALAGASY_MN_STAGE2    = Regex("_([mn])-")
     }
     var nextTIndex: Int = -1
@@ -118,6 +117,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             T.clear()
             N.clear()
             L.clear()
+            refrainBeginsAt = -1
             unparsedNote.clear()
             templateString = ""
             nextTIndex = -1
@@ -417,7 +417,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private fun loadL(stanzaNumber: Int, lyrics: String) {
         try {
             getLyricsComments(lyrics)
-            var loadedLyrics = lyrics.replace(REGEX_LYRICS_COMMENT, "")
+            val loadedLyrics = lyrics.replace(REGEX_LYRICS_COMMENT, "")
                 .replace(REGEX_LYRICS_REPETITION) { matchResult ->
                     val repeating = matchResult.destructured.match.groupValues[1]
                     "_".repeat(repeating.toString().toInt())
@@ -428,7 +428,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             arrayLyrics.forEachIndexed { i, lyricsItem ->
                 addLyricsItem(stanzaNumber, i, lyricsItem)
             }
-            if (refrainBeginsAt > 0 && stanzaNumber > 1) {
+            if (refrainBeginsAt > 0 && stanzaNumber > 1 && !lyrics.contains($$"${R!}"))  {
                 copyRefrainToStanza(stanzaNumber)
             }
 
@@ -451,14 +451,19 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         if (stanzaNumber > sharedScreenModel.nbStanzas.value) {
             sharedScreenModel.setNbStanzas(stanzaNumber)
         }
+        lyricsComment.clear()
     }
     // loadY is a smart lyrics parser for Malagasy language
     private fun loadY(intKey: Int, lyrics: String) {
+        lyricsComment.clear()
         val loadedLyrics = lyrics
-            .replace(REGEX_MALAGASY_MN_DASHED, "$1-\\\\$2")
+            .also { println(it)}
             .replace(REGEX_VOWELS_STAGE1, "$0_")
+            .also { println(it)}
             .replace(REGEX_VOWELS_STAGE2,   "$1_")
+            .also { println(it)}
             .replace(REGEX_VOWELS_STAGE3, "$1_")
+            .also { println(it)}
             .replace(" ", " _")
             .replace("_\\ _", " ")
             .replace("_\\", "")
@@ -468,7 +473,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             .replace(REGEX_MALAGASY_MN_STAGE2, "$1-_")
             .replace("_n'", "n'_")
         getLyricsComments(loadedLyrics)
-        loadL(intKey, loadedLyrics.replace(REGEX_LYRICS_COMMENT, ""))
+        loadL(intKey, loadedLyrics)
     }
     // loadE is a smart Lyrics parser for English language
     private fun loadE(intKey: Int, lyrics: String) {

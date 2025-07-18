@@ -168,7 +168,6 @@ class MusicXML(private val fileRepository: FileRepository) {
                         }
                         val duration = noteNode.duration // 8 === type==half
                         val voiceNumber = 2 - ((noteNode.voice ?: 1) % 2)
-                        noteNode.lyric.forEach {  } // todo number/syllabic/text
                         val chord = noteNode.chord // !null = accord (same note)
                         if (chord == null) {
                             voiceAlter = 0
@@ -195,6 +194,9 @@ class MusicXML(private val fileRepository: FileRepository) {
                             else -> "z"
                         }
                         solfaXML.addNote(voiceNumber+voiceAlter, timePointer, duration ?: 0, nextNote, numPart, beam, dollarMarkers)
+                        noteNode.lyric.forEach {
+                            solfaXML.addLyrics(timePointer, it)
+                        } // todo number/syllabic/text
                         dollarMarkers = mutableListOf()
                         /*noteNode.notations?.forEach {notationsNode ->
                         }*/

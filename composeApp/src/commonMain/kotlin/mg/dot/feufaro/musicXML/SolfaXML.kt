@@ -5,7 +5,7 @@ class SolfaXML {
     private var meta: MutableMap<String, String> = mutableMapOf()
     var tuo: MutableList<SolfaXMLTuo> = mutableListOf()
     var currentKey = "C"
-    var curBeam: MXBeam? = null
+    var curBeam: Pair<Int, MXBeam?> = Pair(-1,null)
     var curMarkers: MutableList<String> = mutableListOf()
     var startTuplet = false
     fun setMeta(key: String, value: String?) {
@@ -36,38 +36,48 @@ class SolfaXML {
         addTuo(new)
         return new
     }
-    fun addTuo(newTuo: SolfaXMLTuo) {
-        if (curBeam != null) {
-            if (curBeam?.content == "begin") {
-                newTuo.addMarker("(")
+    fun applyBeam(tuo: SolfaXMLTuo) {
+        if (curBeam.second != null) {
+            if (curBeam.second?.content == "begin") {
+                tuo.addMarker(curBeam.first, "(")
             }
-            if (curBeam?.content == "end") {
-                newTuo.addMarker(")")
+            if (curBeam.second?.content == "end") {
+                tuo.addMarker(curBeam.first, ")")
             }
             if (startTuplet) {
-                newTuo.addMarker("t")
+                tuo.addMarker(curBeam.first, "t")
                 startTuplet = false
             }
+            curBeam = Pair(-1, null)
         }
         if (curMarkers.isNotEmpty()) {
             curMarkers.forEach {
-                newTuo.addMarker("\\$\\{$it\\}")
+                tuo.addMarker(curBeam.first,"\\$\\{$it\\}")
             }
+            curMarkers = mutableListOf()
         }
-        curBeam = null
-        curMarkers = mutableListOf()
+    }
+    fun addTuo(newTuo: SolfaXMLTuo) {
+        applyBeam(newTuo)
         tuo.add(newTuo)
     }
+    fun editTuoNote(tuo: SolfaXMLTuo, voiceNumber: Int, note: String) {
+        tuo.setNote(voiceNumber, note)
+        applyBeam(tuo)
+    }
     fun addNote(voiceNumberIn: Int, timePointer: Int, duration: Int, note: String, numPart: Int? = 1, beam: MXBeam? = null, dollarMarkers: MutableList<String> = mutableListOf()) {
-        curBeam = beam
-        if (curBeam != null) {
-            println(curBeam)
+        if (duration == 0) {
+            return
+        }
+        val voiceNumber = 2 * ((numPart ?: 1) - 1) + (2 - (voiceNumberIn % 2))
+        curBeam = Pair(voiceNumber, beam)
+        if (curBeam.second != null) {
+            println("$timePointer $curBeam")
         }
         curMarkers = dollarMarkers
         val tuoEdit: SolfaXMLTuo = tuo.find { foundTuo ->
             timePointer >= foundTuo.timeLapse && timePointer < (foundTuo.timeLapse + foundTuo.duration)
         } ?: newTuo(timePointer, duration)
-        val voiceNumber = 2 * ((numPart ?: 1) - 1) + (2 - (voiceNumberIn % 2))
         val lapse1 = tuoEdit.timeLapse
         val lapse2 = timePointer
         val lapse3 = timePointer + duration
@@ -81,10 +91,7 @@ class SolfaXML {
         if (duration1 > 0) {
             val newTuo = tuoEdit.clone(lapse1, duration1)
             addTuo(newTuo)
-        }
-        if (duration3 > 0) {
-            val newTuo = tuoEdit.clone(lapse3, duration3, newNote = "+")
-            addTuo(newTuo)
+            tuoEdit.resetMarkers()
         }
         if (duration2 > 0) {
             if (duration3 > 0) {
@@ -92,14 +99,26 @@ class SolfaXML {
             }
             if (duration1 > 0) {
                 tuoEdit.oneNote.forEachIndexed { itVoice, itNote ->
-                    tuoEdit.setNote(itVoice, "+")
+                    editTuoNote(tuoEdit, itVoice, "+")
                 }
             }
-            tuoEdit.setNote(voiceNumber, note)
+            editTuoNote(tuoEdit, voiceNumber, note)
+        }
+        if (duration3 > 0) {
+            val newTuo = tuoEdit.clone(lapse3, duration3, newNote = "+")
+            newTuo.resetMarkers()
+            addTuo(newTuo)
         }
         if (duration4 > 0) {
+            println("addNote recursion")
             addNote(voiceNumber, lapse4, duration4, "+", numPart)
         }
+    }
+    fun addLyrics(timePointer: Int, lyric: MXLyric) {
+        val tuoEdit: SolfaXMLTuo? = tuo.find { foundTuo ->
+            timePointer == foundTuo.timeLapse
+        }
+        tuoEdit?.addLyrics(lyric)
     }
     fun toSolfa(measureLength: Int, firstMeasureLength: Int) {
         val metaString = "M0:|" + meta.map { (key, value) ->
@@ -121,6 +140,27 @@ class SolfaXML {
         uString += ":"
 
         println(metaString)
+        var curTimeLapse = 0
+        val tuoIterator = tuo.iterator()
+        while (tuoIterator.hasNext()) {
+            val currentTuo = tuoIterator.next()
+            var tuoSelect: SolfaXMLTuo? = currentTuo
+            while (currentTuo.timeLapse >= curTimeLapse) {
+                if (currentTuo.timeLapse > curTimeLapse) {
+                    tuoSelect = tuo.find { foundTuo ->
+                        foundTuo.timeLapse == curTimeLapse
+                    }
+                    if (tuoSelect == null) {
+                        curTimeLapse ++
+                        break
+                    }
+                }
+                if (tuoSelect!!.duration in (0..32)) {
+                    uString += letters[tuoSelect.duration]
+                }
+                curTimeLapse += tuoSelect.duration
+            }
+        }
         println(uString)
     }
 }
