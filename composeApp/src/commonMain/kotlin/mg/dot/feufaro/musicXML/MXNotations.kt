@@ -10,5 +10,8 @@ data class MXNotations (
 @Serializable
 @XmlElement
 @XmlSerialName("slur", "", "")
-    var slur: MXSlur? = null
+    var slur: List<MXSlur>? = null,
+@Serializable
+@XmlElement
+    var articulation: List<MXOtherArticulation> = listOf()
 )

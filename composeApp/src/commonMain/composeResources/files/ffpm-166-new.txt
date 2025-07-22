@@ -1,0 +1,9 @@
+M0:|c:Eb|m:4/4 Marisidrisika|r:8.8.4.8.8.8.4.|t:FFPM 166 Derao ny Tompo lehibe|a:François d'Assise 1182-1226 Nad. H. Randzavola 1873-1953|h:(Geistliche Kirchengesang Költ. 1623)
+U0:z0:844 4(22)44 (844)/(44)44 4444(444)/22 (44)4/22 (44)8/ (44)44 4444(844)/ (44)44 4444 (4224)/22 (44)422(44)4/22 (44)4/22 (422)4/${rit...}22(422)4$Q4/88
+N1:ddrmd-mfs--/d-drmdmfs--/#r dtl-sdtl-s/d-dssfmfs--/d-dssfmfs---/#d fmr-dfmr-d/#r dtl-s/dtl--s/fmr--#d d-/dd
+N2:#s, sdddd-dddt-/d-std5-t/s'3fmdrmrt/s'fmmmrdddt-/drmfmddddtmr/dddtddddtl/mrmrt/mmmr-l/lddt-s-/ls
+N3:mmfsm-lls--/slsfsslls--/#r ddd-dmssFs/d-dddssfrs-/s-sssdtls---/lllsslslfm/mssFs/sssf-m/fslsfm-/fm
+N4:#s, dddddtlrss'f/mfmrdtlrss'f/mmf-dltdrs/mrdtltdlss'f/mfmrd#t,lsfmrdt#r,lsf-mrmfsl/ltdr's/ltdr'tD/#d rmfss,d-/f,f
+Y1:Derao ny Tompo lehibe/Nahary\ izao rehetra\ izao/Halelo_ia, Halelo_ia,/Ny lanitra sy tany koa/Samia midera avokoa/${R=}Asandrato i\zao ny dera:/Halelo_ia, Halelo_ia, Halelo_ia!_2/Ame\na
+Y2:Ry fo voadion’ny ràny soa,/Ankalazao ny Tompo tia!/Halelo_ia, Halelo_ia,/Ry vo_avela heloka\ ô,/Tsarovy re ny indrafo,
+Y3:Miraisa fo ka miderà/Fa izy niahy hatrizay,/Halelo_ia, Halelo_ia,/Derao ny Ray sy Zanaka/Sy ny Fanahy Masina

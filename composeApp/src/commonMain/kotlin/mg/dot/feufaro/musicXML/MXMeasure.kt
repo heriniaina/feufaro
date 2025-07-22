@@ -41,4 +41,7 @@ data class MXMeasure (
 @XmlElement
 @XmlSerialName("forward", "", "")
     var forward: MXForward? = null,
+@XmlElement
+@XmlSerialName("barline", "", "")
+var barLine: MXBarLine? = null,
 )

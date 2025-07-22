@@ -7,6 +7,7 @@ import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.modules.SerializersModule
 import mg.dot.feufaro.FileRepository
 import nl.adaptivity.xmlutil.serialization.XML
+import nl.adaptivity.xmlutil.serialization.XmlParsingException
 import java.util.Locale
 import java.util.Locale.getDefault
 import kotlin.math.max
@@ -81,7 +82,7 @@ class MusicXML(private val fileRepository: FileRepository) {
         }
     }
     suspend fun load() {
-        val xmlContent = fileRepository.readFileContent("assets://12.xml")
+        val xmlContent = fileRepository.readFileContent("assets://14.xml")
         val xslContent = fileRepository.readFileContent("assets://timepart.xsl")
         xmlString = performXsltTransformation(xmlContent, xslContent)
         val solfaXML = SolfaXML()
@@ -208,7 +209,6 @@ class MusicXML(private val fileRepository: FileRepository) {
                 }
             }
             solfaXML.toSolfa(measureLength, firstMeasureLength)
-            println(measureLength)
         } catch(e: Exception) {
             println("${e.message}")
         }

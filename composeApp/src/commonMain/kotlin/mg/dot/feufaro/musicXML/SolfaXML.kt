@@ -8,6 +8,7 @@ class SolfaXML {
     var curBeam: Pair<Int, MXBeam?> = Pair(-1,null)
     var curMarkers: MutableList<String> = mutableListOf()
     var startTuplet = false
+    var N: MutableList<String> = mutableListOf()
     fun setMeta(key: String, value: String?) {
         if (value != null && value != "") {
             meta[key] = value
@@ -72,7 +73,7 @@ class SolfaXML {
         val voiceNumber = 2 * ((numPart ?: 1) - 1) + (2 - (voiceNumberIn % 2))
         curBeam = Pair(voiceNumber, beam)
         if (curBeam.second != null) {
-            println("$timePointer $curBeam")
+
         }
         curMarkers = dollarMarkers
         val tuoEdit: SolfaXMLTuo = tuo.find { foundTuo ->
@@ -99,19 +100,19 @@ class SolfaXML {
             }
             if (duration1 > 0) {
                 tuoEdit.oneNote.forEachIndexed { itVoice, itNote ->
-                    editTuoNote(tuoEdit, itVoice, "+")
+                    editTuoNote(tuoEdit, itVoice, "-")
                 }
             }
             editTuoNote(tuoEdit, voiceNumber, note)
         }
         if (duration3 > 0) {
-            val newTuo = tuoEdit.clone(lapse3, duration3, newNote = "+")
+            val newTuo = tuoEdit.clone(lapse3, duration3, newNote = "-")
             newTuo.resetMarkers()
             addTuo(newTuo)
         }
         if (duration4 > 0) {
-            println("addNote recursion")
-            addNote(voiceNumber, lapse4, duration4, "+", numPart)
+            //println("addNote recursion")
+            addNote(voiceNumber, lapse4, duration4, "-", numPart)
         }
     }
     fun addLyrics(timePointer: Int, lyric: MXLyric) {
@@ -121,6 +122,8 @@ class SolfaXML {
         tuoEdit?.addLyrics(lyric)
     }
     fun toSolfa(measureLength: Int, firstMeasureLength: Int) {
+        val nbVoice = (tuo.getOrNull(0)?.oneNote?.size ?: 1) - 1
+        val voiceOrders: MutableList<VoiceOrder> = MutableList(nbVoice / 2) { i -> VoiceOrder(2*i+1) }
         val metaString = "M0:|" + meta.map { (key, value) ->
             "$key:" + value.replace('|', '!')
         }.joinToString(separator = "|")
@@ -154,13 +157,53 @@ class SolfaXML {
                         curTimeLapse ++
                         break
                     }
+                } else {
+                    tuoSelect = currentTuo
                 }
-                if (tuoSelect!!.duration in (0..32)) {
-                    uString += letters[tuoSelect.duration]
+                if (tuoSelect!!.duration * multiplier in (0..32)) {
+                    uString += tuoSelect.toUString()+letters[tuoSelect.duration * multiplier]
+                    voiceOrders.forEachIndexed { index, voiceOrder ->
+                        val newVoiceOrder = tuoSelect.getN(voiceOrder)
+                        voiceOrders[index] = newVoiceOrder
+                        while (N.size <= newVoiceOrder.voiceMin + 2) {
+                            N.add("")
+                        }
+                        val marker1Before = if (newVoiceOrder.markerOne == ")") "" else newVoiceOrder.markerOne
+                        val marker1After  = if (newVoiceOrder.markerOne == ")") ")" else ""
+                        val marker2Before = if (newVoiceOrder.markerTwo == ")") "" else newVoiceOrder.markerOne
+                        val marker2After  = if (newVoiceOrder.markerTwo == ")") ")" else ""
+                        N[newVoiceOrder.voiceMin]   += marker1Before + newVoiceOrder.noteOne + marker1After
+                        N[newVoiceOrder.voiceMin+1] += marker2Before + newVoiceOrder.noteTwo + marker2After
+                    }
                 }
                 curTimeLapse += tuoSelect.duration
             }
         }
         println(uString)
+        println(N
+            .mapIndexed { index, value ->
+                val newValue = value
+                    .replace("₄", ",,,,")
+                    .replace("₃", ",,,")
+                    .replace("₂", ",,")
+                    .replace("₁", ",")
+                    .replace("¹", "'")
+                    .replace("²", "''")
+                    .replace("³", "'''")
+                    .replace("⁴", "''''")
+                "N$index:$newValue"
+            }
+            .filter{it.last() != ':'}
+            .joinToString(separator = "\n"))
+
     }
 }
+
+data class VoiceOrder(
+    val voiceMin: Int = 1,
+    val voiceFirst: Int = 0,
+    val noteOne: String = "",
+    val noteTwo: String = "",
+    val markerOne: String = "",
+    val markerTwo: String = ""
+)

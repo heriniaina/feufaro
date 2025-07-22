@@ -20,10 +20,34 @@ import androidx.compose.ui.unit.dp
 
 class Transpose {
     companion object {
+        val REGEX_ONE_NOTE = Regex("^([drmfslt][ia]?)([₄₃₂₁¹²³⁴]?)(.*)")
+        val octaveSigns = listOf("₄", "₃", "₂", "₁", "", "¹", "²", "³", "⁴")
         val noteToNumber = listOf("d", "di", "r", "ri", "m", "f", "fi", "s", "si", "l", "ta", "t")
         val keyToNumber = listOf("C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B" )
+        fun compareNotes(note1: String, note2: String): Int {
+            val found1 = REGEX_ONE_NOTE.find(note1)
+            val found2 = REGEX_ONE_NOTE.find(note2)
+            if (found1 == null || found2 == null) {
+                return 0
+            }
+            val octave1 = octaveSigns.indexOf(found1.groupValues[2])
+            val octave2 = octaveSigns.indexOf(found2.groupValues[2])
+            return when {
+                octave1 < octave2 -> -1
+                octave1 > octave2 -> 1
+                else -> {
+                    val noteNum1 = noteToNumber.indexOf(found1.groupValues[1])
+                    val noteNum2 = noteToNumber.indexOf(found2.groupValues[1])
+                    when {
+                        noteNum1 > noteNum2 -> 1
+                        noteNum1 < noteNum2 -> -1
+                        else -> 0
+                    }
+                }
+            }
+        }
         fun transpose(note: String, fromKey: String, toKey: String, alter: Int = 0): String {
-            val regexFound = Regex("^([drmfslt][ia]?)([¹²³₁₂₃]?)(.*)").find(note)
+            val regexFound = REGEX_ONE_NOTE.find(note)
             if (regexFound == null) {
                 return note
             }

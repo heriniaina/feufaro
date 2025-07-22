@@ -23,7 +23,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_TEMPLATE_COMMENT      = Regex("(\\$[A-Z]|\\$\\{[^\\}]*\\})")
         val REGEX_REPETITION            = Regex("([zdrmfslt-](?>[',]*))([1-9][0-9]*)", RegexOption.IGNORE_CASE)
         val REGEX_PARSE_META            = Regex("\\|(?=[a-z]:)")
-        val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}]:[^\\}]*)\\}|\\$\\{R!\\}")
+        val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}]:([^\\}]*))\\}|\\$\\{R!\\}")
         val REGEX_LYRICS_REPETITION     = Regex("_(\\d)")
         val REGEX_VOWELS_STAGE1         = Regex("[aeiouyòàéỳ](?![,;\\.\\-:!\\?\\}»_]*([ aeiouyòàéỳ/]|_[1-9]))", RegexOption.IGNORE_CASE)
         val REGEX_VOWELS_STAGE2         = Regex("(?<=[aeiouyòàéỳ])_([,;\\.\\-:!\\?\\}»_]+)", RegexOption.IGNORE_CASE)
@@ -438,7 +438,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     val item = lyricsIterator.next()
                     // ${D:xxx} lyrics of DC and DSs
                     if (item.substring(0, 4) == $$"${D:") {
-                        item.replace(REGEX_LYRICS_COMMENT, "$1").addHyphens().split(Regex("[_/]")).drop(1).forEachIndexed { i, xval ->
+                        item.replace(REGEX_LYRICS_COMMENT, "$2")
+                            .addHyphens()
+                            .split(Regex("[_/]"))
+                            .forEachIndexed { i, xval ->
                             appendLyricsItem(stanzaNumber, i, xval)
                         }
                         lyricsIterator.remove()
@@ -455,7 +458,6 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     }
     // loadY is a smart lyrics parser for Malagasy language
     private fun loadY(intKey: Int, lyrics: String) {
-        lyricsComment.clear()
         val loadedLyrics = lyrics
             .also { println(it)}
             .replace(REGEX_VOWELS_STAGE1, "$0_")
@@ -472,7 +474,6 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             .replace(REGEX_MALAGASY_MN, "$1$2_$3")
             .replace(REGEX_MALAGASY_MN_STAGE2, "$1-_")
             .replace("_n'", "n'_")
-        getLyricsComments(loadedLyrics)
         loadL(intKey, loadedLyrics)
     }
     // loadE is a smart Lyrics parser for English language

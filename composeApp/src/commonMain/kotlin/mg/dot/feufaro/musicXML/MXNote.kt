@@ -80,5 +80,5 @@ var timeModification: MXTimeModification? = null,
 var unpitched: String? = null,
 @Serializable
 @XmlElement
-var rest: String? = null,
+var rest: MXRest? = null,
 )

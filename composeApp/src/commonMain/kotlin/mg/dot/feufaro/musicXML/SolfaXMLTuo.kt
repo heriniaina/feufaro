@@ -1,5 +1,7 @@
 package mg.dot.feufaro.musicXML
 
+import mg.dot.feufaro.solfa.Transpose
+
 data class SolfaXMLTuo (
     var timeLapse: Int = 0,
     var duration: Int = 0,
@@ -56,5 +58,43 @@ data class SolfaXMLTuo (
             text += "-"
         }
         lyrics[number] = text
+    }
+    fun toUString(): String {
+        return markers.joinToString(separator = "") {
+            it.joinToString(separator = "") { it ->
+                when (it) {
+                    "(", ")" -> ""
+                    else -> it
+                }
+            }
+        }
+    }
+    fun getN(voiceOrder: VoiceOrder): VoiceOrder {
+        val newVoiceOrder: VoiceOrder = voiceOrder
+        val newVoiceFirst = newVoiceOrder.voiceFirst
+        val index0 = voiceOrder.voiceMin + voiceOrder.voiceFirst
+        val index1 = voiceOrder.voiceMin + 1 - voiceOrder.voiceFirst
+        val note0 = oneNote.getOrElse(index0) { "" }
+        val note1 = oneNote.getOrElse(index1) { "" }
+        val marker0 = markers.getOrNull(index0)
+        val marker1 = markers.getOrNull(index1)
+        val markerOne = when {
+            marker0 == null -> ""
+            marker0.contains("(") -> "("
+            marker0.contains(")") -> ")"
+            else -> ""
+        }
+        val markerTwo = when {
+            marker1 == null -> ""
+            marker1.contains("(") -> "("
+            marker1.contains(")") -> ")"
+            else -> ""
+        }
+        if (note0 != note1 && note0 !in listOf("-", "z") && note1 !in listOf("-", "z")) {
+            if (Transpose.compareNotes(note0, note1) < 0) {
+                return VoiceOrder(voiceOrder.voiceMin, 1 - newVoiceFirst, note1, note0, markerOne, markerTwo )
+            }
+        }
+        return VoiceOrder(voiceOrder.voiceMin, newVoiceFirst, note0, note1, markerOne, markerTwo)
     }
 }

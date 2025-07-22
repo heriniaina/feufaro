@@ -1,0 +1,20 @@
+M0:|t:EWS 12 All Hail the Power of Jesus’ Name|c:Bb|m:4/4|a:Theodulph of Orleans. 760-821; tr: John Mason Neale (1818-1866)|h:Melchoir Teschner (1584-1635)|r:8.6.8.6.6
+U0:zC:444444(22)4/44(22)4(22)C/444444(22)4/48888(422)/8888(44)C
+N1:s,dddrmrdrs,l,s,f,m,r,-d,s,dddrmrdrs,ddmms--smfmr-d
+N2:m,m,f,s,s,s,s,fi,s,s,f,d,-d,t,,-d,m,m,f,s,s,s,s,fi,s,s,s,m,s,ddt,l,t,s,l,s,s,f,m,
+N3:ds,l,s,t,drl,t,dds,l,s,s,f,m,s,s,l,s,t,drl,t,s,ds,ddmrdrdddt,-d
+N4:d,d,f,m,s,dt,l,s,m,f,m,f,s,s,,-d,d,d,f,m,s,dt,l,s,s,m,d,dl,s,--s,df,s,s,,-d,
+E1:All lands to God, in joy_ful sounds,/a_loft your voi_ces raise./Sing forth the ho_nour of his name,/and glo_rious make his praise./and glo_rious make his praise.
+E2:Say un_to God, How ter_ri_ble/in all thy works art thou!/Through thy great power thy foes to thee/shall be cons_trained to bow./shall be cons_trained to bow.
+E3:All on the earth shall wor_ship thee,/they shall thy praise pro_claim/in songs: they shall sing cheer_ful_ly/un_to thy ho_ly name./un_to thy ho_ly name.
+E4:Come, and the works that God hath wrought/with ad_mi_ra_tion see:/in dea_ling with the sons of men/most ter_ri_ble is he./most ter_ri_ble is he.
+E5:In_to dry land the sea he turned,/and they a pas_sage had;/even mar_ching through the flood on foot,/there we in him were glad./there we in him were glad.
+E6:He ruleth e_ver by his pow_er;/his eyes the na_tions see:/O let not the re_bel_lious ones/in pride e_xal_ted be./in pride e_xal_ted be.
+E7:Ye peo_ple, bless our God; a_loud/the voice speak of his praise:/our soul in life who safe pre_serves,/our foot from sli_ding stays./our foot from sli_ding stays.
+E8:For thou didst prove and try us, Lord,/as men do sil_ver try;/brought’st us in_to the net, and mad’st/bands on our loins to lie./bands on our loins to lie.
+E9:Thou hast made men ride o’er our heads;/through fire and flood we passed;/but yet into a_bun_dance great/thou hast us brought at last./thou hast us brought at last.
+E10:I’ll bring burnt-_of_ferings to thy house;/to thee my vows I’ll pay,/which my lips ut_tered, my mouth spake,/when trou_ble on me lay./when trou_ble on me lay.
+E11:Burnt-_sa_cri_fi_ces of fat sheep,/in_cense of rams I'll bring;/of bul_locks and of goats I will/pre_sent an of_fer_ing./pre_sent an of_fer_ing.
+E12:All that fear God, come, hear, I’ll tell/what he did for my soul./I with my mouth unto him cried,/my tongue did him ex_tol./my tongue did him ex_tol.
+E13:If in my heart I sin re_gard,/the Lord me will not hear:/but sure_ly God me heard, and to/my pra_yer’s voice gave ear./my pra_yer’s voice gave ear.
+E14:O let the Lord, our gra_cious God,/for e_ver bles_sed be,/who turned not my pra_yer from him,/nor yet his grace from me/nor yet his grace from me
