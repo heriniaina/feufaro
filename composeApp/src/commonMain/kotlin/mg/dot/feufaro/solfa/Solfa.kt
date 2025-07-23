@@ -51,6 +51,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         }
         val pTemplate = T[nextTIndex]
         val unitObject = TimeUnitObject(pTemplate, lastTUO)
+        if (lastTUO == null) {
+            unitObject.setOldKey(sharedScreenModel.songKey.value)
+        } else {
+            unitObject.setOldKey(lastTUO.transposeOldKey)
+        }
         val templateCharArray = pTemplate.template.toCharArray()
         var nextMarker: Char = '0'
         templateCharArray.forEach {  // D.-R
