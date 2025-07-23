@@ -20,6 +20,8 @@
     </xsl:copy>
   </xsl:template>
 
+  <xsl:template match="appearance"/>
+
   <xsl:template match="text()">
     <xsl:value-of select="." />
   </xsl:template>

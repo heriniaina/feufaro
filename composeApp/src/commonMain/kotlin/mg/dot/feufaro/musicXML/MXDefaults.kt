@@ -19,4 +19,7 @@ data class MXDefaults (
 @XmlElement
 @XmlSerialName("lyric-font", "", "")
     var lyricFont: MXLyricFont? = null,
+@Serializable
+@XmlElement
+var appearance: MXAppearance? = null,
 )

@@ -20,7 +20,7 @@ data class MXMeasure (
     var print: MXPrint? = null,
 @Serializable
 @XmlSerialName("width", "", "")
-    var width: Int? = null,
+    var width: Float? = null,
 @Serializable
 @XmlElement
 @XmlSerialName("attributes", "", "")

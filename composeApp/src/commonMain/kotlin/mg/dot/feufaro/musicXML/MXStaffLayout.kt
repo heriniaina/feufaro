@@ -13,5 +13,5 @@ data class MXStaffLayout (
 @Serializable
 @XmlElement
 @XmlSerialName("staff-distance", "", "")
-    var staffDistance: Int? = null,
+    var staffDistance: Float? = null,
 )

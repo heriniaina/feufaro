@@ -14,9 +14,9 @@ data class MXSystemLayout (
 @Serializable
 @XmlElement
 @XmlSerialName("top-system-distance", "", "")
-    var topSystemDistance: Int? = null,
+    var topSystemDistance: Float? = null,
 @Serializable
 @XmlElement
 @XmlSerialName("system-distance", "", "")
-    var systemDistance: Int? = null,
+    var systemDistance: Float? = null,
 )

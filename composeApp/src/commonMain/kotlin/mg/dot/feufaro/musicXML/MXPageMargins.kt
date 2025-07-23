@@ -10,20 +10,20 @@ data class MXPageMargins (
 @Serializable
 @XmlElement
 @XmlSerialName("right-margin", "", "")
-    var rightMargin: Int? = null,
+    var rightMargin: Float? = null,
 @Serializable
 @XmlElement
 @XmlSerialName("left-margin", "", "")
-    var leftMargin: Int? = null,
+    var leftMargin: Float? = null,
 @Serializable
 @XmlElement
 @XmlSerialName("bottom-margin", "", "")
-    var bottomMargin: Int? = null,
+    var bottomMargin: Float? = null,
 @Serializable
 @XmlSerialName("type", "", "")
     var type: String? = null,
 @Serializable
 @XmlElement
 @XmlSerialName("top-margin", "", "")
-    var topMargin: Int? = null
+    var topMargin: Float? = null
 )

@@ -21,7 +21,7 @@ data class MXNote (
     var lyric: List<MXLyric> = listOf(),
 @Serializable
 @XmlSerialName("default-x", "", "")
-    var defaultX: Int? = null,
+    var defaultX: Float? = null,
 @Serializable
 @XmlElement
 @XmlSerialName("pitch", "", "")

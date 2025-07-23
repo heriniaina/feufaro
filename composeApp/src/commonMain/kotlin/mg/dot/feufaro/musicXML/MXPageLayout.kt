@@ -14,9 +14,9 @@ data class MXPageLayout (
 @Serializable
 @XmlElement
 @XmlSerialName("page-height", "", "")
-    var pageHeight: Int? = null,
+    var pageHeight: Float? = null,
 @Serializable
 @XmlElement
 @XmlSerialName("page-width", "", "")
-    var pageWidth: Int? = null
+    var pageWidth: Float? = null
 )

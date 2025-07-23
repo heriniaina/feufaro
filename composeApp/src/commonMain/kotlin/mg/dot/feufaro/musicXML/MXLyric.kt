@@ -16,7 +16,10 @@ data class MXLyric (
     var syllabic: String? = null,
 @Serializable
 @XmlSerialName("default-y", "", "")
-    var defaultY: Int? = null,
+    var defaultY: Float? = null,
+@Serializable
+@XmlSerialName("default-x", "", "")
+var defaultX: Float? = null,
 @Serializable
 @XmlSerialName("placement", "", "")
     var placement: String? = null,

@@ -10,9 +10,9 @@ data class MXSystemMargins (
 @Serializable
 @XmlElement
 @XmlSerialName("right-margin", "", "")
-    var rightMargin: Int? = null,
+    var rightMargin: Float? = null,
 @Serializable
 @XmlElement
 @XmlSerialName("left-margin", "", "")
-    var leftMargin: Int? = null,
+    var leftMargin: Float? = null,
 )

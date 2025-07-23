@@ -13,16 +13,16 @@ data class MXCreditWords (
     var fontWeight: String? = null,
 @Serializable
 @XmlSerialName("font-size", "", "")
-    var fontSize: Int? = null,
+    var fontSize: Float? = null,
 @Serializable
 @XmlSerialName("font-family", "", "")
     var fontFamily: String? = null,
 @Serializable
 @XmlSerialName("default-y", "", "")
-    var defaultY: Int? = null,
+    var defaultY: Float? = null,
 @Serializable
 @XmlSerialName("default-x", "", "")
-    var defaultX: Int? = null,
+    var defaultX: Float? = null,
 @Serializable
 @XmlValue
 @XmlSerialName("content", "", "")

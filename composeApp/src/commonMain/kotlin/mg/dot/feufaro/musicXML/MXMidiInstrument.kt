@@ -10,7 +10,7 @@ data class MXMidiInstrument (
 @Serializable
 @XmlElement
 @XmlSerialName("volume", "", "")
-    var volume: Int? = null,
+    var volume: Float? = null,
 @Serializable
 @XmlElement
 @XmlSerialName("midi-channel", "", "")
