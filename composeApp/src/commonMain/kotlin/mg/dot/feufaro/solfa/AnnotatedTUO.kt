@@ -6,7 +6,8 @@ enum class LineType {
 }
 class UnderlineSpec (
     var x: Int,
-    val lineType: LineType
+    val lineType: LineType,
+    val isNewParen: Boolean = false
 ) {
     var y: Int = -1
     var okX = false
@@ -30,9 +31,10 @@ class AnnotatedTUO (originalString: String, val voiceNumber: Int){
         while (inRoundParen.size <= voiceNumber) {
             inRoundParen.add(false)
         }
+        val newParen = value && !inRoundParen[voiceNumber]
         inRoundParen[voiceNumber] = value
         if (value) {
-            underlineSpec.add(UnderlineSpec(x, LineType.ROUND))
+            underlineSpec.add(UnderlineSpec(x, LineType.ROUND, newParen))
         } else {
             underlineSpec.lastOrNull()?.y = x
         }
@@ -49,9 +51,10 @@ class AnnotatedTUO (originalString: String, val voiceNumber: Int){
         while (inSquareParen.size <= voiceNumber) {
             inSquareParen.add(false)
         }
+        val newParen = value && !inSquareParen[voiceNumber]
         inSquareParen[voiceNumber] = value
         if (value) {
-            underlineSpec.add(UnderlineSpec(x, LineType.SQUARE))
+            underlineSpec.add(UnderlineSpec(x, LineType.SQUARE, newParen))
         } else {
             underlineSpec.lastOrNull()?.y = x
         }
@@ -60,10 +63,10 @@ class AnnotatedTUO (originalString: String, val voiceNumber: Int){
         var x = -1
         if (voiceNumber > 0) {
             if (inRoundParen.size > voiceNumber && inRoundParen[voiceNumber]) {
-                underlineSpec.add(UnderlineSpec(0, LineType.ROUND))
+                underlineSpec.add(UnderlineSpec(-1, LineType.ROUND))
             }
             if (inSquareParen.size > voiceNumber && inSquareParen[voiceNumber]) {
-                underlineSpec.add(UnderlineSpec(0, LineType.SQUARE))
+                underlineSpec.add(UnderlineSpec(-1, LineType.SQUARE))
             }
             originalString.toCharArray().forEach {
                 when (it) {
@@ -75,7 +78,7 @@ class AnnotatedTUO (originalString: String, val voiceNumber: Int){
                     else -> {
                         x++
                         finalText += it
-                        if (it in listOf('d', 'r', 'm', 'f', 's', 'l', 't')) {
+                        if (it in listOf('d', 'r', 'm', 'f', 's', 'l', 't', '-', '―')) {
                             val lastUnderLineSpec = underlineSpec.lastOrNull()
                             if (lastUnderLineSpec?.okX == false) {
                                 lastUnderLineSpec.okX = true

@@ -30,6 +30,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_VOWELS_STAGE3         = Regex("_([\\?\\!:,;\\.»\\)]+)")
         val REGEX_MALAGASY_MN           = Regex("([aeio])_([nm])([tdjkbp])")
         val REGEX_MALAGASY_MN_STAGE2    = Regex("_([mn])-")
+        val REGEX_PAREN_RECURSIVE       = Regex("(\\([^\\(\\)]*)\\(([^\\)]*)\\)")
     }
     var nextTIndex: Int = -1
     var nextNIndex: Int = -1
@@ -151,6 +152,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     }
     private fun rearrangeNote(noteString: String, infiniteIter: Int = 0): String {
         var result: String = noteString
+        result = result    .replace(REGEX_PAREN_RECURSIVE, "$1$2")
+        result = result    .replace(REGEX_PAREN_RECURSIVE, "$1$2")
+        result = result    .replace(REGEX_PAREN_RECURSIVE, "$1$2")
         result = result    .replace(REGEX_SHIFT_PAREN_UPWARD, "$2$1")
         result = result    .replace(REGEX_SHIFT_PAREN_DOWNWARD, "$2$1")
         result = result    .replace(REGEX_COLLAPSE_PARENS_OPEN, "$1")
@@ -228,10 +232,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                             replacement = if (noteCharIterator.hasNext()) noteCharIterator.next() else 'd'
                             firstInLoop = false
                         }
+                        if (replacement == '(') {
+                            result += replacement
+                            replacement = if (noteCharIterator.hasNext()) noteCharIterator.next() else 'd'
+                        }
                         for (repetition in 0 until 6) {
                             result += replacement
                             replacement = if (noteCharIterator.hasNext()) noteCharIterator.next() else 'd'
-                            if (replacement in setOf('d', 'r', 'm', 'f', 's', 'l', 't' , 'z',
+                            if (replacement in setOf('d', 'r', 'm', 'f', 's', 'l', 't' , 'z', '(',
                                     'D', 'R', 'M', 'F', 'S', 'L', 'T', '-', 'Z')) {
                                 break
                             }

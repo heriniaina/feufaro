@@ -345,8 +345,8 @@ fun TimeUnitComposable(
                             var xStart = 0f
                             val separatorLength = if (tuo.sep0 in listOf(":", "!")) 1 else 0
                             val leftMarginUnderlineDp = when (tuo.sep0) {
-                                "/" -> 8.dp
-                                "|" -> 5.dp
+                                "!" -> 8.dp
+                                ":" -> 3.dp
                                 else -> 0.dp
                             }
                             val leftMarginUnderline = with(currentDensity) {
@@ -356,7 +356,9 @@ fun TimeUnitComposable(
                                 val lineGlobalStartOffset = textLayoutResult?.getLineStart(ta.voiceNumber - 1) ?: 0
                                 val globalStartIndex = lineGlobalStartOffset + us.x
                                 xStart = textLayoutResult?.getCursorRect(globalStartIndex)?.left ?: 0f
-                                xStart -= leftMarginUnderline
+                                if (us.isNewParen) {
+                                    xStart += leftMarginUnderline
+                                }
                             }
                             var xEnd = size.width
                             if (us.y > -1 ) {
