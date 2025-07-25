@@ -14,6 +14,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private val O: MutableMap<Int, MutableList<String>> = mutableMapOf()
     private val unparsedNote = mutableListOf<String>()
     private var refrainBeginsAt = -1
+    private var smartLyricsType = "L"
     companion object {
         val REGEX_SHIFT_PAREN_UPWARD    = Regex("([^a-yA-Y\\(\\[]+)([\\)\\]])")
         val REGEX_SHIFT_PAREN_DOWNWARD  = Regex("([\\(\\[])([^a-yA-y\\)\\]]+)")
@@ -420,37 +421,70 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
     private fun String.addHyphens(): String {
         return this
-            .replace("_/", "/")
-            //.also { println ("1 $it")}
+            //.replace("_/", "/")
             .replace(Regex("(?<![\\?:,\\.;])_"), "-_")
-            //.also { println ("2 $it")}
             .replace(Regex("_-(?=_)"), "_")
-            //.also { println ("3 $it")}
             .replace(" -_", "_")
-            //.also { println ("4 $it")}
             .replace(" _", "_")
-            //.also { println ("5 $it")}
             .replace("--_", "-_")
-            //.also { println ("6 $it")}
             .replace(Regex("_$"), "")
     }
+    private fun unpackLyrics(lyrics: String) :String {
+        val comments = REGEX_COMMENT.findAll(lyrics)
+        val commentsIterator = comments.iterator()
+        val loadedLyrics = lyrics//.replace(REGEX_LYRICS_COMMENT, "")
+            .replace(REGEX_LYRICS_REPETITION) { matchResult ->
+                val repeating = matchResult.destructured.match.groupValues[1]
+                "_".repeat(repeating.toString().toInt())
+            }
+            .addHyphens()
+        val lyricsFinal = REGEX_COMMENT.replace(loadedLyrics) { matchResult ->
+            commentsIterator.next().value
+        }
+        return lyricsFinal
+    }
     private fun loadL(stanzaNumber: Int, lyrics: String) {
+        val unpackedLyrics = unpackLyrics(lyrics)
+        loadLyrics(stanzaNumber, unpackedLyrics)
+    }
+    fun setOverrideLyrics(stanzaNumber: Int, i: Int, voice: Int, text: String) {
+        while (L.size <= i) {
+            L.add(POneStanzaLyrics())
+        }
+           L[i].setAlternativeLyrics(stanzaNumber, voice, text)
+    }
+    private fun loadLyrics(stanzaNumber: Int, lyrics: String) {
+        val overrideIterator: MutableMap<Int, Iterator<String>> = mutableMapOf()
         try {
             getLyricsComments(lyrics)
-            val comments = REGEX_COMMENT.findAll(lyrics)
-            val commentsIterator = comments.iterator()
-            val loadedLyrics = lyrics//.replace(REGEX_LYRICS_COMMENT, "")
-                .replace(REGEX_LYRICS_REPETITION) { matchResult ->
-                    val repeating = matchResult.destructured.match.groupValues[1]
-                    "_".repeat(repeating.toString().toInt())
-                }
-                .addHyphens()
-            val lyricsFinal = REGEX_COMMENT.replace(loadedLyrics) { matchResult ->
-                commentsIterator.next().value
-            }
-            val arrayLyrics = lyricsFinal.split(Regex("[/_]"))
+            val arrayLyrics = lyrics.split(Regex("[/_]"))
             arrayLyrics.forEachIndexed { i, lyricsItem ->
                 val originalLyrics = REGEX_COMMENT.replace(lyricsItem, "")
+                if (lyricsItem.length > 4 && lyricsItem.substring(0, 4) == $$"${O:") {
+                    val overrideNumber = lyricsItem.replace(Regex("\\D"), "").toIntOrNull() ?: -1
+                    val override = O.getOrElse(overrideNumber) { null }
+                    override?.forEachIndexed  {  index, value ->
+                        val matchResult = Regex("v(\\d+):(.*)").find(value)
+                        val overrideString = when (smartLyricsType) {
+                            "E" -> smartELyrics(matchResult?.groupValues[2] ?: value)
+                            "Y" -> smartYLyrics(matchResult?.groupValues[2] ?: value)
+                            else -> value
+                        }
+                        for ( iN in (1..9) ) {
+                            if (matchResult?.groupValues[1]?.contains(iN.digitToChar()) ?: false) {
+                                val overrideSyllabus = overrideString.split(Regex("[_/]")).iterator()
+                                overrideIterator[iN] = overrideSyllabus
+                            }
+                        }
+                    }
+                }
+                if (overrideIterator.isNotEmpty()) {
+                    overrideIterator.map { (voice, textIterator) ->
+                        if (textIterator.hasNext()) {
+                            setOverrideLyrics(stanzaNumber, i, voice, textIterator.next())
+                        }
+                    }
+                }
                 addLyricsItem(stanzaNumber, i, originalLyrics)
             }
             if (refrainBeginsAt > 0 && stanzaNumber > 1 && !lyrics.contains($$"${R!}"))  {
@@ -493,7 +527,6 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             .replace(" ", " _")
             .replace("_\\ _", " ")
             .replace("_\\", "")
-            .replace("_/", "/")
             .replace("_0", "")
             .replace(REGEX_MALAGASY_MN, "$1$2_$3")
             .replace(REGEX_MALAGASY_MN_STAGE2, "$1-_")
@@ -502,10 +535,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val lyricsFinal = REGEX_COMMENT.replace(loadedLyrics) { matchResult ->
             commentsIterator.next().value
         }
-        return lyricsFinal
+        return unpackLyrics(lyricsFinal)
         }
     // loadY is a smart lyrics parser for Malagasy language
     private fun loadY(intKey: Int, lyrics: String) {
+        smartLyricsType = "Y"
         val smartLyrics = smartYLyrics(lyrics)
         loadL(intKey, smartLyrics)
     }
@@ -517,10 +551,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             .replace("_/", "/")
             .replace("_0", "")
         getLyricsComments(loadedLyrics)
-        return loadedLyrics
+        return unpackLyrics(loadedLyrics)
     }
     // loadE is a smart Lyrics parser for English language
     private fun loadE(intKey: Int, lyrics: String) {
+        smartLyricsType = "E"
         val smartLyrics = smartELyrics(lyrics)
         loadL(intKey, smartLyrics)
     }

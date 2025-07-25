@@ -2,6 +2,7 @@ package mg.dot.feufaro.solfa
 
 class POneStanzaLyrics {
     private val lyrics: MutableList<String> = mutableListOf("")
+    private val alternativeLyrics: MutableMap<Int, MutableMap<Int, String>> = mutableMapOf()
     fun getLyrics(stanzaNumber: Int) : String {
         return this.lyrics[stanzaNumber]
     }
@@ -11,8 +12,12 @@ class POneStanzaLyrics {
         }
         this.lyrics[stanzaNumber] = lyrics
     }
+    fun setAlternativeLyrics(stanzaNumber: Int, voiceNumber: Int, text: String) {
+        alternativeLyrics
+            .getOrPut(voiceNumber) { mutableMapOf() } [stanzaNumber] = text
+    }
     override fun toString(): String {
-        return lyrics[1]?: ""
+        return lyrics[1]
     }
     fun appendDSLyrics(stanzaNumber: Int, lyrics: String) {
         if (this.lyrics.size > stanzaNumber) {
