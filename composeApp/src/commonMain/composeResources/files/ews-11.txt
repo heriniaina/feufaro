@@ -1,9 +1,9 @@
 M0:|t:All Glory, Laud, and Honor|c:Bb|m:4/4|a:Theodulph of Orleans, 760-821. tr. John Mason Neale (1818-1866)|h:Melchoir Teschner (1584-1635)|r:7.6.7.6.D
 U0:zC:44444(422)4/4(22)444C/44444(422)4/4(22)444C/4(22)(22)44(44)4/4444(22)C/44444(44)4/4444(22)C
 N1:d,s,s,l,t,d--dmr-ddt,dd,s,s,l,t,d--dmr-ddt,ddm-m-rdt,l,s,t,dt,l,l,-s,s,m,s,l,s,s,f,m,s,f,m,r,r,-d,
-N2:d,r,d,d,f,f,m,r,m,s,s,f,m,r,r,m,d,r,d,d,f,f,m,r,m,s,s,f,m,r,r,m,m,s,-l,-l,fi,s,fi,r,s,m,s,s,fi,-s,r,d,d,d,d,r,t,,d,d,d,d,d,t,,-d,
+N2:d,r,d,d,f,f,m,r,m,s,s,f,m,r,r,m,d,r,d,d,f,f,m,r,m,s,s,f,m,r,r,m,m,s,-l,-l,F ,s,F ,r,s,m,s,s,F ,-s,r,d,d,d,d,r,t,,d,d,d,d,d,t,,-d,
 N3:m,s,m,f,s,s,--s,dt,-dl,s,s,m,s,m,f,s,s,--s,dt,-dl,s,s,s,d-d-rrrdt,mdrmrdt,s,s,s,f,m,s,-s,s,l,s,s,-f,m,
-N4:d,t,,d,f,r,d,--d,ds,-l,f,s,d,d,t,,d,f,r,d,--d,ds,-l,f,s,d,d,dt,l,s,fi,r,s,r,s,m,l,,t,,d,r,-s,,t,,d,m,f,d,t,,s,,d,m,f,d,s,,s,,-d,
+N4:d,t,,d,f,r,d,--d,ds,-l,f,s,d,d,t,,d,f,r,d,--d,ds,-l,f,s,d,d,dt,l,s,F ,r,s,r,s,m,l,,t,,d,r,-s,,t,,d,m,f,d,t,,s,,d,m,f,d,s,,s,,-d,
 E1:All glo_ry, laud, and ho_nor/to you, Re_dee_mer, King,/to whom the lips of chil_dren/made sweet ho_san_nas ring./You are the King of Is_rael/and Da_vid's roy_al Son,/now in the Lord's name co_ming,/the King and Bles_sed One.
 E2:The com_pa_ny of an_gels/is prai_sing you on high;/and we with all cre_a_tion/in cho_rus make re_ply./The peo_ple of the He_brews/with palms be_fore you went;/our praise and prayer and an_thems/be_fore you we pre_sent.
 E3:To you be_fore your pas_sion/they sang their hymns of praise;/to you, now high ex_al_ted,/our me_lo_dy we raise./As you re_ceived their prai_ses,/ac_cept the prayers we bring,/for you de_light in good_ness,/O good and gra_cious King!/

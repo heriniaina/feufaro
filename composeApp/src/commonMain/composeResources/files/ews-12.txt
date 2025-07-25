@@ -1,7 +1,7 @@
 M0:|t:EWS 12 All Hail the Power of Jesus’ Name|c:Bb|m:4/4|a:Theodulph of Orleans. 760-821; tr: John Mason Neale (1818-1866)|h:Melchoir Teschner (1584-1635)|r:8.6.8.6.6
 U0:zC:444444(22)4/44(22)4(22)C/444444(22)4/48888(422)/8888(44)C
 N1:s,dddrmrdrs,l,s,f,m,r,-d,s,dddrmrdrs,ddmms--smfmr-d
-N2:m,m,f,s,s,s,s,fi,s,s,f,d,-d,t,,-d,m,m,f,s,s,s,s,fi,s,s,s,m,s,ddt,l,t,s,l,s,s,f,m,
+N2:m,m,f,s,s,s,s,F ,s,s,f,d,-d,t,,-d,m,m,f,s,s,s,s,F ,s,s,s,m,s,ddt,l,t,s,l,s,s,f,m,
 N3:ds,l,s,t,drl,t,dds,l,s,s,f,m,s,s,l,s,t,drl,t,s,ds,ddmrdrdddt,-d
 N4:d,d,f,m,s,dt,l,s,m,f,m,f,s,s,,-d,d,d,f,m,s,dt,l,s,s,m,d,dl,s,--s,df,s,s,,-d,
 E1:All lands to God, in joy_ful sounds,/a_loft your voi_ces raise./Sing forth the ho_nour of his name,/and glo_rious make his praise./and glo_rious make his praise.

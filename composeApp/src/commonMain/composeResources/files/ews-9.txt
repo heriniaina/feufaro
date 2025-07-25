@@ -1,8 +1,8 @@
 M0:|t:EWS 9 The Lord Jehovah reigns (His throne is built on high)|a:Isaac Watts (1674-1748)|c:G|m:4/4|r:6.6.6.6.8.8.
 U0:zC:(22)444(22)C/44444C/(22)4444(444)44(22)44C/48(62)888(62)C/4(44)(44)8(44)8(44)C/
 N1:s,-dddt,l,s,s,l,dt,rddrmmmms--mrd-t,l,s,s,rmrds,fsfms,l,t,drmsfmr-d
-N2:s,f,m,m,s,s,f,m,s,f,l,s,f,m,m,s,s,s,s,s,d--dt,l,-s,fi,s,s,f,s,f,m,s,s,s,-s,s,f,-m,s,s,s,l,s,s,f,m,
-N3:t,-dddd-dmffrt,ddt,ddddm--ssmfist,t,t,t,-dmrt,-ddt,mrdd-dt,-d
+N2:s,f,m,m,s,s,f,m,s,f,l,s,f,m,m,s,s,s,s,s,d--dt,l,-s,F ,s,s,f,s,f,m,s,s,s,-s,s,f,-m,s,s,s,l,s,s,f,m,
+N3:t,-dddd-dmffrt,ddt,ddddm--ssmF st,t,t,t,-dmrt,-ddt,mrdd-dt,-d
 N4:s,-d,d,m,f,-d,d,f,r,s,s,d,ds,d,d,d,d,d,m,s,drr--rs,s,s,s,-d,dt,s,-dm,f,s,l,t,dm,f,s,s,-d,
 E1:The Lord Je_ho_vah reigns;/His throne is built on high./The gar_ments He as_sumes/Are light and ma_jes_ty./His glo_ries shine with beams so bright/No mor_tal eye can bear the sight.
 E2:The thun_ders of His hand/Keep the wide world in awe;/His wrath and jus_tice stand/To guard His ho_ly law./And where His love re_solves to bless/His truth con_firms and seals the grace.
