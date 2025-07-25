@@ -14,9 +14,11 @@ class POneStanzaLyrics {
     }
     fun setAlternativeLyrics(stanzaNumber: Int, voiceNumber: Int, text: String) {
         alternativeLyrics
-            .getOrPut(voiceNumber) { mutableMapOf() } [stanzaNumber] = text
+            .getOrPut(stanzaNumber) { mutableMapOf() } [voiceNumber] = text
     }
     override fun toString(): String {
+        val alternativeL = alternativeLyrics.values.flatMap { it.values }.joinToString("\n")
+        if (alternativeL != "") { return lyrics[1]+"\n"+alternativeL }
         return lyrics[1]
     }
     fun appendDSLyrics(stanzaNumber: Int, lyrics: String) {
@@ -25,9 +27,13 @@ class POneStanzaLyrics {
         }
     }
     fun toList(stanzaNumber: Int): List<String> {
-        return if (this.lyrics.size > stanzaNumber) {
-            this.lyrics[stanzaNumber].split("\n")
+        val alternativeMap: MutableMap<Int, String>? = alternativeLyrics[stanzaNumber]
+        val alternativeList: List<String> = alternativeMap?.values?.toList() ?: listOf()
+        val result : MutableList<String> = if (this.lyrics.size > stanzaNumber) {
+            this.lyrics[stanzaNumber].split("\n").toMutableList()
         } else
-            emptyList()
+            mutableListOf()
+        result.addAll(alternativeList )
+        return result
     }
 }
