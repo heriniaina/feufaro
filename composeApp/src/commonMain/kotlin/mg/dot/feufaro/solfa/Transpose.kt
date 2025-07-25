@@ -46,7 +46,7 @@ class Transpose {
                 }
             }
         }
-        fun transpose(note: String, fromKey: String, toKey: String, alter: Int = 0): String {
+        fun transpose(note: String, fromKey: String, toKey: String, alter: Int = 0, toSolfaCode: Boolean = false): String {
             val regexFound = REGEX_ONE_NOTE.find(note)
             if (regexFound == null) {
                 return note
@@ -67,7 +67,7 @@ class Transpose {
                 suffix = "'"
             }
             val newNote = noteToNumber[newNoteNum] + regexFound.groupValues[2] + suffix
-            return newNote.replace("¹,", "")
+            val transposed = newNote.replace("¹,", "")
                 .replace("¹'", "²")
                 .replace("¹,", "")
                 .replace("₁'", "")
@@ -84,6 +84,15 @@ class Transpose {
                 .replace("⁴,", "³")
                 .replace(",", "₁")
                 .replace("'", "¹")  + regexFound.groupValues[3]
+            if (!toSolfaCode) {
+                return transposed
+            }
+            return transposed
+                .replace("di", "D")
+                .replace("ri", "R")
+                .replace("fi", "F")
+                .replace("si", "S")
+                .replace("ta", "T")
         }
         @OptIn(ExperimentalMaterial3Api::class) // Ajoutez cette annotation pour utiliser ExposedDropdownMenuBox
         @Composable

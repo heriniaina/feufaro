@@ -44,6 +44,6 @@ var unpitched: String? = null,
     }
     fun toKey(key: String, numPart: Int): String {
         if (unpitched != null) return "z"
-        return Transpose.transpose(toCNote(numPart), "C", key, alter ?: 0)
+        return Transpose.transpose(toCNote(numPart), "C", key, alter ?: 0, true)
     }
 }
