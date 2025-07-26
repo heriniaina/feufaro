@@ -158,7 +158,7 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?) {
         }
     }
     fun addBlank(voiceNumber: Int, blank: Char) {
-        val blankString = if (blank == '-') "-" else ""
+        val blankString = if (blank == '-' || blank == 'w') "-" else ""
         addNote(voiceNumber, blankString, '0')
     }
     fun getNum(): Int {

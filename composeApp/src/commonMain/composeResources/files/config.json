@@ -2,7 +2,7 @@
   "themeMode": "DARK",
   "fontSize": 18.5,
   "playlist": [
-    "assets://ffpm-38.txt",
+    "assets://ffpm-101.txt",
     "assets://ews-13.txt",
     "assets://ffpm-38.txt",
     "assets://ffpm-57.txt",
@@ -18,7 +18,8 @@
     "assets://ffpm-489.txt",
     "assets://ffpm-21.txt",
     "assets://ffpm-179.txt",
-    "assets://ff-33.txt"
+    "assets://ff-33.txt",
+    "assets://ffpm-38.txt"
   ],
   "buttonContainerColorHex": "#FFFF8855",
   "buttonContentColorHex": "#FF000055",

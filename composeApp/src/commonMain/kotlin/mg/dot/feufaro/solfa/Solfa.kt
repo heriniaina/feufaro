@@ -65,7 +65,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         templateCharArray.forEach {  // D.-R
             when (it) {
                 'D', 'R', 'M', 'F', 'S', 'L', 'T',
-                    'd', 'r', 'm', 'f', 's', 'l', 't', 'w' -> {
+                    'd', 'r', 'm', 'f', 's', 'l', 't', -> {
                     nextNIndex++
                     if (!inGroup) {
                         nextLIndex ++
@@ -81,7 +81,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 }
                 '.', ',', ->
                     unitObject.addMarker(it)
-                '-', 'Z', 'z' ->
+                '-', 'Z', 'z', 'w' ->
                     N.indices.forEach { voiceNumber ->
                         unitObject.addBlank(voiceNumber, it)
                     }
@@ -230,7 +230,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         templateCharArray.forEach {
             when (it) {
                 'D', 'R', 'M', 'F', 'S', 'L', 'T',
-                    'd', 'r', 'm', 'f', 's', 'l', 't', 'w' -> {
+                    'd', 'r', 'm', 'f', 's', 'l', 't', -> {
                         if (firstInLoop) {
                             replacement = if (noteCharIterator.hasNext()) noteCharIterator.next() else 'd'
                             firstInLoop = false
@@ -243,16 +243,17 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                             result += replacement
                             replacement = if (noteCharIterator.hasNext()) noteCharIterator.next() else 'd'
                             if (replacement in setOf('d', 'r', 'm', 'f', 's', 'l', 't' , 'z', '(',
-                                    'D', 'R', 'M', 'F', 'S', 'L', 'T', '-', 'Z')) {
+                                    'D', 'R', 'M', 'F', 'S', 'L', 'T', '-', 'w', 'Z')) {
                                 break
                             }
                         }
                 }
-                '/', '-', 'z', 'Z' -> {}
+                '/', '-', 'z', 'Z', 'w' -> {}
                 ',' -> result += ";"
                 else -> result += it
             }
         }
+        result = result.replace("w", "-")
         result = rearrangeNote(result)
         loadN(voiceNumber, result)
     }
