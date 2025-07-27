@@ -16,6 +16,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private var refrainBeginsAt = -1
     private var smartLyricsType = "L"
     companion object {
+        var currentFile = ""
         val REGEX_SHIFT_PAREN_UPWARD    = Regex("([^a-yA-Y\\(\\[]+)([\\)\\]])")
         val REGEX_SHIFT_PAREN_DOWNWARD  = Regex("([\\(\\[])([^a-yA-y\\)\\]]+)")
         val REGEX_COLLAPSE_PARENS_OPEN  = Regex("([\\(\\[])[\\(\\[]+")
@@ -27,13 +28,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_PARSE_META            = Regex("\\|(?=[a-z]:)")
         val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}]:([^\\}]*))\\}|\\$\\{R!\\}")
         val REGEX_LYRICS_REPETITION     = Regex("_(\\d)")
-        val REGEX_VOWELS_STAGE1         = Regex("[aeiouyòàéỳ](?![,;\\.\\-:!\\?\\}»_]*([ aeiouyòàéỳ/]|_[1-9]))", RegexOption.IGNORE_CASE)
-        val REGEX_VOWELS_STAGE2         = Regex("(?<=[aeiouyòàéỳ])_([,;\\.\\-:!\\?\\}»_]+)", RegexOption.IGNORE_CASE)
+        val REGEX_VOWELS_STAGE1         = Regex("[aeiouyòàéỳ](?![,;\\.\\-:!\\?\\}»_\"]*([ aeiouyòàéỳ/]|_[1-9]))", RegexOption.IGNORE_CASE)
+        val REGEX_VOWELS_STAGE2         = Regex("(?<=[aeiouyòàéỳ])_([,;\\.\\-:!\\?\\}»_\"]+)", RegexOption.IGNORE_CASE)
         val REGEX_VOWELS_STAGE3         = Regex("_([\\?\\!:,;\\.»\\)]+)")
         val REGEX_MALAGASY_MN           = Regex("([aeio])_([nm])([tdjkbp])")
         val REGEX_MALAGASY_MN_STAGE2    = Regex("_([mn])-")
         val REGEX_PAREN_RECURSIVE       = Regex("(\\([^\\(\\)]*)\\(([^\\)]*)\\)")
         val REGEX_COMMENT               = Regex("\\$\\{[^\\}]*\\}")
+        val REGEX_STRIP_DC              = Regex("\\$\\{D:[^\\}]*\\}")
     }
     var nextTIndex: Int = -1
     var nextNIndex: Int = -1
@@ -115,6 +117,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         }
     }
     fun parse(sourceFile: String) {
+        currentFile = sourceFile
         val parseScope = CoroutineScope(Dispatchers.Default)
         parseScope.launch {
             val lines = try {
@@ -257,7 +260,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         result = rearrangeNote(result)
         loadN(voiceNumber, result)
     }
-    private fun parseOneLine(line: String) {
+    private suspend fun parseOneLine(line: String) {
         val index: Int
         val value: String
         val lineLength = line.trim().length
@@ -301,9 +304,37 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 loadU(value)
             "O" ->
                 loadO(index, value)
-
+            "I" ->
+                loadI(value)
         }
 
+    }
+    suspend fun loadI(line: String) {
+        val lineSplit = line.split(":")
+        val lastSlashInFilename = currentFile.lastIndexOf('/')
+        val fileNamePrefix = if (lastSlashInFilename != -1) {
+            currentFile.substring(0, lastSlashInFilename + 1)
+        } else {
+            ""
+        }
+        val filePath = fileNamePrefix + lineSplit[0]
+        val lines = try {
+            fileRepository.readFileLines(filePath)
+        } catch (e: Exception) {
+            println("Opening $filePath raised exception {${e.message}")
+            emptyList()
+        }
+        try {
+            val ignoredLines = Regex(lineSplit[1])
+            lines.forEach {
+                val match = ignoredLines.find(it)
+                if (match == null) {
+                    parseOneLine(it)
+                }
+            }
+        } catch(e: Exception) {
+
+        }
     }
     private fun loadN(voiceNumber: Int, line: String) {
         val newN = POneVoiceNote()
@@ -457,10 +488,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private fun loadLyrics(stanzaNumber: Int, lyrics: String) {
         val overrideIterator: MutableMap<Int, Iterator<String>> = mutableMapOf()
         try {
-            getLyricsComments(lyrics)
+            val lyrics = getLyricsComments(lyrics)
             val arrayLyrics = lyrics.split(Regex("[/_]"))
             arrayLyrics.forEachIndexed { i, lyricsItem ->
-                val originalLyrics = REGEX_COMMENT.replace(lyricsItem, "")
+                val originalLyrics = REGEX_STRIP_DC.replace(lyricsItem, "")
                 if (lyricsItem.length > 4 && lyricsItem.substring(0, 4) == $$"${O:") {
                     val overrideNumber = lyricsItem.replace(Regex("\\D"), "").toIntOrNull() ?: -1
                     val override = O.getOrElse(overrideNumber) { null }
@@ -495,11 +526,17 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             if (lyricsComment.isNotEmpty()) {
                 val lyricsIterator = lyricsComment.iterator()
                 while (lyricsIterator.hasNext()) {
-                    val item = lyricsIterator.next()
+                    var item = lyricsIterator.next()
                     // @todo: if item == ${O:...}
                     // ${D:xxx} lyrics of DC and DSs
                     if (item.substring(0, 4) == $$"${D:") {
-                        item.replace(REGEX_LYRICS_COMMENT, "$2")
+                        item = item.replace(REGEX_LYRICS_COMMENT, "$2")
+                        val item = when (smartLyricsType) {
+                            "E" -> smartELyrics(item)
+                            "Y" -> smartYLyrics(item)
+                            else -> item
+                        }
+                            item
                             .addHyphens()
                             .split(Regex("[_/]"))
                             .forEachIndexed { i, xval ->
@@ -551,7 +588,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             .replace("_\\", "")
             .replace("_/", "/")
             .replace("_0", "")
-        getLyricsComments(loadedLyrics)
+        //getLyricsComments(loadedLyrics)
         return unpackLyrics(loadedLyrics)
     }
     // loadE is a smart Lyrics parser for English language
@@ -560,12 +597,13 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val smartLyrics = smartELyrics(lyrics)
         loadL(intKey, smartLyrics)
     }
-    private fun getLyricsComments(lyrics: String) {
+    private fun getLyricsComments(lyrics: String): String {
         val matchResult = REGEX_LYRICS_COMMENT.findAll(lyrics)
             .map { it.value }.toList()
         if (matchResult.isNotEmpty()) {
             lyricsComment.addAll(matchResult)
         }
+        return REGEX_STRIP_DC.replace(lyrics, "")
     }
     private fun defineRefrainFrom(tuoNumber: Int) {
         refrainBeginsAt = tuoNumber
