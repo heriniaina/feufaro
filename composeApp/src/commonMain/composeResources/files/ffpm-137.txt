@@ -1,0 +1,9 @@
+M0:|c:C|m:4/4 Mavitrika|t:FFPM 137 Vita izao ny fandresena|h:S. Randrianandraina 1912-|a:S. Randrianandraina 1912-|r:15.12.7.0.7.7.7.0.7.10
+U0:z0:${f}4444 6244 6244 448/ ${c:G}4(22)44 4(22)44 44(422)Cz4/ ${c:C}${mf}4(22)44 4(22)8/ ${Organa...} 4(22)44 4(22)8/ ${f}4(22)44 (22)(22)(422) / ${<}6244${=}${>} (22)(22)8/ ${mf} 4(22)44 (22)(22)8 / ${Organa...} 6244 (1111)(22)8 / ${f} 4(22)44 (22)(22)(422)/ ${f} 62(2222) 624(22) 8$Q8 $QCz4
+N1:dms#s dmrdlsslddtd/#d mwfslswfmdmfmwrd/  mwfslswfm/ #d' mwfslswfm/ fwmrdrwwddtw/ #d d'lsdfmrwd/ mwfslswwfm/ #d' mfslswwwwfm/ fwmrdrwwddtw/ #t ddd-zzttdmrdtd
+N2:s, dmmsssfddfmffm/ #s, dwtdddtwdlddttws/dwtdddtwd/ #m dwtdddtwd/ sswsmlwwlssw/ s#s,fdllwtws/ dwtdddtltd/ #sdtdddrdtltd/ #d sswsmlFslssw/ sslfslsfmlwsfm
+N3:#m msdddtddssldrrd/ sswslsswsmssswfm/ sswslssws/ sswslssws/ f'wm'rddwwdrrw/ ddsmfwsfm/ sswslswsws/ ssslsw3sws/ rwm'rddwdwrrw/ dddwzzrtddwsss
+N4:ddddsfmfmmflssd/ dwrmfmrwdl,s,4wd/ dwrmfms,wd/ drwmfmrwd/ r'wd'tlFrmFssf/ mfml, rws, wd/ dwrmfmws, wd/ drmfmwwwrwd/ r'wd'tlFrmFssf/ mmfrmfsSlfwss, d
+Y1:Vita\ izao ny fandresena/Haleloia, halelo_ia/Azo koa ny famonjena,/Halelo_ia;/Resy re ny fasana/_7Sy ny fa\hafatesana/Fahavalo farany,/Fa Jeso nitsangana,/_7Tonga fanafahana;/${R=}Haleloia Haleloia Halelo_ia
+Y2:To izao izay nambara:/Haleloia, halelo_ia/Fa ny fatotra nivaha:/Halelo_ia./Fo_ana ny fasana./_7Jeso re nitsangana/Tamin-kery lehibe/Ka torio ry mino e!/_7Eran-tany mba ho re:/Haleloia
+Y3:Dia venteso ny hosana:/Haleloia, halelo_ia/Aoka tsy hihambahamba:/Halelo_ia./Fa\ efa velona tokoa/_7Lay Mpamonjy tsy mba roa/Zay nisolo voina\ anao;/Izy no nisantatra/_7Ny fiainan-tsambatra:/Haleloia

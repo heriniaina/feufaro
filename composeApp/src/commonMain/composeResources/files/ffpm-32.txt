@@ -1,0 +1,9 @@
+M0:|c:A|m:4/4|t:FFPM 32 Misaotra Anao izahay Jehovah Tompo|a:J. Rakotonirainy, 1926-...|h:Feon-kira hebreo tranainy (Siekla faha-17)
+U0:zC:44444C/44444C/(22)44444/4448(44)C/44444(84)/(22)(22)(22)44(84)/(22)44444/(22)4(22)8(44)C
+N1:m,l,t,drmdrmfsmt,-drmfst,dfmr-d/dmmmmr-dt,l,t,drml,l,S,/m,-l,t,drm/rmfmrdt,-l,
+N2:#m,mmmmlS/mlslss/s-sssd-/ssfssfm/ms5f/m-m-l-lfm-/m-mmmss/Slll-lS-m
+N3:#s, dlSllt/d4td/r-dtddr/rdldt-d/sd4t-/mrdrmrdddt/S-lSltd/mfrdrm-rd
+N4:#d,ldmlfm/lfmrsd/sfmsd'ls/fmlss-d/d3mds,-/S,-l,-l,-drm-/mrdmlsd/t,drmfmm-l
+Y1:Misaotra\ Anao I\zahay,/Jehova\h Tompo ô!/Fa efa naharay/Ny so_a taminao./Ka lalandava no/Hisaoranay Anao/Ho eo am-bavanay/Tokoa ny Teninao.
+Y2:Fa reharehanay/Sy famonjena koa/Ny Tompo tia anay,/Tsy manam-paharoa./Ny fandresena soa,/Ny fi_ononam-po/Dia avy taminao/Ka hery manavao.
+Y3:Ny olo-mino\ Anao/Sy\ ireo mpanomponao/Na velona na maty,/Dia misaotra\ Anao./Ka sambatra tokoa/Fa manana Anao/‘Zahay, ry rehareha\n’/Ny fanahy ô!

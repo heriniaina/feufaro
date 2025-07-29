@@ -1,0 +1,9 @@
+I0:ews-13.txt:E\d+|M0:|O:
+O1:v3:In strains of ho_ly_joy, _2in strains of ho_ly_joy _2in strains of ho_ly_joy In strains of ho__ly_joy.
+M0:|a:Fulbert of Chartres, tr: Robert Campbell|h:Thomas Jarman (1776-1861)|t:EWS 21 Sing, choirs of new Jerusalem|c:G|m:4/4
+E1:Ye choirs of new Je_ru_sa_lem,/Your sweet_est notes em_ploy,/Your sweet_est notes em_ploy,/The Pas_chal vic_to_ry to hymn/${O:1}_4In strains of ho_ly joy,/_2in strains of ho_ly joy,/_2in strains_3of ho_2ly joy.
+E2:For Judah’s Lion bursts His chains,/Crushing the serpent’s head;/And cries aloud through death’s domains/To wake the imprisoned dead.
+E3:From hell’s devouring jaws the prey/Alone our Leader bore;/His ransomed hosts pursue their way/Where Jesus goes before.
+E4:Triumphant in His glory now/To Him all power is given;/To Him in one communion bow/All saints in earth and heaven.
+E5:While we, His soldiers, praise our king,/His mercy we implore,/Within His palace bright to bring/And keep us evermore.
+E6:All glory to the Father be,/All glory to the Son,/All glory, Holy Ghost, to Thee,/While endless ages run.
