@@ -10,7 +10,7 @@ class POneStanzaLyrics {
         while (this.lyrics.size <= stanzaNumber) {
             this.lyrics.add("")
         }
-        this.lyrics[stanzaNumber] = lyrics
+        this.lyrics[stanzaNumber] = lyrics.replace(Regex("\\$\\{[^\\}]*\\}-?"), "")
     }
     fun setAlternativeLyrics(stanzaNumber: Int, voiceNumber: Int, text: String) {
         alternativeLyrics
