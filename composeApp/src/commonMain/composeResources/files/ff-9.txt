@@ -1,0 +1,13 @@
+M0:|c:D|m:4/4|t:FF9 Isaorana anie Jehovah|a:Dr Rakotovazaha|h:Ramarolahy Aina Nirina Jaona
+U0:zC:44444 4444 62(44)C/4 6244 6244 62446244 6244 62(44) C/46244 62422 6244 C/22422(22)(22)  (22)(22)422 222244 22222222/${x4} 4222222	${x0}/222222(22) ${DC}C/${$}22 611422 4C/222244 22222222 222244 222244/22222222 22222222 42244 C/44444 4444 4444 4(22)4/46244 42244 88 C${DS} ${Fin}
+N1:s,dmltd'lsmrzmrd dmmmml--lttttd' tlsfmrdrfmrd dmrfmsflsfmmrrd zzmm-m-zz(s-) (s-)ssltsrslls-7 mmm(m-) zz msf(m-)zz d'tls-3 fsf(m-)zz rrmfmdrt,d dmsllsttd'd' d'-3d'ls-7 f-3sf m--fs- l-3s-3f-3m-3 rlfmrd sd'--Tl--lr'--d't -3sttd'r'd's --dmrd
+N2:#s,sdml'mmfmdlrdts z4 dmrmFS'-z mmmfmrdtslldts z10 ddtts zzd(d-) (d-) zzdtdrmmms'rtrFF(r-) - m)(f-) --z3 dms'fmz6 mrf(m-)-- rrr(d-)zz l'l'd3s'3s dms'l'l's'ffmm (f-)--ff(m-) -6 (r-)--rr(d-)-rm - dtdrmrdt ltdlsdtd ldddts  mm--s'f-- s'F--Fs'---Ff4 md--ddts
+N3:s,dmlSlt#rdsflsfm z4 sdtddt-z Slsddt sfmffsfm msflst ldtls sffm zz sltdtsd (s-)(d-)dddr'tstd d(t-)-dr'---sltd-zzslts-zzlttdzz-lttd-zz ffslsmfrm d,msllsrrss (l-)--ld(d-) -6 (t-)--tt(s-) -s d- d--- (d-) - - (t-) - - (s-) -- ldlsfm zz ms--ld--lr'-z #m rdtz rrdts(d-) - msfm
+N4:s,dmlmlrmdfrss, dz4dl, t, drm-z mlmfdt, drmfrss, d z10 s,4d, s, d m(m-)mrdm(sf)(mr)ddd r6s,s,t,rsfmr (d--ms) mrdzzddms lsfmdl,D  rs,s, drmdffmrss,s, s, d dmsllss, s, dd (fl)d'lf- dt, dmsmd#s,lrdtlss dtdrmd (f-)--(m-)--(r-)--(d-)-- f,3ssd zzdm--ff-zFl-zt'l's' zs4ds'mdlssd
+O1:v3:____Andri_amanitra_3Ani\e
+O2:v24:__________Andriamanitra
+O3:v4:Izy\ irery\ i_hany no nanao Izy\ irery\ ihany no nanao nanao fahagagana I___saorana___Mandrakizay Mandrakizay deraina Mandrakizay deraina
+O4:v34:Ame\n_3Ame\n_3Ame\n
+O5:v3:Izy irery
+O6:v3:_ny fahagagana
+Y1:Isaorana isaorana anie Jehova\h/${O:1}Andri_amanitra_3Andri_amanitra Andri_amanitry ny Isra_ely/${O:2}Isaorana anie Jehova\h/Andri_amanitra/${O:3}_2${O:5}Ire_ry _no nanao Izy\ irery\ ihany no nanao${O:6}_6/Isaorana, _3Isaorana _3mandrakizay_4Mandrakizay_3/ny anarany Masina/Ary aoka ny tany rehetra,/Ho _3henika _7ny _3vonina_3hiny/_Ho_4he_4ni_4ka_4ny voninahiny/Ame\n!${O:4}_3Ame\n!_3Ame\n!_3Ame\n!_3Isaorana Jehova\h_3Ame\n! Ame\n!
