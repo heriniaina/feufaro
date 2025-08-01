@@ -7,6 +7,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mg.dot.feufaro.FileRepository
 
+//todo: split voices (ffpm19) ${S:mfs} in N4:
+
 class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository: FileRepository) {
     private val T: MutableList<PTemplate> = mutableListOf()
     private val N: MutableList<POneVoiceNote> = mutableListOf()
@@ -179,6 +181,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val voiceNumber = noteLine.substring(0, 1).toInt()
         val templateStripped = REGEX_TEMPLATE_COMMENT.replace(templateString, "")
         val templateCharArray = templateStripped.toCharArray()
+        val noteLine = REGEX_TEMPLATE_COMMENT.replace(noteLine, "")
         val lineRepeated = REGEX_REPETITION.replace(noteLine.substring(1)) { matchResult ->
             val (charIterated, iteration) = matchResult.destructured
             val nTimes = iteration.toInt()
