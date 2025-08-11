@@ -7,7 +7,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mg.dot.feufaro.FileRepository
 
-//todo: split voices (ffpm19) ${S:mfs} in N4:
+//todo: split voices (ffpm19/ews22) ${S:mfs} in N4:
 
 class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository: FileRepository) {
     private val T: MutableList<PTemplate> = mutableListOf()

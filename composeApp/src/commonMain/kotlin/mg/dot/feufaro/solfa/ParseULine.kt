@@ -91,6 +91,11 @@ class ParseULine (var line: String, var measure: Int) {
                 'K' -> repeat(5) { parseUStage2('4')}
                 'G' -> repeat(4) { parseUStage2('4')  }
                 'C' -> repeat(3) { parseUStage2('4') }
+                'B' -> run {
+                    parseUStage2('4')
+                    parseUStage2('4')
+                    parseUStage2('3')
+                }
                 '8' -> repeat(2) { parseUStage2('4') }
                 '4', '3', '2', '1', 't' -> parseUStage2(it)
                 '6' -> repeat(2) { parseUStage2('3')}
