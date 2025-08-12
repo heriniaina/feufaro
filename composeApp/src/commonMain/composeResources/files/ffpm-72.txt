@@ -1,0 +1,10 @@
+M0:|c:D|m:4/4|t:FFPM 72 Teraka Jesosy Tomponay|h:(Band of Hope Music)|a:J. Andrianaivoravelona 1835-1897
+U0:z0:224224 448/224422 448/ 224224 448/ 224224 448/ 22444/ 2248/ 22444 (22)228/ 44224 (22)(22)g gvc8/ 22444 448/ 224224 2248/ 224224/ 4228vg
+N1:#rm3s3ltd/ ssdlssfrm/ ssmd, 2msds/ tdr'mr'dtls/ fmftlsFsd/ fmftltlsfm/ sdssdt-l-s/ rrfrfsmd,/#s ssdssdttlr/ rmrdtdrttd
+N2:#t,dddmmmfrm/ mmmfmmrtd/ mmd5mm/rmfsfmrdt/rdrffmRmm/ tdrmfsfmrd/m5f-f-m/ttrtrmdd/ m6f4/ fsfmrmfrrm
+N3:#msssddddss/ddsdddtss/z9/s7Fs/ s9/s6lsfm/dsddsfsltd/z8/ ddsddsttll/ tdtdddlsss
+N4:d6fsd/d3fmmss,d/z9/s3#s,s2drrs/s8d/s6-ssd/d6-d-d/z8/ d6ffrf/s'3ssdfs'sd
+Y1:Teraka Jesosy Tomponay,/Taitra ny olona fahizay,/Nisy anjely nihira teo,/Mahafinaritra, tsara feo,/Sady milaza soa aminay,/Dia hihira anio izahay/${R=}Taona fahasambaranay,/Volana fifali_anay,/Andro firavoravoana Anao,/Jesosy, Zanaka Masina ô!
+Y2:Teraka Jesosy be fitia,/Indro kintana tonga te_o,/Avy hanoro ny Zaza soa:/Faly ny Magy, fa Io tokoa,/Io no Mpanjaka mandrakizay/Di_a nanaja androtr’izay:
+Y3:Teraka Jesosy Zaza soa,/Zaza Malalan’ny Ray tokoa;/Tonga hamonjy io Zaza io,/Teraka ao Betlehema\ anio;/Ento ‘zahay, Fanahy, hankao./Andronay mahafaly izao:
+Y4:Sambatra manana\ Anao ho Ray,/Faly sy ravo tokoa i\zahay;/Jesosy Tompo nirahinao,/Tonga ho nofo ny Zanakao;/Teraka ho Mpanavotra\ anay/Avy hifaly eto ‘zahay:

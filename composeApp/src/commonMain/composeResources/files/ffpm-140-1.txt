@@ -1,0 +1,15 @@
+M0:|c:C|m:4/4|r:8.7.8.7.D|t:FFPM 140 (1) Haleloia, Miderà ny Tomponao|
+U0:zC:(11)2 B1y 48/y 6244 444/(11)2 B1y 48/y 6244 yy4z4 / 4444 (22)(22)44 / 4444 (22)(22)8/ 6262 44y/y (2z13)244 G
+N1:#m sltdsmlss/ sdttltdww/ sltdsmlss/ strtlrs-4/ #s strssddrmd/ strsltdrm/ mrddrmfmfrdwrdtd
+N2:#r sltdsmlss/ mmswfwmmm/ sltdsmlss/ zzswFwsr4/ rrffmwmfsm/ rrfssfmlS/ SSl6 lfmsfmrm
+N3:#m sltdsmlss/ ddrwrwdss/ sltdsmlss/ zz(tr) (rd) t5/ t4dsswss/ t4drdlt/ tm'3rdll/ ltdwlsss
+N4:#r sltdsmlss/ sssws, wd,3/ sltdsmlss/ zzswrws5/ s4#d dwdwdd/ s5wlfm/ mmlsfmrD/ rrmwfss, d
+O1:v1:ny Tomponao._2
+O2:v1:an'i Jeso Kristy 'zao._4
+O3:v1:ntatsika koa,_2
+O4:v1:Sy hitsangana tokoa_4
+O5:v1:ry, saotra\ anie
+O6:v1:'Zay Mpandresy lehibe_4
+Y1:Halelo_ia, Halelo_ia!/Miderà ${O:1}_ny_2Tomponao./Manandrata feo hidera/${O:2}_2an'_i_2Jeso Kristy 'zao./Fa nijaly mafy Izy,/Sady vo_avono koa./Nefa indro, velona\ Izy/Ao an-danitra tokoa.
+Y2:Eny, velona ny Tompo/Mba ho sa${O:3}_nta_2tsika koa,/Ka ho velona ny mino/${O:4}_2Sy _hi_2tsangana tokoa:/Dia handray ny lova so_a,/Satro-bolamena koa./Ka hidera ny Mpamonjy/Sy ho sambatra\ avokoa.
+Y3:Halelo_ia, halelo_ia,/Haja, he${O:5}_ry, _saotra\ anie/No hatolotra ny Tompo,/${O:6}_2'Zay _Mpa_2ndresy lehibe;/Hoderaina lalandava/Fa mpanjaka manan-jo:/Halelo_ia, halelo_ia,/Hoderaina eram-po./

@@ -18,10 +18,11 @@ class ParseULine (var line: String, var measure: Int) {
     }
 
     fun parsed() : String {
-        val matchResult = Regex("^z([048CKO]):(.+)$").find(line)
+        val matchResult = Regex("^z([048CEKO]):(.+)$").find(line)
         if (matchResult != null) {
             val capturedChar = matchResult.groups[1]!!.value
             cursorX = when (capturedChar) {
+                "E" -> 14
                 "C" -> 12
                 "K" -> 20
                 "O" -> 24
@@ -90,6 +91,12 @@ class ParseULine (var line: String, var measure: Int) {
                 'O' -> repeat(6) { parseUStage2('4')}
                 'K' -> repeat(5) { parseUStage2('4')}
                 'G' -> repeat(4) { parseUStage2('4')  }
+                'E' -> run {
+                    parseUStage2('4')
+                    parseUStage2('4')
+                    parseUStage2('4')
+                    parseUStage2('2')
+                }
                 'C' -> repeat(3) { parseUStage2('4') }
                 'B' -> run {
                     parseUStage2('4')

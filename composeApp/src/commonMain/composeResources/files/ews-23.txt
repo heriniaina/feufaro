@@ -1,0 +1,9 @@
+M0:|c:G|m:4/4|t:EWS 23 The spacious firmament on high|a:Joseph Addison (1712: 1672-1719)|h:Joseph Franz Haydn (1732-1809)
+U0:z0:422624462442222(448)/4226244622222(22)4(4444)/422624462446244(422)/44624462222262G242262422624226242262422624226222226268448
+N1:mrms,s,l,fmmrl,t,t,ddr-Rmrms,s,l,fmmmrrrm-Fs---slmffsrmmmt,ddrl,t,l,s,s,dmssfl,rddt,dmrdssffrllssmssffrllssms,s,ddmssffl,rddt,dmrdddzz
+N2:ddds,m,f,l,s,s,F,F,s,s,F,F,f,-F,ddds,m,f,l,s,ddt,t,t,d-dt,drfdDDrrrt,ds,S,S,l,l,l,F,s,f,-m,s,dT,l,l,f,l,s,s,s,s,ds,s,mmrrt,t,dddddt,rrt,t,ddddm,m,s,s,dT,l,l,l,f,l,s,s,s,s,t,t,s,s,s,zz
+N3:sfsmdddddl,drrddt,-dsfsmddddssssss-rr---mmlllsssdt,mmmrrrdt,dmsdddrfmmrmsfmsssssffmmsmrsssffmmsddmmsddddrfmmrmsfmmmzz
+N4:ddddd,f,f,dd,r,r,r,r,r,r,s,S,l,ddddd,f,f,dds,s,s,s,dt,l,s,l,t,-dl,Drdt,s,dd,m,m,l,s,F,r,s,s,s,d,ddm,f,f,r,f,s,s,s,s,s,s,dds,s,s,s,s,ddddds,s,s,s,s,dddddddddm,f,f,f,r,f,s,s,s,s,s,s,dddzz
+E1:The spa_cious fir_ma_ment on high,/with all the blue e_the_real sky,/and span_gled heavens, a shi_ning frame,/their great O_ri_gi_nal pro_claim./The\ un_wea_ried sun from day to day/does his Cre_a_tor's power dis_play,/and pub_lish_es to e_very land/the work of an al_migh_ty hand.
+E2:Soon as the eve_ning shades pre_vail/the moon takes up the wond_rous tale,/and night_ly to the listen_ing earth/repeats the sto_ry of her birth;/whilst all the stars that round her burn,/and all the pla_nets in their turn,/con_firm the ti_dings, as they roll,/and spread the truth from pole to pole.
+E3:What though in so_lemn si_lence all/move round the dark ter_restr_ial ball;/what though nor real voice nor sound/a_mid their rad_iant orbs be found;/in rea_son's ear they all re_joice,/and ut_ter forth a glo_rious voice,/for e_ver sing_ing as they shine,/'The hand that made us is di_vine.

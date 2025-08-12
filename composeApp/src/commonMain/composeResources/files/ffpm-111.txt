@@ -1,0 +1,22 @@
+M0:|c:E|m:4/4 Miadana|t:FFPM 111 Indro ny Mpamonjy|h:Maintimolaly|a:Maintimolaly
+U0:z8:8 4(22)4(22) 4z4/ (62) 4(22) 44 4z4/ (62) 444(22) (22)(22)4/ 4 4(22)44 8/ 8 4444 44$Q4/ 4 4444 8/ 8 (22)(22)44 (22)(22)4(22) 4(22)(22)(22) 448/ 42244 42244 42244 422 422 44(22)22 4444 $Q4444 448/z8 422 4444 (422$Q4)/(22)4(22)448
+N1:z8swltd'tls/ z12/ slsfmrd/ ssslsltd'/ d'sfmrd/ dmrmfsm flsfmsw d'td'tlsw lFs/ z5sssd'd'tswllsmw flwsw fwffmmlls / slsltd'/ d'r'tsssmflfs /smdrfmrd
+N2:z16/#s, swddttwldtls/ z7/ d6fm/ mdddtd/ ddtmrdddwtwdtr mrwrdtw mrr/ z10/ sssddtsw llwtddw(dr)dwdwdwdwdfm/ mrrddmddfwmmddlrdtd
+N3:z16/ sfmlsrmflsfm/ z7/ mmmfmlss/ sslsfm/ zzz sfmslfrss/ zzz sFslt-d'lt/ z15/ sssd'd'w tslwlwssffmwz5/ sssmmssld'wwd'sslwsfm
+N4:#f, dmrdsltd dtlsdrrsz12/ dfmfssd/ d5f'rd/dmf's'sd/ zzzdrmdfwswd/ zzzsltdrmdrs/ sssddtsw lls(dt)lrsww fffsmfs(lt)d w4/ df'mf's'd/ dtsd4lfwd/ dwmfwsfm
+O1:v34:_2Indro ny Mpamonjy,_2
+O2:v34:_2Izaho Mpamonjy,_2
+O3:v4:Izy no manontany _hoe: «Ti_anao _va Aho?»_3Izy no manontany _hoe:_5«Ti_anao va Aho?»
+O4:v4:Ny rako manontany _hoe: «Ti_anao _va Aho?»_3Ny rako manontany _hoe:_5«Ti_anao va Aho?»
+O5:v34:_2Ny fiti_avako,_2
+O6:v4:Ka mbola manontany _hoe: «Ti_anao _va Aho?»_3Ka mbola manontany _hoe:_5«Ti_anao va Aho?»
+O7:v34:_2Ry Jeso Tompoko!_2
+O8:v4:Ny fiti_avanay A_nao «Mbola tsy _toy\ inona.»_3Ny fiti_avanay A_nao_5«Mbola tsy toy\ inona.»
+O9:v34:_2A_elezo\ ao am-po_2
+O10:v4:Hahazo_anay mama_ly: «Ti_anay _Hi_anao»_3Hahazo_anay mama_ly_5«Ti_anay Hi_anao.»
+Y1:Indro ny Mpamonjy,/Mpanavotra\ antsika,/Izy no manontany hoe:/«Ti_anao va Aho?»/Izy no manontany hoe:/«Ti_anao va Aho?»/${O:1}Indro ny Mpamonjy Mpanavotra Mpanavotra\ antsika,/${O:3}_5Izy no manontany _hoe: «Ti_anao _va A_ho?»_/Izy no manontany hoe: «Ti_anao va Aho?»/Izy no manontany hoe: «Ti_anao va Aho?»
+Y2:I\zaho no Mpamonjy/Sy Mpisolo anao;/Ny rako manontany hoe:/«Ti_anao va Aho?»/Ny rako manontany hoe:/«Ti_anao va Aho?»/${O:2}Izaho Mpamonjy sy Mpisolo sy Mpisolo anao,/${O:4}_5Ny rako manontany _hoe: «Ti_anao _va A_ho?»_/Ny rako manontany hoe: «Ti_anao va Aho?»/Ny rako manontany hoe: «Ti_anao va Aho?»
+Y3:Ny fiti_avako/Tsy mety mi_ova,/Ka mbola manontany hoe:/«Ti_anao va Aho?»/Ka mbola manontany hoe: «Ti_anao va Aho?»/${O:5}Ny fiti_avako Tsy mety miTsy mety mi_ova${O:6}_5Ka mbola manontany _hoe: «Ti_anao _va Aho?»/Ka mbola manontany hoe: «Ti_anao va Aho?»
+Y4:Ry Jeso Tompoko!/Malahelo ‘zahay,/Ny fiti_avanay Anao/Mbola tsy toy\ inona./Ny fiti_avanay Anao/Mbola tsy toy\ inona./${O:7}Ry Jeso Tompoko Malahelo Malahelo 'zahay,/${O:8}_5Ny fiti_avanay A_nao: «Mbola tsy _toy\ ino_na»_/Ny fiti_avanay Anao: «Mbola tsy toy\ inona»/Ny fiti_avanay Anao: «Mbola tsy toy\ inona»
+Y5:A_elezo\ ao am-po/Ny fiti_avanao,/Hahazo_anay mamaly:/«Ti_anay Hi_anao.»/Hahazo_anay mamaly:/«Ti_anay Hi_anao.»/${O:9}A_elezo\ ao am-po Ny fiti_a Ny fiti_avanao,/${O:10}_5Hahazo_anay mama_ly: «Ti_anay _Hi_a_nao»_/Hahazo_anay mamaly: «Ti_anay Hi_anao»/Hahazo_anay mamaly: «Ti_anay Hi_anao»
+C0:@Todo lyrics v3

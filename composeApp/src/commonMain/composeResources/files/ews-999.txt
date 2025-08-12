@@ -1,0 +1,10 @@
+M0:|t:EWS 999 Precious Promise (FFPM 97)|a:Franck Nathaniel Niles USA 1835-1917|h:Philip Paul Bliss (1838-1876)|c:G|m:9/4|r:8.7.8.7.8.7.8.7
+U0:zO:(44)4CC(44)4CC/(44)4CC(44)4O/(44)4CC(44)4CC/(44)4CC(44)4O/(44)4CC(44)4CC/(44)4CC(44)4O/(44)4CC(44)4CC/(44)4CC(44)4O
+N1:s,l,t,dddrml,l,l,t,drrrdrmmrmfffsllssfmrrrmFssfmmrrmffmmrmsmmrdrs,l,t,dddrmfllsfmsfmrd
+N2:s,F,f,m,m,m,f,s,l,l,l,s,F,s,s,s,-s,s,dt,T,l,l,l,T,dddmrdt,t,t,dl,t,mrddt,t,drrddrdddd-dt,s,F,f,m,m,m,f,s,l,ddt,l,s,s,s,-f,m,f,f,m,
+N3:s,drddd-dddd-dt,t,t,l,t,dd-dddd-ffms-sssr-rrs-ssss-ssss-ssssfmst,drddd-ddfd-f,dmrdt,dl,l,m
+N4:s,-s,ddd-df,f,f,s,l,s,s,s,-s,dd-df,f,f,-f,ddd-drrr-rs,s,-s,s,s,s,-s,dddt,dmdd-ds,s,-s,ddd-df,f,f,-zs,s,s,-s,d,f,f,l,
+E1:Pre_cious pro_mise God hath gi_ven/To the wea_ry pas_ser-_by,/All the way from earth to Hea_ven;/I will guide thee with mine eye./${R=}I will guide thee, I will guide thee,/I will guide thee with mine eye;/All the way from earth to Hea_ven,/I will guide thee with mine eye.
+E2:When temp_ta_tions al_most win thee,/And thy trus_ted watch_ers fly,/Let this pro_mise ring with_in thee:/I will guide thee with mine eye.
+E3:When thy sec_ret hopes have pe_rished/In the grave of years gone by,/Let this pro_mise still be che_rished:/I will guide thee with mine eye.
+E4:When the shades of life are fal_ling,/And the hour has come to die,/Hear thy trus_ted lea_der cal_ling:/I will guide thee with mine eye.

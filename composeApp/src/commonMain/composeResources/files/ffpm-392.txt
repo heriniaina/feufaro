@@ -1,4 +1,4 @@
-C:Bb|m:4/4 Miadanadana|t:FFPM 392 O mba raiso izao|a:F. Nibelius 1850-1897 Nad M.J. Meeg 1851-1924|r:6.6.9.6.6.9.6.6.9.6.6.9|h:(Feon-kira suédois)
+M0:|c:Bb|m:4/4 Miadanadana|t:FFPM 392 O mba raiso izao|a:F. Nibelius 1850-1897 Nad M.J. Meeg 1851-1924|r:6.6.9.6.6.9.6.6.9.6.6.9|h:(Feon-kira suédois)
 U0:zC:y4y4/ y4y4 /y4y4y8${DC}z4/ y(y)y4 / yyy4/ y4y4yC/ y4y4/ y4y4/ y4y4yC
 N1:#f, ssdddm/ dtlfld/ tls4ltd/ rdts4/ ltrd4/ tdrrmf'ttd/ ssdddm/ dtlfld/ tls4ltd
 N2:#r, mms4/ f5l/ ffmmmrffm/ sssrrrf/ fffm4/ rmffssffm/ mms4/ f5l/ ffmmmrffm

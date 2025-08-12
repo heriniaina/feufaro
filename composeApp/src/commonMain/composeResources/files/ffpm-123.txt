@@ -1,0 +1,11 @@
+M0:|c:D|m:4/4 Matotra|t:FFPM 123 Velona Jesosy|h:L.M. Linderman 1812-1887|a:N.F.S. Grundtvig 1783-1872 Nad. B. Ebbell 1865-1941|r:67889
+U0:z0:444482z2/4 444482z2/4 4444 444/4 6244446z2/ 6244 (44)44 (88) G
+N1:ddmmls/ #m msdtltm/ mltdlFlrdtstdlts/ dsmd, lwsdrwd
+N2:#s, ssdddt/ drdrrmm/ #d mmrdmrrrs6Fr/ mrdddrmmfwm
+N3:mmddfr/ mrmflSS/ #mm4llFssrtrm'ddt/ ssslltddltd
+N4:#f, ddllfs/ dtlrf'mm/ rdtldrdtmrmrdrrs'/ dtdlfwdlfsd
+Y1:Velona Jesosy,/Nitsangana toko_a;/Ny kristi_ana marobe/mihoby sy mihira hoe:/Dera ho Anao, ry Mpandresy!
+Y2:Velona Jesosy,/Ny helo di_a resy,/Tanteraka ny avotra,/Ka afaka ny heloka:/Dera ho Anao, ry Mpandresy!
+Y3:Velona Jesosy,/Ka velona isika,/Hi_ara-monina\ Aminy,/Hohazavain'ny tavany:/Dera ho Anao, ry Mpandresy!/
+Q0:${N:New}U0:z0:444482z2/4 444482z2/4 4444 4444 6244446z2/ 6244 (44)44 (88) Cz4
+Q0:${N:New}N3:mmddfr/ mrmflss/ #mm4llFssrtrm'ddt/ ssslltddltd
