@@ -243,13 +243,6 @@ fun TimeUnitComposable(
             }
             var fontStyle = FontStyle.Normal
             var fontWeight = FontWeight.Normal
-            val text = tuo.pTemplate.markerToString()
-            if (text.contains(Regex("^([mfp]+|[rR]it.*)$"))) {
-                fontStyle = FontStyle.Italic
-            }
-            if (text.contains("p")) {
-                fontWeight = FontWeight.Bold
-            }
             val hairPinSymbol = tuo.hasHairPin()
             val yHeight = with(density) { lineHeightDp.toPx()}
 
@@ -297,6 +290,16 @@ fun TimeUnitComposable(
             }
             if (hairPinSymbol != null && hairPinSymbol != '=') {
                 TimeUnitObject.startHairPin(hairPinSymbol, tuo.numBlock)
+            }
+            // @todo pTemplate.markerToString retourne les marqueurs comme une seule chaîne
+            // problème si template = $QD:,-$QD
+            tuo.pTemplate.resetCalledMarker()
+            val text = tuo.pTemplate.markerToString()
+            if (text.contains(Regex("^([mfp]+|[rR]it.*)$"))) {
+                fontStyle = FontStyle.Italic
+            }
+            if (text.contains("p")) {
+                fontWeight = FontWeight.Bold
             }
             AutoResizingText(
                 text = text,

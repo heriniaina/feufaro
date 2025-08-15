@@ -43,6 +43,7 @@ class TUNote (private val detailNote: MutableList<Note> = mutableListOf()){
     }
     fun toString(fromKey: String = "", toKey: String = "") : String {
         var result = detailNote.joinToString (separator = ""){ it.toString() }
+            .replace(Regex("^z\\.- ,[zw-]$"), "")
             .replace(Regex("\\. *,-$"), "")
             .replace(Regex(",-$"), "")
             .replace(Regex("(- *,z|- *,-|0$)"), "-")

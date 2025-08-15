@@ -376,16 +376,18 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private fun loadT(line: String) {
         templateString = line
         var nextTemplate = ""
-        val nextMarker: MutableList<String> = mutableListOf()
+        val nextMarker: MutableList<PMarkers> = mutableListOf()
         var tMarker = ""
         val lineChar = line.toCharArray()
+        var offset: Int = 0
+        var templateOffset = 0
         lineChar.forEach {
             if (tMarker != "") {
                 tMarker += it
                 if ((it == '}')
                     || (tMarker.length == 2 && it != '{')) {
                     TimeUnitObject.hasMarker(true)
-                    nextMarker.add(tMarker)
+                    nextMarker.add(PMarkers(tMarker, offset - templateOffset))
                     tMarker = ""
                 }
                 return@forEach
@@ -394,12 +396,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 tMarker = "$"
                 return@forEach
             }
+            offset ++
             if (it == ':' || it == '|' || it == '/' || it == '!') {
                 val newTemplateItem =
                     PTemplate(nextTemplate, it.toString(), nextMarker.toMutableList())
                 T.add(newTemplateItem)
                 nextMarker.clear()
                 nextTemplate = ""
+                templateOffset = offset
             } else {
                 nextTemplate += it
             }
