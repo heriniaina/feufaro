@@ -1,0 +1,8 @@
+M0:|c:C|m:3/4|t:FFPM 79 (2) Sambasamba Zanahary
+U0:z0:84 (44)4 84 (44)4/ 84 (444) 444 4(44)/  84 (44)4 84 (44)4 / 444 84 84 8/${$}4 84 84 84 624  444 444 444 444 444 444 2244 K${DS}4
+N1:#m mfsddmfsdd/ llrtdtdtlsf/ mfsddmfsdd/ lllsfmr,m/ #f mrttmrtt--tdtl--ltls--slsf--(f-)sfm,z
+N2:drm-mdrm-s/ fff--slsfmr/ drm-mdrm-m/ fffmrdt,d/ #r dtssdtss--slsf--fsfm--mfmr--(r-)mrd,z
+N3:#m ssd-sssd-d/ ddl--tdtlsf/ssd-sssd-s/d4ssfm/ z2rrssr4 z3d4--s4--s5dtsz
+N4:#t, ddd-ddtd-m/ffr'--slsfmr/ ddd-dddd-d/ fffsss, 2d/ z2s8/ z3fld'f--dmsd--/ s, trs4dz
+O1:v34:_2Tamy ny nampidinanao/_3Ny Zanakao _2malalanao_2/Mba hisolo ny helokay!/
+Y1:Sambasamba Zanahary/Tamy ny nampidinanao/Ny Zanakao malalanao/Mba hisolo ny helokay!/${O:1}Tamy ny nampidinanao/_2Ny Zanakao _2malalanao_2/Mba hisolo _2ny _helokay!/

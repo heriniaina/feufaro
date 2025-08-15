@@ -1,0 +1,14 @@
+M0:|c:D|m:4/4 Milamindamina|r:8.8.8.8|t:FFPM 79 Sambasamba Zanahary|a:Maintimolaly
+Q0:${N:New}U0:z0:62y22 (62)2z2/y (62)y22 622222 /82222 622z2/22 62(y)22${DC}G/${$}y222114 (62)224/ 4(22)(22)22 (62)2222 4(22)4(22) 4y${DS Farany}8
+U0:z0:62y22 (62)2z2/y (62)y22 622222 /82222 622z2/22 62(y)22C${DC}z4/${$}y222114 (62)224/ 4(22)(22)22 (62)2222 4(22)4(22) 4y${DS Farany}8
+N1:#rsfmmflsfm/mmfmrmfrm-3zz/mfmflsfm/mmfmrmfrm/z8/dttll/z7lssflfmflslfmrrd,
+N2:#t,mrddrfmrf/ddrdtdrtd-3zz/drdrfmrd/ddrdtdrtd/z8lssff/z7fmmrfrdrmffrdttd
+N3:dd#mssdddss/s8-4zz/sdsddd,ss/s9/z8d5/z7d6sd3s3ffm
+N4:#l,d7td/dds-5sffmrd/d6td/dd#s,s3ltsd/drmrs'dddz5/#ddmsd'smdz6d4s,t,dssd
+Q0:${N:New}N1:#rsfmmflsfm/mmfmrmfrm-5/mfmflsfm/mmfmrmfrm/z8/dttll/z7lssflfmflslfmrrd,
+Q0:${N:New}N2:#t,mrddrfmrf/ddrdtdrtd-5/drdrfmrd/ddrdtdrtd/z8lssff/z7fmmrfrdrmffrdttd
+Q0:${N:New}N3:dd#mssdddss/s8-6/sdsddd,ss/s9/z8d5/z7d6sd3s3ffm
+Q0:${N:New}N4:#l,d7td/dds-5sffmrd/d6td/dd#s,s3ltsd/drmrs'dddz5/#ddmsd'smdz6d4s,t,dssd
+O1:v4:_4nampidinana_o
+O2:v4:Tamy ny nampidinanao/_4malalana_o_5
+Y1:Sambasamba Zanahary/Tamy ny ${O:1}nampidinanao_5/Ny Zanakao malalanao/Mba hisolo ny helokay!/${O:2}_8Ny Zanakao_6Malalana_o/Mba hisolo ny helokay

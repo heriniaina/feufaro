@@ -82,7 +82,7 @@ class MusicXML(private val fileRepository: FileRepository) {
         }
     }
     suspend fun load() {
-        val xmlContent = fileRepository.readFileContent("assets://23.xml")
+        val xmlContent = fileRepository.readFileContent("assets://24.xml")
         val xslContent = fileRepository.readFileContent("assets://timepart.xsl")
         xmlString = performXsltTransformation(xmlContent, xslContent)
         val solfaXML = SolfaXML()
@@ -217,6 +217,7 @@ class MusicXML(private val fileRepository: FileRepository) {
     init {
         val parseScope = CoroutineScope(Dispatchers.Default)
         parseScope.launch {
+            if (true)
             load()
         }
     }
