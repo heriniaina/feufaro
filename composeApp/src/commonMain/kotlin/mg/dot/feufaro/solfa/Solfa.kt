@@ -58,7 +58,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             return
         }
         val pTemplate = T[nextTIndex]
-        val unitObject = TimeUnitObject(pTemplate, lastTUO)
+        val unitObject = TimeUnitObject(pTemplate, lastTUO, N.size)
         if (lastTUO == null) {
             unitObject.setOldKey(sharedScreenModel.songKey.value)
         } else {
