@@ -121,6 +121,9 @@ class ParseULine (var line: String, var measure: Int) {
                 }
                 '(', ')', '/' -> parsedString += it
             }
+            if (it != 'z') {
+                charX = '-'
+            }
         }
     }
     private fun parseUStage2(codeChar : Char) {
@@ -156,7 +159,9 @@ class ParseULine (var line: String, var measure: Int) {
             noteChar = charX
         }
         parsedString += noteChar + sequence
-        charX = '-'
+        if (charX != 'z') {
+            charX = '-'
+        }
     }
     private fun parseUStage3() {
         parsedString = parsedString.replace("-,-", "")

@@ -24,6 +24,9 @@ class SolfaXML {
         }
     }
     fun setMeasure(numerator: Int?, denominator: Int?) {
+        if ((meta.getOrDefault("m", null) != null) && numerator == null) {
+            return
+        }
         var measure1 = numerator ?: 4
         var measure2 = denominator ?: 4
         if (measure2 == 2) {
