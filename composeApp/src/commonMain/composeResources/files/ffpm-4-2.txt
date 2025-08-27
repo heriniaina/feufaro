@@ -1,0 +1,10 @@
+M0:|c:G|m:3/4|t:FFPM 4 (2) Mamy ny fitianao|a:|h:Walter Bond Gilbert (1862:1829-1910)|r:7777D|i:MAIDSTONE|u:https://hymnary.org/hymn/AMEC1984/page/581
+U0:z0:(44)4(44)4(44)4C/(44)4(44)484C/(44)4(44)4(44)4C/(44)4(44)484C/848484C/848484C/8484(44)4C/(44)4(44)484C
+N1:s,l,t,drmfmrmsfmrmfdt,ds,l,t,drmfmrmsfmrmfdt,drmfmrdt,mfsfmrmfslsf-mrsfmrmfdt,d
+N2:m,-f,m,l,s,l,s,s,s,dt,dl,-l,s,s,s,m,-f,m,l,s,l,s,s,s,dt,dl,-l,s,s,s,s,s,f,s,l,l,s,s,l,s,l,s,s,s,ddddl,t,dt,dt,dl,-l,s,s,s,
+N3:d-rd-dd-t,dmfslsfmrmd-rd-dd-t,dmfslsfmrmt,DrDrrrdddddt,dfmfsr-msmfslsfmrm
+N4:d-s,l,f,m,r,s,s,d,mrdf,m,r,s,s,d,d-s,l,f,m,r,s,s,d,mrdf,m,r,s,s,d,s,m,r,m,f,F,s,dl,m,f,ds,dl,dfmr-ds,mrdf,m,r,s,s,d,
+Y1:Mamy ny fiti_anao,/Ry Jehova\h Tomponay/Fo_inao ny Zanakao/Ho Mpanavotra anay!/Tsy mba misy tokinay/Afa-tsy ny Zanakao,/Ka misaotra\ Anao i\zahay/Noho ny fiti_anao!
+Y2:Mamy ny fiti_anao,/Mahafaly fo tokoa/Izahay avelanao/Mba hibebaka\ avokoa!/Lasa lavitra\ izahay/Nefa notadiavinao;/Efa ratsy izahay/Nefa tsy nafo_inao!
+Y3:Mamy ny fiti_anao,/I\zay andraisanao anay/Honina\ ao an-dapanao!/Ra\ha ho faty izahay/No\ho ny ratsy\ izay natao,/Loza no anjaranay/Nefa nambo_aranao/Paradisa izahay!
+Y4:Mamy re, ry Tomponay/I\zao fiti_anao izao,/Ka indreto izahay/Avy mba hisaotra\ Anao;/Raiso re i\zao saotra\ izao/Fa fanati-tsitrapo,/Tsy mba mendrika\ ho Anao/Nefa vokatry ny fo!

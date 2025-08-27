@@ -1,0 +1,5 @@
+I1:ffpm-332.txt:^(M|Y)
+M0:|c:Ab|m:6/4|t:FFPM 603 (2) He sambatra Jesosy ô|a:N.J. Holm 1778-1845 nad. M.J. Meeg 1851-1924|h:APPROACH George A. Minor 1845-1904|u:https://hymnary.org/tune/approach_my_soul_the_mercy_seat_55553|r:CMD
+Y1:He, sambatra Jesosy ô,/Ny ondry vitsinao!/Fa Hi_anao Mpi_andry soa/Maharo ny Anao./Ny ainao no natolotrao,/Ho an’ire_o ondrinao,/Ny very tadi_avinao/Hi_araka\ Aminao.
+Y2:Izaho vo_amarika/Ho isan’ny Anao,/Anefa mba matahotra/Sao di_a lavinao,/Ka aoka mba hotairinao,/Ny foko, raha hitanao/Fa mila ho sondri_ana/Sy diso làlana.
+Y3:Ny hafanana mahamay/No mahatrotraka,/Anefa mbola tazanay/Ny fitsaharana./Ho avy faingana anie/Ny andro so_a lehibe,/I\zay hamelaranao ny lay/Handrakotra anay.

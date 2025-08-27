@@ -1,0 +1,5 @@
+I0:ffpm-611-1.txt:^(M|U|N)
+I1:ffpm-332.txt:^(M|U|Y|N2)
+M0:|c:Ab|m:6/4|t:FFPM 611 (2) Jehovah Ray malala ô|a:Razanaka 1860 eo ho eo - 1914|h:APPROACH George A. Minor 1845-1904|u:https://hymnary.org/tune/approach_my_soul_the_mercy_seat_55553|r:CMD
+U0:zK:4 844(44) 84(44)/4 84(44)4 Gz4/4 844(44) 84(44)/4 84(44)4 Cz8/4 84(44)4 84(44)/4 84(44)4 (848)/4 84(44)4 84(44)/4 84(44)4 Cz8
+N2:#d, dmmmdmsss-sffflfm/mmmmdmsss-lsmfmrm/slll-lsss-/ssss-slfm/mmmmdmsss-/lsmfmrm

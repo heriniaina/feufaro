@@ -1,0 +1,12 @@
+M0:|c:C|m:3/4|t:FFPM 611 (1) Jehovah Ray malala ô|a:Razanaka 1860 eo ho eo - 1914|h:William Croft 1678-1727
+U0:zC:48484(44)48/484(44)48/48484(44)4(44)/484(44)48/48484(44)48/48(22)848/4848484(44)/484(44)48
+N1:smsd'm'r'd'td'm'r'slsFsr'tsd'm'm'r'd'd'tsd'm'r'd'td'mmlSltlSltd'tlsFmssd'llr'd'd'tsd'm'r'd'td'
+N2:mdrmsfmrm/ssmmrrrssrssl-ls-/sssfmrmddmmdfmrd/mmm-mRmmmmffFFls/rssfmrm
+Q0:${N:New}N2:mdrmsfmrm/ssmmrrrssrssl-ls-/sssfmrmddmmdfmrd/mmm-mRm/smmffFFls/rssfmrm
+N3:#m ssrdtlsss/drtdtlttrtddl-rr-/tddlssslldtlrdtl/Sltdtlsddsldrrr-/tddlsss
+N4:#s, ddtlmfs'sd/dtmdrrs/#dssfmdf-Fs-/fmdfss,d/l,dl,mfrmml,/ml,s,l,t,t,m/dmdffrrs-/smdfssd
+Q0:${N:New}N4:#s, ddtlmfs'sd/dtmdrrs/#dssfmdf-Fs-/fmdfss,d/l,dl,mmrmml,/ml,s,l,t,t,m/dmdffrrs-/smdfssd
+Y1:Jehova\h Ray Malala ô!/I\zay ao an-danitrao,/Henoy ny fivavahako/Ataoko Aminao,/Fa Jeso Kristy Zanakao/No tena sorona/I\zay entiko ho Aminao/Mpamela heloka.
+Y2:Ny lalako mba hazavao,/Hianao no jiroko,/Fa maizim-pito e izao/Sy be ny kotroka;/Na misy loza aza re/I\zay mampamo_y fo,/Tsy misy hatahorako,/Hianao no amiko.
+Y3:Ny fikapohana, izay/Ataonao amiko,/Dia misy fananarana/Mba hibebahako;/Ny fa\hafatesana, izay/Ho tonga koa izao,/Dia lalana halehako/Ho any aminao.
+Y4:Mba raisonao ny tanako,/Tantano aho i\zao,/Fa zazabodo, Raiko ô!/Ampio ny zanakao;/Na tondraka ny rano re/Ka safononoka\ ao,/Ny faty tsy ho tahotro,/Hodiako Aminao.

@@ -1,0 +1,11 @@
+M0:|c:G:4/4 Miadana|r:8.9.6.6.6.6.6.|t:FFPM 189 O ry Fanahy Masina ô|a:Dr Martin Luther 1483-1546 (ny and. 1 : Siekla faha 12) nad. C. Borchgrevink|h:Feo «Kyrie» (Siekla faha 12)
+Q0:${N:New}U0:z4:444 4444 6z2/4(22) 4444 446z2/ 4444 86z2/ 4444 (44)6z2/ 4444 86z2/ 4444 (44)6z2/ (22)(22)44 8AzA
+U0:z4:444 4444 6z2/4(22) 4444 446z2/ 4444 86z2/ 4444 (44)6z2/ 4444 86z2/ 4444 (44)6z2/ (22)(22)44 8$Q4
+N1:#s, drrdsltd/ ms'wl's'mdltd/ mmrrmd/ rrrmrwd/ rrmrdl/ rrdtlws/ lwtwddrd
+N2:#m, s5ffm/ dtwltslfss/ dtlttl/ sFsssws/ sfmmmf/ lsmssFs/ mfsfmmss
+N3:#s, m, ttdmdrd/ drmfrmmrrm/ dmffmm/ tdrddfm/ rdttdd/ dtdrrdt/ dwsrddtm
+N4:#r, dsfmdlsl/ lswfsdlr'sd/ lsfsSl/ sltdswd/ tlSSlf/ fslsrws/ sfmrllsd
+Y1:Ô, ry Fanahy Masina\ ô/Mba midira ao anaty fo!/Taomy ny mani_a/Hody avoko_a;/Eny, mitahi_a,/Manomeza so_a/Mi_antrà ry Tompo\ ô!
+Y2:Ô, ry Mazava lehibe,/Hazavao ny teny\ izay ho re!/Asehoy Jesosy,/Ambarao ny vonjy;/I_asao ny Nosy/Mba ho vo_avonjy,/Mi_antrà ry Tompo\ ô!
+Y3:Ry Afom-piti_avana\ ô,/Mba levoninao ny lolom-po!/Ampiraiso di_a/Ireto\ ondry vitsy/Mba hifankati_a/Ho iray mihitsy/Mi_antrà, ry Tompo\ ô!
+Y4:Ry Mpampifaly tsara ô,/Mba ome_o toky re ny fo!/Mba hanantenanay/Fa ho vo_avonjy,/Ary\ handrenesanay/Noho ny Mpamonjy,/Mi_antrà, ry Tompo\ ô!

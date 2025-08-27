@@ -1,0 +1,9 @@
+M0:|t:EWS 32 Your hand, o Lord, in days of old|c:Bb|m:3/4|h:ST MATTHEW William Croft (1708: 1678-1727)|a:Edward Hayes Plumptre (1821-1891)|r:CMD
+U0:zC:48484(44)48/484(44)48/48484(44)(22)(44)/484(44)48/484(44)4(44)48/4(44)(22)848/4(44)484(44)4(44)/4(44)4(44)48
+N1:smsd'm'r'd'td'm'r'slsFsr'tsd'm'm'r'd'-d'tsd'm'r'd'td'mmllSltlSltd'-tlsFmss-d'llr'-d'd'tsd'-m'r'd'td'
+N2:rmmmsfmrmsssmrrrsssssl-mfs-rssfmrmrdmm-dfmmmSl-m-mRmfmfsfsFsls-ssfmlsss
+N3:s,dt,ddl,s,s,s,drt,dt,l,t,t,rrdddrl,-r-t,ddl,s,s,s,S,l,l,dt,l,rdt,dmmRmdt,l,s,t,d-ddDr-rr-t,d-sfmrm
+N4:t,dmlmfss,ddt,mdrrsssfmdf-l-s-fmdfssdt,l,dm-frmmlmlFsltt,mrdrmfmrmFs-fmrdfss,d
+E1:Your hand, O Lord, in days of old/was strong to heal and save;/it tri_umphed o_ver pain and death,/o'er dark_ness and the grave./To you they came, the blind, the mute,/the pa_ra_lyzed and lame,/the le_pers in their mi_se_ry,/the sick with fe_vered frame.
+E2:Your touch then, Lord, brought life and/health,/gave speech and strength and sight;/and youth re_newed and fren_zy calmed/re_vealed you, Lord of light./And now, O Lord, be near to bless,/al_might_y as be_fore,/in crowd_ed street, by beds of pain,/as by Gen_nes_aret's shore.
+E3:O be our great de_liv'_rer still,/the Lord of life and death;/re_store and quick_en, soothe and bless,/with your life-_gi_ving breath./To hands that work and eyes that see/give wis_dom's heal_ing pow'r/that whole and sick and weak and strong/may praise you ev_er_more.

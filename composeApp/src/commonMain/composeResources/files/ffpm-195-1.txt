@@ -1,0 +1,17 @@
+M0:|c:Bb|m:3/4 Milamindamina!|r:14.14.4.78|t:FFPM 195 (1) Andriamanitra Ray, Loharanon'ny aina|a:J. Johnson 1864-1916|h:Theodor Svensen Reimestad 1858-1920
+O1:v12:Fa manome___fahaso_avanabe___So_a tsy tratry ny saina
+O1:v34:___Fa manome fa__ha_so_avanabe, So_a tsy tratry ny saina
+O2:v12:Raiso izao___ny fiderana Anao___Saotra\ aman-daza sy hery.
+O2:v34:___Raiso izao ny__fi_derana Anao, Saotra\ aman-daza sy hery.
+O3:v12:Mba hazavao___ny manantena Anao;___Raiso ny hira hirainay!
+O3:v34:___Mba hazavao ny__ma_nantena Anao, Raiso ny hira hirainay!
+I0:ffpm-195-2.txt:^(M|I|U|Q|N)
+U0:z0:${x2}444444444444CC/${x0} 4444224444444 4448z4/ 444444CC
+Q0:${N:New}N1:#d, drmfr'd'tlsd'smmr/ rmfllsm'r'd'slttd'/ d'tlf---tlsrmfm---! #s, sssfmrtd
+Q0:${N:New}N2:#t,, d4f5mmddt/ tdrfffmfmsfffm/ msfrwwwffmtdrd---/ mmsssffm
+Q0:${N:New}N3:#m, mfsllSsttddsss/ s7td3s3/ z3t4swwsws5/ d3tdlss
+Q0:${N:New}N4:#t,, d6rrsddmss/ fmrt3d3mfss,d/ z3s4s,wws,ws,d4/ ddmrmfsd
+N1:#d drmfr'd'tlsd'smmr/ rmfllsm'r'd'slttd'/ d'tlf---tlsrmfm---! #s sssfmrtd
+N2:#t, d4f5mmddt/ tdrfffmfmsfffm/ msfrwwwffmtdrd---/ mmsssffm
+N3:#m mfsllSsttddsss/ s7td3s3/ z3t4swwsws5/ d3tdlss
+N4:#t, d6rrsddmss/ fmrt3d3mfss,d/ z3s4s,wws,ws,d4/ ddmrmfsd

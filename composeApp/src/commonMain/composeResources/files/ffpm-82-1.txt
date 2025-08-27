@@ -1,0 +1,8 @@
+M0:|c:G|m:4/4 Matotra|a:Hira alemana (siekla faha-14) Nad. J. Johnson 1864-1916 sy L. Dahle 1843-1925|h:Nar. M. Weisse 1488-1534|t:FFPM 82 (1) He Zaza mahasambatra|r:8787887887
+U0:zC:4 4444444/ 44444(44)$Q${DC}4/ 44444444/ 4444444$Q4/ 44444(44)4/ 4444444$Q4/ 44444444/ 44444(44)$Q4
+Q0:${N:New}U0:zC:4 4444444/ 44444(44)$Q${DC}4/ 44444444/ 4444444$Q4/ 44444(44)4/ 44444444/ 4444444$Q4/ 44444(44)$Q4
+N1:#l, dddrmfrd/ mrrltdrd/ #d dsslsmFs/ ssslsmrd/ #f, dltdlsFs/ sddrmf'rd/ mrrltdls/ sltddr-d
+N2:#m, slslsfss/ dlsmfsfm/ ltddtdls/ tdrdrstd/ #r, ssfmmr-r/ ssffsffm/ slsFssFs/ ssfsmf-m
+N3:#l, mddltdrm/ ddtdrdtd/ frsfrddt/ fmrfrmfm/ ddrddtlt/ tddttltd/ ddtrrmdt/ tmrdddtd
+N4:#r, dfmfsltd/ lfssfmsd, / ffmfslrs/ r'dtltdsl/ mfrld,r-s/ mlllsrsl/ mFsdtlrs/ md,rmls-d,
+Y1:He, Zaza mahasambatra/No omena\ ho antsika;/${D:Virjina no niteraka/Ilay Andri_antsika,/}I\zay Zanak’Andriamanitra/Nandao ny voninahitra/Hanavotra ny very;/ka saotra no aterinay,/Ry Jeso Kristy Tomponay,/Mpamonjy manan-kery/

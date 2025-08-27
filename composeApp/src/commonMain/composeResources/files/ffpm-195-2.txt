@@ -1,0 +1,9 @@
+M0:|c:G|m:3/4 Matotra|t:FFPM 195 (2) Andriamanitra Ray, Loharanon'ny aina|a:J. Johnson 1864-1916|h:J. Neander 1650-1680
+U0:z0:444624444444(444)8z4/444624444444(444)8z4/444C/444624C/444444(444)C
+N1:ddsmrdt,l,s,l,t,dr--dddsmrdt,l,s,l,t,dr--dssslmfssfmrs,l,t,drmr----d
+N2:s,l,s,dt,l,s,f,m,f,f,s,l,s,f,m,#m, mfssfmFFsssslsfm/dtdd/ddsdtdt/sssstddt-s
+N3:mmrssmmdddrddt,-d/#t, dddttdrdtdrddt-d/mfsf/sfrmfss/tdrmfslsfm
+N4:dl,t,ds,l,m,f,d,f,r,m,f,s,-d,/ #d, lfmsSlrrssfmfs-d/#s,drmf/dltdrds/#d, ssfmrdfs-d
+Y1:Andri_amanitra Ray loharanon'ny aina,/Masina, masina, ré, Hi_anao ka deraina,/${O:1}Fa manome/fahaso_avana be,/So_a tsy tratry ny saina._8
+Y2:Ô, ry Jesosy Mpamonjy, Mpanjaka mahery,/Tonga tatý mba hampody ny zanaka very,/${O:2}Raiso izao/ny fiderana Anao,/Saotra\ aman-daza sy hery._8
+Y3:Ry Mpampi_onona ô, Mpanazava ny sainay,/Mba ampinoy izahay, ka havaozy ny ainay./${O:3}Mba hazavao/ny manantena Anao;/Raiso ny hira hirainay!_8

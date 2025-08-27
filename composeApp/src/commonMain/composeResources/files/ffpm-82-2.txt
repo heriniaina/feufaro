@@ -1,0 +1,4 @@
+I0:ffpm-57.txt:^(M|Y)
+I0:ffpm-82-1.txt:^(M|U|Q|N)
+M0:|c:G|m:4/4 Matotra|h:P. Nulsen Lund 1842-1914|t:FFPM 82 (2) He Zaza mahasambatra|a:Hira alemana (siekla faha-14) Nad. J. Johnson 1864-1916 sy L. Dahle 1843-1925|r:8787887887
+Q0:${N:New}N4:#d,slsmsrsd/ sSSllsd/ #m, mldtFflr/ sdmr#s,dldf/ fmdrdfm/ m, ldtlf, lr/ sdmrdldf/ fmdrdsd

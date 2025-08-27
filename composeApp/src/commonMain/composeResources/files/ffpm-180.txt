@@ -1,0 +1,13 @@
+M0:|c:Eb|m:4/4 Mangingina|t:FFPM 180 Ny Tompo raha vao nanao veloma|a:Harriet Auber 1773-1862 Hira Anglikana|h:ST. CUTHBERT John Bacchus Dykes 1823-1876|u:https://hymnary.org/text/our_blest_redeemer_ere_he_breathed|r:8684
+Q0:${N:New}U0:zC:4 6244 4(22)$Q4/(22) 4444 C/4 6244 44$Q4/4 8(44)/C
+U0:zC:4 6244 4(22)4/(22) 4444 C/4 6244 444/48(44)C
+N1:dddrmf-fm/ swd'mmFs/ fmmfslls/ mswfm
+N2:#s, ssd4-dd/ dtd4t/ tsddTltd/ ddtwd
+N3:mmmfsll-s/ mfsssls/ rmslmffs/ smrss
+N4:#f, d5ff-d/ drmdlrs/ sd4f'rm/ dsswd
+Q0:${N:New}N3:mmmfsl-ls/ mfsssls/ rmslmffs/ smrss
+Q0:${N:New}N4:#f, d5f-fd/ drmdlrs/ sd4f'rm/ dsswd
+Y1:Ny Tompo, raha vao nanao/Veloma ny taty,/Namela ny Mpananatra/Ho arony.
+Y2:Dia tonga Izy hanome/Ny hery mahasoa,/Dia hery fanadiovana/Ny fo tokoa.
+Y3:Malemy ny fibitsiny,/Kanefa mora re,/Mahazo fi_ononana/Izay mandre.
+Y4:Tsinjovy, ry Fanahy ô!/Ka i_antrao i\zahay;/Amboary ho tempolinao/Ny tenanay./

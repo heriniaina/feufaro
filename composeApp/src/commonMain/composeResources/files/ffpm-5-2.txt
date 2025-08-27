@@ -1,0 +1,8 @@
+I0:ffpm-5-1.txt:^(M|U|N)
+M0:|c:A|m:3/4|r:CM|a:R.G. Hartley 1836-1870|t:FFPM 5 (2) Jehovah Ray an-danitra|h:Hugh Wilson (1824: 1766-1824)|
+Q0:${N:New}U0:z8:4 8(22) 8(22) (44)4 8/4 84 (44)(22) $Q8/4 84 84 (44)(22) 8/4 (44)(22) (422)4 8
+U0:z8:4 8(22) 8(22) (44)4 8/4 84 (44)(22) 8/4 84 84 (44)(22) 8/4 (44)(22) (422)4 8
+N1:#s, sdl-sdrm-rd/ms'md-m-r/s'mrdmf-m-r/msldrm--rd
+N2:#m, mmf-smfs-fm/sssmfs-s/sstdTltd-t/ssfmfs--fm
+N3:#s, dsltdd-dltd/dttd-d-t/rdfmddrmfs'/s'd-d-dtltd
+N4:#d, ddf-ml-s-sd/dmsl-mfs/td'slsf-d-s/dmfl-s--sd

@@ -1,0 +1,10 @@
+M0:|c:F|m:4/4|r:CM|a:J. Andrianaivoravelona|h:W. Wheale 1745|t:FFPM 610 Ny foko ry Jehovah
+U0:zC:4 4444 444/4 (22)44(22) C/4 4444 444/4 444(22) C
+N1:smdlsfmr/sd'-tll-s/mfslsfmr/sd'mfr-d
+N2:#t, d5tdt/rd-rmrdt/d5tdt/tdddt-d
+N3:mssfssss/rmFssF-s/sfmfs4/ssllsfm
+N4:#s,ddmfmrds/tl-tdr-s/dlsf,mrds/sm,lf,s-d
+Y1:Ny foko, ry Jehova\h ô!/Fidio ho lapanao;/Eke_o ho fonenanao,/Ka ao no anjakao.
+Y2:Ny foko, ry Jesosy ô!/Sasao ho vo_adio;/I\zay eritreri-dratsy ao/Levoninao anio.
+Y3:Ny foko, ry Fanahy ô!/Mba hamasinonao;/Avia, Fanahy Masina\ e/Ovay ho fo vaovao.
+Y4:Ray, Zanaka, Fanahy ô!/Mpamonjy mahasoa,/Mpanafaka\ ahy Hi_anao,/Isaorako tokoa.

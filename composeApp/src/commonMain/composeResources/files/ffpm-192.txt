@@ -1,0 +1,11 @@
+M0:|c:Eb|m:4/4 Malefadefaka|t:FFPM 192 Andriananahary, Aba Ray|a:Kyrie, Latina 1800 nad. O. Eilertsen 1860-1894|r:10.8.8.10.7|h:F. Vogel 1807-1892
+Q0:${N:New}U0:z0:42244 22228/ 82222 444/4 222244 C/4 22222222 C/4 42244 Cz4
+U0:z0:42244 22228/ 82222 444/4 222244 Az2/4 22222222 8z4/4 42244 8z8
+N1:mrdlsfmrfm/ smdrmfmr/ smFsltls/ sd'tlslsfmr/ smsfmrd
+N2:#t, dtdddrdtrd/ dddtdrdt/ rddtmrdt/ smmfsddrdt/ tddrdts, 
+Q0:${N:New}N3: #m ssmfs6/ mssfs4/ sslssFss/ sd6s3/ ssslsfm
+N3: #m ssmfs6/ mssfs4/ sslsssFs/ sd6s3/ ssslsfm
+N4:#m, dslfms4d/ #s, ddmrdtds/ tdlmdrrs/ #t, slsfmfmtd#m, s/ sdmfssd
+Y1:Andriananahary, aba Ray/Izay, ianteheranay,/Mba raiso re ny vavakay./Esory sy vonoy ny helokay,/Vonjeo, re, izahay!
+Y2:Ry Jeso Zanak'Andriamanitra,/Mpitarika ho an-danitra/Mpanolo-tsaina marina,/Mpamonjy tia ka nolavina,/Vonjeo, re, izahay!
+Y3:Ry Mpampionona mandrakizay,/Ampiomano izahay/Handray ny famindramponao,/'Ndrao very amin'ny otanay izahay./Vonjeo, re, izahay!/

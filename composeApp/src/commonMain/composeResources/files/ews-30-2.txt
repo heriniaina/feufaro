@@ -1,0 +1,7 @@
+M0:|t:EWS 30 (2) Father I stretch my hands to Thee|c:G|m:3/4|h:Hugh Wilson (1824: 1766-1824)|a:Charles Wesley (1707-1788)|u:https://hymnary.org/tune/martyrdom_wilson
+I0:ews-30-1.txt:^(M|U|N)
+U0:z8:4848(22)848/48(22)84K/484(44)4848/4(44)(22)84K
+N1:s,dl,s,(dr)mrdms(mr)dmrsmrd-mfmrms,l,(dr)mrd
+N2:m,s,f,m,(m,f,)s,f,m,s,s,(s,)-s,s,s,s,s,f,m,dT,l,s,s,s,s,f,(m,f,)s,f,m,
+N3:ddddd-dt,ddm(dt,)ddt,rdt,d-dddt,dd-d-dt,d
+N4:d,m,f,dl,-s,s,d,dd(d,r,)m,d,s,t,ds,l,-s,f,d,s,d,m,f,l,-s,s,d,

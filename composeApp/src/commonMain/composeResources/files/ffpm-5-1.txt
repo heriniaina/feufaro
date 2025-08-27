@@ -1,0 +1,10 @@
+M0:|c:E|m:4/4 Faingampaingana|r:CM|a:R.G. Hartley 1836-1870|h:Alexander Robert Reinagle 1799-1877|t:FFPM 5 (1) Jehovah Ray an-danitra
+U0:zC:4 4444 444/4 4444 C/(22) 4444 444/4 444(22) C
+N1:sd'tlssfm/mrdfmr/m-fmlssfm/dmrdt,-d
+N2:#s, dmmddrtd/dlstdt/d-d4ltd/ldlssf,m,
+N3:mssfs4/sfs4/s-fsddrrd/msfmr-d
+N4:#s, ddmfmtsd/dfmrds/#r,dTlsfmrsl/lmfss-d
+Y1:Jehova\h, Ray an-danitra,/Mpamelona anay,/Tsinjovy ny mpanomponao/Tsarovy izahay!
+Y2:Jehova\h Ray, mamindrà fo,/Henoy ny hatakay!/Ekeo sy raiso ho Anao/Ny dera entinay!
+Y3:Jehova\h, Ray mahari-po,/Vonoy ny helokay,/Di_ovy ny fanahinay,/Velomy izahay!
+Y4:Jehova\h Ray, ny antranao/No itoki_anay/Ambara-pahafatinay/Hisaoranay Ianao!

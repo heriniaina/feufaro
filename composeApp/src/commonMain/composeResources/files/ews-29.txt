@@ -1,0 +1,11 @@
+M0:|c:D|m:4/4|r:CM|t:EWS 29 How lovely is your dwelling place|i:BEDFORD|h:(Scottish Psalter, 1650)|a:William Wheal (1720: 1690-1727)|u:https://hymnary.org/hymn/CPWI2010/page/945
+U0:zC:44444(22)44/4(22)44(22)C/44444(22)(22)4/4444(22)C
+N1:smdlsf-mrsd'-tll-smfslsf-m-rsd'mfr-d
+N2:ddddddt,dt,/rd-rmrdt,ddddt,drd-t,t,dddt,-d
+N3:mssfmf-ssssFssF-ssfmfrfrmfsssllsfm
+N4:ddmfdr-ds,/t,l,-s,dr-s,dl,df,s,l,t,d-s,s,m,l,f,s,-d
+E1:How love_ly is your dwel_ling place,/O Lord of hosts, to me;/my thirst_ing soul longs ea_ger_ly/with_in your courts to be.
+E2:Be_side your al_tars, Lord of all,/the swal_lows find a nest;/hap_py are those who dwell with you/and praise you with_out rest;
+E3:And hap_py those whose hearts are set/up_on the pil_grim ways:/you are the wa_ter when they thirst,/their guide to_wards your face.
+E4:How blest are they that in your house/for e_ver give you praise:/one day with you is bet_ter spent/than thou_sands in dark ways.
+E5:The Lord will hold back no good thing/from those who just_ly live;/to all who trust, the Lord of hosts/will all his bles_sings give. Amen

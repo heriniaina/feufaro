@@ -1,0 +1,10 @@
+M0:|c:C|m:4/4 Matotra|t:FFPM 199 Misaora, misaora|h:Johann Heinrich Rolle 1716-1785|a:Valborg Anderssen 1851-1935|r:11.10.9.9
+Q0:${N:New}U0:z0:888z8 (444)(y) 8z44 (624)4 44/(yy) 4(y)(y)(y) 4(22)44 8z8/ 862 4444 44/(yy) (4y)44 4(22)44 G
+U0:z0:888z8 (444)(y) 8z44 (624)4 44/(yy) 4(y)(y)(y) 4(22)44 8z8/ 862 4444 44/(yy) (4y)44 4(22)44 8z8
+N1:d#m mssdwrtdsltdlls/ m'w3m'rdtlsfm-lsFs/ sttrlltds/ dw3dtsf'm'l-rdtd
+N2:ddmmwwfrmmfslffm/ sw3sswsfmrdwmrrr/ rssl3s3/sw3swwsslwlsfm
+N3:#m msd dswswsddwwd3/dw3dtlswswsd-tlt/ tr6dd#d'mw3mrwrddfwmrd
+N4:d4mss,wddfwwfdd/ drmfsswsws,wd, l, - rrs, / s3f4mmdrmfswwt,dfr-ss, d
+Y1:Misaora! Misaora an'i Jehova\h,/Ry olona atý an-tany ô!/Fa lehibe ny indrafony/Ka maharitra mandrakizay.
+Y2:Misaora! Misaora an'i Jesosy,/Ry olona aty an-tany ô!/Fa vitany ny famonjena,/Ka misokatra ny lanitra.
+Y3:Misaora! Misaora re ny Fanahy,/Ry olona aty an-tany ô!/Fa fa\hazavana no omeny/Ary fanavaozana am-po.

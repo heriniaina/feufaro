@@ -1,0 +1,3 @@
+I0:ffpm-82-1.txt:^(M|Y)
+M0:|c:G|m:4/4|a:Birgitte Cathrine Boye 1742-1824 Nad L. Dahle 1843-1925|h:Namboarin'i Michael Weisse 1480-1534|t:FFPM 222 Ry Lela afo masina
+Y1:Ry Lela afo Masina/Nilatsaka fahiny/${D:Tandohan’ny mpi_anatra/Sy tao anaty fony,/}Mi_andry fatratra Anao/I\zahay mivory eto i\zao;/Avi_a, ry Fanahy!/Avi_a, ry Jesosy ô!/Atreho ny mpi_anatrao/Ho velona\ am-panahy.

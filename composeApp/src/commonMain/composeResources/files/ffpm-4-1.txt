@@ -1,0 +1,7 @@
+I0:ffpm-4-2.txt:^(M|U|N)
+M0:|c:G|m:4/4|t:FFPM 4 (1) Mamy ny fitianao|a:|h:John Richardson (1816-1879)|r:7777D|i:MAIDSTONE|u:https://hymnary.org/hymn/AMEC1984/page/581
+U0:z0:4(22)444(22)8/44444(22)8/4(22)444(22)8/44444(22)8/44444(22)8/44444(22)(44)/4(22)444(22)8/44444(22)8
+N1:msfmsd'tls/sdfmm-rr/msfmsd'tls/sdfmmr-d/fmlstlsd'/tlsmsfmmr/msfmsd'tl/slsfmmr-d
+N2:dd-dddd-d/ddt,dd-t,t,/dd-dddd-d/ddt,ddt,-d/ddddff-m/ddddrrddt,/dd-drddd-t,/ddt,ddt,-d
+N3:sl-smsf-m/mssss-ss/sl-smsf-m/msssssfm/lsfssltd'/ffssss-s-/sl-srmF-s/fsssssfm
+N4:dd-ddmf-d/dmrds,s,-s,/dd-ddmf-d/dmrds,s,-d/ddfmrr-d/ffmdt,d-s,-/dd-dt,l,r-s,/fmrds,s,-d

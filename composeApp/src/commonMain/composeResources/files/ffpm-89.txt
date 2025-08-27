@@ -1,0 +1,9 @@
+M0:|c:Eb|m:4/4 Miadana|r:878777|a:J. Montgomery 1771-1854 Nad. Valborg Anderssen 1851-1935 (Dikany malalaka)|h:Feon-kira alemana 1700|t:FFPM 89 He, mijaly ny Mpamonjy
+U0:z8:4444444$Q4/ 444444${DC}8/ 444(22)(22)(22)(4$Q4)/ 4444448
+N1:#l ltdtdrmm/ #s, ltdtlSl/ #r ddtt-l-tlsm/ #l, drmfdtl
+N2:#m, mmlSlltt/ #t, mrdrdtd/ mmfmrd-r-t-/ #m, ltdllSm
+N3:dm4llS/ lSlfmmm/ lllS-l-f-m-/mssfmrd
+N4:#m, lSlmlfmm/ #s, dtlrmm,l/ ldrm-fmr-m-/ lsdrmm,l
+Y1:He mijaly ny Mpamonjy/Ao Getsemane izao,/${D:Ô ry te ho voavonjy,/Manaraha Azy ao!/}Indro, ny Mpanavotrao,/Fa miady ho anao.
+Y2:Ory ao ny Tompon’aina,/Mafy re ny adiny,/${D:Ka misento mitaraina,/Toy ny ra ny dininy./}Ry mpanota, mijere,/Mihevera ka hendre!
+Y3:Indro tonga ny anjely/Mba hampahatanjaka/${D:An’i jeso, Izay mijaly/Amim-panaintainana./}Ry Mpamonjy tia ô,/Mamindrà fo amiko!

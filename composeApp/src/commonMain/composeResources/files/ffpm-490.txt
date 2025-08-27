@@ -1,0 +1,8 @@
+M0:|c:Eb|m:2/4 Manainga|t:FFPM 490 Ry Kristiana, andrandrao|a:J.Fabricius 1593-1654 Nad. J. Johnson 1864-1916|i:OLD 113TH|h:Matthias Greiter (1495-1550)|r:887887887
+U0:z0:${x3}84444448/84444448/84444(44)$Q8/${x0}
+N1:ddrmdmfs/sfmrdmfs/lsfmdr-d/d'd'd'tslls/d'd'd'tslls/mflsmf-m/rmfsfmmr/sltd'tlls/drmfmr-d
+N2:#l, ddtd4m/mddtdddt/ddllddtd/ mmfrd4/ mmfrd4/ d6-d/ rdddrrDr/ mdrmrrrt/ dtd4td
+N3:mmssmmls/ slssmmdr/ fmfdms-m/ sllsmffm/ sllsmffm/ sffmsfls/ fslslllf/ mms4Fs/sssfslsm
+N4:#f, dlsddlfd/ dfdsdlls/ fdrllswd/ dlfsdffd/ dlfsdffd/ dlfddlfd/ rdf'mrllr/ dlsdslrs/ mrdlsfsd
+Y1:Ry Kristi_ana, andrandrao/Ny Tompo sy Mpanjakanao,/Fa Izy no Mpi_aro;/Ka aza taitra hi_anao,/Na di_a manakora\ izao/Ny fahavalo maro;/Omban’ny Tompo hi_anao,/Ka aza atahoranao/Ny rahon’ny mpamely.
+Y2:Fa indro tsy rendrehana/Ilay Mpi_ambi-masina,/I\zay Tokin’Isra_ely,/Fantaro, marina izao:/Izay ataon’ny rafinao/Aoka ho azy\ izany;/Fa andrandrao ny lanitra,/Anao Andri_amanitra,/Anao ny fanjakany.

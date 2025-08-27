@@ -1,0 +1,9 @@
+M0:|c:Bb|m:3/4|t:EWS 28 We have found the way to Heaven|r:87878887|a:Benjamin Russell Hanby (1833-1867)
+U0:z8:22442244/2244228/22442244/2244228/22442244/22442244/22442244/2222448
+N1:m,f,s,dl,ds,m,r,m,f,l,l,s,m/mfsd'ld'sm/d'tlr'dtd'/t,drrdrmd/t,drt,dl,s,s,/m,f,s,dl,ds,m,dt,l,rdt,d
+N2:drmmffmd/t,drffrd/drmmffmd/ssflsss/fmrsssss/fmrsFFss/drmmffmd/ssflsfm
+N3:r'r's'r'm'm's'r'/r's'f'f'f'f's'/r'r's'r'm'm's'r'/s's's'd''t'l't'/l's'f'f'm'f's't'/l's'f'r'm's'f'f'/r'r's'r'm'm's'r'/s's's'd''t'l's'
+N4:ssssssss/r'r'r'r'r'r's/ssssssss/ttd'lr'r's/r'r'r'r'r'r's's/r'r'r'r'llr'r'/ssssssss/ttd'lr'r's
+E1:We have found the way to Hea_ven,/And our Sa_vior is the Light,/We have found the way to Hea_ven,/He will guide us day and night/${R=}And a_cross the rol_ling ri_ver,/To the Land of the For_e_ver/We will lose the path_way ne_ver/For Our Sa_viour is the Light.
+E2:He who calm’d the ra_ging bil_lows/Can our in_most foes con_trol,/He who calm'd the ra_ging bil_lows/On_ly He can save the soul
+E3:Gen_tle She_pherd guard and guide us,/That our feet may ne_ver stray,/Gen_tle She_pherd guard and guide us/In the straight and nar_row way/

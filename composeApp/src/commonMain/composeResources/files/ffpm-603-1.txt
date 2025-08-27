@@ -1,0 +1,10 @@
+I0:ffpm-603-2.txt:^(I|M)
+M0:|c:C|m:4/4|t:FFPM 603 (1) He sambatra Jesosy ô|a:N.J. Holm 1778-1845 nad. M.J. Meeg 1851-1924|h:L.M. Linderman 1812-1887|r:86868886
+Q0:${N:New}U0:zC:4 6244 622z2/4 444(22) C/4 6244 622z2/4 444(22) C/ 44444442z2/4 4444442z2/4 6244622z2/ 4 4444 C
+U0:zC:4 6244 622z2/4 444(22) 8z4/4 6244 622z2/4 444(22) 8z4/ 44444442z2/4 4444442z2/4 6244622z2/ 4 4444 8z4
+N1:#r  dslsfmrm/sldtl-s/dslsfmrm/sldtl-s/sltdmfsl/frmflsfm/sldttdm'r'/m'dlr'td
+N2:#t,  msfrrdrd/rmdrr-r/msfrrdrd/rmdrr-r/ddrd5/rtdrmrtd/mf4msl/smflsm
+Q0:${N:New}N2:#t,  msfrrdrd/rmdrr-r/msfrrdrd/rmdrr-r/ddrd5/rtdrmrtd/mf4msl/smffsm
+N3:#m  sddttsss/s4Fdt/sddttsss/s4Fdt/ssfmslsf/lsslmsss/dddrrddl/dddrrd
+Q0:${N:New}N3:#m  sddttsss/s4Fdt/sddttsss/s4Fdt/slfmslsf/lsslmsss/dddrrddd/dddlrd
+N4:#t,  dmfssdtd/tdmrr-s/dmfssdtd/tdmrr-s/mfrddfmf/rsmrdts,d,/dfllslmf/mllfsd

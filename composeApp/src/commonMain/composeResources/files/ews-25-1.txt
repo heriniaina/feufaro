@@ -1,0 +1,7 @@
+I0:ews-25-2.txt:^(M|U|N|I)
+M0:|c:Eb|m:4/4|t:EWS 25 (1) Pleasant are Thy courts above|i:TICHFIELD|h:John Richardson (1816-1879)|a:Henry Francis Lyte (1834:1793-1847)|r:7777D
+U0:z0:4(22)444(22)8/44444(22)8/4(22)444(22)8/44444(22)8/44444(22)8/44444(22)8/4(22)444(22)8/44444(22)8
+N1:msfmsd'tlssdfmm-rrmsfmsd'tlssdfmmr-dfmlstlsd'tlsmsfmrmsfmsd'tlslsfmmr-d
+N2:dr-dt,dd-dddt,dd-dt,dd-drdd-t,dddddt,-drdt,drdt,dmdrddl,-t,dr-drdrdt,t,ddddt,-d
+N3:ss-sssf-mmsssl-lssl-ssmF-ssmllssfmssfsss-ssfrssd-sss-ssmF-sfmflssfm
+N4:dt,-drmf-ddmrdf,F,-s,dd-dt,l,r-s,m,l,f,f,s,s,-dt,drmff-mmft,dm,f,-s,dt,-dt,l,r-s,rml,f,s,s,-d

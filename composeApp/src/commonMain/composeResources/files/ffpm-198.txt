@@ -1,0 +1,9 @@
+M0:|c:G||m:4/4 Faly|r:7676886666|t:FFPM 198 Isaoranay Jehovah|a:H. Rabeony 1869 eo ho eo - 1956|
+U0:zC:4 6244 (44)4/4 6244 C/4 6244 (62)4/4 4462 C/4 6244 444/22 6244 44$Q4/4 6244 (84)/4 6262 C/4 6244 (228)/(22) 6262 C
+N1:#s, sdtdrdtl/ sdtdrs/ srDrmfmr/ dtsmrd/ m, ldtlSmm, / -mfmrdtlm/ smmfmrl/ lsdmrd/ smmfmmrl'/ frdsmrd
+N2:#m, sdsssfwf/ fmmmFs/ Sl5wl/ lssttd/ mldtlSm'm/ -m'f'm'rdtlS/ sd4lw/ lssttd/ ssslslww/ lwssttd
+N3:#s, sdfmfrwd/ td4t/ srmrDrDr/ rrtffm/ m,ldtlSmm, / -mfmrdtlt/ #dmsslsfw/ fmmffm/ s,d4fww/ fwmmsfm
+N4:#s, sdrdf,sws/ slll#r,rs/ sfmflrmf/ Fs4d/ mldtlSm'm/ -m'f'm'r'dtlm/#f, sd4fw/ fs4d/sd,4fww/ fws4d
+Y1:Isaoranay Jehova\h,/Fa Tompo lehibe/Izay tsy mba manova/Ny famindramponao,/Mi_orina\ aminay izao/_Ny fi_angona-masinao;/Torina aminay/Ny teny mampiray/Ka ravoravo\ izao/I\zahay midera\ Anao.
+Y2:Derao Jesosy Tompo,/Izay Mpamonjinao,/Hiraonao re, ry foko,/Ny fiti_avany./Halelo_ia, halelo_ia!/_Halelo_ia, halelo_ia!/Jesosy avotray/Dia Zanaky ny Ray,/Ny ainy no voaray,/Hisolo helokay!
+Y3:Derainay, ry Fanahy/Izao ny asanao,/Tsy misy mampanahy,/Izay tarihinao,/Ka anjakao, re, ny fonay,/_Arovy ny fiangonanay,/Velomy izahay,/Ataovinao mahay/Manoka-po izao/Handray ny aim-baovao!

@@ -1,0 +1,10 @@
+M0:|c:D|m:4/4|r:64646664|a:T. Rowlands 1852-1921|h:Ch. Rasoanaivo 1876-1966|t:FFPM 202 Ry Ray malala ô
+U0:z0:844628/ 844Cz4/ 844624/4 8(44)Cz4/ 844624/4 6244(84)/4 6244C/4 8(44)Cz4
+Q0:${N:New}U0:z0:844628/ 844G/ 844624/4 8(44)G/ 844624/4 6244(84)/4 6244C/4 8(44)G
+N1:smdlls/smdr/ smdlls ltlws/ fmrlss sssFd'2t/ td'2s3/ lmrwd
+N2:#t, mddffm/ mddt/ mddffm/ drrdt/ rdtfmm/ mrrrffw/ rmmffm/ rddtd
+N3:#m ssmddd/ dsFs/ ssmddd/ ssFws/ s3d3/ dlllrrw/ sssttd/ dssfm
+N4:#s, d6/ ddls/ d6/ mrrws/ s3d3/ dr4sw/ sddrrm/ fs'swd
+Y1:Ry Ray malala ô!/Mba raisonao/Ny haja entiko/Hidera\ Anao/Ny fiti_avanao/No mamiko izao/Izaho dia Anao/Ry Raiko ô!
+Y2:Ry Jeso ti_a ô/Mpanavotra,/Ta-hankalaza\ Anao/Ny vavako;/Ny avo-dehibe/Manafaka\ ahy e/Izaho dia Anao/Ry Jeso ô!
+Y3:Fanahy Masina\ ô!/Mpananatra/Mahiratra tokoa/Ny masoko,/Mazava re izao/Ny lalako hankao;/He! Fifali_am-be/No ahy 'zao///
