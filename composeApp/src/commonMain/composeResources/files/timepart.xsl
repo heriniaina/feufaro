@@ -21,6 +21,7 @@
   </xsl:template>
 
   <xsl:template match="appearance"/>
+  <xsl:template match="@font-size"/>
 
   <xsl:template match="text()">
     <xsl:value-of select="." />
@@ -57,6 +58,7 @@
       select="*|@*|comment()|processing-instruction()|text()"
     /></xsl:copy>
   </xsl:template>
+  <xsl:template match="part-list"/>
 
   <xsl:template match="score-timewise">
 	
@@ -69,7 +71,6 @@
       <xsl:apply-templates select="identification"/>
       <xsl:apply-templates select="defaults"/>
       <xsl:apply-templates select="credit"/>
-      <xsl:apply-templates select="part-list"/>
 			
       <xsl:for-each select="measure[1]/part">
 			
