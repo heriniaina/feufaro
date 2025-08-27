@@ -3,7 +3,8 @@ U0:zC:4 4444 442z2/4 6244 8${DC}2z2/4 4444 622z2/4 4444 622z2/4 4444 82z2/4 4444
 N1:#s,slsdsrsm/ #l,smrddrm/ mdltdrmf/ smdrmfsl'/ rsdfmrm/ mdltdrmf/ smdrmfsl'/ rsdfmrd
 N2:#m,sls6/ tttlmss/ SmlSl4/ tsdtd4/ tdltdtt/ SmlSl4/ tsdtd4/ tdltdts
 N3:#s,slsdstsd/ rmmmdtd/ tdmrmrDr/ #t,rmsfsfmf/ ssffslS/ tdmrmrDr/ rmsfsfmf/ ssffsfm
-N4:#d,slsmsrsd/ sSSllsd/ #m, mldtlflr/ sdmr#s,dldf/ fmmrdfm/ m, ldtlf, lr/ sdmrdldf/ fmmrdsd
+N4:#d,slsmsrsd/ sSSllsd/ #m, mldtlflr/ sd#s,mrdldf/ fmmrdfm/ m, ldtlf, lr/ sdmrdldf/ fmmrdsd
+O4:${N:New}N4:#d,slsmsrsd/ sSSllsd/ #m, mldtlflr/ sd#s,mrdldf/ fmfrdfm/ m, ldtlf, lr/ sdmrdldf/ fmfrdsd
 Y1:Izao No_ely mamy\ izao/No ihobi_antsika/${D:Fa noresen’ny aim-baovao/Ny fa\hafatesantsika:/}Ny Zanak’Andriamanitra,/I\zay Tompom-boninahitra,/Nandao ny lapan-dRainy/Nateraka ho olona/Hamonjy sy hamelona/Antsika sombin’ny\ ainy.
 Y2:Velomy ny fisaorana,/Na kely monja aza,/${D:Ka aoka\ izay navotana/Hi_ara-hankalaza/}Ny Zanak’Andriamanitra/Ni_ala tao an-danitra/Hanafaka\ alahelo;/Ry vo_avonjy ô! derao/Jesosy I\lay Mpanjakanao/He, gaina\ izao ny helo!
 Y3:Izao Andri_amanitra/Dia faly, amintsika:/${D:Jesosy, Tompon-danitra./No tonga namantsika;/}Ho re hatrany lavitra/Fa fo_in’Andriamanitra/I\lay sitraky ny fony/Hitondra fahori_ana,/Hi_ari-pijali_ana/Ho solon’ny mpikomy

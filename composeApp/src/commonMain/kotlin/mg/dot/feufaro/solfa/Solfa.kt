@@ -368,10 +368,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 }
             }
         }
-        if (voiceNumber == 1) {
+        /*if (voiceNumber == 1) {
             N.add(0, POneVoiceNote())
-        }
-        N.add(voiceNumber, newN)
+        }*/
+        N.addWithPadding(voiceNumber, newN)
     }
     private fun loadT(line: String) {
         templateString = line
@@ -639,6 +639,21 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private fun appendLyricsItem(stanzaNumber: Int, i: Int, lyricsItem: String) {
         if (L.size > i) {
             L[i].appendDSLyrics(stanzaNumber, lyricsItem)
+        }
+    }
+    fun MutableList<POneVoiceNote>.addWithPadding(index: Int, element: POneVoiceNote) {
+        if (index < this.size) {
+            // L'index existe déjà, on remplace l'élément.
+            this[index] = element
+        } else {
+            // L'index n'existe pas encore.
+            // On remplit d'abord les "trous" avec des notes par défaut.
+            for (i in this.size until index) {
+                this.add(POneVoiceNote())
+            }
+            // Puis on ajoute le nouvel élément à la fin de la liste,
+            // ce qui est maintenant l'index cible.
+            this.add(element)
         }
     }
 }
