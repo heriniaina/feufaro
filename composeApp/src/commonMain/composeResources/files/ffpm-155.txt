@@ -1,0 +1,17 @@
+M0:|c:G|m:4/4 Faingana|r:7.6.7.6|u:https://hymnary.org/tune/med_straale_krans_om_tinde_lindeman|t:FFPM 155 An-tsezam-panjakany|a:N.F.S. Grundtvig 1783-1872 nad. M.J. Meeg 1841-1919|h:Ludwig Mathias Lindeman 1812-1887
+Q0:${N:New}U0:zC:44444(44)4/46244C/4444482z2/(22)6244C
+U0:zC:44444(44)2z2/46244C/4444482z2/(22)6244C
+N1:ddrmds-s/lsmdmr/sfmrdd#s, t/l-smfrd
+Q0:${N:New}N2:#m, mslsms-t/drtddt/dtdtlls/fwsslfm
+N2:#m, mslsms-s/dddddt/dtdtlls/fwsslfm
+Q0:${N:New}N3:#t, sddtdr-f/mrsmss/sssfmfr/ drmddts,
+N3:#t, sddtdrfm/fs5/sssfmfr/ drmddts,
+Q0:${N:New}N4:#m, dmfslt-r/ dtslms/m'rdslfs/ ltddfsd
+N4:#m, dmfsltrd/ f'm'dm'ds/m'rdslfs/ ltddfsd
+Y1:An-tsezam-panjakany/Ambony kintana/No lapan'i Jesosy/Ilay nasandratra
+Y2:Atỳ an-tany iva/Anilam-pasana/No ipetrahantsika/Zo_im-pahoriana
+Y3:Kanefa mety\ ihany/Ny monina atỳ/Hi_omana ho any/An-danitra arỳ
+Y4:Isika tsy kamboty/Na dia nilaozany;/Nomeny ny Fanahy/Ho solon-tenany
+Y5:Ny fahori_antsika/Dia efa maivana/Ny fa\hafantesantsika/Dia afa-tsindrona
+Y6:Ny ain'i Jeso Tompo/I_ainantsika\ atỳ/Tsy ela dia hiseho/Indray ny tenany
+Y7:Ka hira no venteso/Ry havany izao/Ny senton'alahelo/Mba atsaharonao!

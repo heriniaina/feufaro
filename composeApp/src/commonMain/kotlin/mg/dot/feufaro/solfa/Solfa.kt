@@ -6,8 +6,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mg.dot.feufaro.FileRepository
+import mg.dot.feufaro.midi.MidiPitch
+import mg.dot.feufaro.midi.MidiWriterKotlin
 
 //todo: split voices (ffpm19/ews22) ${S:mfs} in N4:
+//@todo: ffpm-172-2 ${O:1} non fonctionnel
+//@todo: ffpm-164.txt O10:s3:mflswss // alternative notes for stanza 3 only
 
 class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository: FileRepository) {
     private val T: MutableList<PTemplate> = mutableListOf()
@@ -17,6 +21,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private val unparsedNote = mutableListOf<String>()
     private var refrainBeginsAt = -1
     private var smartLyricsType = "L"
+    private val pitches = mutableListOf<MidiPitch>()
     companion object {
         var currentFile = ""
         val REGEX_SHIFT_PAREN_UPWARD    = Regex("([^a-yA-Y\\(\\[]+)([\\)\\]])")
@@ -28,7 +33,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_TEMPLATE_COMMENT      = Regex("(\\$[A-Z]|\\$\\{[^\\}]*\\})")
         val REGEX_REPETITION            = Regex("([zwdrmfslt-](?>[',]*))([1-9][0-9]*)", RegexOption.IGNORE_CASE)
         val REGEX_PARSE_META            = Regex("\\|(?=[a-z]:)")
-        val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}]:([^\\}]*))\\}|\\$\\{R!\\}")
+        val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}][^:]*:([^\\}]*))\\}|\\$\\{R!\\}")
         val REGEX_LYRICS_REPETITION     = Regex("_(\\d)")
         val REGEX_VOWELS_STAGE1         = Regex("[aeiouyòàéìỳ](?![,;\\.\\-:!\\?\\}»_\"]*([ aeiouyòàéìỳ/]|_[1-9]))", RegexOption.IGNORE_CASE)
         val REGEX_VOWELS_STAGE2         = Regex("(?<=[aeiouyòàéìỳ])_([,;\\.\\-:!\\?\\}»_\"]+)", RegexOption.IGNORE_CASE)
@@ -37,7 +42,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_MALAGASY_MN_STAGE2    = Regex("_([mn])-")
         val REGEX_PAREN_RECURSIVE       = Regex("(\\([^\\(\\)]*)\\(([^\\)]*)\\)")
         val REGEX_COMMENT               = Regex("\\$\\{[^\\}]*\\}")
-        val REGEX_STRIP_DC              = Regex("\\$\\{D:[^\\}]*\\}")
+        val REGEX_STRIP_DC              = Regex("\\$\\{D[^:]*:[^\\}]*\\}")
     }
     var nextTIndex: Int = -1
     var nextNIndex: Int = -1
@@ -131,6 +136,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             T.clear()
             N.clear()
             L.clear()
+            if (pitches.isNotEmpty()) {
+                pitches[0].reset()
+            }
+            pitches.clear()
             refrainBeginsAt = -1
             unparsedNote.clear()
             templateString = ""
@@ -156,6 +165,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             } catch (e: Exception) {
                 println("Erreur parseScope Solfa:150 : ${e.message} iter: ${TimeUnitObject.nbBlock}")
             }
+            val pitches = pitches.sortedWith( compareBy({it.tick}, {it.voiceNumber}))
+            val k = MidiWriterKotlin(fileRepository)
+            k.process(pitches)
+            k.save("whawyd3.mid")
+
         }
     }
     private fun rearrangeNote(noteString: String, infiniteIter: Int = 0): String {
@@ -179,7 +193,12 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     }
     private fun preloadN(noteLine: String) {
         val voiceNumber = noteLine.substring(0, 1).toInt()
-        val templateStripped = REGEX_TEMPLATE_COMMENT.replace(templateString, "")
+        val templateComments = mutableListOf<String>()
+        val templateStripped = REGEX_TEMPLATE_COMMENT.replace(templateString) {
+            matchResult ->
+                templateComments.add(matchResult.value)
+                "&"
+        }
         val templateCharArray = templateStripped.toCharArray()
         val noteLine = noteLine.replace(REGEX_TEMPLATE_COMMENT, "")
             .replace(" ", "")
@@ -230,7 +249,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             .replace(",'", "")
             .replace("',", "")
 
-        val noteCharIterator = noteChar2.toCharArray().iterator()
+        val noteCharIterator = noteChar2.replace("/", "").toCharArray().iterator()
         var result = ""
         var firstInLoop = true
         var replacement : Char = 'x'
@@ -255,14 +274,15 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                             }
                         }
                 }
-                '/', '-', 'z', 'Z', 'w' -> {}
+                'w', '-' -> result += "~"
+                'z', 'Z' -> result += "@"
                 ',' -> result += ";"
                 else -> result += it
             }
         }
         result = result.replace("w", "-")
         result = rearrangeNote(result)
-        loadN(voiceNumber, result)
+        loadN(voiceNumber, result, templateComments)
     }
     private suspend fun parseOneLine(line: String) {
         val index: Int
@@ -342,17 +362,70 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         sharedScreenModel.setSongComposer(meta["h"] ?: "")
         sharedScreenModel.setSongRhythm(meta["r"] ?: "")
     }
-    private fun loadN(voiceNumber: Int, line: String) {
+    private fun loadN(voiceNumber: Int, line: String, templateComments: MutableList<String>) {
+        val midiPitch = MidiPitch(voiceNumber)
+        midiPitch.currentVoiceNumber(voiceNumber)
+        midiPitch.initKey(meta["C"] ?: "C")
+        var midiDuration = 0
+        var nextDuration = 0
+        var lastNoteString = ""
+        var lastIt = ' '
         val newN = POneVoiceNote()
         val lineRepeated = REGEX_REPETITION.replace(line) { matchResult ->
             val (charIterated, iteration) = matchResult.destructured
             val nTimes = iteration.toInt()
             charIterated.repeat(nTimes)
         }
+        var commentNumber = -1
+        var nextComment: MutableList<String> = mutableListOf()
+        fun pushMidi() {
+            if (midiDuration > 0) {
+                midiPitch.setNote(lastNoteString, midiDuration)
+                pitches.add(midiPitch.copy())
+                midiPitch.setMarker(nextComment)
+            }
+            lastNoteString = ""
+            midiDuration = 0
+            nextComment = mutableListOf()
+        }
         val lineChar = lineRepeated.toCharArray()
         lineChar.forEach {
             when (it) {
-                '\'', ',' -> newN.appendLastNote(it)
+                '|', ':', '!', '/' -> {
+                    if (lastIt == '|' || lastIt == ':' || lastIt == '!' || lastIt == '/') {} else {
+                        midiDuration += nextDuration
+                        nextDuration = 60
+                    }
+                }
+                '.' -> {
+                    if (lastIt == ';') {
+                        pushMidi()
+                        lastNoteString = "z"
+                        midiDuration = 15
+                        nextDuration = 30
+                    }
+                    midiDuration += nextDuration - 30
+                    nextDuration = 30
+                }
+                ';' -> {
+                    if (lastIt == '.') {
+                        pushMidi()
+                        lastNoteString = "z"
+                        midiDuration = 15
+                        nextDuration = 15
+                    }
+                    if (nextDuration >= 45) {
+                        midiDuration += nextDuration - 45
+                        nextDuration = 45
+                    } else {
+                        midiDuration += nextDuration - 15
+                        nextDuration = 15
+                    }
+                }
+                '\'', ',' -> {
+                    newN.appendLastNote(it)
+                    lastNoteString += it
+                }
                 '(',  '[' -> newN.addNextMarker(it)
                 ')', ']' -> newN.appendLastMarker(it)
                 'd', 'r', 'm', 'f', 's', 'l', 't',
@@ -367,13 +440,52 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                         noteString += "a"
                     }
                     newN.addItem(noteString)
+                    when (noteString) {
+                        "-" -> {
+                            midiDuration += nextDuration
+                            nextDuration = 0
+                        }
+                        "z", "@" -> {
+                            if (lastNoteString == "z") {
+                                midiDuration += nextDuration
+                                nextDuration = 0
+                            } else {
+                                pushMidi()
+                                //noteString =
+                            }
+                            lastNoteString = "z"
+                        }
+                        "'", "(", ")", "[", "]", "," -> {}
+                        else -> {
+                            pushMidi()
+                            lastNoteString = noteString
+                        }
+                    }
+                }
+                '@' -> {
+                    if (lastNoteString == "z") {
+                        midiDuration += nextDuration
+                    } else {
+                        pushMidi()
+                    }
+                    lastNoteString = "z"
+                }
+                'i', 'a' ->
+                    lastNoteString += it
+                '&' -> {
+                    commentNumber ++
+                    nextComment.add(templateComments[commentNumber])
                 }
             }
+            lastIt = it
         }
+        pushMidi()
         /*if (voiceNumber == 1) {
             N.add(0, POneVoiceNote())
         }*/
         N.addWithPadding(voiceNumber, newN)
+        midiPitch.setNote("z", 0)
+        pitches.add(midiPitch.copy())
     }
     private fun loadT(line: String) {
         templateString = line
@@ -537,10 +649,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 val lyricsIterator = lyricsComment.iterator()
                 while (lyricsIterator.hasNext()) {
                     var item = lyricsIterator.next()
+                    var positionDS = 0
                     // @todo: if item == ${O:...}
                     // ${D:xxx} lyrics of DC and DSs
-                    if (item.substring(0, 4) == $$"${D:") {
+                    val isDS = Regex("^\\$\\{D([^:]*):").find(item)
+                    if (isDS != null) {
                         item = item.replace(REGEX_LYRICS_COMMENT, "$2")
+                        val signDS = isDS.groupValues[1]
+                        //todo: calculate positionDS
                         val item = when (smartLyricsType) {
                             "E" -> smartELyrics(item)
                             "Y" -> smartYLyrics(item)
@@ -550,7 +666,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                             .addHyphens()
                             .split(Regex("[_/]"))
                             .forEachIndexed { i, xval ->
-                            appendLyricsItem(stanzaNumber, i, xval)
+                            appendLyricsItem(stanzaNumber, i + positionDS, xval)
                         }
                         lyricsIterator.remove()
                     }

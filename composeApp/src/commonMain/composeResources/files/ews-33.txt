@@ -1,0 +1,12 @@
+M0:|h:ARIZONA Robert Henry Earnshaw (1856-1929)|c:F|m:3/4|t:EWS 33 Father, whose everlasting love|a:Charles Wesley (1739: 1707-1788)|r:LM
+U0:z0:44484(44)4C/444(62)484C/444(44)484C/4448(22)(62)4C
+N1:mmmmms-fmddt,drmrdrmmmm-mlsfrsfmd-d-t,d
+N2:dddddr-t,dds,s,s,-dl,l,t,ddrd-ddDrt,drdl,-s,-s,s,
+N3:ssslmrssslsfmfsfmsssSl-Tlllssss(fm)rmfm
+N4:dddl,l,t,-s,dfmrd-df,l,s,ddt,l,ddfmrs,l,t,d(f,)-s,-s,d
+E1:Fa_ther, whose e_ver_la_sting love/your on_ly Son for sin_ners gave,/whose grace to all did free_ly move,/and sent him down the world to save:
+E2:Help us your mer_cy to ex_tol,/im_mense, un_fa_thomed, un_con_fined;/to praise the Lamb who died for all,/the Sa_viour of all hu_man_kind.
+E3:Your un_dis_tin_gui_shing re_gard/was cast on A_dam's fal_len race;/for all you have in Christ pre_pared/suf_fi_cient, so_vereign, sa_ving grace.
+E4:The world he suf_fered to re_deem;/for all he has the\ a_tone_ment made;/for those that will not come to him/the ran_som of his life was paid.
+E5:Why then, Thou u_ni_ver_sal Love,/Should a_ny of Thy grace des_pair?/To all, to all, Thy bo_wels move,/But strai_tened in our own we are.
+E6:A_rise, O God, main_tain your cause!/The full_ness of the na_tions call;/lift up the stan_dard of your cross,/and all shall own you died for all.

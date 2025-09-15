@@ -1,0 +1,10 @@
+M0:|c:Bb|m:6/4 Mangingina|t:FFPM 58 Alina masina|a:Joseph Mohr 1792-1848 nad. L. Dahle 1843-1925|h:STILLE NACHT Franz Xaver Gruber 1787-1863|r:678966
+Q0:${N:New}U0:z0:(62)4C (62)4C/ 8484 84C/ 84624(62)4C/ 84624 624C/ 84624 (CC) (62)4624 O
+U0:z0:(62)4C (62)4C/ 8484 84C/ 84624(62)4C/ 84624 624C/ 84624 (CC) (62)4624 Kz4
+N1:#m slsmslsm/rrttdds/lldtlslsm/lldtlslsm/rrf'rtdm'/dsmsfr,d,
+N2:#t, mfmdmfmd/ffffmmm/fflsfr-rm/fflsfrrrm/s6m/m-dtttd
+N3:#m d-dsd-ds/ttrrssd/d5r-sd/d5rrsd/t4rds/s-sr,sfm
+N4:#s, d-ddd-dd/s4ddd/f5t-td/f5tttd/s'4fmd/s-s4d
+Y1:Alina masina,/Tonga ny Mpanavotra;/Indro teraka\ ao Bethlehe\ma/Ny Mpanjakan’i Jerosale\ma,/I\zay Mpamonjy anao I\zay Mpamonjy anao
+Y2:Alina masina,/Ny anjely midina/Ka mi_ara-mihoby hoe:/Indro ny fi_ada_nam-be,/Jeso teraka\ izao Jeso teraka\ izao
+Y3:Alina masina,/Nisehoan’ny Zanaka;/Ny mazava niposaka,/Ka ny tahotra a_faka;/Mifali_a izao Mifali_a izao

@@ -1,0 +1,9 @@
+M0:|c:Eb|m:4/4 Faly|t:FFPM 163 He, Jesosy tokintsika|a:P. Nilsen Lund 1842-1914|h:P. Nilsen Lund 1842-1914|r:8787D
+U0:z0:${x2} 62yy 88/ 62yy G/ 62yy (44)8/ 62yy G/ ${x0} 
+N1:ssfslsmd/ ffmrmfr/ mmsfmrfsl/ rrsmfrd/ d'stlsffm/ ffmrmfr/ mmsfmrfsl/ rrsmfrd/
+N2:#l, mmrmfmdl/ rrdtdrt/ dddtdrdmf/ ttmdrtd/ mmsfmrrd/ rrdtdrt/ dddtdrdmf/ ttmdrtd/ 
+N3:#r s7l/ s7/ s6ldd/ s5fm/ sd3s4/ s7/ s6ldd/ s5fm
+N4:#f, d7f/ ttdtdds/ ddmrdtlsf/ s6d/ d5ttd/ ttdtdds/ ddmrdtlsf/ s6d
+Y1:He, Jesosy tokintsika/Tompon'ny fi_ainana,/Tonga eto amintsika/Olon-kovangi_ana!/Izy no hitory teny/So_a, mahavelona!/Fa ny ainy no nomeny/Mba ho solovo_ina.
+Y2:Andrandraonao ka andraso/Ny Mazava lehibe!/Dia Ilay tsy hita maso,/Mpanazava, Mpanome!/Fa ny ainao dia ho very/Raha tsy arahinao/I\lay Mpanjaka manan-kery,/I\zay nanavotra anao!
+Y3:Eto afovo_antsika/I\lay Mazava tokana!/Sambatra izay mahita Azy/Fa ho velona!/Ry Jesosy, iresaho/Izahay mpi_anatrao!/Hafanao sy hatanjaho/Ny fino_anay Anao!/

@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 
 class Transpose {
     companion object {
-        val REGEX_ONE_NOTE = Regex("^([drmfslt][ia]?)([₄₃₂₁¹²³⁴]?)(.*)")
+        val REGEX_ONE_NOTE = Regex("^([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)(.*)")
         val octaveSigns = listOf("₄", "₃", "₂", "₁", "", "¹", "²", "³", "⁴")
         val noteToNumber = listOf("d", "di", "r", "ri", "m", "f", "fi", "s", "si", "l", "ta", "t")
         val keyToNumber = listOf("C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B" )
@@ -46,6 +46,55 @@ class Transpose {
                 }
             }
         }
+        fun transposeMidi(note: String, fromKey: String) : Pair<String, Int> {
+            return Pair(note, 4)
+        }
+        fun simplifyNoteMidi(note: String): Pair<String, Int> {
+            var octaveFin = 4
+            val indexOctave = octaveSigns.mapIndexed { index, sign -> sign to index}.toMap()
+            val outputBuilder = StringBuilder()
+            for (char in note) {
+                when (char) {
+                    ',' -> octaveFin--
+                    '\'' -> octaveFin++
+                    else -> {
+                        val octaveNum = indexOctave[char.toString()]
+                        if (octaveNum != null) {
+                            octaveFin += octaveNum - 4
+                        } else {
+                            outputBuilder.append(char)
+                        }
+                    }
+                }
+            }
+            return Pair(outputBuilder.toString(), octaveFin)
+        }
+        fun simplifyNote(note: String): String {
+            val simplifiedMidi = simplifyNoteMidi(note)
+            return simplifiedMidi.first + octaveSigns[simplifiedMidi.second]
+        }
+        fun transposeToSolfa(note: String, fromKey: String, toKey: String, alter: Int = 0): String {
+            val transposed = transpose(note, fromKey, toKey, alter)
+            return transposed
+                .replace("di", "D")
+                .replace("ri", "R")
+                .replace("fi", "F")
+                .replace("si", "S")
+                .replace("ta", "T")
+        }
+        fun transposeToMidi(note: String, fromKey: String, toKey: String, alter:Int = 0): Int {
+            val transposed = transpose(note, fromKey, toKey, alter)
+            val noteNaked = REGEX_ONE_NOTE.find(transposed)
+            val noteNum = noteToNumber.indexOf(noteNaked?.groupValues[1])
+            val octave =  octaveSigns.indexOf(noteNaked?.groupValues[2])
+            //val returnValue = midiKeys.getOrNull(noteNum)  + octave.toString()
+            val returnValue = 12*octave + noteNum + 12
+            return returnValue
+        }
+        fun transposeToFeufaroo(note: String, fromKey: String, toKey: String, alter: Int = 0): Pair<String, Int> {
+            val transposed = transpose(note, fromKey, toKey, alter)
+            return simplifyNoteMidi(transposed)
+        }
         fun transpose(note: String, fromKey: String, toKey: String, alter: Int = 0, toSolfaCode: Boolean = false): String {
             val regexFound = REGEX_ONE_NOTE.find(note)
             if (regexFound == null) {
@@ -67,32 +116,7 @@ class Transpose {
                 suffix = "'"
             }
             val newNote = noteToNumber[newNoteNum] + regexFound.groupValues[2] + suffix
-            val transposed = newNote.replace("¹,", "")
-                .replace("¹'", "²")
-                .replace("¹,", "")
-                .replace("₁'", "")
-                .replace("₁,", "₂")
-                .replace("²,", "¹")
-                .replace("²'", "³")
-                .replace("₂'", "₁")
-                .replace("₂,", "₃")
-                .replace("³,", "²")
-                .replace("³'", "⁴")
-                .replace("₃'", "₂")
-                .replace("₃,", "₄")
-                .replace("₄'", "₃")
-                .replace("⁴,", "³")
-                .replace(",", "₁")
-                .replace("'", "¹")  + regexFound.groupValues[3]
-            if (!toSolfaCode) {
-                return transposed
-            }
-            return transposed
-                .replace("di", "D")
-                .replace("ri", "R")
-                .replace("fi", "F")
-                .replace("si", "S")
-                .replace("ta", "T")
+            return  simplifyNote(newNote) + regexFound.groupValues[3]
         }
         @OptIn(ExperimentalMaterial3Api::class) // Ajoutez cette annotation pour utiliser ExposedDropdownMenuBox
         @Composable

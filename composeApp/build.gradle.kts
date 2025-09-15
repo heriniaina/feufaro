@@ -57,6 +57,7 @@ kotlin {
             implementation(libs.cafe.voyager.koin)
             implementation(libs.androidx.material.icons.extended)
             implementation(kotlin("stdlib-jdk8"))
+            //implementation(libs.ktmidi)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

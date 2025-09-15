@@ -2,7 +2,6 @@ package mg.dot.feufaro.solfa
 
 class Note (val note: String, private var separator: String= "") {
 
-    private var duration: Int = 0
     var marker: MutableList<String> = mutableListOf()
     var markerBefore: String = ""
     fun addMarker(newMarker: String) {
@@ -11,6 +10,9 @@ class Note (val note: String, private var separator: String= "") {
     }
     fun setMarkers(newMarkers: MutableList<String>) {
         marker = newMarkers
+    }
+    fun hasMarker(symbol: String): Boolean {
+        return marker.contains(symbol)
     }
     fun markBefore(newMarker: String) {
         markerBefore += newMarker

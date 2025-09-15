@@ -1,0 +1,16 @@
+Q0:${N:New}M0:|c:F|m:4/4 Milantolanto|r:6.6.8.6|a:James Montgomery 1771-1854 nad. J.A. Houlder 1844-1932|t:FFPM 175 Avia Fanahy ô, Fanahy Masina ô|h:ZURICH Hans George Nageli 1773-1836|u:https://hymnary.org/tune/zurich_nageli
+M0:|c:F|m:3/4|r:6.6.8.6|a:James Montgomery 1771-1854 nad. J.A. Houlder 1844-1932|t:FFPM 175 Avia Fanahy ô, Fanahy Masina ô|h:ZURICH Hans George Nageli 1773-1836|u:https://hymnary.org/tune/zurich_nageli
+Q0:${N:New}U0:zC:(22) 6244 (84)/(22) 6244 C/4 6244 624/4 6244 C
+U0:z8:(22) y44 (44)/(22) y44 8/4 6222 622/2 y44 8
+N1:drmmfmmr/ mrddrsm/ slsfmsfm/ rdrmrd
+Q0:${N:New}N2:#t, dwddrddt/ twdddtd/ ddtd5/ td3td
+N2:#t, dwddrddt/ twdddtd/ mfrd5/ td3td
+Q0:${N:New}N3:mfs5w/ sfmmsss/ mfrlssls/ fmlsfm
+N3:mfs5w/ sfmmsss/ d'd'tlssls/ fmlsfm
+N4:#m, dwddtdsw/ swllssd/ dfsldmfs/ slfssd
+Y1:Avia, Fanahy ô,/Fanahy Masina\ ô!/Midìna eto aminay/Hitari-dalana.
+Y2:Fa diso làlana/Ka ory izahay;/Ny sainay di_a maizina,/Ny fonay ratsy koa.
+Y3:Midìna Hi_anao,/Ry Mpanazava\ anay,/Hanaisotra ny aizina/Atỳ anatinay!
+Y4:Avia Mpananatra\ ô!/Mombà anay tokoa;/Ampahatsi_arovinao!/Ny teny mahasoa,
+Y5:Ry Mpampi_anatra\ ô!/Ampionao izahay/Ka aoka re ho marina/I\zay i_anaranay!
+Y6:Mitomo_era\ atỳ/Anatin'ny fonay;/Izany\ indrindra Tompo ô,/No angatahinay!

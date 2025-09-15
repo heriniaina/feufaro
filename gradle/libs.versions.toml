@@ -22,6 +22,7 @@ kmpObservableviewmodelCore = "1.0.0-BETA-3"
 kotlinxSerializationJson = "1.8.1"
 material3 = "1.3.2"
 voyager = "1.1.0-beta03"
+#ktmidi = "0.11.1"
 
 [libraries]
 androidx-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
@@ -56,6 +57,7 @@ androidx-material3 = { module = "androidx.compose.material3:material3", version.
 voyager-navigator = { module = "cafe.adriel.voyager:voyager-navigator", version.ref = "voyager" }
 voyager-screenmodel = { module = "cafe.adriel.voyager:voyager-screenmodel", version.ref = "voyager" }
 voyager-koin = { module = "cafe.adriel.voyager:voyager-koin", version.ref = "voyager" }
+#ktmidi = { group = "dev.atsushieno", name = "ktmidi", version.ref = "ktmidi" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

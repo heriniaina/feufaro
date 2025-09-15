@@ -1,0 +1,10 @@
+M0:|c:F|m:4/4|r:7.7.7.8.D|t:FFPM 165 Haleloia! Miderà! Asandrato|a:Dr. Jean P. Lamouroux 1794-1866 (mpandika: tsy fantatra)|h:BENEVENTO Samuel Webbe 1740-1816|u:https://hymnary.org/tune/benevento_webbe
+U0:z0:444(22) 4(22)8/ 4(22)44 4(22)8/ 4(22)4(22) 4(22)(22)/22 4(22)44 (422)4z4/ 4444 (22)(22)8/ 4(22)44 4(22)8/ 4(22)4(22) 4(22)(22)/22 4(22)44 (422)4z4
+N1:d4wmwrd/ rrwrrfwmr/ mmwmrwsswsw/ ltd'mwmfrwwd/ sssstwwls/ rrwrrfwmr/ mmwmrwsswsw/ ltd'mwmfrwwd
+N2:#s, sslswdtws/ ttwttrdwt/ sdwtltdfwmw/ mmmdwdddtwd/ tdrmrwdwt/ ttwttrdwt/ sdwtltdfwmw/ rfmdwdddtwd
+N3:#m mmmswsfwm/ sswssssws/ d,mfslwsltdw/ drdtlsllsfm/sssssmFws/ssws4ws/dmfsl-sltd-/drdtlsllsfm
+N4:#r, dtlmfsswd/ #s, s'fmrdtdws/ dlwsfwmrwdt/ #r, lSlsfmrswwd/ sltdr'wr'ws/ #s, s'fmrdtdws/ dlwsfwmrwdt/ #r, lSlsfmrswwd 
+Y1:Halelo_ia! miderà/Asandrato, re ny feo/Asandrato, re ny feo/Miderà ny Ray Tsitoha/'zay Mpamorona\ anareo/'zay Mpamorona\ anareo/Fa Mpanjaka manan-jo/Halelo_ia, Halelo_ia!
+Y2:Halelo_ia! mihirà/Lehibe sy masina/Lehibe sy masina/'Lay Mpahary anare_o./Ao ny ranomasina/Ao ny ranomasina/Sy ny biby marobe/'Ndray mihoby: Halelo_ia!
+Y3:Halelo_ia! mifalia/'Lay Mpamonjy be fitia/'Lay Mpamonjy be fitia/Sy Mpanavotra\ anare_o./O, ry olom-bery ô/O, ry olom-bery ô/Manatòna, mihobia/Halelo_ia, Halelo_ia!
+Y4:Raiso re, ry Tompo ô,/Ny mpanota toa anay/Ny mpanota toa anay/'Zay miantoraka\ Amina_o./Mba henoy ny vavakay/Mba henoy ny vavakay/Ho fanatitra madio/'Zay atolotray ani_o!////

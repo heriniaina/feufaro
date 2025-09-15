@@ -1,0 +1,11 @@
+M0:|c:Bb|m:6/4 Miadana be|t:FFPM 71 Mihainoa, mihainoa|a:Joseph Mohr 1792-1848 Anglikana|h:STILLE NACHT Franz Xaver Gruber 1787-1863|r:678855
+U0:z0:(62)4C (62)48/ 48484 848/ 484(62)4(62)48/ 484(62)4 (62)4C/ 84(44)4 (CC) /(62)484 O
+N1:#m, slsmslsm/mrrttdds/slldtlslsm/mlldtlslsm/rrf'rtdm'/dsmsfm
+Q0:${N:New}N2:#t,, mfmdmfmd/mffffmmm/mfflsfmfmd/dfflsfmfmd/fff-fm-/m-dttd
+N2:#t,, mfmdmfmm/mffffmmm/mfflsfmfmd/dfflsfmfmd/fff-fm-/m-dttd
+N3:#m, d-ddd-dd/dttrrddd/d4-dd-dd/d4-dd-dd/t3-rds/d-drrd
+N4:#d, d-ddd-dd/ds4ddd/dfff-fd-dd/dfff-fd-dd/s3-sd-/d-dssd
+Y1:Mihainoa, mihainoa/Ny feon’anjely sambatra/Milaza fa vao teraka/Ny Zanak’Andriamanitra!/Mihainoa izao!/Mihainoa izao!
+Y2:Mifalia, mifalia/Ry zanak’olombelona/Fa tonga\ Ilay Mpanavotra/Antsika\ izay nifatotra!/Mifalia izao!/Mifalia izao!
+Y3:Mba omeo, mba omeo/Ny fonao fa\ angatahiny!/Ny tenany natolony/Anao izay malalany!/Mba omeo izao!/Mba omeo izao!
+Y4:Matokia, matokia/Ka manaraha Azy\ izao,/Ilay Mpamonjy be fitia/Nanetry tena ho anao!/Matokia izao!/Matokia izao!

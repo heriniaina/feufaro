@@ -1,0 +1,10 @@
+M0:|c:G|m:3/4|t:FFPM 172 (2) Hoderaiko lalandava|a:George Henry Peake 1870-1955|h:HARWELL Lowell Mason 1792-1872|r:8787D|u:https://hymnary.org/tune/harwell_mason
+U0:z8:y 6222 44/y 6222 ${DC}8/y y2222 44/22 y2222 (44)/y 4422 44/y 6222 8
+N1:#s, ssdsdmrr/#d sssdmrd/ zzfmrmfsfr/ zzsfmfslsm/ s, s, dddmrr/ sssdmrd
+N2:#m, mmsssdtt/ ttdsstd/ #s,zzrdtdrmrt/ zzmrdrmfmd/ s5dtt/ ttdsstd
+N3:ddmms4/ rrmmsfm/ ssswws5/ dddwwd4w/ m4s4/ rrmmsfm
+N4:#s, d4mdss/ ssdm,ssd/ s3wws5/ d3wdwd3w/ d4mdss/ ssddssd
+O1:v34:Hoderai_ko_hoderaiko, Fa ny ra_ny_ masina
+Y1:Hoderaiko lalandava/Jeso 'Lay Mpanavotro!/${D:No\ho ny fiti_avana\ ahy,/Maty mba ho soloko./}${R=}${O:1}__Hoderaiko, hoderaiko/__Fa ny rany masina/Nentiny hanavotra\ ahy:/Afaka ny heloko!
+Y2:Holazaiko lalandava/Ny tantara mamiko,/${D:Zay nitadi_avana\ ahy/Very no\ho ny heloko!}
+Y3:Hohiraiko lalandava/'Zao ny voninahiny,/${D:Fa ny fa\hafatesana\ aza/Resy no\ho ny heriny!/}

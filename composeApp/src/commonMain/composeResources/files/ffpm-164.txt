@@ -1,0 +1,20 @@
+M0:|c:Ab|m:6/4|t:FFPM 164 Jesosy irery ihany|a:Ratovondrahety Rafihavanana 1919-|h:Ratovondrahety Rafihavanana 1919-|r:7676D
+U0:z0:44484 C8/4 84(44)4 C444/ 44484  C8/4 84(44)4 C(44)4/ 44484 (84)8/4 (44)4(44)4 C444/ 44484 (84)(84)/ ${Rit...}444(44)4 $Q(4448) z4
+O1:S3:V1:mflswss
+N1:#l, d5md/ drrtltdwww/ m5sm/ mffswsmwww/ d5mwd/ drwrtltdwww/ l5dwfw/ ${O:10}mrdrwrdwww
+N2:#m, s5ds/ sllswsswww/ d7/ dttrwrdwww/ l6wl/ llwlswsslsf/ m5lwdt/ sldtltdwww
+N3:m5sm/ mffrdrmwww/ s7/ s4wsswww/ m6wm/ mrwrrwrdwww/ d5fwfw/ drmfwfmwww
+N4:d,5#r, dd/ mfrswsdsmr/ d5m'd/ dr'r'tltdsdt/ l5dtl/ sfmrswfmfmr/ d, d, tlsfmrw/ mflswsdsmd,
+O1:v4:Nentin'i
+O2:v4:Maizi
+O3:v24:Nefa he
+O4:v4:Ny\ anara
+O5:v4:Ny o
+O6:v24:Etỳ a\n
+O7:v4:Ary ma\n
+O8:v4:Mifo
+O9:v24:JESOSY
+O10:s3:mflswss
+Y1:Jesosy\ irery\ ihany;/Filazantsara soa/${O:1}_3Nentin'ireo mpanompo,/Torina aminao./${O:2}_2Maizina avoko_a/Izao rehetr'izao/${O:3}_3Nefa he ny mazava/Naposaka\ aminao.
+Y2:Jesosy\ irery\ ihany/No ivavahana./${O:4}_3Ny\ Anarany irery/no fanavotana./${O:5}_2Ny olona rehetra/no handohalika/${O:6}_3Etỳ an-tany ka hatrany an-danitra.
+Y3:Jesosy tsy mi_ova/omaly sy anio./${O:7}_3Ary mandrakizay fa tsy mba mamitaka;/${O:8}_2Mifona ho antsika/Eo an-kavanan-dRay./${O:9}_3JESOSY\ IRERY\ IHANY/Re no isaorana!

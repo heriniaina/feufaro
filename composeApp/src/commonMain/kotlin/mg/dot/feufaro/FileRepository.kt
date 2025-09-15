@@ -5,6 +5,8 @@ import feufaro.composeapp.generated.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.OutputStream
+import java.io.FileOutputStream
 
 // Définissez une expect interface. Elle spécifie le contrat de votre repository.
 // Utilisez 'expect interface' car l'implémentation (actual) variera selon la plateforme.
@@ -14,11 +16,16 @@ interface FileRepository {
 
     // Lecture de fichier entier en tant que String
     suspend fun readFileContent(filePath: String): String
+    suspend fun getOutputStream(filePath: String): OutputStream
 }
 
 // This is just a regular class that implements the common 'FileRepository' interface.
 // It is NOT an 'actual' declaration of 'FileRepository'.
 class CommonFileRepository : FileRepository { // IMPORTS AND IMPLEMENTS THE commonMain 'FileRepository' interface
+    override suspend fun getOutputStream(filePath: String): OutputStream {
+        val outputFile = File(filePath)
+        return FileOutputStream(outputFile)
+    }
     override suspend fun readFileLines(filePath: String): List<String> = withContext(Dispatchers.IO) {
         try {
             when {

@@ -1,0 +1,10 @@
+M0:|c:D|m:D 4/4 Mientanentana|a:J. Andriantsiferanarivo 1928-1987|h:J. Andriantsiferanarivo 1928-1987|r:PM|t:FFPM 160 Kristy Mpanjaka
+U0:z0:(44)4(y) (422)8/ 444(y) 88/ 444484/4 444(22) 88/ 8884/4 4(22)(42)2 Cz4
+N1:#r dtdtlswfm/ mmsfmmr/ mmFFss/ lttr'dtls/ ddll/ fmsdr'-dd
+N2:#t, mfmfwmwrd/ dddrwdt/ ddddtt/ mrrsmrdt/ mmff/ rdmsfwmm
+N3:#r swsltdwts/ ssmlwss/ ssrrrs/ ssstlsFs/ ssdd/ lssddtss
+Q0:${N:New}N4:drmfwss, wd/ dddf, ws, s, / ddl, l, t, m/ dr4wrs, /ddff/ fsmdswdd
+N4:drmfwss, wd/ dddf, ws, s, / ddl, l, t, m/ dr4wrs, /ddff/ fsmdssdd
+Y1:Kristy Mpanjaka/Mendrika\ hoderaina/Izy no mitàna/Antsika\ ho velona\ aina/Derao, derao/Ilay Mpanjakanao!
+Y2:Kristy Mpanjaka/Mendrika\ ho hajaina/Izy no mifona/Ho\ antsika novonjena/Hajao, hajao/Ilay Mpanjakanao!
+Y3:Kristy Mpanjaka/Mendrika\ ho hobiana/Izy no hitsena/Ny olo-notahiana/Hobio, hobio/Ilay Mpanjakanao!

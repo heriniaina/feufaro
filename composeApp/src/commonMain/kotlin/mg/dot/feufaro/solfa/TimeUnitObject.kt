@@ -54,7 +54,6 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
     private var annotated : Boolean
     var transposeNewKey: String = ""
     var transposeOldKey: String = ""
-
     companion object {
         var nbBlock: Int = 0
         var sep1: String = ""
@@ -85,9 +84,6 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
     init {
         nbBlock++
         numBlock = nbBlock
-        if (sep1 == "") {
-            println("Première fois : $numBlock")
-        }
         sep0 = sep1
         sep1 = pTemplate.separatorAfter
         nbStanzas = 0

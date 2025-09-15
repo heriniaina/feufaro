@@ -1,0 +1,11 @@
+M0:|c:Eb|m:4/4 Marisidrisika|r:7.7.6.7.7.6|t:FFPM 157 Hobio ry tra-bonjy|a:Hans Adolf Brorson 1694-1764 nad. J. Johnson 1864-1916|h:Ludwig Mathias Linderman 1812-1887
+Q0:${N:New}U0:zC:44444(62)2z2/ 4444482z2/ 44444C/ 4444482z2/ 4444482z2/ 44444C
+U0:zC:44444(62)2z2/ 4444482z2/ 444448z4/ 4444482z2/ 4444482z2/ 444448z4
+N1:sd'smdlws/ mfsmdmr/ sldtls/ rrmdrms/ lTTld'ss/ td'smrd
+N2:#s, mmrdddrm/ drrsddt/ rmmrdt/ tltlssd/ drd5/ rdrsts
+N3:#r dssslltd/ slrmmss/ sssFFr/ slSmrd, m/ ffmfffm/ fmrmfm
+N4:#m, ddtdlfwd/ ddtdlss/ tdlrrs/ sfmltdT/ lssfldd/ sltdsd
+Y1:Hobi_o, ry tra-bonjy/Fa indro ny Mpamonjy/Mi_akatra indray/Tsinjovy Izy any/Mandray ny fanjakany/Ao an-kavanan-dRay
+Y2:Ny hiran'ny anjely/Manako sy mi_ely/Arỳ an-danitra;/Injay, ny Ray Tsitoha/Mi_arahaba ko_a/Mandray ny Zanaka
+Y3:O, mi_aingà, ry foko/Fa aza mitoloko/Atỳ an-tany\ izao;/Mi_andrandrà, jere_o/I\lay vo_ahombo te_o!/Tsitoha Izy ao
+Y4:Naharitra ny mafy/Ni_ady sy nihafy/Ny Tomponao tatỳ/Tahafonao izany,/Fa he! ny fanjakany/Mi_andry\ anao ery/

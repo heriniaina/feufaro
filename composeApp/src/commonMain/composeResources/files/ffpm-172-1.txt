@@ -1,0 +1,11 @@
+M0:|c:G|m:4/4 Matotra|r:8.7.8.7.D|t:FFPM 172 (1) Hoderaiko lalandava|a:George Henry Peake 1870-1955|h:HYMN TO JOY Ludwig van Beethoven 1770-1827|u:https://hymnary.org/tune/hymn_to_joy_beethoven
+U0:z0:44444444/ 4444628/ 44444444/ 44(22)44(22)8/ 44444(22)44/ 4(22)44444/(224) 444 444(22)/ 4(22)444(22)8
+Q0:${N:New}N1:mmfssfmr/ ddrmmrr/ mmfssfmr/ ddrwmrwdd/ rrmdrmfmd/ rmfmrd rs, /mwwmfssfmrw/ ddwrmrwdd
+Q0:${N:New}N2:#m, s5lss/ ssfmsss/ s4lltt/ lsfwmswfm/ ttsddtwss/ lswsssFs/ swwsdtllSlt/ lsFsslfwm
+N1:mmfssfmr/ ddrmmrr/ mmfssfmr/ ddrwmrwdd/ rrmdrmfmd/ rmfmrd rs, /mwmmfssfmrw/ ddwrmrwdd
+N2:#m, s5lss/ ssfmsss/ s4lltt/ lsfwmswfm/ ttsddtwss/ lswsssFs/ swssdtllSlt/ lsFsslfwm
+N3:#l, ddtd4t/ ddtddtt/ ddtddrsf/ mdltddtwd/ ttdssrwdd/ dtwdfmrt/ drmd5tmw/ mrwtddtwd
+N4:#d, ddrmmfsf/ mmrdsss/ ddrmf4/ ssswssswd/ ssd'msswd'm/ fswd'tlrs/ ltd'tlmfrmFS/ lrwsmfswd'
+Y1:Hoderaiko lalandava/Jeso 'Lay Mpanavotro!/No\ho ny fiti_avana\ ahy,/Maty mba ho soloko./${R=}Hoderaiko, hoderaiko/Fa ny rany masina/Nentiny hanavotra\ ahy:/Afaka ny heloko!
+Y2:Holazaiko lalandava/Ny tantara mamiko,/Zay nitadi_avana\ ahy/Very no\ho ny heloko!
+Y3:Hohiraiko lalandava/'Zao ny voninahiny,/Fa ny fa\hafatesana\ aza/Resy no\ho ny heriny!/
