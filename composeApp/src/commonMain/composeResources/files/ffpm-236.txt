@@ -1,0 +1,10 @@
+M0:|c:E|m:4/4 Faingampaingana|t:FFPM 236 Avia Tomponay|a:J Richardson 1844-1922|h:(Compston 160)
+U0:zC:(y) 44(22)(22) 44(22)(22) 44(22)(22) 44(22)(22) 444(22) (22224)/4 44(22)(22) (8$Q4)/${c:B}y 62(22)(22) (222)24/22 44(22)(22) C/${c:E}4 4(22)44 4(22)4/4 4(22)4(22) 62$Q4/4 44z44 44z8 ${rit...}62$Q4
+l1:smdmmrdt,d zzz drmssfmrm zzz swsmd'tlslsfm / ssmlsfmmr/ s,s,dddt,drmw-mm/ mfsdmrdt,d/ ssfmfffmrm/ mmrmfmwfsl/ sd'd'sllsfm
+N2:zs,s,dzzs,-s, mmrdt,d Z mrdt,d zzz dt,d4-d-t, - d/ rdddwrddt, / #m, mmsls-s-sw-ss/ slsml-s-s/ dDrDrrrdtd/ rdrd6/ dm'm'ddlttd
+l3:dmmssfmrm z sfmss zzz swsmsfmrmz msfmfmrd/ fmsfmlwsw/ d5rdt, d--dd/ d5fmrm/ mmlwllssws/ Slssfswfmf/ sssmffrrd
+l4:#f, zd3 zz swdd zz swdm zz swdm zz swdddfws---l/ tddf-dFs-/ #d, ddmfmrmsdssd'/ d'fmlf-s-d/ #m, mllwrdtswd/ tltdldTlsf/ d4fflsd
+Y1:Avia, Tomponay!/Atrehonao 'zahay;/Fiderana no atolotray/Ho Anao, ry Tomponay;/Tongava aty an-tranonay/Handray ny dera atolotray:/Avia, Tomponay!
+Y2:Avia, Tomponay!/Atrehonao 'zahay;/Enga ka ho tonga olonao/Zao 'zahay rehetra izao,/Ny vavanay hidera Anao,/Ny fonay mba diovinao;/Avia, Tomponay!
+Y3:Avia, Tomponay!/Atrehonao 'zahay;/Ampidino ny Fanahinao/Ho àty an-tranonay;/Ampionao koa ny olonao,/Hilaza anio ny teninao:/Avia, Tomponay!
+Y4:Avia, Tomponay!/Atrehonao 'zahay;/Fiderana no atolotray/Ho Anao, ry Avotray!/Mba raisonao, ny deranay,/Efao, tokoa ny hatakay:/Avia, Tomponay!

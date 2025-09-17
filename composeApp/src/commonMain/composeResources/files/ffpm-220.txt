@@ -1,0 +1,10 @@
+M0:|c:Bb|m:3/4 Miadanadana|r:LM|t:FFPM 220 Ry Jeso Tompo, avotray|a:Wilhem II Sachsen-Weimar 1598-1662 Nad. L. Stueland, 1843 - 1930|h:HEBRON Lowell Mason 1792-1872
+U0:z8:42244 22$Q4/4 2244224/4 2244 22$Q4/4 2244 22$Q4
+N1:#s, sm, slsltd/ dtrmdtls/ sdrmdfmr/ rmdlsltd
+N2:#d, mdmfmffm/ s4lsFs/ s8/ sssfmffm
+N3:#s, d6ss/ mrtdmrdt/ sstddtdt/ td5ss
+N4:#d, d5fsd/ dssddrrs/ smsdmrds/ sd'mfdfsd
+Y1:Ry Jeso Tompo, Avotray,/Mitomo_era aminay;/Aidino ny Fanahinao,/Tahi_o izahay izao.
+Y2:Ny sitrakao mba ambarao/Ho fantatray ny hevitrao;/Ny fonay ambo_aronao/Hahay handray ny teninao.
+Y3:Ny vavanay hasinonao/Hahaizanay hisaotra\ Anao./Fa be ny so_a azonay/Nomenao, ry Mpanavotray.
+Y4:Rahatrizay ny olonao/Hihoby sy hidera\ Anao,/Fa masina, fa masina,/Fa masina i Jehova\h.

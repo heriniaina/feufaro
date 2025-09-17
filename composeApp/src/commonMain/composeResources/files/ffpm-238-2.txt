@@ -1,0 +1,7 @@
+I0:ffpm-238-1.txt:^(M|U|N)
+M0:|c:Bb|m:4/4 Moderato|h:Ch. Rasoanaivo 1876-1966|a:R. Toy 1834-1879|t:FFPM 238 (2) Mivory eto izahay|r:886886
+U0:zC:4 444(22) (22)(22)4/4 4444 444/4 4(22)44 C/4 4444 444/4 444(22) 444/4 6244 C
+N1:#m, sdddmfslsmd,/ slrtsdrm'/ m'r-tdls/ s4dlll/ rtttltdrm'/ rddttd
+N2:#m, sdddmfslsmd, / mfls5/ ssswFFs/ mmfsslsf/ lsssfwmss/ ls5
+N3:#m, sdddmfslsmd,/ #l, ddfrrdtd/ dt-rldt/ d4mddd/ fr4wdtd/ fmmrrm
+N4:#r, sdddmfslsmd,/ dfrsfmsd/ d, r-rrrs/ #d, ddrmdfmr/ rs4wlsd'/ fs4d

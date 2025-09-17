@@ -1,0 +1,10 @@
+M0:|c:G|m:4/4 Miadanadana|r:PM|t:FFPM 224 Tafavory izahay ka manatona Anao|a:O. Eilersen 1860-1894|h:(Feon-kira soedoa)
+Q0:${N:New}U0:zC:22 (22)22(22)22 (22)224/22 (22)22(22)22 C/22 422422 (22)224/22 (22)22422 C
+U0:zC:22 (22)22(22)22 (22)224/22 (22)22(22)22 8z4/22 422422 (22)224/22 (22)22422 8z4
+N1:#l, ltdwddrwrfm-mdl/ ltdwddrwrfm/ mfsfmfmrmwmdl/ ltdwddtttl
+N2:#s, lllwlllwllS-SSl/ lSlwlllwsss/ dddtdrdttwlll/ lllwlllSSl
+N3:#t, drmwfmrdtttdrmd/ mrmwfmrdttd/ s7fmrdmm/ ffmwfmrmrd
+N4:#r, lllsfffwfrm-mmf/ dtlsfffwssd, / dr'm'r'dtdsSwlld/ r'r'lsfffmml
+Y1:Tafavory\ izahay ka manatona\ Anao,/Zanahary nahary anay;/Ka mba raiso izao/Izahay zanakao;/Aza lavina re, izahay!
+Y2:Tafavory\ izahay ka mi_antso Anao,/Ry Jesosy Mpamonjy anay;/Mihainoa, Tompo ô!/Mitenena izao,/Fa mitady Anao izahay!
+Y3:Tafavory\ izahay ka mi_andry Anao,/Ry Fanahy Mpananatra\ anay;/A_idino ilay/Afonao fahizay,/Areheto aty aminay./

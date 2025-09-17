@@ -1,0 +1,9 @@
+M0:|c:G|m:4/4|r:7777|t:FFPM 237 Ry Jehovah Tomponay|a:J. Richardson 1844-1922|h:NEW CALABAR John Downing Farrer 1829-1919|u:https://hymnary.org/tune/new_calabar_farrer
+U0:z0:6244 448/ 4(22)44 448/ 6244 448/ 4(22)44 4(22)8/ $Q4$Q4
+N1:#s, mrdttls/ drmfmrdr/ s'fmdrmf/ rmfs'mrrwd/ dd
+N2:#m, stdssfm/ sswfsllt/ sssmfTl/ sswsslsfm/ fm
+N3:#t, mfmd4/ mrwddfms/ dtd5/ ttwdddtwd/ ls
+N4:#r, dddmfld/ dtwlsfls/ #d, mrdllsf/ ssfmmfswd/ fd
+Y1:Ry Jehova\h Tomponay!/Tafavory izahay;/Avy hankalaza\ Anao,/Izahay vahoakanao.
+Y2:Faly, ravo izahay/No\ho ny so_a azonay;/Tonga mba hisaotra\ Anao/Izahay vo_avotrao.
+Y3:Saotra tsara entinay,/Hira no asandratray/Mba ho Fiderana\ Anao,/Rain'izao rehetra\ izao./Ame\na.///

@@ -1,0 +1,11 @@
+M0:|c:Eb|m:6/4 Miadanadana|r:4.6.10.7.4.6.6.6.7.7.7|t:FFPM 229 Jesosy ô mba hasoavinao|a:Johan Hans Friderichsen 1603-1641 Nad. P. Pedersen 1830-1880 Nad. J. Johnson 1864-1916|h:P. Nilsen Lund, 1842-1914
+Q0:${N:New}U0:zK:4 y4/z22 yy4/ z22y62y22 6z2/y62y 4/z22y6z2/22 (22)224/z22y22 4/z22yy6z2/ yy226z2/22 22226z2/62 62228
+U0:zK:4 y4/z22 yy4/ z22y62y22 6z2/y62y 4/z22y6z2/22 (22)224/z22y22 4/z22yy6z2/ yy226z2/22 22226z2/62 6${rit}2228
+N1:#r slss/ f4rm/ ssslssfmfs/ sssffmr/ slss/ ffflsfm/ dddtls/ ffflsm/ d4tls/ f4lsm/ lmsrfmd,
+N2:#t, mfmm/ d4td/ d6tdtd/ dddttdt/ mfmm/ tttdttd/ mmmffm/ dddttd/ mmmmffm/ d4ttd/ d4ttd
+N3:#m sfss/ l4ss/ m5s5/ s7/ sfss/ s3-s3/ sssltd/ lllfss/ ssssltd/ l4fss/ lssfssm
+Q0:${N:New}N4:#s, d4/ d4sd/ d5mrdrm/ mmmrrds/ d4/ r3-rsd/ d6/ rrrssd/ d7/ r4ssd/ fs'mrssd
+N4:#s, d4/ d4sd/ d5mrdrm/ mmmrrds/ d4/ r3-rsd/ d6/ rrrssd/ d7/ r4ssd/ fdmrssd
+Y1:Jesosy ô!/Mba haso_avinao/Ny asanay, izay atombokay/Amin'ny anaranao;/Ka mba ombay/Fa satria sitrakao,/Fa ny anaranao/No anton'ny atao./Dia hotanterahinay/Mba ho fifali_anay/Sy ho voninahitrao.
+Y2:Jesosy ô!/Derainay Hi_anao,/Fa feno famonjena olona/Ny Anara-masinao!/Ny herinao/Tompo ô! Manavao/Izao tontolo\ izao/Ny teny masinao/Di_a i_ankinanay;/Hi_anao isaoranay/Eto sy rahatrizay.
+Y3:Jesosy ô!/Ny fanorenana/I_ainanay sy ha\hafatesanay/Di_a ny Anaranao,/Fa Izy no/Manome toky be,/Ka hitsangananay/Ho velona indray;/Di_a mba horaisinao/Izahay navotanao/Amin'ny Anaranao./

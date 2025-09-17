@@ -1,0 +1,9 @@
+M0:|c:F|m:4/4|r:LM|t:FFPM 232 Ny alahady andronao|a:G. Ravelo 1866-1961|h:RIMINGTON Francis Duckworth 1862-1941|u:https://hymnary.org/tune/rimington_duckworth
+U0:z8:8 4444 8(44) $Q8/8 4444 88 G/ 844 C4 (44)(44) C/4 88 (444)4 8(44) 8
+N1:mrdsmrr-d/ mmlsmdfr/ rrfmmmddfr/rsfmwwrdt,wd
+N2:#s, dtdrddtwd/ d5ldt/ tttdddTldt/ tdtdwwlssws
+N3:sfmrslsfm/ ssfssfls/ ffs4wfls/ s4Tlfmrfm
+N4:#f, dsltdfswd/ dff'mdf'rs/ sssdddmf'ws'/ f'mrdm, ffsswd
+Y1:Ny alahady andronao,/Jesosy Tompo Masina\ ô!/Fotoana nitsangananao/Ka maminay mpi_anatrao.
+Y2:Anio, mivory izahay,/Tahaka\ ireo mpi_anatrao;/Ka enga\ anie ho hitanay/Ny hazavan'ny tavanao.
+Y3:Omeo anay, omeo indray/Ny herin'ny Fanahinao;/Havaozy ao anatinay/'Lay Pentekosta fahizay.////

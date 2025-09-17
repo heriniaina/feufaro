@@ -1,0 +1,9 @@
+M0:|c:Ab|m:3/4 Faingampaingana|r:8878877|t:FFPM 214 Finaritra ry Tompo ô ny mankafy ny teninao|h:P Nilsen-Lund,1842-1914|a:Johan Nordahl Brun 1745-1816 Nad. L. Dahle, 1843 - 1925|u:https://hymnary.org/text/how_blest_are_they_who_hear_gods_word_an#(lyrics)
+U0:z8:484 (44)484 8/484 8484 8/4 8484 C8/4 84(44)4 848/4 8484 846z2/4 8484 (84)8/4 84(44)4 C8
+N1:#s, sddtlslls/ sddrrdrm/ mrdtdls/ sddtlslls/ sddrrdrm/ mrdrrmdl/ rddtltrd
+N2:#m, mmmsfmffm/ m3s5/ sssfsfm/ mmmsfmffm/ ms7/ s6wf/ lssswsfm
+N3:#t, d4wd4/ dddttdtd/ dtdrddd/ d4wd4/ dddtrmrd/ drmtrdwd/ fmmrdrtd
+N4:#d, d4wdfld'/ dllsfmsd'/ d'smrmfd/ d4wdfld'/ dmmstd'td'/ dfmstd'mf/ rssswssd
+Y1:Finaritra, ry Tompo ô!/Ny mankafy ny teninao/Sy mankatò ny didy./Ny helony esorinao,/Ny sainy hohavaozinao./Ka afaka hifidy/Ny lova sarobidy.
+Y2:Ny teninao no rakitra/Sy tokin'ny mpandefitra,/Fa teny manan-kery./He! Ao dia vo_asoratra/Ny Aminao Mpanavotra,/Fa Hi_anao irery/No avotry ny very
+Y3:Ny teninao no vatsinay/Manohana ny di_anay/Sakafo mahaso_a/Sy ampy hivelomanay,/Ka ao am-parany indray/Ho azonay toko_a/Ny lovan'ny mpano_a./

@@ -1,0 +1,10 @@
+M0:|c:Bb|m:4/4 Marisidrisika|r:878788|t:FFPM 223 Mba avia malakia|a:Theodor Vilhelm Oldenburg 1805-1842 Nad. L. Dahle 1843-1925|h:UNSER HERRSCHER Joachim Neander, 1650-1680|u:https://hymnary.org/tune/unser_herrscher_neander
+Q0:${N:New}U0:z0:62444444/ 4(22)44 4(22)8/ 6244 4444/ 4(22)44 4(22)8/ 6244 4(22)44/ 6244 444$Q4
+U0:z0:62444444/ 4(22)44 4(22)8/ 6244 4444/ 4(22)44 4(22)8/ 6244 4(22)44/ 6244 4444
+N1:#d, drmdmfss/ #s, dtlsmrrwd/ #d, drmdmfss/ #s, dtlsmrrwd/ mmrrddwtt/ llsdrtdd
+N2:#t,, dtd4rr/ ddwdmlsfm/ dtd4rr/ sfwmsssfm/ s4mmwmm/ dfmmrrmm
+N3:#m, ms4ltt/ ddwdddtwd/ mssslddt/ ddwdddtwd/ ddttllwSS/ ld3ls3
+N4:#s,, dsdmllss/ #d, lsfmdfswd/ #s,, dsdmllss/ #d, mfwdmsswd/ dmssldrmm/ ffdlfsdd
+Y1:Mba avi_a, malaki_a,/Ry mangetaheta ô!/Teny tsara no ambara,/Ka heno_y erampo;/Fa Jesosy ranon'aina/No torina sy lazaina.
+Y2:Ny Mpamonjy mahavonjy,/Mahatonga so_a be,/Ka tsy maintsy ho tra-bonjy/I\zay manatona\ Azy re/Ka heno_inao ny teny/Manambara ny omeny.
+Y3:Mba tariho sy tahi_o/Aho, ry Jesosy ô!/Mba ho ahy ny Fanahy/Hanazava ao am-po,/Hampahery fo sy saina,/Ka hamelona ny aina.//

@@ -1,0 +1,9 @@
+M0:|c:C|m:4/4|t:FFPM 212 Velona sy mahery|a:Ratovondrahety Rafihavanana 1919-|Ratovondrahety Rafihavanana Z. 1962-|r:PM
+U0:zC:y 844 84/4 4444 4(22)4/y 844 84/y 4(y)44 C/y (44)44 / 84/y 4(y)44 C
+N1:#r ssdltds/ mrmffm-rd, / sslflsd/ tdr's-sFs/ sss-ltds/ mfsd-dtd
+N2:#t, ssmffmm/ dtdrtdt-d/ mmfffmm/ rrrtdrdt/ ssswsssm/ drmmfsfm
+N3:#msssllsd/ ssslssf-m/ d6l/ sFssltls/ ttrtdrdd/ d4rm'rd
+N4:ssd5/ mfmrs,ddwd/ ddflfd#s, l/ sltmwrr${S:r}s/ #d sstsffmm/ llssws,2${S:s}d
+Y1:Velona sy mahery,/Ny Tenin'Andriamanitra/Ka na dorana aza/Di_a tsy ho levona/Ny Sekoly\ Alahady/Dia mivelona\ aminy.
+Y2:Sabatra ro_a lela/Maranitra, manindrona,/Mampisaraka aina/Sy fanahy, tonona;/Fantany avoko_a/Ny am-po mi_afina.
+Y3:Hotsaraina isika,/Ka ilay Teny Velona/No hanavaka\ antsika/Ary koa hanavotra,/Koa mino_a ny teny,/Teny fa\haso_avana.

@@ -1,0 +1,10 @@
+M0:|c:G|m:4/4|r:886886|t:FFPM 238 (1) Mivory eto izahay|a:R. Toy 1834-1879|h:INNSBRUCK Heinrich Isaac 1450-1517 
+U0:zC:4 (22)4(22)(22) 444/(22) 4(22)4(22) (22)44/(22) 4(22)4(22) C/4 (22)4(22)(22) 444/(22) 4(22)4(22) (22)44/(22) (22)44(22) C
+N1:mdwrmfswffm/ mfsswrmrdwdt, / s,wdrwmfmr/ mdwrmfswffm/ mfsswrmrdwdt, / s,wdrmrrwd
+N2:#m, dlwtdwswlss/dwddwtswswFs/ sfmswslwt/ dlwtdwswlss/dwddwtswswFs / swswslsfm
+N3:#t, slsfmwmrdrm/swsswssfmrdr / t wdsfmrds/ slsfmwmrdrm/swsswssfmrdr/ twdwddtwd
+N4:#l, dfmrdwdtltd/drm#m,mfsmwlwls/ swltwdfws/#l, dfmrdwdtltd/drm#m,mfsmwlwls/ sfmr,d,fswd,
+Y1:Mivory eto izahay/Hi_antso ny Anaranao;/Jehova\h Masina\ ô!/Dia manomeza\ anay anio/Ny so_a avy aminao,/Ho fitahi_ana.
+Y2:Ny vavaka tononinay/Mi_akatra\ any aminao,/Mpamonjy tia anay!/Mba raiso ao an-danitra/Ho zava-mani-pofona/Izay ho ti_anao.
+Y3:Ny saotra\ izay aterinay/Mba raisonao, Jehova\h ô,/Andri_amanitray!/Ny vokatry ny molotray/Dia aoka ho fanatitra/Ankasitrahanao.
+Y4:Ankehitriny, Tompo ô!/Ome_o ny Fanahinao/Hitoetra aminay,/Ho fanalana aizina,/Sy fanoloran-kevitra/Ho an'ny olonao.///
