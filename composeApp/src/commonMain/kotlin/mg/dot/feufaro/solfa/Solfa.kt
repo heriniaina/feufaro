@@ -575,11 +575,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
     private fun String.addHyphens(): String {
         return this
-            //.replace("_/", "/")
-            .replace(Regex("(?<![\\?:,\\.;])_"), "-_")
+            .replace(Regex("(?<![\\?:,\\.; ])_"), "-_")
             .replace(Regex("_-(?=_)"), "_")
             .replace(" -_", "_")
-            .replace(" _", "_")
             .replace("--_", "-_")
             .replace(Regex("_$"), "")
     }
