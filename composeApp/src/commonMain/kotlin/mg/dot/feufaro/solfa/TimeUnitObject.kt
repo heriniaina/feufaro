@@ -21,7 +21,6 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -509,8 +508,7 @@ fun LazyVerticalGridTUO(
     viewModel: GridTUOData,
     gridWidthPx: Int,
     onGridWidthMeasured: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-    lazyGridState: LazyGridState
+    modifier: Modifier = Modifier
 ) {
     val regexMeasure = Regex("(\\d)/\\d").find(viewModel.measure)
     val tuoList  = viewModel.tuoList
@@ -529,8 +527,8 @@ fun LazyVerticalGridTUO(
         val itemMinBaseWidth = bestTUOWidth(tuoList)
         val gridWidthDp = with(density) { gridWidthPx.toDp() }
 
-        val (gridCells: GridCells, gridColumnCount: Int) = remember(gridWidthDp, itemMinBaseWidth, columnGroup) {
-            if (gridWidthDp == 0.dp) return@remember Pair(GridCells.Fixed(columnGroup), columnGroup)
+        val gridColumnCount: Int = remember(gridWidthDp, itemMinBaseWidth, columnGroup) {
+            if (gridWidthDp == 0.dp) return@remember columnGroup
             var calculatedCols =
                 (gridWidthDp / (itemMinBaseWidth + horizontalArrangementSpacing)).toInt()
             if (calculatedCols == 0) calculatedCols = columnGroup
@@ -539,24 +537,24 @@ fun LazyVerticalGridTUO(
                 if (calculatedCols == 0) calculatedCols = columnGroup
             }
             val actualColumnCount: Int = calculatedCols.coerceAtLeast(columnGroup)
-            Pair(GridCells.Fixed(actualColumnCount), actualColumnCount)
+            actualColumnCount
         }
+        val flowRowSize: Float = 0.98f / gridColumnCount
 
         val currentStanza = viewModel.stanza
 
-        LazyVerticalGrid(
-            columns = gridCells,
-            modifier = Modifier.fillMaxWidth().heightIn(max = 800.dp),
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
 
             horizontalArrangement = Arrangement.spacedBy(horizontalArrangementSpacing),
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(8.dp), // c'est juste le padding extérieur de toute la liste
-            state = lazyGridState
+           //contentPadding = PaddingValues(8.dp), // c'est juste le padding extérieur de toute la liste
+           // state = lazyGridState
         ) {
-            itemsIndexed(items = tuoList.drop(1), key = { _, it -> it.numBlock }) { relativeIndex, oneTUO ->
+            tuoList.drop(n=1).forEachIndexed { relativeIndex, oneTUO ->
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .fillMaxWidth(flowRowSize)
                         .combinedClickable(
                             onClick = {
                                 println("Clicked: ${oneTUO.numBlock} / relative index: $relativeIndex")
