@@ -1,0 +1,12 @@
+M0:|t:FFPM 563 Ry mana-manjo|c:Eb|m:3/4 Miadana|a:J. Richardson 1844-1922|h:PACCHUCA (Old St. Company, p76)|u:https://hymnary.org/tune/pachuca_33132
+U0:z8:4 444 8/4 444 8/4 444 444 C8
+N1:mmdmr rsrfm slflsmdrd
+N2:d4t,4rd d7t,d
+N3:ssmss srsss mflfssmfm
+N4:d4s,5d dfffmdds,d
+Y1:Ry mana-manjo!/Akaiky anao,/Ny Tompo, I\lay be fi_antrana
+Y2:Ka Izy anie/Hitahy anao,/Hanafaka ny mampahory.
+Y3:Ny ory atỳ/Ho faly arỳ,/Ka aza mba be alahelo.
+Y4:Ny Tomponao re/Hanefa tokoa/I\zay hataky ny malahelo.
+Y5:Ny lapany ao/Voavoatra ho\ anao/Honenanao mandrakizay re.
+Si un dia el dolor te oprime oh mortal

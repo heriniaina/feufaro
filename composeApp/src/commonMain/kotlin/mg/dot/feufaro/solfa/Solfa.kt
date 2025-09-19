@@ -34,10 +34,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_REPETITION            = Regex("([zwdrmfslt-](?>[',]*))([1-9][0-9]*)", RegexOption.IGNORE_CASE)
         val REGEX_PARSE_META            = Regex("\\|(?=[a-z]:)")
         val REGEX_LYRICS_COMMENT        = Regex("\\$\\{([^\\}][^:]*:([^\\}]*))\\}|\\$\\{R!\\}")
-        val REGEX_LYRICS_REPETITION     = Regex("_(\\d)")
+        val REGEX_LYRICS_REPETITION     = Regex("_(\\d+)")
         val REGEX_VOWELS_STAGE1         = Regex("[aeiouyòàéìỳ](?![,;\\.\\-:!\\?\\}»_\"]*([ aeiouyòàéìỳ/]|_[1-9]))", RegexOption.IGNORE_CASE)
         val REGEX_VOWELS_STAGE2         = Regex("(?<=[aeiouyòàéìỳ])_([,;\\.\\-:!\\?\\}»_\"]+)", RegexOption.IGNORE_CASE)
-        val REGEX_VOWELS_STAGE3         = Regex("_([\\?\\!:,;\\.»\\)]+)")
+        val REGEX_VOWELS_STAGE3         = Regex("_([\\?\\!:,;\\.»\\)]+|(\\$\\{[^\\}]*\\})+)")
         val REGEX_MALAGASY_MN           = Regex("([aeio])_([nm])([tdjkbp])")
         val REGEX_MALAGASY_MN_STAGE2    = Regex("_([mn])-")
         val REGEX_PAREN_RECURSIVE       = Regex("(\\([^\\(\\)]*)\\(([^\\)]*)\\)")
@@ -612,8 +612,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             val arrayLyrics = lyrics.split(Regex("[/_]"))
             arrayLyrics.forEachIndexed { i, lyricsItem ->
                 val originalLyrics = REGEX_STRIP_DC.replace(lyricsItem, "")
-                if (lyricsItem.length > 4 && lyricsItem.substring(0, 4) == $$"${O:") {
-                    val overrideNumber = lyricsItem.replace(Regex("\\D"), "").toIntOrNull() ?: -1
+                val REGEX_OVERRIDE = Regex(".*\\$\\{O:(\\d+)\\}.*")
+                if (REGEX_OVERRIDE.matches(lyricsItem)) {
+                    val overrideNumber = lyricsItem.replace(REGEX_OVERRIDE, "$1").toInt()
                     val override = O.getOrElse(overrideNumber) { null }
                     override?.forEachIndexed  {  index, value ->
                         val matchResult = Regex("v(\\d+):(.*)").find(value)
@@ -684,7 +685,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val commentsIterator = comments.iterator()
         val loadedLyrics = lyrics
             .replace(REGEX_VOWELS_STAGE1, "$0_")
-            .replace(REGEX_VOWELS_STAGE2,   "$1_")
+            .replace(REGEX_VOWELS_STAGE2, "$1_")
             .replace(REGEX_VOWELS_STAGE3, "$1_")
             .replace(" ", " _")
             .replace("_\\ _", " ")

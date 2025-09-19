@@ -1,0 +1,10 @@
+M0:|c:C|m:4/4 Miadanadana|a:P. Nilsen-Lund 1842-1914|h:P. Nilsen-Lund 1842-1914|t:FFPM 558 Ity fonenana ity|r:8.8.8.8.10.8
+U0:zC:z22 622222 4/z22 622222 ${DC}$Q4/ z22 622222 22$Q4/z2222 6262 E
+N1:#m ssmd,msdlfllssfsm ssltdrm'dlf fllsstsd
+N2:mmd4md6rrd rrfslssffd fffmmffm
+N3:#m s5msf lffmmsss ttdrdtdldl ld4sss
+N4:dddmdddf 3f,s,3t,d sssfmrdfff dddsss,s,d
+Y1:Ity fonenana ity/Tsy manam-pitsaharana;/${D:Maniry aho ho arỳ/An-ko_atry ny fasana,/}Ny lanitra no hitodi_ako,/Fa tena tanindrazako.
+Y2:Kanefa mahatahotra/Ny ranobe alehako,/${D:Fa ny tafi_o-drivotra/Manohitra ny samboko,/}Ny tselatra, ny kotrokorana,/Mamely sy mandrahona.
+Y3:Ny sambon’ny fi_ainako/Mamaky onja sarotra,/${D:Ka amin’ny alehako/Mitopatopa fatratra/}Ny alondranom-pahori_ana,/Kanefa tsy maninona.
+Y4:Fa ny Mpamonjy tokana/Mitarika ny samboko;/${D:Ny Tompon’ny fi_ainana/Mi_ara-mita amiko,/}Mba ho tafita aho olony,/Ka honina\ any Aminy.
