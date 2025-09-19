@@ -16,6 +16,14 @@ class POneStanzaLyrics {
         alternativeLyrics
             .getOrPut(stanzaNumber) { mutableMapOf() } [voiceNumber] = text
     }
+    fun copyAlternativeLyrics(fromStanzaNumber: Int, toStanzaNumber: Int) {
+        val toCopy = this.alternativeLyrics[fromStanzaNumber]
+        if (toCopy != null) {
+            alternativeLyrics
+                .getOrPut(toStanzaNumber) { toCopy }
+        }
+    }
+
     override fun toString(): String {
         val alternativeL = alternativeLyrics.values.flatMap { it.values }.joinToString("\n")
         if (alternativeL != "") { return lyrics[1]+"\n"+alternativeL }

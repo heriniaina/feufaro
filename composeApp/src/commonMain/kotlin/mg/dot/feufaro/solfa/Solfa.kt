@@ -736,6 +736,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private fun copyRefrainToStanza(stanzaNumber: Int) {
         for (i in refrainBeginsAt..L.size-1) {
             L[i].setLyrics(stanzaNumber, L[i].getLyrics(1))
+            L[i].copyAlternativeLyrics(1, stanzaNumber)
         }
     }
     private fun addLyricsItem(stanzaNumber: Int, i: Int, lyricsItem: String) {
