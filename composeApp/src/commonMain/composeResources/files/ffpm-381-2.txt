@@ -1,0 +1,8 @@
+M0:|c:D|m:4/4|t:FFPM 381 (2) He, ny fiantsoana|a:Andriamampihantona 1868-1928|h:Randrianjafy Abe 1912-1984|r:7777
+U0:z0:444(22) 448/${x6} 4444 448/${x0} 444(22) 448/ ${Farany}(4444) (4228)
+N1:mslf-rrm ssFstls sslsdrm mmrssFs sffmld't tsd'mrmf lssd'fsl lr'td'-mrd m-f-s---
+N2:#l, dddrddtd dmrrrdt rdddllt dddtmdt rrtddrr rrddlDr rrd5 rrrd-dtd d---dtlt
+N3:ssfl-s5 lssFs smfsllSssFsdls 5lls5l3 ffmsfmf llss-sfm s-fmr---
+N4:#s, dmfr-ssd mddtrrs tdfmffm ddrmdrs ttrmfFs' s'fmdfmr ttdTldf fFs'mfs'sd dtl-s---
+Y1:He, ny fi_antso_ana/Feno fiti_avana,/Teny masina sy to,/Ho anao, ry ory fo./Hoy ny Tomponao ho_e/«Manatòna Ahy re,»/«Ry mi_asa fatratra»/«Sy mivesatra\ entana!»
+Y2:«Fa Izaho hanome»/«Fitsaharan-dehibe»/«Sy fi_ainana vaovao»/«Hahasambatra anao»./Ry Mpamonjy tsara ô!/Saotra no atolotro;/Ka ampi_o aho i\zao,/Fa manaiky ho Anao./Ame\n

@@ -1,0 +1,10 @@
+M0:|c:F|m:4/4|t:FFPM 381 (1) He, ny fiantsoana|a:Andriamampihantona 1868-1928|h:Nar. Henrik Rung 1807-1871|r:7777
+U0:zC:22 444(22) (44$Q4)/22 44(22)(22) 8z4/22 (44)422 (4224)/22 4444 C
+N1:#s, ssddmrdd-t strrf-mrd ddl'-fmrs'--- mmffttd
+N2:#s, s6-l-s6-s-s ddd-llls-lt ddllsss
+N3:#t, s,s,mmsfmr-- trtttrsfm ddf-lsfrm-r ddr4m
+N4:#f, ssd4-fFs 6-s-d ddflrrrtd-s llr,r,ssd,
+Y1:He, ny fi_antso_ana/Feno fiti_avana,/Teny masina sy to,/Ho anao, ry ory fo.
+Y2:Hoy ny Tomponao ho_e/«Manatòna Ahy re,»/«Ry mi_asa fatratra»/«Sy mivesatra\ entana!»
+Y3:«Fa Izaho hanome»/«Fitsaharan-dehibe»/«Sy fi_ainana vaovao»/«Hahasambatra anao».
+Y4:Ry Mpamonjy tsara ô!/Saotra no atolotro;/Ka ampi_o aho i\zao,/Fa manaiky ho Anao.

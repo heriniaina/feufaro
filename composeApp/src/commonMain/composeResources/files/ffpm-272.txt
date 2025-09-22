@@ -1,0 +1,11 @@
+M0:|c:E|m:2/4 Faingampaingana|r:7777|t:FFPM 272 Faly izahay nandre|a:J.A Houlder (1844-1932)|h:INNOCENTS King Thibaut of Navarre|u:https://hymnary.org/tune/innocents_parishchoir
+U0:z0:62 44 44 8/ 62 44 44 8/ 62 44 4(22) 8/ 62 44 44 8
+N1:mfsd'tls/ drmsfmr/ mfsd'tlws/ drmfmrd
+N2:#s, drmd4/ stddtdt/ dtdmrrdt/ stdddtd
+N3:sfmlsfm/ mfs5/ sfmssFws/ mfslsfm
+N4:#f, d7/ mrdmrds/ drmdrrws/ mrdfssd
+Y1:Faly izahay nandre/Havan-tia nanao ho_e:/"Mi_araha aminay/Trano soa halehanay"
+Y2:Efa tonga izahay/Mba hivavaka\ Aminao/Ry Jehova\h Tomponay/Mitahia ny olonao!
+Y3:Mi_andrandra\ Anao i\zahay/Ka mangataka\ Aminao/Hanomezanao anay/So_a avy aminao
+Y4:Di_a sambatra\ izahay/Fa mitoky Aminao/Ka hotanterahinay/I\zay rehetra sitrakao
+Y5:Hoderainay Hi_anao/Andro amana\ alina/Mbamin'ny Anaranao/Foto-pi_adanana/

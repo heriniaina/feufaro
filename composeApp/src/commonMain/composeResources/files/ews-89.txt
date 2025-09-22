@@ -1,0 +1,6 @@
+I0:ffpm-110.txt:^(M|Y)
+M0:|c:C|m:6/4|r:66668686|a:Frances Ridley Havergal 1836-1879|h:KENOSIS Philip Paul Bliss (1838-1876)|t:EWS 89 I gave my life for thee|u:https://hymnary.org/tune/i_gave_my_life_for_thee_bliss
+E1:I gave My life for thee,/My pre_cious blood I shed,/That thou mightst ran_somed be,/And quick_ened from the dead;/I gave, I gave My life for thee,/What hast thou done for Me?/I gave, I gave My life for thee,/What hast thou done for Me?
+E2:My Fa_ther's house of light,/My glo_ry-_circ_led throne/I left for earth_ly night,/For wan_derings sad and lone;/I left, I left it all for thee,/Hast thou left aught for Me?/I left, I left it all for thee,/Hast thou left aught for Me?
+E3:I suf_fered much for thee,/More than thy tongue can tell,/Of bit_terest a_go_ny,/To res_cue thee from hell;/I've borne, I've borne it all for thee,/What hast thou borne for Me?/I've borne, I've borne it all for thee,/What hast thou borne for Me?
+E4:And I have brought to thee,/Down from My home a_bove,/Sal_va_tion full and free,/My par_don and My love;/I bring, I bring rich gifts to thee,/What hast thou brought to Me?/I bring, I bring rich gifts to thee,/What hast thou brought to Me?/

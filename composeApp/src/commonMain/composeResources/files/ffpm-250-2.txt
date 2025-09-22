@@ -1,0 +1,7 @@
+I0:ffpm-250-1.txt:^[^Y]
+M0:|t:FFPM 250 (2) Atolotray hatao batisa|c:Eb|m:3/4 Miadana|r:9896|a:Rakotonjanahary 1896-1983|h:Rakotonjanahary 1896-1983|r:9898
+U0:z0:444 84 84 C C/ 444 84 84 C/ 444 84 84 84/ 444 C C C
+N1:#r sdtdmflsm/ d,rmfslfr/ sdtdmflsf/ mlfrmd, 
+N2:#t, mmrdddfmd/ d7t/ msfmddfrt/ d4td
+N3:#m s5ldds/ ssslsfls/ ddsssldts/ sflssm
+N4:dsfmd#f, lfdd/ mrdfm,ffs/ dmrddf'fss/ df'fssd

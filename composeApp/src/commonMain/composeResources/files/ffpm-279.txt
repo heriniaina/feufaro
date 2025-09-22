@@ -1,0 +1,10 @@
+M0:|c:Eb|m:6/4 Milantolanto|t:FFPM 279 Raisonao, ry Tompo soa Izato asan-tananay|J. Johnson 1864-1916|h:SONATA Wolfgang Amadeus Mozart 1756-1791|u:https://hymnary.org/tune/jorgenson_mozart
+U0:z0:(62)484 (62)484/ 8484 8(22)(84)/ (62)484 (62)484/ 8484 848z4/ (62)484 (44)444z4/ (44)4(44)4 (44)4(84)/ (62)484 (62)484/ 8484 848z4
+N1:mfmssrmrff/ ddrrmsfmr/ mfmssrmrff/ drmfmrd/ slslld'tlls/ smdsfrsmdmr/ mfmssrmrff/ drmfmrd
+N2:#t, dwdddtwttt/ ddttdmrdt/ dwdddtwttt/ dtdddtd/ dwd4wd3/ dwdrwrdwddt/ dwdddtwttt/ dtdddtd
+N3: sws4ws3/ s5lwsw/ sws4ws3/ ssslsfm/ mfmfflsffm/ msmswsmwFsw/ sws4ws3/ ssslsfm
+N4: #f, drdmmtdtrr/ llttdfwss/ drdmmtdtrr/ ltdfssd/ dwd4wddd/ dwdtwtdwlsw/ drdmmtdtrr/ ltdfssd
+Y1:Raisonao, ry Tompo so_a/I\zato asan-tananay/Fa nomenao avoko_a/I\zay rehetra\ anananay/Simba izahay rehetra/Sady very hatrizay/Nefa soa tsy misy fetra/No navalinao anay
+Y2:Hi_anao nanetry tena/Tsy nitandro henatra/Be fi_antra ka onena/Ny tra-pahori_ana/Mba tsarovanay izany/Ko_a dia tahafinay/Nefa fi_asana i\hany/Ao an-tananao i\zahay
+Y3:Arosoy sy ampitaro/Aminay ny teninao/Hazavao ny olo-maro/I\zay tsy mahalala\ Anao!/Ny misaona mba vangi_o/Ny kamboty i_antrao/Izahay i\zay tonga\ ani_o/Mba ataovy irakao
+Y4:Eny, ry Mpamonjy tsara/Ambo_ary izahay/Mba ho tonga mpanambara/Ny fiti_anao anay/Ary di_a mba tahi_o/I\zato fikambananay/Hafanao, ampirisiho/Hamasino izahay/

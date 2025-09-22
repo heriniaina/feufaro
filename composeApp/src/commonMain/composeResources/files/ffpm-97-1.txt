@@ -1,4 +1,4 @@
-M0:|c:G|m:9/4 Miadanadana|t:FFPM 97 'Lay fonao tia tao Gologota|a:Dr Andrianandraina|h:P.P. Bliss, 1838-1876|r:10.9.10.9.10.9.
+M0:|c:G|m:9/4 Miadanadana|t:FFPM 97 'Lay fonao tia tao Gologota|a:Dr Andrianandraina|h:Philip Paul Bliss 1838-1876|r:10.9.10.9.10.9.
 U0:z0:${x4} 444CC444CC/ 444CC444O/ ${x0} 
 N1:#s, sltdddrmll/ ltdrrrdrm/ #dmrmfffslls/ sfmrrrmFs/ sfmmrrmffm/ mrmsmmrdr/ s, l, t, dddrmfl/  lsfmsfmrd
 N2:#m, sFfmmmfsll lsFs6/ dtTlllTd3/ m'rdtttdlt/ m'rddttdrrd/ drd4sdt/#m, sFfmmmfsld/ dtlsdssfm

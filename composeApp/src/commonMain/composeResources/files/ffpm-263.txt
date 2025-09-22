@@ -1,0 +1,11 @@
+M0:|c:D|m:2/4|r:CM|t:FFPM 263 Mandrenesa ry sofina|a:Maintimolaly
+U0:z4:4 (22)(22) 4(22) 4(22) 4/(22) 4(22) (22)(22) $Q4/4 (22)(22) (22)(22) (22)(22) 4/4 (22)(22) 44 $Q4
+N1:ddrmfsd'tlr'd't/ twd'sltwlws/ ssfmfswd'tlwr'd't/ #l dltdrdtd
+N2:#t, ddtdwdmwdfwr/ rwdmwrwrdt/ rmrdrmwdwdwfwf/ mdfmrmrm
+N3:#m mmfsfmswllws/ swsdlswFws/ sswdwdtlsfwlws/ sfwslsss
+N4:ddwdrmdwfrws, / sfmdwt, drws, t, dwdwdwdwfmrws, / dfrmfss, d
+Y1:Mandrenesa ry sofina/Mifali_a, ry fo/Ny feon'ny Filazantsara/Manatona anao
+Y2:Ry olon'ota rehetra/Ry ory sy noana/I\zay mameno ny kibony/Amin-java-poana
+Y3:Jehova\h no mambo_atra/Izay mofon'aina/Ho an'iza_y rehetra/Mety hihinana
+Y4:Kristy sy ny fitahiany/Izany\ mofo i\zany/Fa izy no mamelona/Ny maty mosary
+Y5:Avi_a, ry mosarena/Ka manaràna fo/Ny mofon'aina tsy lany/Fa ampy ho anao!/

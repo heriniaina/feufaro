@@ -1,0 +1,15 @@
+M0:|c:Eb|m:4/4 Miadanadana|r:10.10.10.10|t:FFPM 255 Ny ran'ny Zanak'ondry latsaka|a:Jens Marius Giverholt 1848-1916 Nad. O. Eilertsen 1860-1894|h:(Melodiboken, 218)|u:https://hymnary.org/tune/ak_lammets_blod_det_dyrebare_blod
+Q0:${N:New}U0:z8:${x3} z2222 622222 8/${x0} z2222 222244 8
+Q0:${N:New}N1:ssfmsddfmr/ rrft,rrdmrd/ ssd'trfflls/ sld'sfmrft,d
+Q0:${N:New}N2:#s, drrd4rdt/ t6lttd/ dr6dtd/ tddrrdllss
+Q0:${N:New}N3:s5mmlls/ sssffmmsfm/ mrFsttlsfs/ mmmrssfffm
+Q0:${N:New}N4:#s, mttdmllf,F,s s'frsSllssd dtlss's'fmrm mdlttdfrsd
+Y1:Ny ran'ny Zanak'ondry latsaka/Namelona\ ahy tany Golgota!/Ka io no tena vatofantsika/Maharitra ny tafio-drivotra !
+Y2:Ra\ha vo_aratra no\ho ny otako/Ka lany fo_ana ny heriko/Ny rany masina nalatsaka/No nahitako fa\hasitranana!
+Y3:I\zao hira vao izao no mamiko/Ka tonga tsy misaraka\ amiko:/Ny ran'ny Zanak'ondry no mahay/Manavotra\ ahy mba ho an'ny Ray !
+Y4:Ra\ha ketraka sy kivy re ny fo,/Velomiko indray ny hirako/Ny amin'i Jesosy sy ny ra/Ka afaka ery ny tahotra!/
+U0:z8:${x4} z2222 622222 8/${x0} 
+N1:ssfmsddfmr ffft,rrdrmd ssd'trfflls sldsdmmrrd
+N2:#s, drrd4rdt 7dttd tdmrrtrd11ts
+N3:s5llfls s,sssffmfsm s5rsffm ddrmmslrfm
+N4:#s, mttdmffrrs' strfs5d rmdrtssddd #r, mffslmfssd

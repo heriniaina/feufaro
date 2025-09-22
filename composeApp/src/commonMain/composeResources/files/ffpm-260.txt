@@ -1,0 +1,12 @@
+M0:|c:E|m:3/4 Milantolanto|t:FFPM 260 Ry Kristy ô! malalako|a:J. Andrianaivoravelona Z. 1877-1961|h:ST. VINCENT Sigismund Neukomm Adapted: James Uglow|u:https://hymnary.org/tune/st_vincent_neukomm
+U0:z8:4 (44)4 84 (422)(22) (44)/4 (44)4 (44)4 (2222)(22) (44)/4 (44)(22) (44)4 (44)(22) (44)/4 (44)4 (44)4 (224)4 (4	4)
+Q0:${N:New}U0:z8:4 (44)4 84 (422)(22) (44)/4 (44)4 (44)4 (2222)(22) (44)/4 (44)(22) (44)4 (44)(22) (44)/4 (44)4 (44)4 (224)4 (4	$Q4)
+N1:ssFsmdrwfmrrd/ dsfmd'tlswwwFlls/ srwmwsfrmsfrdt, / t, drmfslsdmrrd
+N2:#s, mmRmdddtlsttd/ dmrdmrdtdmrdwdt/ ttwDwmrtdwdlsw/ sstddwddwwttd
+N3:#t, sslsssswtdffm/ mst'd'mSlt'ld't'lFFs/ sswsllwssTlfmr/ rmfsfmRmwsffm
+N4:#m, ddwddmswwswdw/ ddwdltdrw3rwsw/ ss'f'm'-rws'dmfwsw/ sdwTlsFswwsd,w
+Y1:Ry Kristy ô! malalako/Sakafon'ny fanahiko/Manaraka ny hafatrao/Tsarovako ny tenanao
+Y2:Mangorakoraka ny fo/Fa vo_avono Hi_anao/Ka saotra no atolotray/Anao, ry\ Ilay nalatsa-dra
+Y3:Ny tenanao i\zay raisiko/Fi_ainako vaovao tokoa/Ny ranao i\zay sotro_iko/No manadio ny foko koa
+Y4:Ry Kristy ô! ampitomboy/Ny fiti_avako Anao/Ny toe-pi_ainako fenoy/Ny tena hamasinanao
+Y5:Atolotro anio indray/Mba ho Anao mandrakizay/Ny tenako, ny\ ananako/Ny heriko, ny asako/

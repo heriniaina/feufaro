@@ -1,0 +1,11 @@
+M0:|c:G|m:4/4 Mangingina|t:FFPM 253 Avia, ry mpanavotra|a:L. Stueland 1843-1930 M.J. Meeg 1851-1924|u:https://hymnary.org/tune/les_commandemens_de_dieu_bourgeois|h:Louis Bourgeois 1510-1561
+U0:zC:4 4444 442z2/4 6244 4(22)2z2/4 4444 4(22)2z2/4 6244 (22)44
+N1:#s, ddrmrfrd/ mfmrdtdwr/ s'fmrtdlws/ mfmrdmwrd
+N2:#m, sltdtltd/ dls5Fs/ slslssFws/ sfslmslfm
+N3:#t, mmsssffm/ dddrmrdwt/ ddmFsmrdt/ d6wtd
+Q0:${N:New}N4:#r, dlsdsrsl/ lfdtdslws/ mfdr'm'lrws/ dlsflsfsd,
+N4:#r, dlsdsrsl/ lfdtdslws/ mfd,rmlrws/ dlsflsfsd,
+Y1:Avi_a, ry mpanavotra/Tahi_o ny fandraisana/Sakafo nambo_arinao/Izao hatoninay izao
+Y2:Ire_o zava-masina/Aroso mba hohanina/Ho famelana heloka/Ho aina sy ho tanjaka
+Y3:Tsaro_anay ny di_anao/Ny ra sy fijali_anao/Ny nisolo_anao anay/Ny nitsangananao indray
+Y4:Ny tenanao natolotra,/Ny ranao dia nalatsaka,/Sakafo i_ombonanay/Ho tena sy fanahy\ iray/

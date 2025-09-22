@@ -1,0 +1,10 @@
+M0:|c:C|m:4/4|r:8787D|t:FFPM 276 Ry Jehovah, Ray Mpahary|a:Radaniela 1853-1913|h:Radaniela 1853-1913
+U0:zC:${x4} y 84y 84/y 84y C/${x0} 
+N1:#r ssdtllsm/ mmlrsfm/#f ssdttdrd/ tlsmrrd/ ssmmddrt/ ttdllts/ sslfllsd/ mmrf'trd
+N2:#t, ssmsffmd/ mmltttd/ ssmfssll/ sfmsffm/ ssSSllFs/ sslF3s/ mmfdffmm/ ssllffm
+N3:#r s4ltds/ mmlfrrs/ sssr'r'dr'l/ dddtsss/ #f ssttmmlr/rrmlllt/ dddlddds/ ddrrsss
+N4:ssd6/ mmls, 3d/ ssdrrmff/ ffsss, 2d/ ssmmllrs/ sslrrrs/ ddf4dd/ mmfrss,d
+Q0:${N:New}N4:ssd6/ mmls, 3d/ ssdrrmff/ ffsss, 2d/ ssmmllrs/ sslrrrs/ ddf4dd/ mmfrssd
+Y1:Ry Jehova\h, Ray Mpahary/Sy Mpamelona anay/Tsapanay fa tsy manary/Hi_anao Mpitondra\ anay/He, mandrotsa-pitahiana/Sesehena Hi_anao/Ka dia feno fifaliana/Izahay mpanomponao
+Y2:Noteneninao ny tany/Notarihinao i\zahay/Ka nitobaka\ aoka\ izany/I\zao ny vokatra\ azonay/Feno hika isan-taona/Ny fitiavanao anay/Ka\ a_oreno tsy ho foana/Tompo ô! ny asanay
+Y3:O! mba raiso re, ry Tompo/Izao fanatitray\ izao/Enga\ anie ka mba hitombo/Handrosoan'ny hanitrao/Raiso koa sy hamasino/Ny fonay hi_asanao/Ny fanahy ampidino/Hampahery, hanavao/

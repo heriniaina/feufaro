@@ -1,4 +1,4 @@
-M0:|c:Ab|m:4/4 Miadana|t:FFPM 118 Mba jereo ny Zanakondry|r:887887|h:H.O.C. Zinck 1746-1832|a:B.G. Sporon 1741-1796 nad. I. Stueland 1843-1930
+M0:|c:Ab|m:4/4 Miadana|t:FFPM 118 Mba jereo ny Zanakondry|r:887887|h:H.O.C. Zinck 1746-1832|a:B.G. Sporon 1741-1796 nad. L. Stueland 1843-1930
 U0:z0:${x5} 44444442z2/${x0}444(22)446z2
 N1:#l, ltddrrmm/ mdtdrdtt/ drmldltw/ mrddrrmd/ dtrrrdtt/ ltddwttl
 N2:#r, mSlllsss/ Sl6S/ lssllFsw/ sssllttl/ fflSlllS/ l4wlSl

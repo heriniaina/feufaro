@@ -1,0 +1,9 @@
+M0:|c:Bb|m:4/4 Faingana|r:767676767586|t:FFPM 273 He! vokatra ny tany|a:Matthias Claudius 1740-1815 Nad. Rajaonary 1850-1903|u:https://hymnary.org/tune/wir_pflugen_schulz|h:WIR PFLÜGEN Johann Abraham Peter Schulz 1747-1800
+U0:zC:4 4444 84/4 4444 C/4 4444 (44)4/4 4444 C/4 4444 84/4 4444 C/4 4444 84/4 4444 G/ 4444 448/ 6244 C/4 4(22)62 444/4 6244 C
+N1:#r, sddssm'd/ sfmrd,s/ dtls#f, mrdt/ slmrFs/ srrmm#dfr/ rssfmr/ #r, sddsslm/ mfrstd/ #l, d4rrr/ msfmr/ rmr-mrdtd/ s, lrdtd
+N2:#r, sddsssm/ sfmrd,s/ ssFsssFs/ sssFrr/ s7/ tdsr'dt/ sddsslm/ mfrsfm/ mmsmsss/ s5/ tdt-dtlSl/ sllsfm
+N3:#r, sddssds/ sfmrd,s/ #s, mrdtdtls/ rmdllt/ sttddrt/ #m ssmfss/ #r, sddsslm/ mfrsr'd/ d4t3/ #t, dmrdt/ ss-ssfm3/ dffmrd
+N4:#r, sddssdd, / sfmrd, s/ #t,, drrsdr-m/ tddrrs/ s7/ #s, s'mdtds/ sddssl#r, m/ mfrssd/ dsmd, sss/ ddtds/ sds-dslml/ mffssd, 
+Y1:He! vokatra ny tany/Jehova\h Tompo ô!/Fa be tsy mety lany/Ny haso_avanao/Ny andro fararano/No ifali_anay/Voataona ao an-trano/Ny vokatra\ azonay/${R=}Saotra tsara entinay/Ho Anao tokoa/Ny olonao rehetra\ izao/Mifaly avokoa
+Y2:Ny tany tsy misaona/Fa sambatra tokoa/Tsy tapaka\ isan-taona/Ny fanomezan-tsoa/Endrey, nahazo maina/Izao rehetra\ izao/Ny zava-manana\ aina/Mifaly aminao
+Y3:Tontosa\ izay nirina/Nahazo izahay/Fa misy taona zina/Nataonao ho anay/Tsy diso isan-taona/Ny fitahi_anao/Ny olonao mihaona/Mba hankalaza\ Anao/

@@ -1,0 +1,9 @@
+M0:|c:F|m:3/4 Malefadefaka|r:10.10.10.10.10.10|t:FFPM 254 Avia, ry mangetaheta ô,|h:MELTON (Pilgrimssonger 1859)|u:https://hymnary.org/hymn/BoG1900/page/12|a:Johanesa, Ambato, 1880 eo ho eo-1914|
+U0:z8:(22) y4(22) y44 6z2/(22) y4(22) 2244 6${DC}z2/4 6222 6222 6z2/(22) y4(22) y44 6z2
+N1:#s, drmfmdmrrdtd/ tdrmrtrddtls/ sdddrmmfmr/ drmfmdmrrdtd
+N2:#f, dwd4wllsss/ sltdtstllsFs/ sssdtddrdt/ dtd4wllsss
+N3:mfslsmsffmrm/ rws4wmmrdt, / smmms6/ mfslsmsffmrm
+N4:#f, mrd4wffssd/ sws4wllr,2s/ sddssddtds/ mrd4wffssd 
+Y1:Avi_a, ry mangetaheta ô,/Ka aza di_a mba mamo_y fo/${D:Fa indro misy rano velona/Izay omena mba hamelona/}Anao mahantra sy vari_ana,/Ry zanak'ondry very làlana!
+Y2:Ny mofon'aina no atolony/Anao manaiky mba ho olony,/${D:Ny tenany no ho fihinana/Mba hahazo_ana fi_ainana,/}Kanefa tsy mba hovidiana\ anie/Fa tena fanomezan-dehibe!
+Y3:Jesosy Tompo no nanolotra/Ny rany masina ho avotra!/${D:Izany raiso mba ho tanjaka/Sy toky ho anao, ry reraka!/}Ry mpivahiny sasatra\ ao am-po,/Avi_a re, ka manaràna fo!

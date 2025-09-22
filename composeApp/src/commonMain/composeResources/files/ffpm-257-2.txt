@@ -1,0 +1,11 @@
+I0:ffpm-257-1.txt:^[^Y]
+M0:|c:G|m:4/4|t:FFPM 257 (2) Ry Jesosy ô! indreto|r:887887|a:Salomo Franck 1659-1725 Nad. Gunerius Taraldsen Torvik 1871-1954|h:Randrianantenaina A. Rasoloson 1946-
+U0:zC:${x2} y 4444 48/${x0} y4444 (48)/ y 4444 48/ y4(22)44 48/ y 4444 C
+Q0:${N:New}N1:#l, s,s,dtdmmr/ rdtdrffm/ mrdrmssf/ fmrdtdmr/ mrdt-dmsf/ frmdrtd
+Q0:${N:New}N2:#f, s8/ tlsFssls/ sSltsTll/ lllF3ss/ stds-sTll/ llsfsfm
+Q0:${N:New}N3:#s, ssmrdddt/ fmrdtrrd/ mmmrdDrr/ rDrrrddt/ drmr-dDrr/ rrdltss
+Q0:${N:New}N4:#d, ssdrmdss/ sltlstd'd/ d'tlsdmff/ rmflrrss/ d'sls-dmff/ fFslrsd
+N1:#l, s,s,dtdmmr/ rdtdrffm/ mrdrmssf/ fmrdtdmr/ mrdt-dmsf/ drmdrtd
+N2:#m, ssmfs7/ Fssls/ sslsdTl-/ l4s4/ sfms-ssll/ llssffm
+N3:#s, s5ddt/ fmrdtrdd/ drmtddd-/ rDrmrddt/ dtdt-d8/ lts
+N4:#d, ssdrmdss/ ssslstd'd/ d'tlsd'mf-/ rmfls4/ d'slsfmdff/ ffsmfsd
