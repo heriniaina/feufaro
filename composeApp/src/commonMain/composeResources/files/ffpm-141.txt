@@ -1,6 +1,6 @@
 M0:|c:Bb|m:4/4|t:FFPM 141 Efa resy izao|h:H. Duvernoy 1820-1906|a:Ed. Monod 1842-1898 nad. G. Mondain 1872-1954 (Dikany malalaka)|r:67666767
 U0:zC:y 844 C4 4444 84/4 6244 (444)4 4444 C/4 4444 C(22) 4444 84/4 4444 C22 4(22)44 C
-Q0:${N:new}N2:#r, ssmfsmssfllss/ rrrssswwssssFs/ s7ws4ls/ ddtlSlllsswsss
+Q0:${N:New}N2:#r, ssmfsmssfllss/ rrrssswwssssFs/ s7ws4ls/ ddtlSlllsswsss
 N1:#s, ssdrmddtlfrdt/ sllttdwwmrdtls/ stdrtdswrmfrfm/ mmrdtlfrtdwrtd
 N2:#r, ssmfsmssfllss/ rrrssswwssssFs/ s7ws6/ ddtlSlllsswsss
 N3:#s, s6dddrrmr/ tr4dwwdrmrdt/ trmfrmmdtdrtdd/ s'2fmrdrrrmwfrm

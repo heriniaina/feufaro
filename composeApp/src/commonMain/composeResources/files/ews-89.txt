@@ -1,5 +1,9 @@
-I0:ffpm-110.txt:^(M|Y)
-M0:|c:C|m:6/4|r:66668686|a:Frances Ridley Havergal 1836-1879|h:KENOSIS Philip Paul Bliss (1838-1876)|t:EWS 89 I gave my life for thee|u:https://hymnary.org/tune/i_gave_my_life_for_thee_bliss
+M0:|c:C|m:6/4|t:EWS 89 I gave my life for thee|a:Frances Ridley Havergal (1836-1879)|h:KENOSIS Philip Paul Bliss (1873: 1838-1876)|r:66668686|u:https://hymnary.org/hymn/BH2008/page/255
+U0:zK:48484(C44)/48484K/48484(C44)/484(44)4K/484(44)4848/484(44)4K/484(44)4848/484(44)4K
+N1:sssmsld't            lssfsm          sssmsld't       lsstltd'        d'r'r'r'd'td'd's        d'tttltd'       d'r'r'r'd'td'd's        d'tttltd'
+N2:mmmdmfls             fmmrt,d         mmmdmfls        fmsf-fm         mfffmrmmm               mfff-fm         mfffmrmmm               mfff-fmm
+N3:d'd'd'sd'd'--        d'd'd'tss       d'd'd'sd'd'--   d'd'm'r'-r'd'   d'tttd'r'd'd'd'         d'r'r'r'-ss     d'tttd'r'd'd'd'         d'r'r'r'-sss
+N4:dddddf--             fssssd          dddddf--        fsss-sd         dsss-sddd               dsss-sd         dsss-sddd               dsss-sdd
 E1:I gave My life for thee,/My pre_cious blood I shed,/That thou mightst ran_somed be,/And quick_ened from the dead;/I gave, I gave My life for thee,/What hast thou done for Me?/I gave, I gave My life for thee,/What hast thou done for Me?
 E2:My Fa_ther's house of light,/My glo_ry-_circ_led throne/I left for earth_ly night,/For wan_derings sad and lone;/I left, I left it all for thee,/Hast thou left aught for Me?/I left, I left it all for thee,/Hast thou left aught for Me?
 E3:I suf_fered much for thee,/More than thy tongue can tell,/Of bit_terest a_go_ny,/To res_cue thee from hell;/I've borne, I've borne it all for thee,/What hast thou borne for Me?/I've borne, I've borne it all for thee,/What hast thou borne for Me?

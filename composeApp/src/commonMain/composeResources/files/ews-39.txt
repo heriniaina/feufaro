@@ -1,0 +1,11 @@
+M0:|c:G|m:4/4|a:Katharina von Schlegel, b. 1967, Jane Laurie Borthwick (1813-1897) |h:FINLANDIA Jean Sibelius (1865-1957)|r:10.10.10.8|t:EWS 39 - Be still my soul
+U0:z4:444C44462(4C)z4/444C44462Gz4/444C44462(4C)z4/444C44462Gz4/444C44462(4C)z4/444C44462Gz4
+N1:mrmfmrmdrrm mrmfmrmdrm ssslmmssrrf fmrmddrrmm ssslmmssrrf fmrmddrrdd
+N2:#l, dtdtdttlttd dtdtdrdltd ddddddddttr rDrddddttt mdddddddttr rDrdddltdd
+N3:#d sssssfmmfs- sssssssffs mmmmllssssl lslsslllSS smmmllssssl lslsmsffmm
+N4:#s, dfmrdsSlssd s'fmrdtdfrd ddtlllm,m,ssr, r,m,f,smfffmm ddtlllmms's'r r,m,f,slm,f,s
+E1:Be still, my soul; the Lord is on your side;/bear pa_tient_ly the cross of grief or pain;/leave to your God to or_der and pro_vide;/in ev'_ry change he faith_ful will re_main./Be still, my soul; your best, your heav’n_ly friend/through thor_ny ways leads to a joy_ful end.
+E2:Be still, my soul; your God will un_der_take/to guide the fu_ture as he has the past;/your hope, your con_fi_dence, let no_thing shake;/all now my_ste_rious shall be bright at last./Be still, my soul; the waves and winds still know/his voice who ruled them while he lived be_low.
+E3:Be still, my soul; when dear_est friends de_part/and all is dark_ened in the vale of tears,/then you will bet_ter know his love, his heart,/who comes to soothe your sor_rows and your fears./Be still, my soul; your Je_sus can re_pay/from his own full_ness all he takes a_way.
+E4:Be still, my soul; the hour is hast'n_ing on/when we shall be for_e_ver with the Lord,/when dis_ap_point_ment, grief, and fear are gone,/sor_row for_got, love's pu_rest joys re_stored./Be still my soul; when change and tears are past,/all safe and bles_sed we shall meet at last.
+E5:Be still, my soul: be_gin the song of praise/On earth, be_liev_ing, to Thy Lord on high;/Ac_know_ledge Him in all thy words and ways,/So shall He view thee with a well pleased eye./Be still, my soul: the sun of life di_vine/Through pas_sing clouds shall but more bright_ly shine.

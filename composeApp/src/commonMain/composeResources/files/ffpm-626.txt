@@ -1,0 +1,9 @@
+M0:|c:Eb|m:3/4|a:R.G. Hartley 1836-1870|h:John Robson Sweney 1837-1899|u:https://hymnary.org/page/fetch/GMEH1944/53/high|r:878747|t:FFPM 626 Jeso Tompo mamindrà fo
+U0:z8:y 62y 44/y 62y 8/y 62y 44/y 62y 8/y ${m:4/4}4yyy 22y22/y 4yyy 4y4y 4yyy 48/y 4462 C
+N1:mfsmd'lsm lsrmsfm mfsmd'lsm d'd'tlsFs sss---fmrm-m-zz d'tl---d'tls--- ssd'---mfstl frdmmrd
+N2:#t, drmdmfmd fmtdmrd drmdmfmd mmrdrrr zzzfrtrdtd-d-zz msf---lsfm--- zzzmmmdtddd dl,s,dts,s,
+N3:#r ssdssdds dds7 dssdds 4ltdt zzzt,rs10 zzzd3sltdssd z3s5ff lfmssfm
+N4:#s,d10 s's3d 11 r4s z3s6d6 z3f6d4 z3d4rmff f,f,s4d
+Y1:Jeso Tompo, mamindrà fo/Amin’ny mpanomponao/Fa tsy misy famonjena/Afa-tsy ao aminao./O! vonjeo,/Ny mifona aminao.
+Y2:Fa kamboty sy mahantra,/Ory, osa, reraka/Izahay atỳ an-tany,/Raha tsy vimbininao;/O! ampio/Ny miankina aminao.
+Y3:Tokinay sy vatolampy,/Aro sy Ampinganay!/Afa-tahotra\, afa-doza,/Tsy ho ketraka\ izahay;/O! arovy/Ny mialoka aminao.//

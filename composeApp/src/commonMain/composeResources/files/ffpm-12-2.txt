@@ -1,0 +1,11 @@
+M0:|c:Ab|m:4/4|a:Te Deum-Latina Siekla faha-4 Nad. H. Rabeony, 1860 eo-1956|h:E.P Parker 1836-1925|r:10.10.10.8|t:FFPM 12 (2) Jehovah ô, derainay Hianao
+U0:z0:844 628 844 G/ 844628 (44)44 G/ 844 628 844 (88)/ (44)44 C4 (44)(44) G
+N1:#s, mrddttdrsm mrtrddd-tls mrddttfmrrd mrdlsdm--rd
+N2:#m, s10 S3tllF-FFs 4f7m F-FFsms-f-m
+N3:#l, dmmfffmrrd ttm4rltdt m3r3t4d l-ldtddlt-d
+N4:#r, d3r'3dttd m3l3r-rrs d3s6Sl r-rrsls-s-d
+Y1:Jehova\h ô, derainay Hi_anao!/Ankalazainay ny Anaranao!/Izao rehetra\ izao manaja\ Anao,/Fa Rainay ho mandrakizay
+Y2:Mpanjakanay sy Tompo masina/Omenay eram-po ny hasina/Izao rehetra\ izao mihoby\ Anao,/Fa Rainay ho mandrakizay/Izao rehetra\ izao mihoby\ Anao,/Fa Rainay ho mandrakizay 
+Y3:Ry Masina manerinerina,/Jehova\h be fitia sy marina!/Izao rehetra\ izao misaotra\ Anao,/Fa Rainay ho mandrakizay/Izao rehetra\ izao misaotra\ Anao,/Fa Rainay ho mandrakizay 
+Y4:Manerana izao tontolo\ izao/Ny laza sy ny voninahitrao/Izao rehetra\ izao hanoa Anao,/Fa Rainay ho mandrakizay/Izao rehetra\ izao hanoa Anao,/Fa Rainay ho mandrakizay 
+Y5:Andri_ananahary masina\ ô/Tanteraka ny fiandri_ananao/Izao rehetra\ izao mitsaoka\ Anao,/Fa Rainay ho mandrakizay/Izao rehetra\ izao mitsaoka\ Anao,/Fa Rainay ho mandrakizay.

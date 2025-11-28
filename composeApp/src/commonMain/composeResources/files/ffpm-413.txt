@@ -1,0 +1,12 @@
+M0:|c:D|m:3/4|a:J.H. Andrianjafy|r:8787D|h:Lewis Hartsough 1828-1919|t:FFPM 413 Ry Mpamonjy Tompo soa|u:https://hymnary.org/tune/lead_me_to_the_rock_thats_high_hartsough
+U0:z8:y 6222 44/y 6222 8/y 62y 44/y (22)4y 8/y 6222 (22)4/y 6222 8/y 6222 44/y 44y 8
+Q0:${N:New}U0:z8:y 6222 44/y 6222 8/y 6222 44/y (22)4y 8/y 6222 (22)4/y 6222 8/y 6222 44/y 44y 8
+N1:drmdmfss llslsmr drmdmfss d'ls-lmrd mfsmlssff fmrrmFs drmdmfss d'lslmrd
+N2:#l, d7m d6t d5rmm ffm-fdtd drmdddt-t rdttdlt d6mm l'fmfdtd
+Q0:${N:New}N2:#l, d7m d6t d5rmm ffm-fdtd ddmdddt-t rdttdlt d6mm l'fmfdtd
+N3:mfsmslmm ffsfs3 mfsmslmd' 4tlsfm s4fss-s t,dsssrr mfsmsld'd' ld'3sfm
+N4:#s, d8 ffmfmds d8 f,f,d-f,ssd 5fmrs6drs d5ldd f,lsf,ssd
+Y1:Ry Mpamonjy, Tompo so_a!/Avy izahay izao,/Mba hanaiky sy hano_a,/Ka hiverina\ Aminao./Hi_anao no ranon’aina/Mahavelona ny fo;/Hi_anao no antenaina/Mba hanala ny manjo.
+Y2:I\ndreto izahay mpanota/Efa diso taminao,/Mamonje sy manavota/Ny fanahinay izao./Hi_anao no mahavonjy/I\zay mi_ankina\ aminao;/Ko_a raiso, ry Mpamonjy!/Ny fifonanay izao.
+Y3:Ry Jesosy be fiti_a!/Mba tantano izahay,/Fa ho lavo sy hani_a/Raha tsy hazoninao./Tsy mba misy mety very/Eo am-pelatananao,/Fa\ aminao no misy hery/Mahatanjaka ny fo.
+Y4:Tompo ô! mba tanteraho/I\zay rehetra mahasoa,/Ka ny otanay afaho,/Fa manimba\ anay tokoa./Mampianara\ anay haniry/Mba hanao ny sitrakao,/Hahazo_anay ny hery/Eo am-pelatananao.

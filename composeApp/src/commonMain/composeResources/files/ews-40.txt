@@ -1,0 +1,10 @@
+M0:|c:C|m:2/4|r:8585D|h:Philip Paul Bliss (1873: 1838-1876)|a:Philip Paul Bliss 1838-1876|t:EWS 40 Hold the fort (Ho, my comrades, see the signal)
+U0:z0:y22 y22/ y22 8/ y22 yy/ y22 8/ ${f}y22 2222/ y22 (44)/ y22 2222 22y 8
+N1:#m slsmdrdl slsmr, slsmdrdl tdtls d5sms l3dt- d4rdtl ssltd
+N2:#t, mfmdmfmf mfmdt mfmdmfmm rmrFr m6dm f4rf m4ffsf mmffm
+N3:#f d3s4d 4ss d3s8dt s5dsd4ls- s3TllTdddlss
+N4:d11ms d7Dr4s d8f4s- d4f4s4d
+E1:Ho, my com_rades, see the sig_nal, wa_ving in the sky!/Re_in_force_ments now ap_pea_ring, vic_to_ry is nigh./${R=}“Hold the fort, for I am co_ming,” Je_sus sig_nals still;/Wave the ans_wer back to hea_ven, “By Thy grace we will.”
+E2:See the migh_ty host ad_van_cing, Sa_tan lea_ding on,/Migh_ty ones a_round us fal_ling, cou_rage al_most gone!
+E3:See the glo_rious ban_ner wa_ving, Hear the trum_pet blow!/In our Lea_der's Name we tri_umph o_ver e_very foe.
+E4:Fierce and long the bat_tle ra_ges, but our help is near,/On_ward comes our great Com_man_der, cheer, my com_rades, cheer!/

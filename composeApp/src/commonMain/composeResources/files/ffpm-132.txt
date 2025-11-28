@@ -1,6 +1,6 @@
 M0:|c:C|m:4/4 Matotra|t:FFPM 132 Indro fa velona|h:C. Malan 1787-1864|a:H. Smith 1896-1956 Andriamampihantona 1868-1928
 U0:z0:84488Cz4/ 84488(88)Cz4/ 8448(44)Cz4/ 8448884z4/ 62yy84z4/ 62yy84/4 6244C/4 62448z4/4 44448z4/ 4 444488Cz4
-Q0:${N:new}U0:z0:84488G/ 84488(88)G/ 8448(44)G/ 8448888/ 62yy88/ 62yy84/4 6244C/4 6244C/4 4444C/ 4 444488G
+Q0:${N:New}U0:z0:84488G/ 84488(88)G/ 8448(44)G/ 8448888/ 62yy88/ 62yy84/4 6244C/4 6244C/4 4444C/ 4 444488G
 N1:#f sssdtd/ ssslrdtd/ rrrmmwr/ tdlFlss/ #r m6sf/ r6fm/ sdddtl/ #f lrrrdt/ sdtdrm/ m,fslrdtd
 N2:#t, m4fm/ mdmffmrm/ s5ws/ rmmrdtt/ d6mr/ t6rd/ m4sf/ fF3ls/ rmfmss/ drmdfmfm
 N3:#f dddsss/ dsddlsws/ tttddwt/ ssllFss/ s8/ s6td/ s5l/ l5t/ tdsstd/ ssdlldrd

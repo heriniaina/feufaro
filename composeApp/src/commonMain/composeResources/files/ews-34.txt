@@ -1,0 +1,10 @@
+M0:|c:E|m:4/4|t:EWS 34 Lo! the heavens are breaking|a:|h:Lowell Mason 1792-1872|u:https://hymnary.org/hymn/FBL1906/page/17|r:65653
+U0:z0:${p}6244 88 / 6244 G/ 6${<}2${=}(22)(22) (4422)(22)/ ${>}6${=}244 8/ 8(44)8
+N1:mmmfsm frmmr mfsmfsld'tlsf mmrrd l,rt,d
+N2:#t, dddrmd rtddt drmdrmflsfmr ddttd #s, ll-s
+N3:s14-s-f---l- sssfm l,f-m
+N4:#f, d6 ssdds ddd-d-f---f- s4l lf-d
+E1:Lo! the heavens are break_ing,/Pure and bright a_bove;/Life and light, a_wa_king,/Mur_mur “God is love.” "God is love"
+E2:See, the stream_let bound_ing/Through the vale and wood,/There its rip_ples sound_ing,/Tell that “God is good.” "God is good"
+E3:Mu_sic now is ring_ing/Through the lea_fy grove,/Feath_ered song_sters sing_ing,/War_ble “God is love.” "God is love"
+E4:Wake, my heart, and spring_ing,/Spread thy wings a_bove;/Soar_ing still and sing_ing,/Sing_ing, “God is love.” "God is love"

@@ -1,0 +1,9 @@
+M0:|c:F|m:4/4 Antonontonona|t: FFPM 733 Ny fihaonana an-tany|a:Rajakoba A. 1877-1968|h:G.J. Le Jeune 1842-1904|r:8787D
+U0:z0:${x4}4444 4444/ 4444 448/ ${x0}
+N1:drmmfmmr rmsfrmd drmmfmmr rmsFmFs sslltlls slfmfsm drmmfmmr rmsfrmd
+N2:#l, d7t tdllttd 8t 4d3td4ttdd mmrmrtd 8t tdllttd 
+N3:mfssls5 mffsm mfssls6 lsls 3f4ms l4s3 mfssls5 mffsm
+N4:#s, d6s3 dDrssd 7ss r4r,r,s mmffrrmm DDrdtsd 7s3 dDrssd
+Y1:Ny fihaonana an-tany,/Ry Jesosy Tomponay,/Vetivety mora lany,/Ka mangoraka\ izahay,/Namana nifankazatra/Hifanao veloma\ anio./Ry Jesosy be fi_antra,/Ny mpandeha mba tahio.
+Y2:Ny ho lasa mba tantano/Tsy ho voa an-dàlana;/Ny hitoetra koa tohano,/Di_a mba hi_adana./Na maraina na hariva,/Na\ aiza\ alehany etỳ,/Mba ombay mandrakariva/Mandra-podiny arỳ.
+Y3:Any volana,\ any taona,/Ny misaraka izao/Enga\ anie ho tafahaona/Raha mbola sitrakao./I\lay fihaonana\ ao ambony./No irinay fatratra,/Tsy hisaraka intsony/Izahay ka sambatra./

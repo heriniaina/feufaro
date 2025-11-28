@@ -1,0 +1,10 @@
+M0:|c:G|m:4/4|a:Charles Wesley (1707-1788)|h:STUTTGART Christian Friedrich Witt 1660-1717|r:8787|t:EWS 41 - Come, Thou long expected Jesus|u:https://hymnary.org/tune/stuttgart_witt
+U0:z0:4444 4444/ 4444 448/ 4444 4444/ 444(22) (22)48
+N1:s,s,ddrrmd sslfrsm mmrmdrdt, dl,s,d-d-t,d
+N2:#m, ssmmlsss sd4td ddttmlss sfms-s-ss
+N3:#t, mrdddtdm dmflsss lmfmmr3 ddsm-rmfm
+N4:#r, dtlsfsdd, md,frssd lllSlFsf mfdmfs-sd,
+E1:Come, thou long ex_pec_ted Je_sus,/born to set thy peo_ple free;/from our fears and sins re_lease us,/let us find our rest in thee.
+E2:Is_rael's strength and con_so_la_tion,/hope of all the earth thou art;/dear de_sire of e_very na_tion,/joy of e_very long_ing heart.
+E3:Born thy peo_ple to de_li_ver,/born a child and yet a King,/born to reign in us for_e_ver,/now thy gra_cious king_dom bring.
+E4:By thine own e_ter_nal spi_rit/rule in all our hearts a_lone;/by thine all suf_fi_cient me_rit,/raise us to thy glo_rious throne.

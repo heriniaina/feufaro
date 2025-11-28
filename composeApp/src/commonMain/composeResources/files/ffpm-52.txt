@@ -1,0 +1,10 @@
+M0:|c:C|m:2/4 Matomatotra|r:8585D|h:Philip Paul Bliss (1873: 1838-1876)|a:Philip Paul Bliss 1838-1876 Nad. J. Andrianaivoravelona 1853-1897|t:FFPM 52 Efa akaiky Jeso Tompo
+U0:z0:y22 y22/ y22 8/ y22 yy/ y22 8/ ${f}y22 2222/ y22 8/ y22 2222 22y 8
+N1:#m slsmdrdl slsmr, slsmdrdl tdtls d5sms l3dt d4rdtl ssltd
+N2:#t, mfmdmfmf mfmdt mfmdmfmm rmrrt m6dm f4r m4f4 mmffm
+N3:#f d3s4d 4ss d3s4l sssFs 5d7ls 5lltd3rrd
+N4:d12s d8r4s, d10ffs d4f4s5
+Y1:Efa\ akaiky Jeso Tompo/Haka\ Anao izao,/Indro, tamy Kristy Tompo/Avy ho anao!${R=}Di_a tano mafy tsara/I\zay anananao;/Lova so_a tsara fara/Indro ho anao!
+Y2:Efa\ akaiky ny Mpitsara/I\zay hitsara\ anao;/Jeso Kristy raiso tsara/Mba ho havanao!
+Y3:Efa\ akaiky ny Mpamonjy/Ta-handray anao;/Jeso Kristy mahavonjy/No sakaizanao!
+Y4:Aza mba mangataka\ andro/Hibebahanao!/He, mazava\ anio ny andro/Mba hidiranao,

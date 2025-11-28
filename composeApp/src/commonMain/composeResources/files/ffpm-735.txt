@@ -1,0 +1,8 @@
+M0:|c:G|m:4/4 Matomatotra|t:FFPM 735 Arovy, ry Tsitoha|a:Ramahandry - Rainijohnson|h:B. Richards 1817-1885|r:767676D
+U0:zC:4 6244 84/4 6244 C/4 6244 48/4 6262 C/4 6244 48/4 444(22) C/4 6244 48/4 6262 C/4 6244 84/4 6244 C/4 6244 48/4 6262 C
+N1:#s, sms'fmmr rdmrdt ss'mdtll fmdrdd mrltdtr tlrs-sF Fs'Fmrtr sstlss sms'fmmr rdmrdt ss'mdtll fmdrdd
+N2:#m, msdtddt tlllFs 5Slf ls 7lsFst slFl-l3 s6 mssFss msdtddt tl3Fs 5Slf ls5
+N3:#t, dmms4 fmsFrr tdddrd 4mfmm dr10 D-r 4msrr drrdtt dmms4 fmsFrr td3rd4 mfmm
+N4:ddmrd#r, s 3llrrs fm4f3 s4d dtFsls 3Frml-r dttdtst dtsrss ddm'r'ds 3llrrs fm4f3 s4d,
+Y1:Arovy, Ry Tsitoha,/Ny Tanindrazanay,/Vimbino avoko_a/Izay mitondra\ anay;/I\ty Nosy\ ity tahi_o,/Mba handry fahizay;/Tantano sy ampi_o,/Handroso izahay!/${R=}Ny tsara mba tohano,/Ry Zanaharinay,/Ny ratsy mba sakano,/Mba hi_adananay.
+Y2:Tahi_o ny mpitsara/Nampanapahinao,/Hahay hitondra tsara/I\zao olonao izao;/Ny lehibe rehetra/Vangio sy hafanao,/Mba hanam-po mi_antra,/Hatahotra Anao.

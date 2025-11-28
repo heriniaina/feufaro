@@ -1,0 +1,12 @@
+M0:|c:D|m:3/4|a:Lewis Hartsough 1828-1919|r:8787D|h:Lewis Hartsough 1828-1919|t:FFPM 413 Ry Mpamonjy Tompo soa|u:https://hymnary.org/tune/lead_me_to_the_rock_thats_high_hartsough
+U0:z8:y 6222 44/y 6222 8/y 6222 44/y 4422 8/y 6222 (22)4/y 6222 8/y 6222 44/y 4422 8
+N1:drmdmfss llslsmr drmdmfss d'lslmrd mfsmlssff fmrrmfs drmdmfss d'lslmrd
+N2:#s, ssdsdrmm ffmfmdt ssdsdrmm ffmddtd drmdfmmrr rdttdtd ssdsdrmm ffmddtd
+N3:#m mfsmssdd dddddss mfsmssdd ldsdsfm s4dds-s ssssd,r,m mfsmssdd ldsdsfm
+N4:#f, d8 ffdddds d8 f'f'dfssd 7s-s 7d 9f'f'dfssd
+E1:Lead me to the rock that’s high_er/Than the rock poor self can show;/Lead me to its per_fect shel_ter,/The strong tower from e_very foe./${R=}In the high_er rock I’m trust_ing,/Rest_ful, peace_ful, saved and free,/’Tis the test_ed rock of a_ges,/Its dear sha_dow shel_ters me.
+E2:Yes, the hig_her rock so tower_ing/Gives, a_mid life’s rud_est storms,/Per_fect re_fuge, sur_est safe_ty,/Sweet_est rest a_mid a_larms.
+E3:’Tis the high_er rock that gives me/Faith’s glad strength for e_very hour;/Oh to mea_sure all its glad_ness,/All its pre_cious_ness of power!
+E4:’Tis the high_er rock sus_tains me/Joy_ous_ly from day to day;/Lift_ing heart, and soul, and spi_rit,/To the pu_rer, ho_lier way.
+E5:’Tis the high_er rock that saves me,/’Tis the high_er rock I’ve found,/Where a_bide the crown_ing gra_ces/Faith and hope and love a_bound.
+E6:So will I sing prai_ses to Thee/For Thy wond_rous power to save;/Dai_ly ’neath Thy sha_dow rest_ing,/Till the vic_tor’s palm I wave.

@@ -1,0 +1,6 @@
+I0:ffpm-315.txt:^(M|Y)
+M0:|c:G|m:4/4 Matomatotra|a:C. Borchgrevink (1841-1919)|h:STUTTGART Christian Friedrich Witt 1660-1717|r:8787|t:FFPM 799 Zaza sambatra tokoa
+Y1:Zaza sambatra toko_a,/Ry Jesosy, izahay,/Fa ny Tompo Zanahary/No mamelona anay.
+Y2:Zaza sambatra toko_a,/Ry Jesosy, izahay,/Hi_anao nijaly mafy/Hanavotanao anay.
+Y3:Zaza sambatra toko_a,/Ry Jesosy, izahay,/Ny Fanahy Mpanadi_o/Manamasina anay.
+Y4:Zaza sambatra toko_a,/Ry Jesosy, izahay,/Fi_arovanay tsy toha/Hi_anao, ry Tomponay!

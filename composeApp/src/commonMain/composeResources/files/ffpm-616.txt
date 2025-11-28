@@ -1,0 +1,12 @@
+M0:|c:E|m:4/4|t:FFPM 616 Rainay be fitia|a:W.E. Cousins 1840-1939|h:Lowell Mason 1792-1872|u:https://hymnary.org/hymn/FBL1906/page/17|r:65655
+U0:z0:6244 84z4 / 6244 G/ 62(22)(22) (4422)(22)/ 6244 8/44 88 G
+Q0:${N:New}U0:z0:6244 88 / 6244 G/ 62(22)(22) (4422)(22)/ 6244 8/44 88 G
+N1:mmmfsm frmmr mfsmfsld'tlsf mmrrd l,l,rt,d
+N2:#t, dddrmd rtddt drmdrmflsfmr d3td #s, lllss
+N3:s14-s-f---l- sssfm l,l,frm
+N4:#f, d6 ssdds ddd-d-f---f- s4l 3fsd
+Y1:Rainay be fiti_a!/Avy izahay/Hila zavatso_a/Ato aminao;/Mihainoa anay.
+Y2:Rainay tsy mi_ova!/Mijere anay,/Zanaka nikomy,/Fa naverinao;/Maneke anay!
+Y3:Rainay be fi_antra!/Menatra\ izahay,/Di_a mba mifona/Eo imasonao;/Mi_antrà anay!
+Y4:Rainay be harena,/Mpanome ny soa!/Izahay mahantra,/Mitaraina hoe:/Manomeza\ anay!
+Y5:Rainay be fiti_a!/I\ndreto izahay/Avy mba hitondra/Saotra ho Anao:/Aza lavinao!

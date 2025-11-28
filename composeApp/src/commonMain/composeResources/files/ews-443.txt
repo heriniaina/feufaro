@@ -1,0 +1,6 @@
+I0:ews-41.txt:^(M|E)
+M0:|c:G|m:4/4|a:John Macleod (1840-1898)|h:STUTTGART Christian Friedrich Witt 1660-1717|r:8787|t:EWS 443 Blessed Jesus, high in glory|u:https://hymnary.org/tune/stuttgart_witt
+E1:Bles_sed Je_sus, high in glo_ry,/Seen of saints and an_gels fair,/Chil_dren's voi_ces now a_dore Thee;/Lis_ten to Thy chil_dren's prayer.
+E2:Gen_tle Je_sus, Thou dost love us;/Thou hast died u_pon the Tree,/And Thou reign_est now a_bove us,/That we too may reign with Thee.
+E3:Give us grace to trust Thee whol_ly;/Give us each a child_like heart;/Make us meek and pure and ho_ly,/Fit to see Thee as Thou art.
+E4:Fa_ther, Son, and Ho_ly Spi_rit,/Bless us all our life be_low,/Till we each that Heaven in_he_rit/Which the child_like on_ly know.

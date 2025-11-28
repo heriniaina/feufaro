@@ -1,0 +1,10 @@
+M0:|c:F|m:3/4|a:Henry Alford 1810-1871|r:7777D|h:MARTYN Simeon Butler Marsh 1798-1875|u:https://hymnary.org/tune/martyn_marsh|t:EWS 36 Come ye thankful people come|i:ews360
+U0:z0:${x2}848484C/ 8484CCO/${x0} 8484CCO/ 8484CCO/ 848484C/ 8484CCO/${x0} 
+N1:mmmdrrr mmsfmr   d mmmdrrr mmsf   mrd s4lls     5lls mmmd        rrr mmsfmrd
+N2:#t, d4t3 ddmrdt  s, d4t3 ddmr     dts, d18                       t3 ddmrdts,
+N3:s3ms6lsf         m s3ms6l         sfm 5ffm      5ffm sssm        s6lsfm
+N4:#f,d4s3 dddfss   d 5s3 dddf       ssd 5ffd      5ffd 5           s3d3fssd
+E1:Come, ye thank-_ful peo_ple, come,/raise the song of har_vest home;/all is sa_fely gath_ered in,/ere the win_ter storms be_gin./God our Ma_ker doth pro_vide/for our wants to be sup_plied;/come to God's own tem_ple, come,/raise the song of har_vest home.
+E2:All the world is God's own field,/fruit as praise to God we yield;/wheat and tares to_ge_ther sown/are to joy or sor_row grown;/first the blade and then the ear,/then the full corn shall ap_pear;/Lord of har_vest, grant that we/whole_some grain and pure may be.
+E3:For the Lord our God shall come,/and shall take the har_vest home;/from the field shall in that day/all of_fen_ses purge a_way,/gi_ving an_gels charge at last/in the fire the tares to cast;/but the fruit_ful ears to store/in the gar_ner e_ver_more.
+E4:E_ven so, Lord, quick_ly come,/bring thy fi_nal har_vest home;/ga_ther thou thy peo_ple in,/free from sor_row, free from sin,/there, for_e_ver pu_ri_fied,/in thy pre_sence to a_bide;/come, with all thine an_gels, come,/raise the glo_rious har_vest home.

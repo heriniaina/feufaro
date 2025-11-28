@@ -1,0 +1,8 @@
+I0:ffpm-726-1.txt:^[^Y]
+M0:|c:D|m:4/4|t:FFPM 726 (1) Efa hariva, Jesoa tia|a:R.G. Hartley 1836-1870|h:John B. Dykes, 1823-1876|r:8787
+U0:z0:6244 4444/ 4444 448/ 6244 4444 4444 (22)48
+N1:smld'tlsm ddrmsls smld'tlss sd'd'ms-rd
+N2:#s, d8 ldtdtdt d3mRRmt d5-td
+Q1:${N:New}N2:#s, d8 ldtdtdt d3mRRmt d5-ts
+N3:msflsfms fs4Fs mslsFFsf mfmsrmfm
+N4:#s, d8 fmrdrrs ddllttmr dls3-sd

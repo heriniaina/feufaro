@@ -1,0 +1,13 @@
+M0:|c:Eb|m:4/4|r:8.8.4.8.8.8.4.|t:EWS 10 All creatures worship God most high|a:St. Francis of Assisi (1225); paraphraser: William Henry Draper (1855-1933)|h:LASST UNS ERFREUEN (Geistliche Kirchengesang Költ. 1623)|u:https://hymnary.org/page/fetch/S4J1953/6/high
+U0:z0:844 4(22)44 (844)/(44)44 4444(844)/44 (44)8/44 (44)$Q8/ (44)44 4444(844)/ (44)44 4444 (4444)/44 (44)8  (44)4/22 (44)(44)8/44 (44)8/44(44)(44) 44444/G
+N1:ddrmd-mfs--/d-drmdmfs--/#r dtl-sdtl-s/d-dssfmfs--/d-dssfmfs---/#d fmr-dfmr-d/#r dtl-s/dtl--s/fmr--#d d-/dd
+N2:#s, sd-dd-dddt-/d-std5-t/s'3fmdrmrt/s'fmmmrdddt-/drmfmddddtmr/dddtddddtl/mrmrt/mmmr-l/lddt-s-/ls
+N3:mmfsm-lls--/slsfsslls--/#r ddd-dmssFs/d-dddssfrs-/s-sssdtls---/lllsslslfm/mssFs/sssf-m/fslsfm-/fm
+N4:#s, dddddtlrss'f/mfmrdtlrss'f/mmf-dltdrs/mrdtltdlss'f/mfmrd#t,lsfmrdt#r,lsf-mrmfsl/ltdr's/ltdr'tD/#d rmfss,d-/f,f
+E1:All crea_tures wor_ship God most high,/lift up your voice in earth and sky,/al_le_lu_ia, al_le_lu_ia!/Thou burn_ing sun with gol_den beam,/thou sil_ver moon with soft_er gleam,/${R=}O sing ye, O sing ye, al_le_lu_ia, al_le_lu_ia, al_le_lu_ia!
+E2:Thou rush_ing wind that art so strong,/ye clouds that sail in heav’n a_long,/al_le_lu_ia, al_le_lu_ia!/Thou ri_sing morn in praise re_joice,/ye lights of eve_ning, find a voice,/O sing ye, O sing ye, alleluia, alleluia, alleluia!
+E3:Thou flow_ing wa_ter, pure and clear,/make mu_sic for thy God to hear,/al_le_lu_ia, al_le_lu_ia!/Thou fire so mas_ter_ful and bright,/that gi_vest all both warmth and light,/O sing ye, O sing ye, alleluia, alleluia, alleluia!
+E4:Dear mo_ther earth, who day by day,/un_fol_dest bles_sings on our way,/al_le_lu_ia, al_le_lu_ia!/The flow’rs and fruits that in thee grow,/let them God’s glo_ry al_so show,/O sing ye, O sing ye, alleluia, alleluia, alleluia!
+E5:And ev’_ry_one, with ten_der heart,/for_gi_ving others, take your part,/al_le_lu_ia, al_le_lu_ia!/Ye who long pain and sor_row bear,/sing praise and cast on God your care,/O sing ye, O sing ye, alleluia, alleluia, alleluia!
+E6:And thou, most kind and gen_tle death,/wait_ing to hush our fi_nal breath,/al_le_lu_ia, al_le_lu_ia!/Thou lea_dest home the child of God,/as Christ be_fore that way hath trod,/O sing ye, O sing ye, alleluia, alleluia, alleluia!
+E7:Let all things their Cre_a_tor bless,/and wor_ship God in hum_ble_ness,/al_le_lu_ia, al_le_lu_ia!/To God all thanks and praise be_long!/Join in the e_ver_last_ing song:/O sing ye, O sing ye, alleluia, alleluia, alleluia!/

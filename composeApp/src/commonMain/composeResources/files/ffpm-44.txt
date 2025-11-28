@@ -1,0 +1,12 @@
+M0:|c:Db|m:4/4|h:LET HIM IN Edwin Othello Excell 1851-1921|r:PM|a:Jonathan Bush Atchinson 1840-1882 Nad. Rakotovao 1880-1956|t:FFPM 44 Indro Jeso mba vohay!
+U0:zC:22 4444 (2E) 222244 22224/22 4444 (2E) 22224(22) 2222$Q4/22 4444 C22 4444 C/22 4444 (2E) 22224(22) ${Rit...}22224
+N1:mfsm'd'ls- s-4ls-4 mfsm'd'ls- s-4ltd'-4 ssld'tls mfsd'td'r' m'r'd'slls- s-4ltd-4
+N2:#t, drmssfm- rrtdrzmmdrm drmssfm- rrtdrzzmRffm mmflsfm drmmsFs sfmmffm- rrtdrzzmRffm
+N3:#r ssd5s ffrmfzssmfs ssd5s ffrmfzzsFlls d7 ssdsslt 3d5s ffrmfzzsFlls
+N4:#s, d4mfd- s5zd5 d4mfd- s5zzd7 f4d 5rrs' 3ddffd- s5zzd5
+O1:v1:Mba_5vohay!_4
+O2:v1:Ka_5vohay!_4
+Y1:Indro Jeso, mba vohay,/${O:1}Jeso mba vohay!_2Jeso mba vohay/Avy ho sakaizanao/${O:2}Jeso mba vohay!_2Jeso mba vohay!/Lay Malala fahizay/Sady sitraky ny Ray,/Tonga ho anao indray,/${O:2}Jeso mba vohay!_2Jeso mba vohay!
+Y2:Indro Jeso, mba vohay,/${O:1}Jeso mba vohay!_2Jeso mba vohay/Tompo tia ka mba hajao,/${O:1}Jeso mba vohay!_2Jeso mba vohay/Honina\ aminao etỳ,/Ho sakaiza hatrerỳ,/Ho anao mandrakizay,/${O:2}Jeso mba vohay!_2Jeso mba vohay
+Y3:Indro Jeso, mba vohay,/${O:1}Jeso mba vohay!_2Jeso mba vohay/Mbola tia ka mba vohay,/${O:2}Jeso mba vohay!_2Jeso mba vohay/Tena tia ka tsy mandao,/Raha ela sao dia lao!/Moa holavinao izao?/${O:1}Jeso mba vohay!_2Jeso mba vohay
+Y4:Eo am-baravaranao,/${O:1}Jeso mba vohay!_2Jeso mba vohay/Tsy manao an-ditra\ izao,/${O:2}Jeso mba vohay!_2Jeso mba vohay/He! mandona mora re,/Na dia Tompo lehibe!/Efa niandry ela be,/${O:2}Jeso mba vohay!_2Jeso mba vohay

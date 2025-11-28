@@ -1,0 +1,13 @@
+M0:|c:Bb|m:4/4|t:FFPM 726 (2) Efa hariva, Jeso tia|a:R.G. Hartley 1836-1870|h:(Feon-kira "Marching")|r:8787
+U0:z0:444(22) 4444/ 444(22) 448/ 444(22) 4444/ 4(22)44 448
+N1:#m, mfs-sltdt drm-rdls #s, rfm-rdrts s'-mdrmrd
+Q0:${N:New}N2:#d, ddrm-ffss #r, ltdS-lFs 5-lFss dt-lddts
+Q0:${N:New}N3:#s, slts-drmr ffmt-mrt rtdr-mrrt dm-mFs'rm
+N2:#d, ddr-mffss #r, ltdS-lFs 5-lFss dt-lddtd
+N3:#s, slts-drmr ffmt-mrt rtdr-mrrt dm-l'Fs'rm
+N4:#d, dlss-frds frl,t,-drs tsd't-lrss ms-lrssd
+Y1:Efa\ hariva Jeso ti_a!/Tomo_era aminay;/Ny fanahinay tahi_o,/Fa hatory izahay.
+Y2:Fa ny helokay ekenay,/Mahavonjy Hi_anao;/Ny manjo anay lazainay,/Fa mi_antra ny fonao,
+Y3:Alina maharitra\ ela,/Aizi-mampivadi-po,/Fa ny olona fidinao/Tsy mba takona\ aminao.
+Y4:Hi_anao no mitahiry/Ny mi_ankina\ aminao/Voahodidin’ny anjely/Ny mi_aloka\ aminao.
+Y5:Ra\ha anio no tapitra\ andro/Izahay mpanomponao,/Aoka izahay hifoha/Ao an-dapa so_anao.

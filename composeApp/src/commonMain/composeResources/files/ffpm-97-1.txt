@@ -8,4 +8,4 @@ Y1:‘Lay fonao ti_a tao Gologota/No velona\ ao an-tsaiko izao,/Ny fonao ‘zay 
 Y2:Indro! Ny lefona koa mamely,/Ka notrobarana Hi_anao!/He! malahelo ireo anjely,/Fa naharary re ny fonao!/Io no fitia tsy misy toa azy./Zaran’izao rehetra izao/Io no fitia tsy misy toa azy./Zaran’izao rehetra izao
 Y3:Efa hisoka ny anto_andro,/Menatra\ izao tontolo izao;/Tsy ela\ intsony dia maizina\ andro/Kalvary ‘zay nihantonanao!/Fa\ izaho tsy mba hangataka\ andro/Hampi_antrano ny tenanao/Fa\ izaho tsy mba hangataka\ andro/Hampi_antrano ny tenanao
 Y4:Tsy sasatra na valaka ko_a,/Ny fonao ti_a, ry Tompo ô,/Menatra\ izao i\ty foko tsy so_a/Tsy hahavaly tokoa Anao;/Nefa ampi_o aho hanaiky,/Hanatontosa ‘zay sitrakao/Nefa ampi_o aho hanaiky,/Hanatontosa ‘zay sitrakao/
-Q0:${N:new}N4:#f, s3d5ff/ fsls5d/ d3f5dd/ d3r5s/ s8dd/ dtdmddtds/ sssdddtdff/ fmfs5d
+Q0:${N:New}N4:#f, s3d5ff/ fsls5d/ d3f5dd/ d3r5s/ s8dd/ dtdmddtds/ sssdddtdff/ fmfs5d

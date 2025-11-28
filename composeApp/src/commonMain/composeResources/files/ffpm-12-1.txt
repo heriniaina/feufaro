@@ -1,0 +1,11 @@
+M0:|c:G|m:4/4|a:Te Deum-Latina Siekla faha-4 Nad. H. Rabeony, 1860 eo-1956|h:FINLANDIA Jean Sibelius 1865-1957 Nar. G. Malmin - G. Ruud 1920-1970|r:10.10.10.8|t:FFPM 12 (1) Jehovah ô, derainay Hianao
+U0:z4:444 C4 4462 (4C)z4/ 444 C4 4462 Gz4/ 444 C4 4462 (4C)z4/ 444 C4 88 Gz4/ 444 C4 4462 (4C)z4/ 444 C4 (86)2 Gz4
+N1:mrmfmrmdrrm mrmfmrmdrm ssslmmssrrf fmrmddrm ssslmmssrrf fmrmddrdd
+N2:#s, ssssssslss- ssssssslss ddddllssssf, lllsm,llS ddddllssssf, llls#m,mmfmm
+N3:#l, dtdtdtddttd dtdtdtddtd mmmmdddtttl rDrdddtt mmmmdddtttl rDrdddtdd
+N4:#d, dfmrdfmfrrd dfmrdfmfrd d'd'tlllmmssr rmfssffm d'd'tlllmmssr rmfsss-dd
+Y1:Jehova\h ô, derainay Hi_anao!/Ankalazainay ny Anaranao!/Izao rehetra\ izao manaja\ Anao,/Fa Rainay ho mandrakizay/Izao rehetra\ izao manaja\ Anao,/Fa Rainay ho mandrakizay 
+Y2:Mpanjakanay sy Tompo masina/Omenay eram-po ny hasina/Izao rehetra\ izao mihoby\ Anao,/Fa Rainay ho mandrakizay/Izao rehetra\ izao mihoby\ Anao,/Fa Rainay ho mandrakizay 
+Y3:Ry Masina manerinerina,/Jehova\h be fitia sy marina!/Izao rehetra\ izao misaotra\ Anao,/Fa Rainay ho mandrakizay/Izao rehetra\ izao misaotra\ Anao,/Fa Rainay ho mandrakizay 
+Y4:Manerana izao tontolo\ izao/Ny laza sy ny voninahitrao/Izao rehetra\ izao hanoa Anao,/Fa Rainay ho mandrakizay/Izao rehetra\ izao hanoa Anao,/Fa Rainay ho mandrakizay 
+Y5:Andri_ananahary masina\ ô/Tanteraka ny fiandri_ananao/Izao rehetra\ izao mitsaoka\ Anao,/Fa Rainay ho mandrakizay/Izao rehetra\ izao mitsaoka\ Anao,/Fa Rainay ho mandrakizay.

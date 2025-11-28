@@ -1,0 +1,10 @@
+M0:|c:F|m:4/4|r:878787|a:Thomas Kempis, tr: J.M. Neale|h:LEWES John Randall (1717-1799)|t:EWS 44 If thou hast the skill to reckon|u:https://hymnary.org/page/fetch/EH1906/362/high
+U0:z0:6244 4444/ 44444(22)(44)/62444444/ 44(22)(22)448/62(22)4 62(22)4/ 624(22) 448
+N1:#t, mfrsdrtd fmlsfmfmr mfrsdrtd fmrFslsFs mfrdrfsmrm slsfmmrd
+N2:#m, ddrrdtsf ld3td-dt ddrrdlfm sssdrdtlt dds-tlrd-d 4tddtd
+N3:slssmfrd rsfsss-s- slssmfrd rdr-rmrrr dfs-slss-s sfss-sfm 
+N4:#f, ddttlfsl tdf'mrd-s- ddttlfsl tdtltdrr,s dlt-srtd-d mf'mrdssd
+E1:If thou hast the skill to rec_kon/All the num_ber of the blest./Thou per_chance canst weigh the glad_ness/Of the e_ver_last_ing rest./Which, their earth_ly e_xile fi_nished./They for_e_ver have pos_sest.
+E2:Through the vale of la_men_ta_tion/Safe_ly passed for e_ver_more./To the Sa_viour that re_deemed them/These re_deemed ones prai_ses pour;/And the Mo_narch that re_wards them/These re_war_ded saints a_dore.
+E3:O what splen_dour, O what beau_ty/Ligh_tens round the hap_py place/Where a_midst the bles_sed le_gions/Who have tri_umphed by his grace/Stands the Lord's own Vir_gin Mo_ther/Ga_zing on her Sa_viour's face.
+E4:In that joy the An_gel co_horts/And the Saints that fill the skies,/And the A_pos_to_lic cho_rus,/And the Mar_tyrs sym_path_ize,/And all saint_ly men and wo_men/Bend on Christ a_do_ring eyes./

@@ -1,0 +1,8 @@
+I0:ews-41.txt:^(M|E)
+M0:|c:G|m:4/4|a:Thomas Kelly (1769-1855)|h:STUTTGART Christian Friedrich Witt 1660-1717|r:8787|t:EWS 179 Zion's King shall reign victorious|u:https://hymnary.org/tune/stuttgart_witt
+E1:Zi_on’s king shall reign vic_to_rious,/All the earth shall own His sway;/He will make His king_dom glo_rious,/He will reign through end_less day.
+E2:What though none on earth as_sist Him,/God re_quires not help from man;/What though all the world re_sist Him,/God will re_a_lize His plan.
+E3:Na_tions now from God es_trang_èd,/Then shall see a glo_rious light,/Night to day shall then be chang_èd,/Heaven shall tri_umph in the sight;
+E4:See the an_cient i_dols fal_ling!/Wor_shipped once, but now ab_horred;/Men on Zi_on’s king are cal_ling,/Zi_on’s king by all a_dored.
+E5:Then shall Is_rael, long dis_per_sèd,/Mourn_ing seek the Lord their God,/Look on Him whom once they pier_cèd,/Own and kiss the chas_tening rod;
+E6:Then all Is_rael shall be sa_vèd,/War and tu_mult then shall cease,/While the grea_ter Son of Da_vid/Rules a con_quered world in peace./

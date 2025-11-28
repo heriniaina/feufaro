@@ -1,0 +1,7 @@
+I0:ffpm-42-2.txt:^(U|N|M)
+M0:|c:G|m:4/4|r:LM|t:FFPM 42 (1) Vohay ny varavaram-po|h:C. Ramangalahy 1925-|a:Georg Weissel 1590-1635 Nad. O. Strand 1887-1941
+U0:zC:z22 624(22) 444/z22 444(22) 444/z22 624(22) 444/4 2222(22)4 Az2
+N1:ssmdrmffm s,l,t,dsfmsr rmmfmrsmd s,l,t,dmr-rd
+N2:ssmdt,rddd m,f,s,3-s,3 t,d3t,-dds, m,f,s,3d-t,d
+N3:ssmds-lls ddrdr-ddt, sssfs-ssd ddrddrmfm
+N4:#m, s's'm'dsdffd dffmt-dms sddlsfmmm d,ffmd,s-sd

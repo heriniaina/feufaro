@@ -1,0 +1,10 @@
+M0:|c:Bb|m:4/4|t:FFPM 734 Zanahary ô, tahio|a:G. Ramiarison 1919-|h:G. Ramiarison 1919-|r:13.12.15.15
+U0:z0:4444 6244 4444 (444)/4 4444 (44)(44)/ 4444(4444)/ 4(22)44 6244 44(22)4 448/ 4444 4444 222244 G
+N1:#d, dmlmslt#s, rdddrm-- slllsf-f-ttdrd-3 dm-s'mrmrs s'fm-rdrm ssltdrm sltdrdtd
+Q0:${N:New}N2:#d, dmlmf4mmsfm-- mfffDf-f- ffmfm-3 mstd's5d'td'sfmfs mmffs3mffsfmrm
+N2:#d, dmlmf4mmsfs-- mfffDf-f- ffmfm-3 mstd's5d'td'sfmfs mmffs3mffsfmrm
+N3:#d, dmlm#s, tdrtdsstd-- d4Drlrdrrdtd-3 dd-ddtdts mrd-tdtd 4rdtd3rdls3
+N4:#d, dmlms4 ddmsdsm df3mr--ls4dsms dd-mds4 m'r'd'-smsd' ddfrmsd'd frmfss,d
+Y1:Zanahary ô, tahio Ny tanindrazanay/Handroso lalandava, Handry fahizay!/Enga\ anie hanjaka ao Ny sa_ina mahay miray;/Dia ho tany sambatra ‘lay Madagasikaranay!
+Y2:I\reo mpitondra\ anay Arovy lalandava koa,/Tolory saina hendry, Kinga sy mahay/Ka ny marina anie No mba hanjaka ao tokoa;/Dia ho tany sambatra ‘lay Madagasikaranay!
+Y3:Ny taranakay tahio Ho vanona tokoa/Ire_o no solofo, Dimby ra\hatrizay!/Mba ho tena mahatoky, Feno fahendrena koa;/Dia ho tany sambatra ‘lay Madagasikaranay !

@@ -1,0 +1,9 @@
+M0:|c:C|m:4/4|t:EWS 43 O wondrous Name, by prophets|a:Frances Jane (Fanny) Crosby (1820-1915)|h:DOUGLAS Ira David Sankey 1840-1908|r:7.6.7.6.D.|u:https://hymnary.org/page/fetch/GMNO1904/26/high
+U0:zC:4 6244 624/4 6244 C/4 6244 624/4 6244 C/4 6244 624/4 4444 (84)/4 6244 444/4 6262 C
+N1:#r ssfmddtl lslsmr ssfmddtl lssltd sr'tssm'ds sf'm'r'ddt sltddr'f'm' r'ddr'dd
+N2:#t, mmrdmfff fmfmdt fmrdslsf fmmffm sfffssmm ssslls- sffmmfll lsmfmm
+N3:#s ddsssltd 5ss tdssdddd ddstss strtsdsd srdrRmr ddssdlrD rmdtdd
+N4:#s, d5fff fd4s sdddmfff fs'2ssd s'5ddd s't'd'fFs'- mfrddfrm fs'4d
+E1:O wond_rous Name, by pro_phets heard/Long years be_fore His birth;/They saw Him co_ming from a_far,/The Prince of Peace on earth./${R=}The Won_der_ful! The Coun_se_lor!/The Great and Migh_ty Lord!/The e_ver_la_sting Prince of Peace!/The King, the Son of God!
+E2:O glo_rious Name the an_gels praise/And ran_somed saints a_dore,—/The Name a_bove all o_ther names,/Our re_fuge e_ver_more.
+E3:O pre_cious Name, e_xal_ted high,/To Him all pow’r is gi_ven;/Thro’ Him we tri_umph o_ver sin,/By Him we en_ter heaven.

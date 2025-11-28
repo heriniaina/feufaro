@@ -1,0 +1,12 @@
+M0:|c:Eb|m:3/4|a:Fanny Crosby (1875)|h:John Robson Sweney 1837-1899|u:https://hymnary.org/page/fetch/GMEH1944/53/high|r:878747|t:EWS 37 I must have the Savior with me
+U0:z8:314(22)3144/y4(22)y(44)/ y4(22)y44/y4(22)y8/ y${m:4/4}4yyy4y4 y4yyy4y4/y4yyy48/y44628
+N1:mfs-md'lsm lsr-msfm- mfs-md'lsm d'd't-lsFs sss---fmrm--- d'tl---d'tls--- ssd'---mfstl frdmmrd
+N2:#t, drm-dmfmd fmt-dmrd- drm-dmfmd mmr-drrr zzzfrtrdtdddd msf---lsfm--- zzzmmmdtddd dl,s,dts,s,
+N3:zzds-zzds zzs,${s:l}s-zzd${s:s}mzzdm-zzd szzrr-r- rzzzt,rsssssss szzzd'10 z3 ssssssff lfmssfm
+N4:#d, zzdd'-zzdd' zzs,$s-zzdd'zzdd'-zzd d'zzrr-r- szzzssssssd'd'd' d'zzzf'6d'4 z3 d'4r'm'f'f' ffssssd'
+O1:v1:Then my soul_4shall fear no ill;/_3Let him lead_4me where he will,/_3I will go_4with_out a mur_mur,/And his foot_steps fol_low still.
+
+E1:I must have the Sa_viour with me,/For I dare not walk a_lone;/I must feel his pre_sence near me,/And his arm a_round me thrown./${R=}${O:1}_3Then my soul_shall fear no ill fear no ill;/_3Let him lead me where he will,/_3I will go with_out a mur_mur,/And his foot_steps fol_low still.
+E2:I must have the Sa_viour with me,/For my faith at best is weak;/He can whis_per words of com_fort/That no o_ther voice can speak.
+E3:I must have the Sa_viour with me/In the on_ward march of life;/Through the tem_pest and the sun_shine,/Through the bat_tle and the strife.
+E4:I must have the Sa_viour with me,/And His eye the way must guide,/Till I reach the vale of Jor_dan,/Till I gain the o_ther side.

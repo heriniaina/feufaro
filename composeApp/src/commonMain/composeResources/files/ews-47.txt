@@ -1,0 +1,7 @@
+M0:|c:D|m:6/4|a:Placide Cappeau de Roquemaure 1808-1877 tr: John Sullivan Dwight (1813-1893)|h:CANTIQUE DE NOEL Adolph Charles Adam, 1803-1856|t:EWS 47 O Holy night|r:PM
+U0:z0:(444)(444) (444)(444) ${$}(444)(444)/ C84 (C8)4 8484 O 8   484 C84 C84 (444) (444)(444)(444)(444)(444)    C84 (C8)4 8484 O 8   484 C84 C84 (444)(444)(444)(44) 4  CCCC 8484C8    4CCCC8484O (OC)84 (OC)(84) (O8)484 OCC (OC8)4(OC) (84) (O8)484 (OC) C(OC)C (OC)(84) OC8 4(444)(444)(444)(444)
+N1:m,ds,mds,m,ds,mds,m,ds,mds, #rmmmss sllflds smrd,mfsfrd,-17  mmmsssllflds sFmtsltdtm -5z5 sslrslsdmls sslrslsdms ddtlttttr'r'llldd dm'r'2sddtlss slsss dr'2sm'2r'-dtdr'd-11
+N2:d-5d-5d-5 #t, dddmm mffffmm mdddddtttd -17 dddmmmffffmm mmmsmmR3m tmsmt s,mtsm mffrfmmmmmm mffrfmmmmm mmmmss mmfffffmm  fsssfslsfmffffmm sssssll-sfmfmds,mds,m,ds,mds, f'''
+N3:s,-5s,-5s,-5 #r sssd5lddd dsfmssrrfm ds,mds,m,ds,mds,m,ds,mds, s3d5lddd dTTtttl3s-5z5 tttstddssdd dttstddssd ddrdttssllr'3ddddtttddd-dttttdddtttdddr'm'r'dts -11
+N4:m,-5m,-5m,-5 #s,d6ffffd 5s6d -5d--d--z6 d6f4d5 tt-t3m-5m,--m,- mrsts'dddddd drsts'ddddd l'4mmmmr5l'l'Ssfffmff-s's4 dd ms'ffmff-s'4 d-11
+E1:_6O ho_ly night! the stars are bright_ly shin_ing;/It is the night of the dear Sa_vior’s birth._5/Long lay the world in sin and er_ror pin_ing,/Till He ap_peared and the soul felt its worth._3/A thrill of hope- the wea_ry world re_joi_ces,/For yon_der breaks a new and glo_rious morn!/Fall on your knees! O hear the an_gel voi_ces!/O night di_vine, O night when Christ was born!/O night, O ho_ly night, O night di_vine!

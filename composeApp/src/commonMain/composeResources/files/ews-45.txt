@@ -1,0 +1,11 @@
+M0:|c:Db|m:4/4|h:LET HIM IN Edwin Othello Excell 1851-1921|r:PM|a:Jonathan Bush Atchinson 1840-1882|t:EWS 45 There's a stranger at the door, Let him in|u:https://hymnary.org/page/fetch/WLCH1889/116/high
+U0:zC:22 4444 (48)z4 222244 22224/22 4444 (48)z4 22224(22) 2222$Q4/22 4444 C22 4444 C/22 4444 (48)z4 22224(22) 22224
+N1:mfsm'd'ls- s-4ls-4 mfsm'd'ls- s-4ltd'-4 ssld'tls mfsd'td'r' m'r'd'slls- s-4ltd-4
+N2:#t, drmssfm- fftdrzmmdrm drmssfm- fftdrzzmRffm mmflsfm drmmsFs sfmmffm- fftdrzzmRffm
+N3:#r ssd5s ssrmfzssmfs ssd5s ssrmfzzsFlls d7 ssdsslt 3d5s ssrmfzzsFlls
+N4:#s, d4mfd- s5zd5 d4mfd- s5zzd7 f4d 5rrs' 3ddffd- s5zzd5
+O1:v1:Let_5him in,_5
+E1:There's a Stran_ger at the door,/${O:1}Let the Sa_viour in,_2let the Sa_viour in/He has been there oft be_fore,/${O:1}Let the Sa_viour in,_2let the Sa_viour in/Let Him in, ere He is gone,/Let Him in, the Ho_ly One,/Je_sus Christ, the Fa_ther's Son,/${O:1}Let the Sa_viour in,_2let the Sa_viour in
+E2:O_pen now to Him your heart,/${O:1}Let the Sa_viour in,_2let the Sa_viour in/If you wait He will de_part,/${O:1}Let the Sa_viour in,_2let the Sa_viour in/Let Him in, He is your Friend;/He your soul will sure de_fend,/He will keep you to the end,/${O:1}Let the Sa_viour in,_2let the Sa_viour in
+E3:Hear you now His lo_ving voice?/${O:1}Let the Sa_viour in,_2let the Sa_viour in/Now, oh, now make Him your choice,/${O:1}Let the Sa_viour in,_2let the Sa_viour in/He is stand_ing at your door,/Joy to you He will re_store,/And His Name you will a_dore,/${O:1}Let the Sa_viour in,_2let the Sa_viour in
+E4:Now ad_mit the heav'n_ly Guest,/${O:1}Let the Sa_viour in,_2let the Sa_viour in/He will make for you a feast,/${O:1}Let the Sa_viour in,_2let the Sa_viour in/He will speak your sins for_giv'n,/And when earth ties all are riv'n,/He will take you home to heav'n,/${O:1}Let the Sa_viour in,_2let the Sa_viour in/
