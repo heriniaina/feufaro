@@ -14,13 +14,18 @@ class MidiWriterKotlin (private val fileRepository: FileRepository) {
     private val noteOn   = ShortMessage()
     private val noteOff = ShortMessage()
     private val lastPitch : MutableList<Int> = mutableListOf()
+    private val useChord : Boolean = true
     fun addNote( voiceNumber: Int, note: Int, velocity: Int, tick: Long) {
+        var channel: Int = voiceNumber - 1
+        if (useChord) {
+            channel = channel / 2
+        }
         var note = note
         if (voiceNumber == 3 || voiceNumber == 4) {
             note -= 12
         }
         if (lastPitch.size > voiceNumber && lastPitch[voiceNumber] > 0) {
-            noteOff.setMessage(ShortMessage.NOTE_OFF, voiceNumber - 1, lastPitch[voiceNumber], 0)
+            noteOff.setMessage(ShortMessage.NOTE_OFF, channel, lastPitch[voiceNumber], 0)
             val n2 = noteOff.clone() as MidiMessage
             track.add(MidiEvent(n2, tick))
         }
@@ -29,7 +34,7 @@ class MidiWriterKotlin (private val fileRepository: FileRepository) {
             note = 40
             velocity = 0
         }
-        noteOn.setMessage(ShortMessage.NOTE_ON, voiceNumber - 1, note, velocity)
+        noteOn.setMessage(ShortMessage.NOTE_ON, channel, note, velocity)
         val n1: MidiMessage = noteOn.clone() as MidiMessage
         track.add(MidiEvent(n1, tick))
         while(lastPitch.size <= voiceNumber) {
@@ -45,12 +50,22 @@ class MidiWriterKotlin (private val fileRepository: FileRepository) {
             out.close()
         }
     }
+    fun addMetaMessage(type: Int, tick: Int, nbData: Int, metaByteString: String) {
+        val byteArray = metaByteString.toByteArray()
+        val metaMessage = MetaMessage(type, byteArray, nbData)
+        track.add(MidiEvent(metaMessage, tick.toLong()))
+    }
     fun process(pitches: List<MidiPitch>) {
         val lastTick = 0
         nextTick.clear()
+        // addMetaMessage(0x59, 4, 2, 2,0)
         tick = 0
         pitches.forEach {
-            addNote(it.voiceNumber, it.pitch.toInt(), 100, it.tick.toLong())
+            if (it.metaType > 0) {
+                addMetaMessage(it.metaType, it.tick, it.metaByteSize, it.metaBytes)
+            } else if (it.pitch != "") {
+                addNote(it.voiceNumber, it.pitch.toInt(), 100, it.tick.toLong())
+            }
         }
     }
 }

@@ -15,6 +15,7 @@ class ParseULine (var line: String, var measure: Int) {
             'y' to listOf(".,D:", ".-,:D,", ":,D.", ":-,.D,"),
             't' to listOf("DD", "DD", "DD", "DD")
         )
+        var blankDuration: Int = 0
     }
 
     fun parsed() : String {
@@ -28,6 +29,7 @@ class ParseULine (var line: String, var measure: Int) {
                 "O" -> 24
                 else -> capturedChar.toInt()
             }
+            blankDuration = cursorX
             line = matchResult.groups[2]!!.value
             parsedString = ":"
             if (capturedChar == "0") {

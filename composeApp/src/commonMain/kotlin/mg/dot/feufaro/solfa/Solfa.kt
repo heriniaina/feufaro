@@ -166,9 +166,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 println("Erreur parseScope Solfa:150 : ${e.message} iter: ${TimeUnitObject.nbBlock}")
             }
             val pitches = pitches.sortedWith( compareBy({it.tick}, {it.voiceNumber}))
-            val k = MidiWriterKotlin(fileRepository)
-            k.process(pitches)
-            k.save("whawyd3.mid")
+            val midiWriter = MidiWriterKotlin(fileRepository)
+            midiWriter.process(pitches)
+            midiWriter.save("whawyd3.mid")
 
         }
     }
@@ -363,12 +363,51 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         sharedScreenModel.setSongRhythm(meta["r"] ?: "")
     }
     private fun loadN(voiceNumber: Int, line: String, templateComments: MutableList<String>) {
-        val midiPitch = MidiPitch(voiceNumber)
-        midiPitch.currentVoiceNumber(voiceNumber)
-        midiPitch.initKey(meta["C"] ?: "C")
         var midiDuration = 0
         var nextDuration = 0
         var lastNoteString = ""
+        val midiPitch = MidiPitch(voiceNumber)
+        var nextComment: MutableList<String> = mutableListOf()
+        fun pushMidi(typeBlock: String = "note") {
+            if (typeBlock == "measure") {
+                val z = midiPitch.copy()
+                if (z.tick != 0) {
+                    val tickMeta = midiPitch.tick
+                    val numerator = midiPitch.metaBytes.toByteArray()[0].toInt()
+                    val denominatorPower = midiPitch.metaBytes.toByteArray()[1].toInt()
+                    val denominator = 1 shl denominatorPower
+                    z.tick = 0
+                    val newNumerator = tickMeta / 15 / denominator
+                    z.metaBytes = "" + newNumerator.toChar() + denominatorPower.toChar() + 60.toChar() + 20.toChar()
+
+                    pitches.add(z)
+                }
+                return;
+            }
+            if (midiDuration > 0 && typeBlock == "note") {
+                midiPitch.setNote(lastNoteString, midiDuration)
+                pitches.add(midiPitch.copy())
+                midiPitch.setMarker(nextComment)
+            } else if (typeBlock == "meta") {
+                pitches.add(midiPitch.copy())
+            }
+            midiPitch.metaBytes = ""
+            midiPitch.metaType = -1
+            midiPitch.duration = 0
+            lastNoteString = ""
+            midiDuration = 0
+            nextComment = mutableListOf()
+        }
+
+        midiPitch.currentVoiceNumber(voiceNumber)
+        if (voiceNumber == 1) {
+            midiPitch.initKey(meta["C"] ?: "C")
+            pushMidi("meta")
+            if (midiPitch.initMeasure(meta["m"] ?: "4/4")) {
+                pushMidi("measure")
+                pushMidi("meta")
+            }
+        }
         var lastIt = ' '
         val newN = POneVoiceNote()
         val lineRepeated = REGEX_REPETITION.replace(line) { matchResult ->
@@ -377,17 +416,6 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             charIterated.repeat(nTimes)
         }
         var commentNumber = -1
-        var nextComment: MutableList<String> = mutableListOf()
-        fun pushMidi() {
-            if (midiDuration > 0) {
-                midiPitch.setNote(lastNoteString, midiDuration)
-                pitches.add(midiPitch.copy())
-                midiPitch.setMarker(nextComment)
-            }
-            lastNoteString = ""
-            midiDuration = 0
-            nextComment = mutableListOf()
-        }
         val lineChar = lineRepeated.toCharArray()
         lineChar.forEach {
             when (it) {

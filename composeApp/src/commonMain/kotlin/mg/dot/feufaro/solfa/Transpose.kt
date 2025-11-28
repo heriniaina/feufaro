@@ -24,6 +24,7 @@ class Transpose {
         val octaveSigns = listOf("₄", "₃", "₂", "₁", "", "¹", "²", "³", "⁴")
         val noteToNumber = listOf("d", "di", "r", "ri", "m", "f", "fi", "s", "si", "l", "ta", "t")
         val keyToNumber = listOf("C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B" )
+        val keyToArmature = listOf(0,   -7,   2,  -3,   4,   -1,  -6,   1,    -4,  3,   -2,   5  )
         fun compareNotes(note1: String, note2: String): Int {
             val found1 = REGEX_ONE_NOTE.find(note1)
             val found2 = REGEX_ONE_NOTE.find(note2)
@@ -45,6 +46,10 @@ class Transpose {
                     }
                 }
             }
+        }
+        fun toArmature(note: String): Int {
+            val index = keyToNumber.indexOf(note)
+            return keyToArmature.getOrNull(index) ?: 0
         }
         fun transposeMidi(note: String, fromKey: String) : Pair<String, Int> {
             return Pair(note, 4)
