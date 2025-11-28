@@ -51,8 +51,8 @@ object ScreenSolfa : Screen {
     @Composable
     override fun Content() {
         val solfaScreenModel = koinScreenModel<SolfaScreenModel>()
-        var menuPosition by remember { mutableStateOf(Offset.Zero)}
-        var showContextualMenu by remember { mutableStateOf(false)}
+        var menuPosition by remember { mutableStateOf(Offset.Zero) }
+        var showContextualMenu by remember { mutableStateOf(false) }
         var gridWidthPx by rememberSaveable { mutableStateOf(0) }
         val sharedScreenModel = koinScreenModel<SharedScreenModel>()
         val tuoList by sharedScreenModel.tuoList.collectAsState()
@@ -61,7 +61,9 @@ object ScreenSolfa : Screen {
         val gridTUOData = GridTUOData(measure, tuoList, stanza)
         val coroutineScope = rememberCoroutineScope()
         val scrollState = rememberScrollState()
-        Box(Modifier.fillMaxSize()
+
+        Box(
+            Modifier.fillMaxSize()
         ) {
             Column(
                 Modifier
@@ -122,13 +124,35 @@ object ScreenSolfa : Screen {
                         gridWidthPx = gridWidthPx,
                         onGridWidthMeasured = { width -> gridWidthPx = width }
                     )
-                    MGButton(onClick = {
-                        //showContent = !showContent
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        MGButton(onClick = {
+                            //showContent = !showContent
 
-                        solfaScreenModel.loadNextInPlaylist()
-                    }, modifier = Modifier.height(40.dp)) {
-                        val nextLabel: String by sharedScreenModel.nextLabel.collectAsState()
-                        Text(nextLabel)
+                            solfaScreenModel.loadNextInPlaylist()
+                        }, modifier = Modifier.height(40.dp)) {
+                            val nextLabel: String by sharedScreenModel.nextLabel.collectAsState()
+                            Text(nextLabel)
+                        }
+                        MGButton(onClick = {
+                            /*println("Load btn clicked")
+                            launchFilePicker(
+                                mimeTypes = arrayOf("text/plain"),
+                                onFileSelected = { path ->
+                                    if (path != null) {
+                                        println("fichier $path");
+                                    } else {
+                                        println("Pas de dichier")
+                                    }
+                                }
+                            )*/
+                            solfaScreenModel.loadCustomFile()
+                        }) {
+                            val loadFile: String by sharedScreenModel.loadFile.collectAsState()
+                            Text(loadFile)
+                        }
                     }
                     FlowRow(
                         modifier = Modifier.fillMaxWidth()
@@ -168,6 +192,7 @@ object ScreenSolfa : Screen {
             )
         }
     }
+
     @Throws(ObjectStreamException::class) // C'est une méthode de sérialisation Java, donc l'exception est nécessaire
     private fun readResolve(): Any {
         return this // Toujours retourner l'instance unique de ce singleton

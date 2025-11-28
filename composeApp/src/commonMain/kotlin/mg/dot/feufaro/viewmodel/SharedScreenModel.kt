@@ -8,11 +8,15 @@ import mg.dot.feufaro.solfa.TimeUnitObject
 class SharedScreenModel() : ScreenModel {
     private val _nextLabel = MutableStateFlow<String>("Next ...")
     val nextLabel: StateFlow<String> = _nextLabel.asStateFlow()
+
+    private val _loadFile = MutableStateFlow<String>("Load ...")
+
+    val loadFile: StateFlow<String> = _loadFile.asStateFlow()
     private val _measure = MutableStateFlow<String>("")
     val measure: StateFlow<String> = _measure.asStateFlow()
     private val _songTitle = MutableStateFlow<String>("")
     val songTitle: StateFlow<String> = _songTitle.asStateFlow()
-    private val _stanza = MutableStateFlow<Int>( 0)
+    private val _stanza = MutableStateFlow<Int>(0)
     val stanza: StateFlow<Int> = _stanza.asStateFlow()
     private val _songKey = MutableStateFlow<String>("")
     val songKey: StateFlow<String> = _songKey.asStateFlow()
@@ -37,70 +41,88 @@ class SharedScreenModel() : ScreenModel {
     private var _nextPlayed = MutableStateFlow(0)
     val nextPlayed: StateFlow<Int> = _nextPlayed.asStateFlow()
     private val tempTimeUnitObjectList = mutableListOf<TimeUnitObject>()
-    var _hasMarker = MutableStateFlow<Boolean>( false)
+    var _hasMarker = MutableStateFlow<Boolean>(false)
     val hasMarker: StateFlow<Boolean> = _hasMarker.asStateFlow()
 
     fun appendData(otherData: String) {
         _nextLabel.value += otherData
     }
+
     fun reset() {
         tempTimeUnitObjectList.clear()
     }
+
     fun lastTUO(): TimeUnitObject? {
         return tempTimeUnitObjectList.lastOrNull()
     }
+
     fun addTUO(newTUO: TimeUnitObject) {
         tempTimeUnitObjectList.add(newTUO)
     }
+
     fun doneTUOList() {
         _tuoList.value = tempTimeUnitObjectList.toList()
     }
+
     fun setMeasure(theMeasure: String) {
         _measure.value = theMeasure
     }
+
     fun setSongTitle(theTitle: String) {
         _songTitle.value = theTitle
     }
+
     fun setStanza(theStanza: Int) {
         try {
             _stanza.value = theStanza
-        } catch(e: NumberFormatException) {
+        } catch (e: NumberFormatException) {
             _stanza.value = 0
         }
     }
+
     fun setSongKey(theSongKey: String) {
         _songKey.value = theSongKey
     }
+
     fun setTransposeTo(key: String) {
         _transposeTo.value = key
     }
+
     fun setTransposeAsIf(key: String) {
         _transposeAsIf.value = key
     }
+
     fun setSongAuthor(theSongAuthor: String) {
         _songAuthor.value = theSongAuthor
     }
+
     fun setSongComposer(theSongComposer: String) {
         _songComposer.value = theSongComposer
     }
+
     fun setSongRhythm(theSongRhythm: String) {
         _songRhythm.value = theSongRhythm
     }
+
     fun setNbStanzas(nbStanzas: Int) {
         _nbStanzas.value = nbStanzas
     }
+
     fun setPlaylist(thePlaylist: List<String>) {
         _playlist.value = thePlaylist
     }
+
     fun setHasMarker(theHasMarker: Boolean) {
         _hasMarker.value = theHasMarker
 
     }
+
     fun playNext() {
         val nextIndex = (_nextPlayed.value + 1) % _playlist.value.size
         _nextPlayed.value = nextIndex
         setStanza(1)
     }
+
     fun currentPlayed(): String {
         val playlistIndex = _nextPlayed.value
         return _playlist.value[playlistIndex]
