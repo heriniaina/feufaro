@@ -1,0 +1,3 @@
+I0:ffpm-59.txt:^(M|Y)
+M0:|c:D|m:4/4 Faingampaingana|t:FFPM 184 Fanahy Mpanazava anay|r:8878874848|a:Michael Schirmer 1606-1673 nad. L. Dahle 1843-1925 |h:Philipp Nicolai 1556-1608
+Y1:Fanahy Mpanazava\ anay!/Midìna eto aminay,/Tarihonao ny sainay;/${D:Ny alahelonay savao,/Ny to_etray havaozinao,/Velomy re ny ainay./}Sento renao/Mba vali_o ka tahi_o/Ny mahantra/Ry Fanahin’ny Mpi_antra!

@@ -1,4 +1,4 @@
-M0:|c:G|m:4/4|t:FFPM 191 - Ny Teny Sy Fanahinao|r:8.6.8.6.6.6.8.6|n:19|l:15|h:H.A. Brorson 1694-1764 Nad. C. Borchgrevink 1841-1919|a:P. Nilsen-Lund 1842-1914
+M0:|c:G|m:4/4|t:FFPM 191 - Ny Teny Sy Fanahinao|r:8.6.8.6.6.6.8.6|n:19|l:15|a:Hans Adolf Brorson 1694-1764 Nad. C. Borchgrevink 1841-1919|h:P. Nilsen-Lund 1842-1914
 T0:{:(S.F)|D:D!(R.S):(R.R)|M:M!F/(S.F)|M:M!F:(R.F)|D:-!${DC}-/(T.D)|R:(R.M)!(F.M):(R.D)|T:-!-/(R.M)|(F.M):(R.D)!T:L|S:-!-/(S.F)|D:D!(R.S):(R.T)|M:M!F/(S.F)|M:M!F:(R.F)|D:-!-}
 N1:s,-ddr-r-mmfsfmmfr-d/t,drrmfmrdt,/rmfmrdt,l,s,/s,-ddr-r-mmfsfmmfr-d
 N2:s,-s,s,l,s,f-s,dt,s,-s,drt,-d/s,-s,fms,dl,-s,/s,drdt,l,s,F,s,/s,-s,s,l,s,f,-s,dt,s,-s,drt,-d

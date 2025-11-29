@@ -1,4 +1,4 @@
-M0:|c:F|m:4/4|t:FFPM 56 Manatona Anao izao|a:H.A. Brorson, 1694-1764 Nad. C. Borchgrevink 1841-1919|r:L.M.|h:J.A.P. Schulz, 1747-1800
+M0:|c:F|m:4/4|t:FFPM 56 Manatona Anao izao|a:Hans Adolf Brorson, 1694-1764 Nad. C. Borchgrevink 1841-1919|r:L.M.|h:J.A.P. Schulz, 1747-1800
 U0:zC:(22) 4444 624/(22) 4444 624/(22) 4444 44$Q4/4 4444 88 C
 N1:drmmffmrd/ dmssllsfm/ mrddffrrs/ mfrmdl, t, d
 N2:#m, d-sllssfm/ d-ttdrtrd/ t-l4s3/ llsmsfss

@@ -1,0 +1,9 @@
+M0:|c:D|m:4/4 Faingampaingana|t:FFPM 59 O mihobia fa teraka|r:8878874848|a:R.C. Caartford 1881-1974|h:Philipp Nicolai 1556-1608
+U0:zC:4 4444 444/4 4444 (22)44/(22) 444(22) (44)${DC}4/z4 88 86z2/ 44(22)4 4(22)44 (22)4(44) 6z2/44 (22)4(22)(22) (224)4
+N1:dsmdslls sltd'tl-ls m-lsfm-r-d smsmfmr-mfm-rmf-mr-d d'tl-sf-m-r--d
+N2:#s, sstdtltd ddrdmmrdt d-frdd-dts tdss rdltdrd-td d-ddtl mrdrmltd-d-ts
+N3:mrmmrmfs sffsss-Fr ltd'tllsf-m rdrm lsf-sls-ssl-sf-m lsltdfsl-rmfm
+N4:#s, dtsltdrm mfrmrd-rs lsf,slf,-s-d sltd rmf-mrmfs'd ltdsSl l'mf-dr-mfs--d
+Y1:O, mihobia fa teraka/Jesosy Tompo, Zanaka,/Mesi_a nantenaina,/${D:Mpamonjy sitraky ny Ray/Ho avotra mandrakizay/Ka mendrika\ ho deraina!/}Renao izao/Ny anjely mampi_ely/Teny so_a:/Kristy teraka toko_a!
+Y2:He, tonga ny Mpanavotra/Hanafaka ny tahotra/Mamatotra ny tany;/${D:Mitondra fi_adanana/Ka tena mampihavana/Ny lanitra\ aman-tany;/}Indro tonga/Ny Mpamonjy mahavonjy/Ny mpanota,/Ka manaisotra ny ota!
+Y3:Ome_o voninahitra/Ny Ray, Andri_amanitra/I\zay Tompom-pamonjena!/${D:Ny Zanaka no raisonao/Fa fananganana anao,/Ny lova dia homena./}Ame\n, Ame\n!/Teny so_a mamy ko_a:/I\sika lavo/Tonga zanaky ny Avo!

@@ -1,0 +1,3 @@
+I0:ffpm-59.txt:^(M|Y)
+M0:|c:D|m:4/4 Faingampaingana|t:FFPM 228 Tafangona atỳ indray|r:8878874848|a:A. Thunem 1871-1954|h:Philipp Nicolai 1556-1608
+Y1:Tafangona atỳ indray/Ny fi_angonanao, ry Ray,/Ka di_a mba tahi_o!/${D:Iraho ny Fanahinao/Hitarika ny zanakao,/Hivavaka ani_o,/}Anao izao:/Saotra, laza, dera, haja,/fa nomena/Ho anay ny famonjena.
