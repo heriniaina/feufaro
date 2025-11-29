@@ -187,6 +187,7 @@ object ScreenSolfa : Screen {
             }
             MyVerticalScrollbar(
                 scrollState,
+                modifier = Modifier.align(Alignment.CenterEnd)
             ) {}
         }
     }

@@ -2,9 +2,11 @@ package mg.dot.feufaro.ui
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 
 @Composable
 expect fun MyVerticalScrollbar (
     scrollState: ScrollState,
-    content: @Composable () -> Unit
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
 )
