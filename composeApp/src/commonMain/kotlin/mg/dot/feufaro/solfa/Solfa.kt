@@ -752,7 +752,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                         val signDS = isDS.groupValues[1]
                         //todo: calculate positionDS
                         val item = when (smartLyricsType) {
-                            "E" -> smartELyrics(item)
+                            "E" -> smartELyrics(item.replace(" _", " "))
                             "Y" -> smartYLyrics(item)
                             else -> item
                         }
