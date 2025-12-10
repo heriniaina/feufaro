@@ -1,0 +1,10 @@
+M0:|c:C|m:6/4|a:E.H. Sears 1810-1876 Nad Laura Peterson 1897-1958|r:CMD|h:R.S. Willis 1819-1900|t:FFPM 64 Injany hiran-danitra
+U0:zK:4 (44)4(44)4 848/4 (44)4(44)4 K/4 84(44)4 848/4 84(44)4 K/4 84(44)4 848/4 (44)4(44)4 K/4 (44)4(44)4 848/4 84(44)4 K
+N1:#f sm-rrdlsls sltddrmr smtrdlsls slltlsd mmm,m,FSltd mrdtltls sm-trdlsls slltlsd
+N2:mm-mf-fmfm mf-fF-Fs smmf-fmfm mfff-fm mmmm-mmmmms-sF-Fs fm-mf-fmfm sfff-fm
+N3:#f ddsSl-tdss ddrdd-dt ssSl-tdss ddrrdtd m,2SSltlSl ltmrdrdt tdsSl-tdss ddrrdtd
+N4:#t, dd-dd-ddtd dfsll-rs sddd-ddtd dfrs-sd mmmm-rdml dr-rr-rs sd-dd-ddtd mfrs-sd
+Y1:Injany hiran-danitra/Misasak’alina;/Lokanga volamena e,/Tendren’ny masina!/Ny tany dia nangina re,/Nandre ny hira vao;/Ho an’ny olona anie/Ny fi_adanana.
+Y2:Ny hiran’ny anjely re/Tsy mba mitsahatra,/Arỳ ambony rahona,/Ire_o masina/Mitendry ny lokangany/Am-pihobi_ana!/Ho an’ny olona anie/Ny fi_adanana!
+Y3:O! ry mivesatra\ entana,/Ry malahelo ô!/Mba andrandrao ny lanitra,/Henoy ny hira vao!/Ny hiran’ny anjely re/Dia mampi_adam-po./O! mitsahara i_anao/Hihaino azy\ izao!
+Y4:Ny andron’olombelona,/He fandalovana!/Kanefa hisy tany vao/Izay haharitra./Endrey ny fi_adanana/Arỳ rahatrizay!/Ny hiran’ny anjely re/Hiredona indray

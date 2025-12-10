@@ -1,0 +1,10 @@
+M0:|c:F|m:6/4|r:8878785|t:FFPM 60 He, faly ny fanahiko|a:Latina sy alemàna "In Dulci Jubilo" Nad. J. Johnson 1864-1916|h:Karoly alemàna (Siekla faha-14)
+U0:zK:4 8484 846z2/4 (44)4(44)4 846z2/4 8484 C6z2/4 (44)4(44)4 846z2/4 8484 C6z2/4 8484 84 8z4/ 84(44)4(CC)/ (44)4(44)4 Gz4
+N1:dddmfsls sd-dm-fsls sslsfmd dr-rm-rdrm mslsfmd drrmrdrm #l, llt-tds m-mr-rd
+N2:#f, sssddddd td-dd-dddt rddtttl dd-dd-tlss ddddttl llsslsss fls-ss- d-dd-ts
+N3:#t, mmmslsfm fsfmdrdmrr rmfrrmm mfslslfmrd dsfmrtm fffmfmtd dffmrd- s-slffm
+N4:#m, ddlsfmfd rm'rdltlsfs tdfssSl lr,mfsfsltd lmfssSl lttdfssd fr,s-fm- d,r,mflsd,
+Y1:He, faly ny fanahiko,/Fa avy I\lay Malalako,/Dia Jeso tonga zaza,/Ka mety ho Mpamonjiko,/Na dia tsy mendrika\ aza/Izaho, ry Jesosy ô!/Raiso ho Anao!/Raiso ho Anao
+Y2:Ry Jeso Zazakely ô,/Iriko mafy Hi_anao,/Avi_a re, ry Zaza,/Ny foko ito_eranao/Na di_a ratsy aza/Ka tsy mba mendrika Anao,/Ry Jesosy ô!/Ry Jesosy ô!
+Y3:Endrey ny fiti_avanao,/Ry Ray, namoy ny Zanakao;/I\zahay, i\zay fahavalo/Ka ivesaran-keloka,/Avelanao hivalo/Ka hiditra\ ao an-danitra./Enga ka ho ao!/Enga ka ho ao!
+Y4:Endrey ny fifali_ana/Tsy tratry ny fisainana/Ataon’ireo anjely/Manerana ny lanitra!/Fa any ny No_ely/Hitohy tsy ho tapitra,/Enga ka ho ao!/Enga ka ho ao!

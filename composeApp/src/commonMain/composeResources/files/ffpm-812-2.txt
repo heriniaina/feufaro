@@ -1,0 +1,7 @@
+I0:ffpm-812-1.txt:^(M|U|N)
+M0:|c:E|m:4/4|a:H. Rabeony 1860 eo ho eo - 1956|h:(Feon-kira alemàna) 1819 attr. Elizabeth Ehrenborg-Posse 1818-1880|t:FFPM 812 (2) Ry Jeso zokinay ô!|r:7676
+U0:zC:4 4444 84/4 6244 8z4/4 4444 [62]4/4 6244 8z4/4 4444 [62]4/4 6244 C
+N1:s,mmrmds, s,ssfsm dlld'lsfm ssfrfm dlld'lsfm ssfrmd
+N2:#s, sddttss smmrtd 5fmrd mmrtrd 5fmrd mmrttd
+N3:mssffmm ms5 mffld'd's 8 mffld'd's 6fm
+N4:#s, d10trd df4d4s4d df4d4s4d

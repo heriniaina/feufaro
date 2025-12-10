@@ -1,7 +1,3 @@
+I0:ews-324.txt:^(M|E)
 M0:|c:D|m:4/4|t:EWS 48 - r:8878874848|a:Birgitte Katerine Boye 1742-1824 tr: Carl Døving (1867-1937)|h:WIE SCHÖN-LEUCHTET Philipp Nicolai 1556-1608 arr. Johann Sebastian Bach 1731|u:https://hymnary.org/page/fetch/CAH2000/448/high
-U0:zC:4 4(22)(22)4 444/4 4(22)(22)4 444/4 (22)4(22)(22) (422)$Q4/4 4(22)(22)4 444/4 4(22)(22)4 444/4 (22)4(22)(22) (422)$Q8/ 
-N1:dsm-d-slls slt-d'-tlls ml-sf-m-r--d dsm-d-slls slt-d'-tlls ml-sf-m-r--d smsmfmr-mfm-rmf-mr-d d'tl-sf-m-r--d
-N2:#s, sss-l-tmrr mff-m-mmrr dd-tdrmddt-d sssl-t-mrr mff-m-mmrr dd-tdrmddt-d
-N3:mrdrmFsssF-t d'd'r'-s-ssFr sfmrl-s-s-fm mrdrmFssFtd' r'r'm'-s-ssFr sfmrl-ss-fm
-N4:#s, dtdrl-mdr-s dfmrdrmdrt df,-sltd-s--d dtdrl-mdrs dfmrdrmdrt df,-sltd-s--d 
-E1:Re_joice, re_joice this hap_py morn,/A Sa_vior un_to us is born,/The Christ, the Lord of glo_ry!/${D:His low_ly birth in Beth_le_hem/The ang_els from on high pro_claim/And sing re_demp_tion's sto_ry!/}My soul, ex_tol/God's great fa_vor;/Bless Him e_ver/For sal_va_tion;/Give Him praise and a_do_ra_tion!/
+E1:Re_joice, re_joice this hap_py morn,/A Sa_vior un_to us is born,/The Christ, the Lord of glo_ry!/His low_ly birth in Beth_le_hem/The ang_els from on high pro_claim/And sing re_demp_tion's sto_ry!/My soul, ex_tol/God's great fa_vor;/Bless Him e_ver/For sal_va_tion;/Give Him praise and a_do_ra_tion!/

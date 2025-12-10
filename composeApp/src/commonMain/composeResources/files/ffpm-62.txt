@@ -1,0 +1,15 @@
+M0:|c:C|m:4/4|a:N.F.S. Grundtvig 1783-1872 (avy amin'ny teny latina) Nad . C. Borchgrevink 1841-1919|h:Ludwig Mathias Lindeman 1812-1887|t:FFPM 62 He, teraka any Betlehema
+U0:zC:4 4444 622z2/4 622z2/4 4444 622z2/4 624/4 88 8z4
+N1:#m sdslssfm msfm m'rtsdlts srdtdm'rd
+N2:msmfdmrd dmrd ssFslFFs 7fm
+N3:#s d4s4 ltts drrtmdrt 3dfmdts
+N4:#s, dmdfmttd lssd dtrmdrrs' 2fmr ds'sd
+Y1:He, teraka\ any Betlehe\ma,/Ao Betlehe\ma,/Ny Tompon’i Jerosale\ma!/Haleloi_a! Haleloi_a!
+Y2:Ny vilona nandri_any/nandri_any/Nihoby ny anjeliny!/Haleloi_a! Haleloi_a!
+Y3:Ny magy dia nanatitra/nanatitra/Ny miora sy ny hanitra!/Haleloi_a! Haleloi_a!
+Y4:Vo_aisotra ny helokao/ny helokao/Fa tonga ny Mpanavotrao!/Haleloi_a! Haleloi_a!
+Y5:Isika dia noraisiny/noraisiny/Hi_ombon-dova aminy!/Haleloi_a! Haleloi_a!
+Y6:Isika koa hi_anatra/hi_anatra/Ny fideran’ny lanitra!/Haleloi_a! Haleloi_a!
+Y7:Isika ao an-danitra/an-danitra/Ho velona finaritra!/Haleloi_a! Haleloi_a!
+Y8:Ho naman’ny anjelinao/anjelinao/I\zahay, ry Jeso Tompo ô!/Haleloi_a! Haleloi_a!
+Y9:Hidera ny Anaranao/Anaranao/Manatrika ny tavanao!/Haleloi_a! Haleloi_a!

@@ -1,0 +1,8 @@
+M0:|c:F|m:6/4|a:Stef. Ramaka 1874-1957|h:S.B. March 1798-1875|t:FFPM 337 (2) Ry Jehovah Tompo ô|r:7777D
+U0:z0:8484 848z4/ 8484 CC ${DC}Kz4/ 8484 CC Kz4/ 8484 CC Kz4/ 8484 848z4/ 8484 CC Kz4
+N1:mmmdrrr mmsfmrd sssslls sssslls mmmdrrr mmsfmrd
+N2:#t, ddddttt ddmrdtd ddddddd ddddddd ddddttt ddmrdtd
+N3:sssmsss ssslsfm mfsmffm mfsmffm sssmsss ssslsfm
+N4:#f, d4s3 dddfssd drmdfld drmdfld 5s3 dddfssd
+Y1:Ry Jehova\h, Tompo ô!/Tompo masina sy to,/${D:Azonay ny teninao/Mampandre ny antranao/}Aoka mba harahinay/Ka ho masina\ aminay,/Mba hanao ny sitrakao/Izahay mpanomponao./Mba hanao ny sitrakao/Izahay mpanomponao.
+Y2:Hody izahay izao/Amin’ny Anaranao;/${D:Mito_era aminay/Ao an-tokantranonay,/}Mba ho velona\ aminao/Izahay navotanao;/Be ny fahavalonay,/Ka arovy izahay/Be ny fahavalonay,/Ka arovy izahay

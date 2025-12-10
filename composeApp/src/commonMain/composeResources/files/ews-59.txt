@@ -1,0 +1,13 @@
+I0:ffpm-62.txt:^(M|N4|Y|U)
+M0:|c:C|m:4/4|a:Latin, 14th century, tr: Charles Porterfield Krauth 1823-1883|t:EWS 59 A Babe is born in Bethlehem|u:https://hymnary.org/hymn/LHPN1913/page/296|h:ET BARN ER FØDT I BETHLEHEM Ludvig Mathias Lindeman (1812-1887)|r:8488
+U0:zC:4 4444 624/4 624/4 4444 624/4 624/4 88 8z4
+N4:#s, dmdfmttd lssd dtrmdrrs' 2fmr ds's'd
+E1:A Babe is born in Beth_le_hem;/in Beth_le_hem;/There_fore re_joice, Je_ru_sa_lem,/Hal_le_lu_jah, Hal_le_lu_jah.
+E2:He doth with_in a man_ger lie,/a man_ger lie;/Whose throne is set a_bove the sky,/Hal_le_lu_jah, Hal_le_lu_jah.
+E3:Still_ness was all the man_ger round,/the man_ger round;/The crea_ture its Cre_a_tor found,/Hal_le_lu_jah, Hal_le_lu_jah.
+E4:The wise men came, led by the star,/led by the star;/Gold, myrrh, and in_cense brought from far,/Hal_le_lu_jah, Hal_le_lu_jah.
+E5:His moth_er is the vir_gin mild,/the vir_gin mild;/And He the Fath_er's on_ly Child,/Hal_le_lu_jah, Hal_le_lu_jah.
+E6:Like us, in flesh of hu_man frame,/of hu_man frame,/Un_like in sin a_lone He came,/Hal_le_lu_jah, Hal_le_lu_jah.
+E7:To fal_len man Him_self He bowed,/Him_self He bowed;/That He might lift us up to God./Hal_le_lu_jah, Hal_le_lu_jah.
+E8:On this most bles_sed Ju_bi_lee,/Blest Ju_bi_lee,/All glo_ry be, O God, to Thee,/Hal_le_lu_jah, Hal_le_lu_jah.
+E9:The Ho_ly Tri_ni_ty be praised,/Hal_le_lu_jah;/To God our cease_less thanks be raised,/Hal_le_lu_jah, Hal_le_lu_jah./

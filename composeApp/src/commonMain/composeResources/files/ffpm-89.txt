@@ -4,6 +4,6 @@ N1:#l ltdtdrmm/ #s, ltdtlSl/ #r ddtt-l-tlsm/ #l, drmfdtl
 N2:#m, mmlSlltt/ #t, mrdrdtd/ mmfmrd-r-t-/ #m, ltdllSm
 N3:dm4llS/ lSlfmmm/ lllS-l-f-m-/mssfmrd
 N4:#m, lSlmlfmm/ #s, dtlrmm,l/ ldrm-fmr-m-/ lsdrmm,l
-Y1:He mijaly ny Mpamonjy/Ao Getsemane izao,/${D:Ô ry te ho voavonjy,/Manaraha Azy ao!/}Indro, ny Mpanavotrao,/Fa miady ho anao.
+Y1:He mijaly ny Mpamonjy/Ao Getsemane izao,/${D:Ô ry te ho vo_avonjy,/Manaraha Azy ao!/}Indro, ny Mpanavotrao,/Fa mi_ady ho anao.
 Y2:Ory ao ny Tompon’aina,/Mafy re ny adiny,/${D:Ka misento mitaraina,/Toy ny ra ny dininy./}Ry mpanota, mijere,/Mihevera ka hendre!
-Y3:Indro tonga ny anjely/Mba hampahatanjaka/${D:An’i jeso, Izay mijaly/Amim-panaintainana./}Ry Mpamonjy tia ô,/Mamindrà fo amiko!
+Y3:Indro tonga ny anjely/Mba hampahatanjaka/${D:An’i jeso, I\zay mijaly/Amim-panaintainana./}Ry Mpamonjy ti_a ô,/Mamindrà fo amiko!

@@ -1,0 +1,18 @@
+M0:|c:D|m:4/4 Miadanadana|r:SM|t:FFPM 85 Avelao isika|a:(Maintimolaly) |h:(Union, 3)47
+U0:z0:4y(211)(22) 6/2(22)(22) (22)(22)(44)/ 4y2222 42112222/ 4y2222 4/z22y22 y22y22 y222222 4228
+N1:#r dslszfmrd, sdtlslsfmmr ssltsltd z7 r'r'dtr'rFs sdddsd -Z #t rmmmrm -Z mr-d-dt-d
+N2:#l, mdfmr-dtd mmrfmldtddt ttdrtdrm z7 ssFsrrrr z4tmmmss -z s5fl'smr-rm
+N3:#m sddds-sfm ds-d-d-s-s- z7 mmf-smdl ttlssFlt z4ssddtd-ztddmdlldsssws
+N4:dmfswws,wd dmsdwfmrds,w z7 ddzrmdmFs srst,rrs, smdmsd -z sd'3sd' -z dfwmwfswd
+O1:v34:_7Ny Mpana_votra antsika, Mpanavotra antsika
+O2:v23:____Hanaraka Azy_3Hanaraka Azy,Hanaraka A_zy
+O3:v34:_7Sy ny an_ton'ny asany, ny anton'ny asany
+O4:v23:____Hiderantsika \Azy_3Hiderantsika\ Azy, Hiderantsika\ A_zy
+O5:v34:_7Tratran-dRai_ny ni_alany, Tratran-dRainy nialany
+O6:v23:____Ho teraka\ olona_3Ho teraka\ olona, Ho teraka\ olo_na
+O7:v34:_7Hamonje_ny ny mpanota, vonjeny ny mpanota
+O8:v23:____Ka Izy\ hisaorana_3Ka Izy\ hisaorana, Ka Izy\ hisaora_na
+Y1:Avelao isika/Izay te ho ti_a/${O:1}Ny Mpanavotra antsika,/_7Ny Mpanavotra antsika/${O:2}Hanaraka Azy.__Hanaraka Azy,_3Hana_ra_ka A_zy
+Y2:Aoka\ ho fantatsika/Ny fiti_avany/${O:3}Sy ny anton'ny asany/_7Sy ny anton'ny asany/${O:4}Hiderantsika\ Azy.__Hiderantsika\ Azy,_3Hide_ran_tsika\ A_zy
+Y3:Be ny fi_antrany,/Nijery ny ory,/${O:5}Tratran-dRainy ni_alany/_7Tratran-dRainy ni_alany/${O:6}Ho teraka\ olona.__Ho teraka\ olona,_3Ho te_ra_ka \olo_na
+Y4:Be ny fi_antrany,/Nijaly ka maty/${O:7}Hamonjeny ny mpanota,/_7Hamonjeny ny mpanota/${O:8}Ka Izy\ hisaorana.__Ka Izy\ hisaorana,_3Ka I_zy\ hi_saora_na

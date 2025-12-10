@@ -1,0 +1,13 @@
+M0:|c:F|m:4/4|a:(Traditional French carol: Les Anges Dans Nos Campagnes)|h:GLORIA (Traditional French Carol)|t:EWS 60 Angels we have heard on high|u:https://hymnary.org/page/fetch/WASH1957/31/high
+U0:z0:4444 4(22)(44)/ 4444 4(22)8/ 4444 4(22)(44)/ 4444 4(22)8/ (4222222 4222222 4222222 42)2(44)/ 4444 84z4 (4222222 4222222 4222222 42)2(44)/ 4444 (844)8 
+N1:    mmmss-fmm mrmsm-rd mmmss-fmm mrmsm-rd s--lsfmf--sfmrm-- fmrdr-s,s,- drmfmr s--lsfmf--sfmrm--fmrdr-s,s,- drmfmr-d
+N2:#s, ddttrt-dd dtdddt-d ddttrt-dd dtdddt-d dmrd---drdt---tdt l---s-s s-  stdddt dmrd---drdt---tdtl---s-s s-  stdddt-s
+N3:    ssssls-ss sssss-fm ssssls-ss sssss-fm m--l---l--s---s-- f--mrd-t,- dsslss m-l---l--s---s--f-mrd-t- dssls-fm 
+N4:#s, ddmmrs-dd dsdms'-sdddmmrs-dd dsdms'-sdd--l-d-r--s-t-d-- f,-l-tl-sf, m,sdf,ss d--l-d-r--s-t-d--f,-l-tl-sf, m,sdf,s--d
+E1:An_gels we have heard on high,/sweet_ly sing_ing o'er the plains,/and the moun_tains in re_ply/e_cho_ing their joy_ous strains./${R=}Glo_ri_a in ex_cel_sis De_o,/glo_ri_a in ex_cel_sis De_o.
+E2:Sheph_erds, why this ju_bi_lee?/Why your joy_ous strains pro_long?/What the glad_some ti_dings be/which ins_pire your heav'n_ly song?
+E3:Come to Beth_le_hem and see/him whose birth the an_gels sing;/come, a_dore on bend_ed knee/Christ the Lord, the new_born King.
+E4:See Him in a man_ger laid,/Whom the choirs of an_gels praise;/Ma_ry, Jo_seph, lend your aid,/While our hearts in love we raise.
+E5:Sheph_erds in the field a_biding,/Tell us when the se_raph bright/Greet_ed you with wond_rous tiding,/What you saw and heard that night.
+E6:We be_held it is no fable/God in_car_nate, King of bliss,/Swathed and crad_led in a stable,/And the an_gel strain was this:
+E7:Cho_ris_ters on high were singing/Je_sus and His vir_gin birth,/Heaven_ly bells the while a_ringing/"Peace, good will to men on earth."/

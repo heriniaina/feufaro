@@ -1,0 +1,5 @@
+I0:ffpm-76.txt:^(M|Y|U)
+M0:|c:G|m:4/4 Marisidrisika|a:Stef. Ramaka 1874-1957|h:Felix Mendelssohn-Bartholdy, 1809-1847|t:FFPM 337 (1) Ry Jehovah Tompo ô|r:77777777
+U0:z0:4462 44(44)/ 444(22) 448/ 444(22)44(422)/ 4462 448/ 4444 44(44)/ 4444 44(44)/ 4444 448/ 4(22)4(22) 448/ 4(22)44 44(44)/ 4(22)4(22) 448
+Y1:Ry Jehova\h, Tompo ô!/Tompo masina sy to,/Azonay ny teninao/Mampandre ny antranao/Aoka mba harahinay/Ka ho masina\ aminay,/Mba hanao ny sitrakao/Izahay mpanomponao./Mba hanao ny sitrakao/Izahay mpanomponao.
+Y2:Hody izahay izao/Amin’ny Anaranao;/Mito_era aminay/Ao an-tokantranonay,/Mba ho velona\ aminao/Izahay navotanao;/Be ny fahavalonay,/Ka arovy izahay/Be ny fahavalonay,/Ka arovy izahay

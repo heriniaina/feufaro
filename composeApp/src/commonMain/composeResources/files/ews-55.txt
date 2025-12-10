@@ -1,0 +1,10 @@
+M0:|u:https://hymnary.org/page/fetch/CH1895/269/high|c:G|m:4/4|t:EWS 55 Hark! The temperance bells are ringing|a:William Stevenson|h:William Stevenson ~1830-
+U0:zC:y 44(22)(22) 48/${<}y 4444 C/y 44(22)(22) 48/y 4444 C/y 4y4y 4y4/y 4444 C/y 4y 4y 4y4/y 4444 C
+N1:drmmmfslsm rmfrmdr drmmmfslsm sfmdmrd sfm---rmf--- mrmlsFs mfs---fmf--- mrdmst,d
+N2:#s, ssddd-d-dd tdrtddt ssddd-d-dd trdsdtd mrd---tdr--- dtddtlt drm---rdl--- llsdtss
+N3:mfssslmfms 6Fs mfssslmfms 4msfm z3s3z3s6 mr3 z3s3z3d3 ffmsrfm
+N4:#r, d5-d-dd s4dls d5-d-dd ssddssd, z3d3z3s5 ddr'rs z3d3z3f5 s4d,
+O1:v34:_3Hear the bells, _3joy_ous bells,/Chime the an_them of the free;/_3Hear the bells,_3 mer_ry bells./Sound the temp’_rance ju_bi_lee!
+E1:Hark! The temp’_rance bells are ring_ing,/Joy_ous mu_sic fills the air;/Strength and hope their tones are bring_ing/To the homes where dwelt des_pair./${R=}${O:1}Hear the bells, _3joy_ous bells,_3/Chime the an_them of the free;/Hear the bells,_3 mer_ry bells._3/Sound the temp’_rance ju_bi_lee!
+E2:Long the ty_rant foe hath ta_ken/Che_rished loved ones for his own;/Now his cruel pow_er is sha_ken,/Soon will fall his tott’_ring throne.
+E3:Bro_thers, come! The hosts are form_ing!/Let us join with_out de_lay;/Bright the hills with tints of mor_ning,/Dawn_ing of bet_ter day./

@@ -1,0 +1,11 @@
+M0:|c:G|m:4/4 Joyously|a:Charles Wesley|h:Felix Mendelssohn-Bartholdy, 1809-1847|t:EWS 63 Hark! the herald angels sing|r:7777D|u:https://hymnary.org/page/fetch/BH1924/292/high
+U0:z0:4462 44(44)/ 4462 448/ 4462 44(44)/ 4462 448/ 4462 44(44)/ 4462 44(44)/ 4462 448/ 4(22)62 448/ 4462 44(44)/ 4(22)62 448
+N1:#s, sddtdmmr s'3fmrm sddtdmmr s'rrttls #d s3dfmmr s3dfmmr lllsfmf rmfsddrm lllsfmf- rmfsddrd
+N2:#m, sssssddt dtlrdtd ssssmdd- tltssFs sssdrddt sssdrddt #s, fffmrDr tt-dsstd fffmrDr- st-dssts
+N3:#t, mmmrdss- ssllsss mmmrdsl- srsrmdt s7-s7- l7 ss-smmss lllsfmf- ss-smmfm
+N4:#r, dddsmd,s- mmffssd d3slsF- mFst,d,rs s'3m'tds- s'3m'tds- f5l#s,r f2-mdssd, fffmrDrd tf-mdssd
+E1:Hark! the he_rald ang_els sing,/"Glo_ry to the new_born King:/peace on earth, and mer_cy mild,/God and sin_ners re_con_ciled!"/Joy_ful, all ye na_tions, rise,/join the tri_umph of the skies;/with th'an_ge_lic hosts proc_laim,/"Christ is born in Beth_le_hem!"/${R=}Hark! the he_rald ang_els sing,/"Glo_ry to the new_born King"
+E2:Christ, by high_est heaven a_dored,/Christ, the e_ver_last_ing Lord,/late in time be_hold him come,/off_spring of the Vir_gin's womb:/veiled in flesh the God_head see;/hail th'in_car_nate De_i_ty,/pleased with us in flesh to dwell,/Je_sus, our Im_ma_nu_el.
+E3:Hail the heaven-_born Prince of Peace!/Hail the Sun of Right_eous_ness!/Light and life to all he brings,/risen with heal_ing in his wings./Mild he lays his glo_ry by,/born that we no more may die,/born to raise us from the earth,/born to give us se_cond birth.
+E4:Come, De_sire of na_tions, come,/Fix in us Thy hum_ble home;/Rise, the wo_man’s conqu’r_ing Seed,/Bruise in us the ser_pent’s head./Now dis_play Thy sa_ving pow_er,/Ru_ined na_ture now res_tore;/Now in mys_tic u_nion join/Thine to ours, and ours to Thine.
+E5:Adam’s like_ness, Lord, ef_face,/Stamp Thine i_mage in its place:/Se_cond A_dam from a_bove,/Re_ins_tate us in Thy love./Let us Thee, though lost, re_gain,/Thee, the Life, the in_ner man:/O, to all Thy_self im_part,/Formed in each be_liev_ing heart.

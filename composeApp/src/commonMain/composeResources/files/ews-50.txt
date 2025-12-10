@@ -1,0 +1,11 @@
+M0:|c:G|m:4/4|r:7676|h:VI MÅSTE BYTA HJÄRTAN Franz Joseph Haydn 1732-1809|t:EWS 50 A gread and mighty wonder|u:https://hymnary.org/page/fetch/LSAS1913/192/high|a:St. Germanus I 634-734; tr: John Mason Neale 1818-1866
+U0:zC:(22) 4444 84/(22) 4444 8z4/(22) 4444 84/4 4444 8z4
+N1:s,dmmrrds dmssllr s,rffrrsm drrt,t,d
+N2:#s, sdssttss dmddddt srssssss dllsss
+N3:#t, m-mmffmm m-mmffm t-ttttdd dffrrm
+N4:#m, d-ddssdd d-ddffs s-ssffmm lffssd,
+E1:A great and migh_ty won_der,/a glo_rious my_ste_ry:/a vir_gin bears an in_fant/who veils his de_i_ty.
+E2:The Word be_comes in_car_nate/and yet re_mains on high,/and che_ru_bim sing an_thems/to sheph_erds from the sky.
+E3:While thus they sing your mo_narch,/those bright an_ge_lic bands,/re_joice, O vales and moun_tains,/and o_ceans, clap your hands.
+E4:Since all he comes to ran_som,/by all be he a_dored,/the in_fant born in Beth_l'em,/the Sa_vior and the Lord.
+E5:All i_dols then shall pe_rish/and Sa_tan's ly_ing cease,/and Christ shall raise his scep_ter,/de_cree_ing end_less peace.

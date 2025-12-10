@@ -1,0 +1,10 @@
+M0:|c:E|m:4/4|a:H. Rabeony 1860 eo ho eo - 1956|h:(Feon-kira alemàna)|t:FFPM 812 (1) Ry Jeso zokinay ô!|r:7676
+U0:zC:(22) 4444 84/4 4444 8z4/(22) 4444 [62]4/4 4(22)44 8z4
+N1:slsmdrmd #s, sllttd #ddrmmmmfsl lsdrmrd
+N2:#m, d-ddstds mffsss s-d7 tdd-dtd
+N3:mfms4m dddffm s-s4fmf fsl-sfm
+N4:d-ddmrdd #m,mffssd#l, mrddTTldf rmf-ss,d
+Y1:Ry Jeso Zokinay ô!/Jeso malalanay,/Henoy ny vavakay izao;/Fa zandrinao i\zahay./Henoy ny vavakay izao;/Fa zandrinao i\zahay.
+Y2:Batisa no nandi_o/Anay ho zandrinao,/Ka di_a mba tahi_2o/Hanaraka Anao,/Ka di_a mba tahi_2o/Hanaraka Anao,
+Y3:Ry Zokinay malala,/Arovy izahay/Fa be ny manada_la,/Manimba ny fonay./Fa be ny manada_la,/Manimba ny fonay.
+Y4:Ry Zokinay malala,/Trotroy ny zandrinao,/Rehefa mba hi_a_la/Ho any aminao./Rehefa mba hi_a_la/Ho any aminao.

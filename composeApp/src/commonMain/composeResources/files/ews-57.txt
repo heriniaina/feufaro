@@ -1,0 +1,13 @@
+M0:|c:A|m:4/4|a:John Francis Wade 1711-1786 tr. Frederick Oakeley 1842, et al.|h:John Francis Wade 1711-1786|t:EWS 57 O come all ye faithful|u:https://hymnary.org/page/fetch/H4CS1956/48/high
+U0:zC:4 844 88 4444 84/4 (44)44 (44)44 (86)2 Cz4/ 8(22)4 (44)8 4444 844 4444 844 4444 844 (22)44(22) (44)(44) (86)2 C
+N1:#s, ddsdrs mrmfmr ff-mrmfs'l'mrdd s'f-mf-mrmdrts ddtdrds mmrmfmr mf-mrd-t-dfmrdd
+N2:#m, ssssss ssslss mmFsFs-sssFss   sltddtdssllss z7 s7 dltdssFs-slssmm
+N3:#t, mmmmrr drdddt dd-rrrdtlrdtt   mf-sf-s sdmfrt z7 ddtdrdt sf-srr-r-d-ddtdd
+N4:#f, ddmdtt dtdfss ll-s#t,,rsmtdrrss #f,  mr-dr-d tdlfss z14 dr-dtl-sfmfssd,d,
+E1:O come, all ye faith_ful,/joy_ful and tri_um_phant!/O come ye, O come ye to Beth_le_hem!/Come and be_hold him,/born the King of an_gels./${R=}O come, let us a_dore him,/O come, let us a_dore him,/O come, let us a_dore him,/Christ the Lord!
+E2:_God from true God, and/Light from Light e_ter_nal,/_born of a vir_gin, to earth he comes!/On_ly-_be_got_ten Son of God the Fa_ther:
+E3:_Sing, choirs of an_gels,/sing in ex_ul_ta_tion,/_sing, all ye citi_zens of heav’n a_bove!/Glo_ry to God, all glo_ry in the high_est:
+E4:_See how the sheph_erds,/Sum_moned to His cra_dle,/_Leav_ing their flocks, Draw _nigh to gaze;/We too will thi_ther Bend our joy_ful foot_steps;
+E5:_Lo! star led chief_tains,/Ma_gi, Christ a_do_ring,/_Of_fer Him in_cense, _Gold, and myrrh;/We to the Christ Child Bring our hearts’ ob_la_tions.
+E6:_Child, for us sin_ners/Poor and in the man_ger,/_We would em_brace Thee, With love and awe;/Who would not love Thee, Lov_ing us so dear_ly?
+E7:_Yea, Lord, we greet thee,/born this hap_py morn_ing;/_Je_sus, to thee be all glo_ry giv’n!/Word of the Fa_ther, now in flesh ap_pear_ing:

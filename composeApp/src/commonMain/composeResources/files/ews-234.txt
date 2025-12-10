@@ -1,0 +1,14 @@
+M0:|c:D|m:4/4 Miadanadana|r:SM|t:Grace! 'tis a charming sound|a:(Maintimolaly) |h:(Union, 3)47|u:https://hymnary.org/page/fetch/SCS1911/246/high
+A7:z0:4y  (211)(22) 6/2 (22)(22) (22)(22) (44)/ 4y  2222 4211 2222/ 4y      2222 4/z22 y22  y22  y22  y22  2222 4228
+U0:z0:862 (44)(44)  C/4 (44)(44) (44)(44) (88)/ 862 4444 862  4444/ 444(22) 4444 8/z44 6244 6244 6244 6244 4444 88 G
+N1:#r dslsfmrd, sdtlslsfmmr ssltsltd z6 r'-r'-dtr'rFs sdddsd -Z #t rmmmrm -Z mr-d-dtd
+N2:#l, mdfmrdtd mmsfmd-tddt ttdrtdrd z6 s-s-Fsrrrr z4tmmmss -z s5ffsfmrm
+N3:#m sdddssfm dd-d-dss-s- z7 mmfsmdlt ttl-ssFlt z4ssddtd-ztddmdllslsss
+N4:dmfs-s,wd dd-d-fmrds,-  z7 ddrmdmFs ssr-st,rrs, smdmsd -z sd'3sd' -z d(fr)(mf)ss,d
+E1:Grace! 'tis a charm_ing sound/Har_mo_nious to my ear;/Heaven with the e_cho shall re_sound,/_6Heaven_2with the e_cho shall re_sound,/And all the earth shall hear./_2And all the earth shall hear./_2And all_2the_2earth shall hear.
+E2:Grace first contrived the way/To save rebellious man;/And all the steps that grace display/Which drew the wondrous plan.
+E3:Grace first inscribed my name/In God’s eternal book;/’Twas grace that gave me to the Lamb,/Who all my sorrows took.
+E4:Grace taught my wandering feet/To tread the heavenly road;/And new supplies each hour I meet,/While pressing on to God.
+E5:Grace taught my soul to pray/And made mine eyes o’erflow;/’Twas grace which kept me to this day,/And will not let me go.
+E6:Grace all the works shall crown,/Through everlasting days;/It lays in heaven the topmost stone,/And well deserves the praise.
+E7:O let Thy grace inspire/My soul with strength divine/May all my powers to Thee aspire,/And all my days be Thine./

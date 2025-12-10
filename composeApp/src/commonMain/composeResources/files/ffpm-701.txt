@@ -1,0 +1,10 @@
+M0:|c:Eb|m:6/4|a:Elevine Heede 18200-1883 nad. Valborg Anderssen 1851-1935|h:NUN IST SIE ERSCHIENEN James Ramsey Murray 1841-1905|t:FFPM 701 Ny hiran'ny lanitra
+U0:zK:(22) 444624 444624 444624 Gz4/(22) 444624 444624 444624 624$Q4z4/4 444444 (44)4444 444444 C8/4 444444 (44)4444 4444(44) C8
+N1:drm4rd f4mr mdmsfmr drmmmmrdffffmrsmdrflsfrd dd'---tls---lmf---srms dd'---tls---lmf--fmrdd
+N2:#l, d-ddddddrrrrdtdddmrdt d-ddddddrrrrdtddTlldtttd ddddddddmrdd-rrrrttdd ddddddddmrdd-rrrrdtdd
+N3:mfssssfmsssssssmsd'sss mfssssfmsssssssssfffrsfmmlllllfmsfmm-ssssrssmmlllllfmsfmm-sssssfmm
+N4:#m, d-ddddddssssssdddddds d-ddddddssssssmmmfffsssd df'6d-ddd-ssssssdddf'6d-ddd-sssss-dd
+O1:v1:Hale_4lo_ia A_3me\n! Hale_4lo_ia, Ame\n! Hale_4lo_ia, A_3me\n! Hale_3lo_ia Ame\n
+Y1:Ny hiran’ny lanitra tsara toko_a sy mahafinaritra re!/Henoy i\zany fe_on’ny olona maro i\zay faly toko_a mihira ho_e:/${R=}${O:1}Ny dera\ aman-daza sy hery, anie,/_Ho Anao, ry Zanak’ondry/Ny dera\ aman-daza sy hery, anie,/_Ho Anao, Anao, Ame\n!
+Y2:Toy ny feon’ny rano mahery ny hira ataon’ny tra-bonjy arỳ;/Manerana\ ny lanitra ny fiderany, fa vita ny adiny mafy tatỳ.
+Y3:Tsy mety mangina ny hiran’ny lanitra, velona mandrakizay!/Endrey ny fihaonana any an-danitra sy ny fi_ainana mandrakizay.

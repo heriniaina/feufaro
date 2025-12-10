@@ -1,0 +1,10 @@
+M0:|c:Eb|m:6/4|u:https://hymnary.org/page/fetch/MBCH1953/72/high|h:NUN IST SIE ERSCHIENEN James Ramsey Murray 1841-1905|t:EWS 52 The sun has now risen in heavenly glory
+U0:zK:(22) 444624 444624 444624 Gz4/22 444624 4446222 444444 6248/4 444444 444444 444444 (C8)/4 444444 444444 444444 K
+N1:drm4rd f4mr mdmsfmr drmmmmrdffffmrrsmdrflsfrd dd'---tls---lmf---srms sd'---tls---lmf---mrdd
+N2:#l, d-ddddddrrrrdtdddmrdt ddddddddrrrrdttddTlldtttd ddddd-ddmrd-drrrt-tdd ddddd-ddmrd-drrrrdtdd
+N3:mfssssfmsssssssmsd'sss mfssssfmssssssssssfffrsfmmllll-fmsfm-sssss-ssm mllll-fmsfm-ssssssfm-
+N4:#m, d-ddddddssssssdddddds ddddddddssssssfmmmfffsssd df4-fdddd-dssss-sdd df4-fdddd-d ssssssdd
+O1:v1:To God_4be the glo_4ry and good_4will to men. Through Christ_4our re_deem_4er shall peace_4come a_gain
+E1:The sun has now ri_sen in hea_ven_ly glo_ry,/And shines through the dark_ness of night./Now re_joice and sing prai_ses yea shout the glad sto_ry/For in Christ the Re_dee_mer is heal_ing and light./${R=}${O:1}To God be the glo_2ry God be the glo_2ry peace and good_will _to men. /Through Christ our Re_deem_2er Christ our re_deem_2er peace and good_will come a_gain.
+E2:The world lay be_nigh_ted in death and des_tru_ction,/All man_kind in sin was for_lorn./But through faith in the Sa_viour comes peace and sal_va_tion,/Sing with joy all ye ran_som'd, the Sa_viour is born.
+E3:Now go with the sheph_erds and fol_low the wise men/To seek for the hea_ven_ly child./And _when ye have found Him, ac_cept and a_dore Him,/The _Christ-_child from glo_ry So gen_tle and mild./

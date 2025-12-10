@@ -1,0 +1,12 @@
+M0:|c:G|m:4/4|t:FFPM 77 Tonga indray re ny noely|h:William Stevenson ~1830-|a:J. Andrianaivoravelona Z. 1877-1961|r:8787D
+U0:zC:y 44(22)(22) 48/${<}y 4444 C/y 44(22)(22) 48/y 4444 C/y 42z11 22y 42z1122/y 4444 C/y 42z11 22y 42z11 22/y 4444 C
+N1:drmmmfslsm rmfrmdr drmmmfslsm sfmdmrd sfmm---rmff--- mrmlsFs mfss---fmff--- mrdmst,d
+N2:#s, ssddd-d-dd tdrtddt ssddd-d-dd trdsdtd mrdd---tdrr--- dtddtlt drmm---rdll--- llsdtss
+N3:mfssslmfms 6Fs mfssslmfms 4msfm z3s4z3s7 mr3 z3s4z3d4 ffmsrfm
+N4:#r, d5-d-dd s4dls d5-d-dd ssddssd, z3d4z3s6 ddr'rs z3d4z3f6 s4d,
+O1:v34:_3Indro tonga _3Zazakely/Ho sakaizanay tokoa,/_3Sy hamory _3'zay mi_ely/Hody amin-dRainy koa
+O2:v34:_3Mba hanari_4na ny lavo/Sady ho fi_ainanay/_3Feno sy mi_4tafotafo/'Zany hasambaranay
+O3:v34:_3Avy ko_a _3mba hitsena/'Lay Mpamonjy soa 'zahay/_3Ka ny fonay _3no homena/An'i Kristy Havanay.
+Y1:Tonga\ indray re ny No_ely,/Andro tsara sady soa,/Jeso Tompon’ny anjely/Nefa nietry tena koa;/${O:1}Indro tonga _3Zazakely/_3Ho sakaizanay tokoa,/Sy hamory _3‘zay mi_ely/_3Hody amin-dRainy koa!
+Y2:He, ny fonay ravoravo,/Ry No_ely maminay,/Fa ny Zanaky ny Avo/No nomeny ho anay!/${O:2}Mba hanari_4na ny lavo/_3Sady ho fi_ainanay;/Feno sy mi_4tafotafo/_3‘Zany hasambaranay!
+Y3:O ry androm-pamonjena,/Arahaba i_anao,/Olo-maro sesehena/No mifaly aminao!/${O:3}Avy ko_a _3mba hitsena/_3‘Lay Mpamonjy soa ‘zahay/Ka ny fonay _3no homena/_3An’i Kristy Havanay.

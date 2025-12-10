@@ -1,0 +1,9 @@
+M0:|c:G|m:4/4 Marisidrisika|a:J Richardson 1844-1922|h:Felix Mendelssohn-Bartholdy, 1809-1847|t:FFPM 76 Miderà anio, ry mino|r:8787887777
+U0:z0:4462 4444/ 444(22) 448/ 444(22)444(22)/ 4462 448/ 4444 4444/ 4444 4444/ 4444 448/ 4(22)4(22) 448/ 4(22)44 44(44)/ 4(22)4(22) 448
+N1:#s, sddtdmmr s'3-fmrm sdd-tdmmr- s'rrttls #d s3dfmmr s3dfmmr lllsfmf rmfs-ddrm l-llsfmf- rmfs-ddrd
+N2:#m, sssssddt dtlr-dtd sss-smddd- tltssFs sssdrddt sssdrddt #s, fffmrDr tt-d-sstd ff-fmrDr- st-d-sstd
+N3:#t, mmmrdsss ssll-sss mmm-rdsll- srsrmdt s16 l5sf ss-s-mmss ll-lsfmf- ss-s-mmfm
+N4:#r, dddsmd,ss mmff-ssd, d3s-lsF-r mFst,d,rs s'3m'tdss s'3m'tdss f5l#s,r f2-md-ssd, ff-fmrDrd tf-md-ssd 
+Y1:Miderà anio, ry mino,/Ny Mpanavotra\ anareo!/Manandrata feo hidera/An’i Kristy Tompo soa!/Zanaky ny vehivavy/Nefa\ Andri_ananahary;/Teraka ho olona/Mba hanavotra\ anareo!/Teraka\ any Betlehe\ma/‘Lay Mpanavotra\ anareo!
+Y2:Taitra ny mpi_andry ondry/Ary koa nivadi-po/Tamin’ny anjely maro/Tonga tany aminy!/Fa isika tsy ho taitra/Fa ho faly sy ho ravo:/Sitraky ny Tompo soa/Nidina ka nankatỳ!/Teraka\ any Betlehe\ma/Jeso Kristy Tompo soa!
+Y3:Aza taitra, matoki_a,/Manatòna, mihainoa,/Mazoto_a, ka avi_a/Maneke ny Tompo soa!/Arahaba, Tomponay ô/Tompom-pihavanana_y,/Teraka ho Tomponay,/Tompon’ny fi_ainanay,/Arahaba Tomponay,/Ry Mpanavo-dehibe!

@@ -1,0 +1,10 @@
+M0:|c:F|m:6/4|a:Dagny Johnson 1867-1950|t:FFPM 796 Henoy izany hira vao|h:JEG ER SÅ GLAD Peder Knudsen (1819-1863)|r:8686
+U0:zK:4 84(44)4 848/4 84(44)4 Gz4/4 84(44)4 848/4 84(44)4 K
+N1:#s, sddmrdtdr srmfmrm sddmrdtlf rddtltd
+N2:#m, smmsfmsss ssss-ss smmsfmsff lsss-fm
+N3:#s, sssd-drdt ttdrdtd sssd-dddl rmmr-rd
+N4:#d, sddd-dsss ssss-sd sddd-dffr fsss-sd
+Y1:Henoy izany hira vao/Erỳ an-danitra,/Fa teraka Jesosinao/Ka ma\hafinaritra.
+Y2:Ianaronao matetika/Ny fiti_avany,/Fa sambatra sy tretrika/Izay sakaizany.
+Y3:Atero zava-manitra/Sy volamenam-po/Ilay Mpanjakan-danitra,/Mpanjakantsika koa.
+Y4:Vali_o fiti_avana/I\lay Zoky tia anao,/Ateronao fisaorana,/Derao fa Tomponao

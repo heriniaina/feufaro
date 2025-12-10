@@ -1,0 +1,6 @@
+I0:ews-54.txt:^(M|E)
+M0:|c:Eb|m:4/4|a:Frances Jane (Fanny) Crosby 1820-1915|h:(German melody) 1819 attr. Elizabeth Ehrenborg-Posse 1818-1880|t:EWS 70 Our song shall be of Jesus|r:7676
+E1:Our song shall be of Je_sus,/Whose mer_cy crowns our days,/Who fills our cup with bles_sings,/And tunes our hearts to praise:/Who fills our cup with bles_sings,/And tunes our hearts to praise.
+E2:Our song shall be of Je_sus,/The pre_cious Lamb of God,/Who gave Him_self our ran_som,/And bought us with His blood:/Who gave Him_self our ran_som,/And bought us with His blood.
+E3:Our song shall be of Je_sus;/What_e_ver may be_tide/We'll sing the grace that saves us,/And keeps us at His side:/We'll sing the grace that saves us,/And keeps us at His side.
+E4:Our song shall be of Je_sus/In Pa_ra_dise so fair;/A song of praise to Je_sus/We'll sing for e_ver there:/A song of praise to Je_sus/We'll sing for e_ver there:/

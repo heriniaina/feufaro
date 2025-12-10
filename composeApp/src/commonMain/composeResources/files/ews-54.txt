@@ -1,0 +1,9 @@
+M0:|c:Eb|m:4/4|h:(German melody) 1819 attr. Elizabeth Ehrenborg-Posse 1818-1880|t:EWS 54 When Christmas morn is dawning|r:7676|u:https://hymnary.org/page/fetch/SBHC1958/331/high|a:tr:Claude William Foss (1855-1935)
+U0:zC:4 4444 84/4 6244 8z4/4 4444 (62)4/4 6244 8z4/4 4444 (62)4/4 6244 C
+N1:s,mmrmds, s,ssfsm dlld'lsfm ssfrfm dlld'lsfm ssfrmd
+N2:#s, sddttss sdddtd ddddrs'td dddttd ddddrs'td dddtts
+N3:sssfsmm ssslss Tllltd'ss sllsss Tllltdss sllfsm
+N4:sdds,s,dd smmrs,d mffffmrd mrrss,d mffffmrd mrrs,s,d
+E1:When Christ_mas morn is dawn_ing/In faith I would re_pair/Un_to the low_ly man_ger;/My Sa_viour li_eth there,/Un_to the low_ly man_ger;/My Sa_viour li_eth there.
+E2:How kind, O lov_ing Sa_viour,/To come from heaven a_bove;/From sin and e_vil save us,/And keep us in thy love./From sin and e_vil save us,/And keep us in thy love.
+E3:We need thee, bles_sèd Je_sus,/Our dear_est friend thou art;/For_bid that we by sin_ning/Should grieve thy lo_ving heart./For_bid that we by sin_ning/Should grieve thy lo_ving heart.

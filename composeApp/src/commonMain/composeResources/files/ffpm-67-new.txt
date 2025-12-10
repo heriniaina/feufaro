@@ -1,0 +1,7 @@
+I0:ffpm-67.txt:^[^Y]
+M0:|c:Ab|m:4/4 Faingampaingana|a:John Francis Wade 1711-1786 Nad J. Richardson 1844-1922|h:John Francis Wade 1711-1786|t:FFPM 67 Avia, ry mino
+U0:zC:4 844 844 4444 84/4 (44)44 4444 8(62) Cz4/ 8(22)4 (44)8 4444 (62)4/4 4444 84/4 4444 84/4 444(22) (44)4/4 (86)2 C
+N1:#s, ddsdrs mmrmfmr dd-tltdrmtlss s'f-mf-m rmdrtls ddtdrds mmrmfmr mfmrd-t-dfmrdd
+N2:#m, s10lss mmFsFs5Fss sltddtd sslls-s ss----- s7 dtdssFs-sls-mm
+N3:#t, mmmmtrddrdddt dd-rrrdtdrdtt mf-sf-s sdmfrdt mmrmfmm ddtdrdt sssrr-r-dddtdd
+N4:#r, d4stddtdfss sl-srsmt,d,rrss #f, mr-dr-dtdlfs-s z14 drdtl-sfm,fs-d,d,

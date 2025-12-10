@@ -1,0 +1,14 @@
+M0:|c:F na G|m:4/4 Falifaly|t:Fihirana FFPM 430 Endrika sariaka|a:Rajerimanana|h:Rajerimanana
+U0:z0:(222)2 (222)2 (222)2 4(22)/ (22)(22) (222)2 2222 62 (222)2 (222)2 (222)2 4/(22) 2222 2222 (444)/22 22(22) 422 22(22) 4/22 22(22) 422 22(22) 4/(22) (222)2 (222)2 (222)2 4(22)/ 2222 62 (24)2 8
+N1:dwwdrwwrmwwfsmw/ rDrmfwwmsrmfm/ s,dwwdrwwrmwwfs/ mwrDrsFmFlsww/ lsf-3fsfr-3r/ mrd-3dtdrmrds/ swdwwdrwwrmwwfsmw/ rmflsmfmrd
+N2:#s, swwstlstdwwtddt/ lwlDrwwdtsltd/ sswwstlstdwwtd/ dtllltddrdtdr/ zztTtTtzztTtTt/ zzlSlSlsltdtlt/rwswwstlstdwwtddt/ llltddtdts
+N3:mwwmswwsswwfmsw/ fmfslwwmsfmrs/ smwwmswwsswwfm/ swFFFslslFsmf/ zzrDrDrzzsFsFs/ zzmRmwmrmFlsFs/ sfmwwmswwsswwfmsw/ rDrRmsrsfm
+N4:#s, dsm,d,sltsdtdrmdw/ fs'fmrdtlssltd/ sdsm,d,sltsdtdrm/ dwr8s'ww/ zzssswszzsssws/ zzlllwlllrrrws/ swdsm,d,sltsdtdrmdw/ #d, fmfFsssws${¿:d'}d
+O1:v1:He, ny fo_3ko afa-ja_3ly Tena ra_3vo,
+O2:v1:Fa nome_3na fahendre_3na I\zay eke_3na
+O3:v1:Fa ny fo_3ny tena to_3ny Tsy mba ki_3vy
+O4:v1:Fa Jeho_3va\h Ray mahe_3ry mi_anda_3ny
+Y1:Endrika sari_aka no/Anompoako\ Anao,/Jehova\h Ray!/Fa tafika nidi_ka/Iza\ho dia olonao mandrakizay!/${O:1}_2He, ny foko _2afa-jaly/_2Tena ravo, sady falifaly!/${R=}Ka endrika sari_aka no/Anompoako\ Anao Jehova\h Ray!
+Y2:Fa tsaroan'izany saiko,/Mandra-maty ho tadidiko/Ny nanavotanao ny aiko,/I\lay fanahy sarobidiko!/${O:2}_2Fa nomena _2fahendrena/_2I\zay ekena fa ny famonjena
+Y3:Be ny zavatra mihatra/Mampahory sy mandrera-po;/Kanefa\ ireny tsy handratra/Ny arovanao, ry I\lay Tsito\ha!/${O:3}_2Fa ny fony _2tena tony/_2Tsy mba kivy, tsy mba taitra\ intsony!
+Y4:Misy ve ny mampanahy/Sy ny zava-manahirana?/He, tsy ho kivy ny fanahy/Fa hijoro ka ho mirana!/${O:4}_2Fa Jehova\h, _2Ray mahery/_2Mi_andany sady koa mijery/

@@ -1,0 +1,9 @@
+M0:|c:F|m:6/4|r:8878785|t:EWS 49 Good christian men, rejoice |a:German/Latin, medieval; Latin Hymn, 14th cent. tr: John Mason Neale 1818-1866|h:(German melody)
+U0:zK:4 84(44)4 (848)/4 84(44)4 (84C)/ 8484 84C/ 8484 84C/ 8484 848/4 8484 84C/ 8484 (C84) 8484 (C${segue}8)
+N1:dddm-fsls sddm-fsls slsfmrd rrmrdrm slsfmrd drrmrdrm #s, ssltds'- mmrrd-
+N2:#s, dssdtld-d tdddtld-t ddtrdtl lrdtddd dddtdtl dlldtddd lf,sss-t dddtd-
+N3:dmms-fmfm rdms-lsfr sfrssfm flssmfs sfsssfm sllssmfs fdrrdmf sllsm-
+N4:#r, dddd-dd-d slls-fmfs mfstdsl rfssddd m'f'm'r'dsl mffssddd ffffm-r' dlfsd-
+E1:Good Chris_tian men, re_joice/with heart and soul and voice;/give ye heed to what we say:/Je_sus Christ was born to_day./Man and beast be_fore him bow,/and He is in the mang_er now./Christ is born to_day!/Christ is born to_day!
+E2:Good Chris_tian men, re_joice/with heart and soul and voice;/now ye hear of end_less bliss:/Je_sus Christ was born for this!/He has o_pened hea_ven's door,/and man is blest for_e_ver_more./Christ was born for this!/Christ was born for this!
+E3:Good Chris_tian men, re_joice/with heart and soul and voice;/now ye need not fear the grave:/Je_sus Christ was born to save!/Calls you one and calls you all/to gain his e_ver_last_ing hall./Christ was born to save!/Christ was born to save!

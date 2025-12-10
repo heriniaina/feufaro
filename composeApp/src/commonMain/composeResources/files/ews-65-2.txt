@@ -1,0 +1,7 @@
+I0:ffpm-65-2.txt:^(M|Y|U)
+U0:zC:4 444(22) (22)(22)4/4 4(22)4(22) ${DC}C/(22) 4(22)(22)(22) (2222)4/(22) 44(22)(22) 8/(44) 444(22) (22)(22)4/4 4(22)4(22) $QC
+M0:|u:https://hymnary.org/page/fetch/CHDS1923/24/high|c:G|m:4/4 In moderate time|t:EWS 65 (2) O little town of Bethlehem|a:Phillips Brooks 1835-1893|h:FOREST GREEN Arr. Ralph Vaughan Williams 1872-1958 (Traditional English Melody)
+E1:O lit_tle town of Beth_le_hem,/how still we see thee lie!/${D:A_bove thy deep and dream_less sleep/the si_lent stars go by./}Yet in thy dark streets shin_eth/the e_ver_last_ing Light;/The hopes and fears of all the years/are met in thee to_night.
+E2:For Christ is born of Ma_2ry,/and gath_ered all a_bove,/${D:While mor_tals sleep, the ang_els keep/their watch of wond_ering love./}O mor_ning stars to_ge_ther,/pro_claim the ho_ly birth,/And prais_es sing to God the King,/and peace to men on earth!
+E3:How si_lent_ly, how si_lent_ly,/the wond_rous Gift is giv'n;/${D:So God im_parts to hu_man hearts/the bles_sings of His Heav'n./}No ear may hear His com_ing,/but in this world of sin,/Where meek souls will re_ceive Him still,/the dear Christ en_ters in.
+E4:Where chil_dren pure and hap_2py/pray to the bles_sèd Child,/${D:Where mi_se_ry cries out to Thee,/Son of the moth_er mild;/}Where cha_ri_ty stands watch_ing/and faith holds wide the door,/O come to us, a_bide with us,/our Lord Em_ma_nu_el!

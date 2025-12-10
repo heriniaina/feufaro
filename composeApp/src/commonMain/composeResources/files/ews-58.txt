@@ -1,0 +1,10 @@
+M0:|c:C|m:6/4|t:EWS 58 Silent night|a:Joseph Mohr 1792-1848 tr: (stzs. 1, 3): John Freeman Young (1820-1885); tr: (stzs. 2, 4) Anonymous|h:STILLE NACHT Franz Xaver Gruber 1787-1863|r:668866|u:https://hymnary.org/page/fetch/CHoF1944/451/high
+U0:z0:(62)4C (62)4C / 84C 84C / 84(62)4 6248z4/ 84624 6248z4/ 84624 (C8)z4/ (62)4624 Kz4
+N1:#m,  slsmslsm/rrtdds/lldtlslsm/lldtlslsm/rrf'rtdm'/dsmsfrd
+N2:#t,, mfmdmfmd/ffrmmm/fflsfmfmd/fflsfmfmd/ffffrms msdtttd
+N3:#m,  d-dsd-ds/ttsssd/ddl-dddds/ddltdddds/ttttssd s-sr,r,fm
+N4:#d,  d-ddd-dd/sssddd/fff-fdddd/fffffdddd/sssssdd s,-s,4d
+E1:Si_lent night, ho_ly night!/All is calm, all is bright/round yon vir_gin mo_ther and child./Ho_ly In_fant, so ten_der and mild,/sleep in hea_ven_ly peace,/sleep in hea_ven_ly peace.
+E2:Si_lent night, ho_ly night!/Sheph_erds quake at the sight./Glo_ries stream from hea_ven a_far,/heav’n_ly hosts _sing, Al_le_lu_ia!/Christ, the Sa_vior, is born!/Christ, the Sa_vior, is born!
+E3:Si_lent night, ho_ly night!/Son of God, love’s pure light/ra_diant beams from thy ho_ly face/with the dawn _of re_deem_ing grace,/Je_sus, Lord, at thy birth,/Je_sus, Lord, at thy birth.
+E4:Si_lent night, ho_ly night/Wond_rous star, lend thy light;/With the an_gels let _us sing,/Al_le_lu_2ia to _our King;/Christ the Sa_vior is born,/Christ the Sa_vior is born!/

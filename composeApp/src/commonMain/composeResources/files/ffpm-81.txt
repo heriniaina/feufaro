@@ -1,0 +1,11 @@
+M0:|c:F|m:4/4|a:Komitin'ny Fihirana|h:Karoly frantsay|t:FFPM 81 Tao an-tsahan'i Betlehema
+U0:z0:444(22) 4(22)44 / 4(y)4(211) 4(22)8/ 4(22)4(22) 4(22)44/ 4(y)4(211) 4(22)8/ (2222)(2222) (2222)(2222) (2222) 2222 (22)(22)8/ 4444 4(22)8/ (2222)(2222) (2222)(2222) (2222) 2222 (22)(22) 8/ (44)44 (4444) G
+N1:#m z43 msdTl--- flrdt--- dtlsfm,r,dl--ls msdfs-ss msdTl--- flrdt--- #d dtlsfmrdl--ls drmfsd'-r'${s:m'}m
+N2:mmmmss-fmd mmrmms-s-fm mm-mmss-fmd mmrmms-s-fm s---lsfmf---sfmrm---fmrdr--rs, drmfm-mr s---lsfmf---sfmrm---fmrdr--rs, drmfm-f-d
+N3:#s, ddddmm-rds ddtddztlt-d dd-dt-dr-ds ddtddztlt-d m-r-D---r-d-t---d--- ddlltlsF,s ssdddl-t dfmrD-m-lmrdt-r-d--- ddlltlsFs sltdd---${s:s'}m'
+N4:sssssss-sm ss-ss--rs-s ss-lm-ds-sm ss-sm--rs-s s---m-l-l---r-s-s---llfft,-d-r mrdls-ss s---m-lsf---rlsfs---lsfmf--rr mfsltTl-${s:s}d
+N5:#r, ddddtlt-dd dd-dm--fs-d d-tls-lt-dd dd-sm--rs-d d-T-l---r'dtls---dtlsllffs-l-t dtlr's-ss #s,mrdTl---r---s---d,---#r,rmffs-l-t d-dd,d,---d,
+Y1:Tao an-tsa\han’i Be\t_lehema/Reo mpi_andry ondry re,/Novangian’ny serafima/Sy anjely marobe!/${R=}Voninahitra ho an’Andriamanitra/Ho an'Andriamanitra/Voninahitra ho an'Andriamanitra/Amin’ny avo!
+Y2:Njay ny hiran’ny anjely/‘Zay niredona tokoa:/«Indro tonga\ Imano_ely,/Zaza masina sy soa»!
+Y3:Nofo notafian’ny Teny,/Lanitra nilaozany!/‘Ndao isika\ izao hankany,/Be tokoa ny lazany!
+Y4:Voninahitra\ ao ambony/Ho an’Andriamanitra!/Ka ny hira no redony/Solon-java-manitra!//
