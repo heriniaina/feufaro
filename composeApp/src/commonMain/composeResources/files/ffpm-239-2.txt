@@ -1,5 +1,5 @@
 I0:ffpm-239-1.txt:^(M|U|N)
-M0:|c:F|m:3/4|r:CM|t:FFPM 239 (2) Ry Jeso! Vory izahay|a:W.E. Cousins 1840-1939|h:Jessie Seymour Irvine 1836-1887 Nar. David Grant 1833-1893|u:https://hymnary.org/tune/crimond_irvine
+M0:|c:F|m:3/4|r:CM|t:FFPM 239 (2) Ry Jeso! Vory izahay|a:William Edward Cousins 1840-1939|h:Jessie Seymour Irvine 1836-1887 Nar. David Grant 1833-1893|u:https://hymnary.org/tune/crimond_irvine
 U0:z8:4 8(22)(44)(22) 84 8/(22) (44)4 (44)4 8/4 (44)(22) (44)4 (44)(22) 8/4 (44)4 848
 N1:#t, s,mfrswfrdtd/ mwmrrFwFs/ mmfmwrwmfsfwm/ mrfldtd
 N2:#s, sdrtmdlwsss/ dwdwdlrdt/ ddrdwtwdrmrwd/ dlwlsss

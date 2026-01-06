@@ -1,0 +1,10 @@
+M0:|a:G|m:4/4 Miadanadana|r:PM|a:Rainizafimanga 1842-1912|h:SWEET REST IN HEAVEN William Batchelder Bradbury 1816-1868|t:FFPM 782 Lazao, lazao, rankizy
+U0:zC:4 4444 84/4 4444 C/4 4444 84/4 4444 ${DC}C/22 844 C22 844 C/22 8422 8$Q4/22 (44)44 C
+N1:#s, dmmrmfm rddrrm smmrmfm rdmrtd drmmms fmrrmf mrdmddrf mrdmrtd
+N2:#s, sddtddd lssttd sddtddd lsssss ssdddm rdttdr dtddsslr dls-sss
+N3:    mssfsls fmmsss mssfsls fmdfrm mfssss sssfmr sfmsmmfl sfmsfrm
+N4:#r, dddsdfd, fs4d, d3sdf d,fs4d, dtdddd tdssss ssddddfr mfs-ssd
+Y1:«Lazao, lazao, rankizy!/Izay nandaozan’i/Jeso ny fanjakany mba honina tetỳ»./${D:«Ry mpampi_anatray ô!/Hamonjy sy handio/Antsika olom-bery/No nihavi_any»./}${R=}Mifali_a izao, Mifali_a izao,/Misy avotra sy vonjy/Ho antsika atỳ
+Y2:«Rankizy ô, rankizy!/Mpitrosa hi_anao,/Ka inona no\ omenao/Hanefa trosanao?»/${D:«Ry mpampi_anatray ô!/Ny saina amam-po/Homenay mba ho Azy/Ra\ha velona\ izahay».}
+Y3:«Rankizy ô, rankizy!/Hamonjy sy handray/Anao ve Jeso Tompo/Ra\ha mino hi_anao?»/${D:«Ry mpampi_anatray ô!/Matoky izahay/Fa efa maty Izy/Ho avotray tokoa}
+Y4:«Rankizy angataho/Ny indrafony\ izao./Ry Jeso ô, Mpamonjy!/Mba i_antrao i\zahay/${D:Ry Tompo ô! Ry Tompo!/Henoy, henoy i\zahay,/Na kely na vaventy,/I\zay mitaraina\ izao:»}

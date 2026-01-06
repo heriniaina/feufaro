@@ -1,0 +1,9 @@
+M0:|c:Eb|m:4/4|a:Nicolaus Decius 1485-1546|t:EWS 84 Lamb of God pure and holy|h:Nicolaus Decius|u:https://hymnary.org/page/fetch/LH1941/326/high
+U0:z0:${x2}88 844 (6244) 8/8 88 88 (44)8/${x0}z88 88 88 (88) C:4 6244 (44)8/ z88 88 88/ (88)(42244)8z8/(88) (42244) 8z8
+N1:dmssslsl-s sdrmfr-d dmssslsl-s sdrmfr-d d'ltd'lsFs ssfmls-m llsfrsdr----d sdr----d
+N2:#s, sdrdddrmrt tltdddts sdrdddrmrt tltddrts mdrmdtlt dtllddtd dddltd-dtlt-d d-dtlt-d
+N3: mssmmmssFs smssls-m mssmmmssFs smssls-m sffsfr-r mrrdfrss ffmfssms---f msms---fm
+N4: #m, ddtddltdrs mlsdfs-d ddtddltdrs mlsdfs-d df'rdfsr,s dsrlfs-d ffdrs mls----d, mls----d,
+E1:Lamb of God, pure and ho_ly,/who on the cross did suf_fer,/e_ver pa_tient and low_ly,/your_self to scorn did of_fer./All sin you car_ried for us,/else had des_pair reigned o'er us:/Have mer_cy on us, O Je_sus! O Je_sus!
+E2:Lamb of God, pure and ho_ly,/who on the cross did suf_fer,/e_ver pa_tient and low_ly,/your_self to scorn did of_fer./All sin you car_ried for us,/else had des_pair reigned o'er us:/Have mer_cy on us, O Je_sus! O Je_sus!
+E3:Lamb of God, pure and ho_ly,/who on the cross did suf_fer,/e_ver pa_tient and low_ly,/your_self to scorn did of_fer./All sin you car_ried for us,/else had des_pair reigned o'er us:/Your peace be with us, O Je_sus! O Je_sus!/

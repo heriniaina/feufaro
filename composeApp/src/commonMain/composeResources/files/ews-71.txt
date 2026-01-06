@@ -1,0 +1,8 @@
+M0:|c:Bb|m:3/4|t: EWS 71 God loved the world so that He gave|r:8888|i:ZEUNER'S CHANT|a:Johann Olearius 1611-1684; tr: August Crull 1845-1923|h:Heinrich Christoph Zeuner (1795-1857)
+I0:ews-26-1.txt:^(I|M|E)
+E1:God loved the world so that He gave/His on_ly Son the lost to save/that all who would in Him bel_ieve/should ev_er_last_ing life re_ceive.
+E2:Christ is the so_lid rock of faith,/who was made flesh and suf_fered death./All who con_fide in Him a_lone/are built on this chief cor_ner_stone.
+E3:God would not have the sin_ner die;/His Son with sav_ing grace is nigh./His Spi_rit in the Word de_clares/that we in Christ are hea_ven's heirs.
+E4:Be of good cheer, for God's own Son/for_gives the sins that you have done./You're jus_ti_fied by Je_sus' blood;/bap_tized, you are a child of God.
+E5:If you are sick, if death is near,/this truth your trou_bled heart can cheer:/Christ Je_sus saves my soul from death;/this is the anch_or of my faith!
+E6:Glo_ry to God the Fath_er, Son,/and Ho_ly Spi_rit, Three in One!/To you, O bles_sèd Tri_ni_ty,/be praise now and e_ter_nal_ly!

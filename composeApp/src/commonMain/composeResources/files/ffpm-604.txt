@@ -1,0 +1,9 @@
+M0:|c:F|m:6/4 Miadanadana|t:FFPM 604 Ento aho, ry Jehovah|a:George Cousins 18424-1926|r:878747|h:William Batchelder Bradbury 1816-1868|u:https://hymnary.org/tune/lord_i_hear_of_showers_of_bless_bradbury
+U0:z0:8484 8484/ 8484 84${DC}C/ 8484 8484/ 8484 CCO
+N1:mfsdfmmr rmfrdt,d smssmdmm mfsdmrd
+N2:#s,d4tddt rDrls3 d5sd7ts
+N3:s8 l3fmrm s5ms5lsfm
+N4:drmmrd#r,ssfmrfssd #dmdmmd5rmfss,d
+Y1:Ento aho, ry Jehova\h,/Mpivahiny ra\ha etỳ;/${D:Tano aho, fa malemy,/Raha tsy hazoninao,/}Mofon’aina,/Mofon’aina,/Ho fihinako, anie.
+Y2:Mba savao ny loharano/Hahazo_ako ny soa;/${D:Aoka\ hitari-dàlana\ Ahy/Izay andri-rahonao,/}Ry Tsitoha/Ry Tsitoha/Fi_arovana Hianao.
+Y3:Raha hita\ an’i Jordana,/Ampandrio ny tahotro;/${D:Ry Mpandresy fanimbana,/Ento any Kanana\ a\ho!/}Fiderana/Fiderana/No hatolotro Anao.

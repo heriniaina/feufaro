@@ -1,0 +1,8 @@
+M0:|c:A|m:4/4 Miadanadana|a:Henri Abraham Cesar Malan 1787-1864 nad. Stef. Rabehirahina 1882-1937|h:Henri Abraham Cesar Malan 1787-1864|t:FFPM 676 (1) Ny voarain'Andriamanitra arỳ
+I0:ffpm-676-2.txt:^(M|U|N)
+Q0:${N:New}U0:z0:82222 A222 8(44) G/ 82222 C/4 822(22) 88/ 82222 A222 4(22)(44) G
+U0:z0:82222 A222 8(44) Cz4/ 82222 C/4 822(22) 84z4/ 82222 A222 4(22)(44) Cz4
+N1:mrfmrdmrdrmrd rrmfmr mssffmmr mrfmrdmrDrfrdt,d
+N2:#f, sflsfm,sfm,fsfm, ttdrdt dmmrrddt sflsfm,sfsfl-s-s
+N3:#t, d4tddtdtdtd sfmtds sddrrdss dtrdtdDrmff-mfm
+N4:#d, d4sdds4sd s6 ddmffFss dsssSl4rrfs-d

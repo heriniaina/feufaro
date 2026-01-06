@@ -1,0 +1,9 @@
+I0:ews-9.txt:^(M|E)
+M0:|t:EWS 124 Let earth and Heaven agree|a:Charles Wesley 1707-1788|c:G|m:4/4|r:6.6.6.6.8.8.
+E1:Let earth and Heaven ag_ree,/Ang_els and men be joined,/To ce_le_brate with me/The Sa_viour of man_kind;/To\ a_dore the all-_at_on_ing Lamb,/And bless the sound of Je_sus’ name.
+E2:Je_sus, trans_port_ing sound,/The joy of earth and Heaven;/No oth_er help is found,/No oth_er name is given/By which we can sal_va_tion have;/But Je_sus came the world to save.
+E3:Je_sus, har_mon_ious name!/It charms the hosts ab_ove;/They ev_er_more proc_laim/And won_der at his love;/'Tis all their hap_pi_ness to gaze,/'Tis heaven to see our Je_su's face.
+E4:His name the sin_ner hears,/And is from sin set free;/‘Tis mus_ic in his ears,/‘Tis life and vic_to_ry!/New songs do now his lips emp_loy,/And dan_ces his glad heart for joy.
+E5:Stung by the scor_pion sin,/My poor ex_pir_ing soul/The bal_my sound drinks in,/And is at once made whole:/See there my Lord up_on the tree!/I hear, I feel, he died for me.
+E6:O un_ex_amp_led love!/O all-_re_deem_ing grace!/How swift_ly didst thou move/To save a fal_len race:/What shall I do to make it known/What thou for all man_kind hast done?
+E7:O for a trum_pet voice/On all the world to call,/To bid their hearts re_joice/In him who died for all!/For all my Lord was cru_ci_fied,/For all, for all my Sa_viour died.

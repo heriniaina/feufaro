@@ -1,0 +1,13 @@
+M0:|c:D|m:4/4 Moramora|a:Anna Othilie Tonning 1865-1931 nad. Thv. Foss 1896-1967|r:11.11.10.10.10|h:K. Ostby 1865-1945|t:FFPM 655 Kristy miantso antsika hiady
+U0:z0:4y422 4y44/ 4y422 4y44/ 4y422 4y8/ 4y422 4y8/ 844 88/ 844 (44)8
+N1:dt,drmfsd'tls/ mrmlsfmrdmr/ rFsld'd'tslt/ r'tsmrrd'tls/ lfmrs/ slr't-d'
+N2:#s, s5dtd9rdlldt/ lrrdmr 8drrmrdt lrddt ddfrfm
+N3:mrmrddrssfm sfsfslsllss FlsssFssFs 8FFs mlsls sfls-s
+Q0:${N:New}N4:#s, d3tdls'mmfd 4fmrmffs's rdtlrrstrs' t3dttlrrs drmfs' mfrs-d
+Q0:${N:New}N4:#s, d3tdls'mmfd 4fmrmffs's rdtlrrstrs' t3dttlrrs drmff mfrs-d
+N4:#s, d3tdls'm,m,f,d 4fmrmffs's' rdtlrrstrs' t3dttlrrs drmff mfrs-d
+Y1:Kristy mi_antso antsika hi_ady,/Izy nandresy\ ilay ratsy sahady,/Ka mba henoy, ry sakaiza izao;/Kristy mi_andry indrindra anao!/Mila antsika Kristy Mpanjaka.
+Y2:Kristy Mpitarika amin'ny ady,/Ka mampandresy izay te-hifady/Ny fahotana, i\zay maimbo sy lo;/Izy no mànda _mafin'ny fo./Miaro antsika Kristy Mpanjaka.
+Y3:Kristy mampiatrana\ antsika hahery,/Izy mi_aro antsika sao very,/Ka mba avi_a hifahatra ao,/Indro ny ady mandroso izao./Miantso antsika Kristy Mpanjaka.
+Y4:Kristy mamonjy antsika i\zay vo_a/Ary tsaboiny ho entiny ko_a/Ho ao, an-dapany mandrakizay/Honina a_o an-tranon'ny Ray./Haka antsika Kristy Mpamonjy.
+Y5:O, ry Jesosy, Mpanjaka, Mpamonjy!/Tompon'ny dera\ aman-daza sy vonjy,/I\reo rafinao mba rese_o izao,/Ka tanteraho izay sitrakao./O, mba avi_a, Kristy Mpanjaka!/

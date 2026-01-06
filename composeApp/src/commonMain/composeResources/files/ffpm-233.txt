@@ -1,4 +1,4 @@
-M0:|c:Bb|m:4/4 Marisidrisika|r:CMD|t:FFPM 233 O! Ray malala asehoy|a:W.E. Cousins 1840-1939|h:ELLACOMBE (Gesangbuch der Herzogl. Hofkapelle, Würtemberg, 1784)|u:https://hymnary.org/tune/ellacombe
+M0:|c:Bb|m:4/4 Marisidrisika|r:CMD|t:FFPM 233 O! Ray malala asehoy|a:William Edward Cousins 1840-1939|h:ELLACOMBE (Gesangbuch der Herzogl. Hofkapelle, Würtemberg, 1784)|u:https://hymnary.org/tune/ellacombe
 U0:zC:4 4(22)44 4(22)4/4 (22)444 C/4 4(22)44 4(22)4/4 (22)(22)44 C/(22) 4444 4(22)4/(22) 4444 C/4 4(22)44 4(22)4/4 (22)(22)44 C
 N1:#m, sdtlsdmfws/ sltdrrm'/ sdtlsdmfws/ sltdwdtd/ #s,drmrmfrtdr/ drmrmfr/ #m, sdtlsdmfws/ sltdwdtd
 N2:#d, sd'tlssmrdr/ mfwslss/ sd'tlssmrdr/ mfwmfsss/ mfssslssws/ mfsssls/ sd'tlssmrdr/ mfwmfsss

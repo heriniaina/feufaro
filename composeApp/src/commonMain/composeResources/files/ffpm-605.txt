@@ -1,0 +1,16 @@
+M0:|c:A|m:4/4 Milantolanto|t:FFPM 605 Jeso, hery mahavonjy|a:Ramarolahy Matio 1919-2001|h:P. Ramilison 
+U0:zC:y 44(y)${<}${=}(y) 8${>}${=}4/y 4(y)44 C/${c:E}y 4444 84/y ${f}(y)(y)44 ${c:A}(4444) /${mf}(y)(y)(y)(y) yy44/ ${>}${=}y${<}${=}y44 (yy)8/ (y)(y)(y)(y) yy44 ${<}${=}yy44 C
+Q0:${N:New}N1:#s, sslltrftds ssll-ttd #r mfssFlsm msdlsfmr #s, s---m---s'---fmrdll tdrmftd---s' m---s'---fmrdll tss'fmrd
+N1:#s, sslltrftds ssll-ttd #r mfssFlsm msdlsfmr #s, s---m---s'---fmrdll tdrmftd---s m---s'---fmrdll tss'fmrd
+Q0:${N:New}N2:#d, mmffs-f-mm mrdfmrfm #t, drmmrtdd dtd-r-dt #r, rmf-sFsFmltd(r'd)(ls)ff rmfslfmfsFm sFsFmltd(r'd)(ls)ff ssltdts
+N2:#d, mmffs-f-mm mrdfmrfm #t, drmmrtdd dtd-r-dt #r, rmf-sFsfmltd(r'd)(ls)ff rmfslfmfsfm sFsfmltd(r'd)(ls)ff ssltdts
+N3:#s,d4r-t-sd dtlrdtrs #rssdtlfms sfm-l-sf #s,tdrt sltdmrdTl-l-rr rdtdrRmrdls sltdmrdTl-l-rr rtdrmfm
+N4:#d, ddffs-s-d dddfr-ssd #d d9rm-f-s#d, ss--- d---(d'-d-)fffffr s6d'---d d---(d'-d-) fffffr s6d
+O1:v14:He_ry_so_a Hery so_a
+O2:v14:Tsy _ma_2nda_o Tsy manda_o
+O3:v14:Fa _ma_2toky Fa matoky
+O4:v14:To_mpo_so_a Tompo so_a
+Y1:Jeso Hery mahavonjy/Tena Fi_alofana,/Fa mi_antra sy mamonjy/Zanak’olombelona/${O:1}Hery so_a, he_ry _so_a,/Itoki_anay toko_a/${O:1}Hery so_a, he_ry _so_a,/Itoki_anay tokoa
+Y2:Raha misy ny tafiotra/I\zay mamely mafy\ anay,/Ny fitiany tsy ho ritra/Tokinay mandrakizay./${O:2}Tsy manda_o, tsy _ma_nda_o,/I_ankinana\ hatriza_y/${O:2}Tsy manda_o, tsy _man_da_o,/I_ankinana\ hatrizay
+Y3:Ra\ha mambomba sy mi_aro,/Mampitony tahotra,/Jeso Tompo tia, Mpi_aro;/Resy re, ny hovitra./${O:3}Fa matoky, fa _ma_toky,/I\lay ampinga lehibe_/${O:3}Fa matoky, fa _ma_toky,/I\lay ampinga lehibe
+Y4:Ti_anay tokoa toko_a/Ho an-tratranao doria,/Mba hatoky ka ho so_a,/Ry Mpamonjy be fitia./${O:4}Tompo so_a, To_mpo _so_a,/O! hazoninay toko_a/${O:4}Tompo so_a, To_mpo _so_a,/O! hazoninay tokoa

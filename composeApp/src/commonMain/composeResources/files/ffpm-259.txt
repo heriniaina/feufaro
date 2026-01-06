@@ -1,4 +1,4 @@
-M0:|c:G|m:4/4|a:W.E. Cousins 1840-1939|h:STUTTGART Christian Friedrich Witt 1660-1717|r:8787|t:FFPM 259 Ny latabatrao, ry Jeso
+M0:|c:G|m:4/4|a:William Edward Cousins 1840-1939|h:STUTTGART Christian Friedrich Witt 1660-1717|r:8787|t:FFPM 259 Ny latabatrao, ry Jeso
 U0:z0:4444 4444/ 4444 448/ 4444 4444/ 444(22) (22)48
 N1:s,s,ddrrmd sslfrsm mmrmdrt,s, dl,s,d-d-t,d
 N2:#m, ssmmlsss d5td s5Fs3 fms-s-ss

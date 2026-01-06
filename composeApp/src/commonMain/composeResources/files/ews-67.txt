@@ -1,18 +1,32 @@
-M0:|c:D|m:4/4 Miadanadana|r:SM|t:FFPM 85 Avelao isika|a:(Maintimolaly) |h:(Union, 3)47
-U0:z0:4y(211)(22) 6/2(22)(22) (22)(22)(44)/ 4y2222 42112222/ 4y2222 4/z22y22 y22y22 y222222 4228
-N1:#r dslszfmrd sdtlslsfmmr ssltsltd z7 r'r'dtr'rFs sdddsd -Z #t rmmmrm -Z mr-d-dt-d
-N2:#l, mdfmr-dtd mmrfmldtddt ttdrtdrm z7 ssFsrrrr z4tmmmss -z s5fl'smr-rm
-N3:#m sddds-sfm ds-d-d-s-s- z7 mmf-smdl ttlssFlt z4ssddtd-ztddmdlldsssws
-N4:dmfswws,wd dmsdwfmrds,w z7 ddzrmdmFs srst,rrs, smdmsd -z sd'3sd' -z dfwmwfswd
-O1:v34:_7Ny Mpana_votra antsika, Mpanavotra antsika
-O2:v23:____Hanaraka Azy_3Hanaraka Azy,Hanaraka A_zy
-O3:v34:_7Sy ny an_ton'ny asany, ny anton'ny asany
-O4:v23:____Hiderantsika \Azy_3Hiderantsika\ Azy, Hiderantsika\ A_zy
-O5:v34:_7Tratran-dRai_ny ni_alany, Tratran-dRainy nialany
-O6:v23:____Ho teraka\ olona_3Ho teraka\ olona, Ho teraka\ olo_na
-O7:v34:_7Hamonje_ny ny mpanota, vonjeny ny mpanota
-O8:v23:____Ka Izy\ hisaorana_3Ka Izy\ hisaorana, Ka Izy\ hisaora_na
-Y1:Avelao isika/Izay te ho ti_a/${O:1}Ny Mpanavotra antsika,/_7Ny Mpanavotra antsika/${O:2}Hanaraka Azy.__Hanaraka Azy,_3Hana_ra_ka A_zy
-Y2:Aoka\ ho fantatsika/Ny fiti_avany/${O:3}Sy ny anton'ny asany/_7Sy ny anton'ny asany/${O:4}Hiderantsika\ Azy.__Hiderantsika\ Azy,_3Hide_ran_tsika\ A_zy
-Y3:Be ny fi_antrany,/Nijery ny ory,/${O:5}Tratran-dRainy ni_alany/_7Tratran-dRainy ni_alany/${O:6}Ho teraka\ olona.__Ho teraka\ olona,_3Ho te_ra_ka \olo_na
-Y4:Be ny fi_antrany,/Nijaly ka maty/${O:7}Hamonjeny ny mpanota,/_7Hamonjeny ny mpanota/${O:8}Ka Izy\ hisaorana.__Ka Izy\ hisaorana,_3Ka I_zy\ hi_saora_na
+I0:ews-234.txt:^(O|E|M)
+M0:|c:D|m:4/4|r:SM|t:EWS 67 Come Ye That Love The Lord|h:CRANBROOK Thomas Clark 1775-1859|u:https://hymnary.org/page/fetch/SCS1911/246/high|a:Isaac Watts 1674-1748
+O1:v34:_7Join in a song with sweet ac_cord,/join 
+O2:v23:_4and thus sur_round the throne,/_2and thus sur_round the throne./and thus sur
+O3:v34:_7Re_li_gion ne_ver was de_signed/Re
+O4:v23:_4To make our plea_sures less,/_2To make our plea_sures less./To make our
+O5:v34:_7But favo_rites of the heaven_ly King,/But
+O6:v23:_4May speak their joys a_broad,/_2May speak their joys a_broad./May speak their
+O7:v34:_7Who rides up_on the stor_my sky,/Who
+O8:v23:_4And ma_na_ges the seas,/_2And ma_na_ges the seas,/And ma_na
+O9:v34:_7He will send down his heav’n_ly powers,/He
+O10:v23:_4To car_ry us a_bove,/_2To car_ry us a_bove./To car_ry
+O11:v34:_7There, from the ri_vers of His grace,/There,
+O12:v23:_4Drink end_less plea_sures in,/_2Drink end_less plea_sures in./Drink end_less
+O13:v34:_7The thoughts of such a_ma_zing bliss,/The
+O14:v23:_4Should cons_tant joys cre_ate,/_2Should cons_tant joys cre_ate./Should cons_tant
+O15:v34:_7Ce_les_tial fruits on earth_ly ground/Ce
+O16:v23:_4From faith and hope may grow,/_2From faith and hope may grow./From faith and
+O17:v34:_7be_fore we reach the heav’n_ly fields,/be
+O18:v23:_4or walk the gol_den streets,/_2or walk the gol_den streets./or walk the
+O19:v34:_7We’re mar_ching thro’ Im_ma_nuel’s ground,/we’re
+O20:v23:_4to fair_er worlds on high,/_2to fair_er worlds on high./to fair_er
+E1:Come, we that love the Lord,/and let our joys be known./${O:1}Join in a song with sweet ac_cord,/_6join _in a song with sweet ac_cord,/${O:2}and thus sur_round the throne,/_2and thus sur_round the throne./_2and thus _sur_2round the throne.
+E2:The sor_rows of the mind/Be ba_nished from the place;/${O:3}Re_li_gion ne_ver was de_signed/_6Re_2li_gion ne_ver was de_signed,/${O:4}To make our plea_sures less,/_2To make our plea_sures less./_2To make _our _plea_sures less.
+E3:Let those re_fuse to sing,/Who ne_ver knew our God;/${O:5}But favo_rites of the heaven_ly King,/_6But _favo_rites of the heaven_ly King/${O:6}May speak their joys a_broad,/_2May speak their joys a_broad./_2May speak _their _joys a_broad.
+E4:The God that rules on high,/And thun_ders when He please,/${O:7}Who rides up_on the stor_my sky,/_6Who _rides up_on the stor_my sky,/${O:8}And ma_na_ges the seas,/_2And ma_na_ges the seas,/_2And ma_2na_2ges the seas.
+E5:This aw_ful God is ours,/Our Fa_ther and our Love;/${O:9}He will send down his heav’n_ly powers,/_6He _will send down his heav’n_ly powers,/${O:10}To car_ry us a_bove,/_2To car_ry us a_bove./_2To car_2ry _us a_bove.
+E6:There we shall see His face,/And ne_ver, ne_ver sin!/${O:11}There, from the ri_vers of His grace,/_6There, _from the ri_vers of His grace,/${O:12}Drink end_less plea_sures in,/_2Drink end_less plea_sures in./_2Drink end_2less _plea_sures in.
+E7:Yea, and be_fore we rise,/To that im_mor_tal state,/${O:13}The thoughts of such a_ma_zing bliss,/_6The _thoughts of such a_ma_zing bliss,/${O:14}Should cons_tant joys cre_ate,/_2Should cons_tant joys cre_ate./_2Should cons_2tant _joys cre_ate.
+E8:The men of grace have found,/Glo_ry be_gun be_low./${O:15}Ce_les_tial fruits on earth_ly ground/_6Ce_2les_tial fruits on earth_ly ground/${O:16}From faith and hope may grow,/_2From faith and hope may grow./_2From faith _and _hope may grow.
+E9:The hill of Zi_on yields/a thou_sand sac_red sweets,/${O:17}be_fore we reach the heav’n_ly fields,/_6be_2fore we reach the heav’n_ly fields,/${O:18}or walk the gol_den streets,/_2or walk the gol_den streets./_2or walk _the _gol_den streets.
+E10:Then let our songs a_bound,/and ev’_ry tear be dry./${O:19}We’re mar_ching thro’ Im_ma_nuel’s ground,/_6we’re _march_ing thro’ Im_ma_nuel’s ground,/${O:20}to fair_er worlds on high,/_2to fair_er worlds on high./_2to fair_2er _worlds on high./

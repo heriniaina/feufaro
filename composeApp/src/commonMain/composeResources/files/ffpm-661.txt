@@ -1,0 +1,13 @@
+M0:|c:Eb|m:2/4 Miadana|p:56|t:FFPM 661 He lasa ny zaza malalan'ny fo|a:Ole Eilertsen 1860-1894|h:Andreas Peter Berggreen 1801-1880|u:https://hymnary.org/tune/ack_salig_ack_salig_den_sjalen_berggren
+Q0:${N:New}U0:z4:z22 422422 (22)22 4/z22 y22 422${rit...} 4226z2
+U0:z4:z22 422422 (22)22 4/z22 y22 422 4224
+N1:smrmdmsfd'tls lsfrmdt,l,smrd
+Q0:${N:New}N2:#m, tdttdsdd-d3 l3ttlsfmtts
+Q0:${N:New}N3:ssfsm3f-ffm mrrfsmmddsfm
+N4:#m, sdsslddl-fld drrsslmfsssd,
+N2:#m, tdttdsdd-d3 l3ttlsfmsfm
+N3:ssfsm3f-ffm mrrfsmmddttd
+Y1:He, lasa ny zaza malalan'ny fo!/Atolotra ny tany ny tena ho lo.
+Y2:Tsy maty anefa ny zaza, fa he,/Jesosy no milaza: Matory\ izy e!
+Y3:Jesosy hamoha ny zaza indray,/Hi_ara-paly amin'anjelin'ny Ray.
+Y4:Ka mba mi_onòna, ry havana\ atỳ!/Ho hitanao ny zaza\ ao, an-danitra\ arỳ.

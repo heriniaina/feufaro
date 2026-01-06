@@ -1,4 +1,4 @@
-M0:|c:E|m:4/4|t:FFPM 616 Rainay be fitia|a:W.E. Cousins 1840-1939|h:Lowell Mason 1792-1872|u:https://hymnary.org/hymn/FBL1906/page/17|r:65655
+M0:|c:E|m:4/4|t:FFPM 616 Rainay be fitia|a:William Edward Cousins 1840-1939|h:Lowell Mason 1792-1872|u:https://hymnary.org/hymn/FBL1906/page/17|r:65655
 U0:z0:6244 84z4 / 6244 G/ 62(22)(22) (4422)(22)/ 6244 8/44 88 G
 Q0:${N:New}U0:z0:6244 88 / 6244 G/ 62(22)(22) (4422)(22)/ 6244 8/44 88 G
 N1:mmmfsm frmmr mfsmfsld'tlsf mmrrd l,l,rt,d

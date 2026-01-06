@@ -1,4 +1,4 @@
-M0:|c:G|m:4/4|a:Te Deum-Latina Siekla faha-4 Nad. H. Rabeony, 1860 eo-1956|h:FINLANDIA Jean Sibelius 1865-1957 Nar. G. Malmin - G. Ruud 1920-1970|r:10.10.10.8|t:FFPM 12 (1) Jehovah ô, derainay Hianao
+M0:|c:G|m:4/4|a:Te Deum-Latina Siekla faha-4 Nad. H. Rabeony, 1860 eo-1956|h:FINLANDIA Jean Sibelius 1865-1957 Nar. G. Malmin - Gordon C. Ruud 1920-1970|r:10.10.10.8|t:FFPM 12 (1) Jehovah ô, derainay Hianao
 U0:z4:444 C4 4462 (4C)z4/ 444 C4 4462 Gz4/ 444 C4 4462 (4C)z4/ 444 C4 88 Gz4/ 444 C4 4462 (4C)z4/ 444 C4 (86)2 Gz4
 N1:mrmfmrmdrrm mrmfmrmdrm ssslmmssrrf fmrmddrm ssslmmssrrf fmrmddrdd
 N2:#s, ssssssslss- ssssssslss ddddllssssf, lllsm,llS ddddllssssf, llls#m,mmfmm

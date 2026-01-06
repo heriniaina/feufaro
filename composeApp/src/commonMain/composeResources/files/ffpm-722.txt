@@ -1,0 +1,6 @@
+M0:|t:FFPM 722 He, alina ny andro|a:Wilhelm Andreas Wexels Nad. Ole Eilertsen 1860-1894|r:7.6.7.6.D|h:Hans Leo Hassler 1561-1612|c:C|m:4/4 Miadana
+I0:ffpm-86.txt:^(M|Y|N2|N3)
+N2: d- dr  m  l,t,d d  t, d r m-  m-  m-  mr d   m- r-  rd  d-  f- f  mr  m m mr  D  r-  r- D   r r-  s-  s  s s  Fs dt,l,t, d-  d  t,d 
+N3: l- lt  d' r'- s l  s  s S l-  l-  l-  S- l   ls f-  s-  f-  fs l  sf  s d'l-  l  l-  l- l   l sl  t-  d' r'm' r'r's- f-  s-  s  r s 
+Y1:He, alina ny andro,/Ka mba esorinao;/${D:Ny fahotako maro,/Mba tsy ho hitanao:/}Rese_o ny mpamely/Ny zanakao, ry Ray;/Iraho ny anjely/Hi_ambina anay.
+Y2:Ra\ha maizina ny tany,/Ny andro tapitra,/${D:Tsaro_anay ihany/Ny fasa-maizina;/}Arovy lalandava/I\zahay, ry Tomponay,/Ka aoka ho mazava/Ny hitsangananay.

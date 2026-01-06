@@ -1,0 +1,8 @@
+M0:|c:G|m:3/4 Milanto|t:FFPM 630 (2) Ry Jesosy mba tantano|a:Rakotondranisa 1890-1938|h:BLAENWERN William "Penfro" Rowlands 1860-1937
+I0:ffpm-630-1.txt:^(M|U|N)
+U0:z0:8484 (44)484/ (44)484 (44)4C/ 8484 (44)484/ 84(44)4 8(22)C/ 84(44)4 (44)484 84(44)4 (44)(22)C/ 8484 (44)484/ (44)4(44)4  84C
+N1:#s, ssllsdmmr d-tlsstls ssllsdmmr drmfrdt-d mmmdmf-rmm #t,sssmslsF-s lfsmsfmmr d-rmfrdtd
+N2:#r, mmffms4 mlSlmrsFs mmffms4 mssllss-s sSl-dd-tdd dtd-rdtldt 3ddr-ddt d-tdwls3
+N3:#t, d5mddt dmrddtrdt d5mddt dtdwfmrfm mrdmsls5 fmsrmrr-r frmssws4 lfsdfmrm
+Q0:${N:New}N4:#d, d5-dss lwmfdrwrs d5-dss lsdffsswd' 2tlwsfssd'2 m'r'd'wtlr'r-s 4d'twd'ss mfrdlfssd'
+N4:#d, d5-dss lwmfdrwrs ddffd-dss lsdffsswd' 2tlwsfssd'2 m'r'd'wtlr'r'-s 4d'twd'ss mfrdlfssd'

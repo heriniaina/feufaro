@@ -1,0 +1,7 @@
+M0:|t:FFPM 671 (2) Ao an-danitra dia ho sambatra|c:C|m:3/4 Miadana|a:Anders Nilsson 18494-1912 nad. Valborg Anderssen 1851-1935|r:559669
+I0:ffpm-671-1.txt:^(M|U|N)
+U0:z0:yy4 yy4/ ytt C/ yt4 yt(y)/ ytt C
+N1:#r mfsddrmfll rmflsrlsm s5d l5fm rddsdttr'd
+N2: drm3rDr3 tdrfmtfmd m6 d5l- lls3f3m
+N3:#s s5l5 s15 l6D rRm3rrtd
+N4:d5fmrff s5s,3d 7 f5rm fFs3s,3d

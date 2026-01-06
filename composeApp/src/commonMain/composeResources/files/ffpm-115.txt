@@ -1,0 +1,10 @@
+M0:|t:FFPM 115 Jeso Tompo Lehibe|a:J. Andrianaivoravelona 1835-1897|r:7676D|h:William Howard Doane 1832-1915|c:F|m:6/4 Miadanadana
+U0:z0:8484 84C/ 8484 CC/ 8484 84(48)/ 8484 CC/ ${mf}84C${f}84C/ ${p}8484 CC/ 848484C/ ${pp}8484 ${Rit...}CC
+N1:mfmrdl,2 s,ddmmr mfmrdl,2- s,ddt,rd mssfll slsmmr mfmrdl,2 s,ddt,rd
+N2:#m, dddtllf sssddt dddtlllf ms5 #s,d4ff mfmddt slsSlf,2 m,s5
+N3:slsfmfd mms4 slsfmff- dmmrfm smmld'5s3 d3t,l,d3 mmrfm
+N4:#f, dddslff ddmdss dddslff- s5d dddf'3 d4ss dddm,f3 s5d
+Y1:Jeso Tompo lehibe/Iraky ny Rainy;/Nolatsain’ny marobe/Tsy mba nohajainy!/${R=}Jeso tia, Jeso tia/Maty vo_ahombo;/Maty tany Kalvary,/Maty re ny Tompo!
+Y2:Ory loatra fahizay,/Zanak’ondry mora;/Maty mba ho solonay/Sady vo_akora!
+Y3:Nalahelo, be nanjo,/Nefa tsy nanota/Fa nijaly sitrapo/Tany Gologota!
+Y4:Jeso no Mpamonjy tia/Nahafoy ny ainy/Mba hamory ‘zay mania/Hody amin-dRainy!

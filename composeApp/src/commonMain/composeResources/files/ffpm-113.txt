@@ -1,0 +1,12 @@
+M0:|t:FFPM 113 Jeso Zanahary|a:Hira italiana (Siekla faha-17) nad. Toy 1834-1879 (dikany malalaka)|r:6565|h:Friedrich Filitz 1804-1876|c:F|m:4/4
+U0:z0:${x2}4444 (44)8/ 4444 G/${x0}
+N1:#t, mmrrd-t ddrrm ssffm-r mmrrd
+N2:#s, dddttlS llttd tdlrrdt dddtd
+N3:    ssssm-m mmsss smfss-s mslsm
+N4:#m, ddssl-m llssd m'drtd-s dmfsd,
+Y1:Jeso, Zanahary!/Masina sy tò,/Nanome ny ainao/No\ho ny olonao.
+Y2:Tsy ni_aro loza/Tamin-tenanao,/Fa mba tonga ory/No\ho ny olonao.
+Y3:Nentinao ny ratsy,/Soa nolavinao,/Lapa ni_alanao,/No\ho ny olonao.
+Y4:Jeso Tomponay ô!/Tompo Masina,/Manomeza so_a/Ny mpanomponao!
+Y5:Mamelà ny ota;/Manovà ny fo;/Diovy ny maloto;/Aoka\ ho olonao.
+Y6:Tompo ô, Tsitoha,/Vatolampinay!/Saotra aman-dera/Raiso ho Anao!

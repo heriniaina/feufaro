@@ -1,0 +1,7 @@
+M0:|c:E|m:4/4 Miadanadana|a:Nicolaus Decius 1485-1546 eo ho eo Nad. C. Borchgrevink 1841-1919|t:FFPM 117 O, ry Zanakondry|h:Nicolaus Decius 1485-1546 eo ho eo
+U0:z0:4444 82z2/4 4444 (44)$Q6z2/  4444 82z2/4 4444 (44)$Q2z2/4 4444 (44)2z2/4 4(22)44 (44)$Q2z2/ ${1:Voalohany}4 444(22) 44(44) ${DC}C${2:Faharoa}4 444(22) 44(44) ${DC}C${3:Farany}4 444(22) 44(44)${4:}Cz4
+N1:dmssls sdrmfr-d dmssls sdrmfr-d d'ltd'lsFs ssf-mls-m llsfr-sdr-d llsfr-sdr-d llsfr-sdr-d 
+N2:#s, ddrddd slddddtd lddtdd slddddtd ddrdmrdt rdd-dddtd drmdt-dddtd drmdt-dddtd drmdt-dddtd
+N3:mdrrfm rmfslf-m mdrrfm rmfslf-m llSlltls sml-sfr-d ffmfs-smf-m ffmfs-smf-m ffmfs-smf-m
+N4:#f,ddtdf'd tllsfs-d llssfd tllsfs-d lf'mldr-s tlltdfs-l #m,ltdrsfmls-d ltdrsfmls-d ltdrsfmls-d
+Y1:O, ry Zanak’ondry,/He, I_anao nijaly!/Ory, vo_ahombo/Anefa tsy namaly!/Ny helokay nalainao,/Ka maty re ny ainao!/Mba i_antrao i\zahay, ry Jeso!/Mba i_antrao i\zahay, ry Jeso!/Ampi_adanonao i\zahay re/

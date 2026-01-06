@@ -1,0 +1,10 @@
+M0:|T:To the uttermost he saves|c:C|m:4/4|r:PM|a:John Lawley 1859-1922|t:EWS 82 (309) Come, with me visit Calvary|h:William Howard Doane 1832-1915
+U0:z0:4y44 84/4 444(y) (84)/4 44(22)(22) (44)$Q4/4 4(22)4(22) Cz4/ (22)y44 (y)8/4 (22)(22)44 C/4 44(22)(22) (44)$Q4/4 4(22)4(22) Cz4/ 4y44 84z4/ 4y4484z4/ 4y44 444/4 4422$Q4 G
+N1:#r  mmfssls sdddmFs- sdddtlsltd lsfmrsfm rdrmffmfs sFsltdFs  sdddtlsltd lsfmrsfm mmfssls #s ttdrrrd mmrdddtl lsdtdrd
+N2:#l, ddrmmfm mmmmdRmr fmmmsfmfsl fmrdtmrd tltdrrdrm mr-r-Frr  fmmmsfmfsl fmrdtmrd ddrmmfm    ffmfffm ssfmsfff fmmrmfm
+N3:#f  ssssddd dllll-dt ssss-d-d-d dds-ss-s s-sssss-d dltdtldt  ssss-d-d-d dds-ss-s sssdddd    rrdtttd ddssTltd ddsssss
+N4:   ddddddd dllll-s- sddd-d-f-f fss-s,2-d s,-s,4d-d dr-r-rrs, sddd-d-f-f fss-s,2-d dddddfd    ssssssd dddddfff fsssss,d
+E1:Come, with me vis_it Cal_vary/Where our re_deem_er died;/His blood now fills the foun_tain,/‘Tis deep, ‘tis full, ‘tis wide./He died from sin to se_ver/Our hearts and lives comp_lete;/He saves and keeps for e_ver/Those liv_ing at his feet./${R=}Cal_va_ry's stream is flow_ing, Cal_va_ry's stream is flow_ing; Flow_ing so free for you and me; Cal_va_ry's stream is flow_ing.
+E2:God’s great, free, full sal_va_tion/Is of_fered here and now;/Comp_lete blood-_bought re_demp_tion/Can be ob_tained by you./Reach out faith’s hand, now claim_ing,/The cleans_ing flood will flow;/Look up just now, be_liev_ing,/His ful_ness you shall know.
+E3:I will sur_ren_der ful_ly/And do my Sa_viour’s will;/He shall now make me ho_ly/And with him_self me fill./He’s sav_ing, I’m be_liev_ing,/This bles_sing now I claim;/His Spi_rit I’m re_ceiv_ing,/My heart is in a flame.
+E4:I’ve wond_rous peace through trust_ing,/A well of joy with_in;/This rest is e_ver_last_ing,/My days fresh tri_umphs win./He gives me heaven_ly mea_sure,/Pressed down and run_ning o’er;/O what a price_less trea_sure,/Glo_ry for e_ver_more!

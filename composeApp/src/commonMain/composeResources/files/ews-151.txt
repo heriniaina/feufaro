@@ -1,0 +1,6 @@
+M0:|T:Book of life|a:Thomas MacKellar 1812-1899|c:D|m:4/4|r:8784|h:LIGHT OF LIFE Lowell Mason 1797-1872|t:EWS 151 Book of grace and book of glory|u:https://hymnary.org/page/fetch/PBPT1897/663/high
+I0:ews-83.txt:^(M|E)
+E1:Book of grace and book of glo_ry,/Gift of God to age and youth,/Wond_rous is thy sacr_ed sto_ry,/Bright, bright with truth./Wond_rous is thy sacr_ed sto_ry,/Bright, bright with truth.
+E2:Book of love in ac_cents ten_der/Speak_ing un_to such as we;/May it lead us, Lord, to ren_der/All, all to Thee./May it lead us, Lord, to ren_der/All, all to Thee.
+E3:Book of hope! the spi_rit, sigh_ing,/Sweet_est com_fort finds in thee,/As it hears the Sa_vior cry_ing,/"Come, come to Me!"/As it hears the Sa_vior cry_ing,/"Come, come to Me!"
+E4:Book of life! when we re_pos_ing,/Bid fare_well to friends we love,/Give us, for the life then clos_ing,/Life, life a_bove./Give us, for the life then clos_ing,/Life, life a_bove.

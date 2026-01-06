@@ -1,0 +1,13 @@
+M0:|c:Eb|m:4/4 Moramora|t:FFPM 652 O, ry Jesosy, omeo ny hery|h:Hans Buvarp 1909-1970|a:Philipp Balthazar Sinold von Schütz 1657-1742 nad. C. Borchgrevink 1841-1919|r:11.10.11.10.4.4.10
+Q0:${N:New}U0:z0:42242242242z2/ 422422422${DC}8/ 4224z4 (22)224z4/ 4224224228
+U0:z0:42242242242z2/ 422422422${DC}4z4/ 4224z4 (22)224z4/ 4224224228
+N1:drmsssmflls d'tlsmflsmr fffm l-lls d'tlsfmrdrd
+Q0:${N:New}N2:s#s, tdrdtd6rd4tddt rdtd fwffm 3d3Tlsts
+N2:d#s, tdrdtd6rd4tddt rdtd fwffm 3d3Tlsss
+Q0:${N:New}N3:ms6f3m mSlmslfs7 ltd'r's lslsldrmfm
+N3:ss6f3m mSlmslfs7 ltd'r'm' lsfmddrmfm
+Q0:${N:New}N4:#f, drdtlsdlfdd lmf'ddlrmds tlsd fsltd lmf'mlsfssd,
+N4:#f, mrdtlsdlfdd lmf'ddlrmds tlsd fsltd lmf'dlsfssd,
+Y1:O, ry Jesosy, ome_o ny hery,/Mba handreseko ny ota izao!/${D:Osa sy ketraka aho irery,/Raha tsy avy izao Hi_anao./}Raiso ny fo,/Tano tokoa,/Mba handreseko ry Tompo ô!
+Y2:O, ry Jesosy, ome_o ny hery,/Ka ambo_ary ny fonay izao;/${D:O, mba esory izay mahavery,/Mitomo_era\ aminay Hi_anao;/}Ka hazavao/Ny fo izao,/Ampandosiro ny aizina ao!
+Y3:O, ry Jesosy, ome_o ny hery!/Kely fino_ana re izahay,/${D:Ary ny lalanay ety sy tery,/Ry Jeso ô, mitantàna anay!/}Tohanonao/Ny olonao,/Ampandreseo i\zay manaraka\ Anao!/

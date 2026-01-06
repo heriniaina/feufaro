@@ -1,4 +1,4 @@
-M0:|c:D|m:4/4|h:WACHET AUF Philipp Nicolai 1556-1608|r:89889866488|a:Philipp Nicolai 1556-1608 tr: Catherine Winkworth (1827-1878)|t:EWS 46 Wake awake for night is flying|u:https://hymnary.org/page/fetch/S4C1909/388/high
+M0:|c:C|m:4/4|h:WACHET AUF Philipp Nicolai 1556-1608|r:89889866488|a:Philipp Nicolai 1556-1608 tr: Catherine Winkworth (1827-1878)|t:EWS 46 Wake awake for night is flying|u:https://hymnary.org/page/fetch/S4C1909/388/high
 U0:z0:4444 (22)(22)(422) C/(22) 4(22)(22)(22) 44(224) C/(22) (22)(22)4(22) (22)(22)8/ 4444 (22)(22)(422) C/ (22) 4(22)(22)(22) 44(224) C/(22) (22)(22)4(22) (22)(22)$Q8/ (22)4(22)4(22) C/ (22)4(22)4(22)8 448$Q4/ 4 4444 (22)(22)$Q4/ (22)4(22)(22)4 (22)(22)8 
 N1:#m d,mss s-s-l-- s/s- ds-d-m'- rdr-- r/s- d-s-lm- fmr,-d, dmsss-s-l--s /s- ds-d-m'- rdr-- r/s- d-s-lm- fmr,-d, / #d s-sf-mr-d s-sf-mr-d rmfm / sltd'd'm'-r'-d'/ s-ds-l-mf-r-d
 N2:#l, s,drrdrm-mr-m m-ms-s-s-Fss-fs     /mrmfs-ddT ld-td s,drrdrm-mr-m  / m-ms-s-s-Fss-fs     /mrmfs-ddT ld-td / m-mrdtltd t-mrddt-d lddm / mmrdfs-s-s m-ms-drmlddtd

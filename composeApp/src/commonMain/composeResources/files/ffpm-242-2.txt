@@ -1,0 +1,7 @@
+M0:|c:Bb|m:2/4|t:FFPM 242 (2) Misaotra Anao 'zahay ry Ray|a:Henri Randzavola 1873-1953|h:SWEENEY Lowell Mason 1792-1872|r:LM
+I0:ffpm-242-1.txt:^(M|U|N)
+U0:z0:42244 446/2 4(22)(24)2 4(22)(2222)/ 42244 446/2 4(22)(24)2 448
+N1:#s, ssdtdsls 4-sdrmrdr-3 ssdtdsls 4-sdrmrd
+N2:#r, mmsfmsfm mrrwswsssFs-3 mmsfmsfm mrrwswlsfm
+N3:#t, ddmrd5ttwdwtdrwt-3 ddmrd5ttwdwddtd
+N4:#d, dddslmfd dssfmwsd'tlsfmrd 3slmfddssfmwfssd

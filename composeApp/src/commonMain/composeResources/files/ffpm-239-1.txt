@@ -1,4 +1,4 @@
-M0:|c:Bb|m:3/4|r:CM|t:FFPM 239 (1) Ry Jeso! Vory izahay|a:W.E. Cousins 1840-1939|h:George Smart 1776-1867|u:https://hymnary.org/tune/wiltshire_smart
+M0:|c:Bb|m:3/4|r:CM|t:FFPM 239 (1) Ry Jeso! Vory izahay|a:William Edward Cousins 1840-1939|h:George Smart 1776-1867|u:https://hymnary.org/tune/wiltshire_smart
 U0:z8:4 (44)4 (422)4 (44)4 8/4 (44)4 (44)4 (44)/4 (44)4 (y4)4 (44)4 (44)/(22) (44)/(22) (62)4 8
 N1:#s, sm,sddtwdfmrm/ sswssmddt/ rd-tdwwrmfmmr/ mdlwrdtltd
 N2:#m, mmwsswfmlsfm/ mfmfmwssw/ smsfmfssswssw/ swsffwfwfm

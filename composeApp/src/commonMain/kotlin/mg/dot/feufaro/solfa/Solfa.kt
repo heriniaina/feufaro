@@ -10,10 +10,16 @@ import mg.dot.feufaro.launchFilePicker
 import mg.dot.feufaro.midi.MidiPitch
 import mg.dot.feufaro.midi.MidiWriterKotlin
 
-//todo: split voices (ffpm19/ews22) ${S:mfs} in N4:, idem ffpm-212
+//@todo: split voices (ffpm19/ews22) ${S:mfs} in N4:, idem ffpm-212
 //@todo: ffpm-172-2 ${O:1} non fonctionnel
 //@todo: ffpm-164.txt O10:s3:mflswss // alternative notes for stanza 3 only
 //@todo: ews-47.txt DS/$ + [12][3]
+//@todo: ffpm-99-2.txt triolet.mid + triolet (m--)
+//@todo: ffpm-657-1.txt ${m:4/4 Miadana kely}
+//@todo: ews-80.txt ${m:12/4}
+//@todo: ews-81.txt ${R=}${D:....}
+//@todo: bug ffpm-629.txt sssszd au lieu de ssss-d(-rrrrtdr)
+//@todo: bug ffpm-745.txt U dans I n'est pas correctement exclu
 
 class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository: FileRepository) {
     private val T: MutableList<PTemplate> = mutableListOf()

@@ -1,4 +1,4 @@
-M0:|c:G|m:4/4 Faingampaingana|t:FFPM 127 Tahaka ny masoandro miseho|a:T. Kingo 1634-1703, Nad. C. Borchgrevink 1841-1919|h:O. Ahnfelt 1813-1882|r:11.10.11.10.D
+M0:|c:G|m:4/4 Faingampaingana|t:FFPM 127 Tahaka ny masoandro miseho|a:Thomas Hansen Kingo 1634-1703, Nad. C. Borchgrevink 1841-1919|h:O. Ahnfelt 1813-1882|r:11.10.11.10.D
 U0:z0:${x4} 4y4y4y42z2/ 4y4y4y8/ ${x0} 
 N1:#s, dssmrrlrddt/ ltdsffmrrd/ dssmrrlrddt/ ltdsffmrrd/ #d smmlssfsffm/ smmlssfsfm/ #s, mrrdttlrddt/ ltdsffmrrd
 N2:#f, s4llfllss/ fslsllsttd/ s6Fslls/ Fssslddttd/ d6ttrrd/ d6ttrd/ dttlsslllss/ fslsllstts

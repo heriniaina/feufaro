@@ -1,0 +1,12 @@
+M0:|T:Seeking for me|a:(Unknown)|h:Emerson Eaton Hasty 1840-1914|c:G|m:6/4|t:EWS 86 Jesus, my Saviour, to Bethlehem came|u:https://hymnary.org/page/fetch/SSGM1878/39/high
+U0:z0:624624 624C/ 624624 624C/ 624624 624C/ 44484 O/44484 4448z4/ 44484 4448z4/ 624624 624C /44484 O
+N1:#s, s'fmmrdrdll sdddrmmrdr s'fmmrdrdll sdmrrd strs'f(m--d) strfl'(s'--m) s'fmmrdrdll sdmrtd
+N2:#m, ddddtdllff mssssddtdt ddddtdllff msssfm sstt-dssm sstt-dddd ddddtdllff r,sstss
+N3:#t, mlssfmfddd dmmmfssfms mlssfmfddd dmdttd trrr-dddd trrr-mmms mlssfmfddd trrrfm
+N4:#f, ddddddffff ddddddssss ddddddffff sssssd, ssss-d,4 ssss-dddd ddddddffff sssssd,
+O1:v1:for me_5
+E1:Je_sus my Sav_iour to Beth_le_hem came,/Born in a man_ger to sor_row and shame;/Oh, it was won_der_ful blest be His name!/Seek_ing for me, for me!/Seek_ing for me! ${O:1}_Seek_ing for me!/Seek_ing for me! ${O:1}_Seek_ing for me!/Oh, it was wond_er_ful blest be His name!/Seek_ing for me, for me!
+E2:Je_sus my Sav_iour, on Cal_va_ry’s tree,/Paid the great debt and my soul He set free;/Oh, it was won_der_ful how could it be?/Dy_ing for me, for me!/Dy_ing for me! ${O:1}_Dy_ing for me!/Dy_ing for me! ${O:1}_Dy_ing for me!/Oh, it was won_der_ful how could it be?/Dy_ing for me, for me!
+E3:Je_sus, my Sav_ior, in mer_cy and love,/Came from the man_sions of Hea_ven a_bove,/Ten_der_ly plead_ing with sin_ners like me,/Plead_ing for me, for me:/Plead_ing for me, ${O:1}_plead_ing for me,/Plead_ing for me, ${O:1}_plead_ing for me,/Ten_der_ly plead_ing for sin_ners like me,/Plead_ing for me, for me.
+E4:Je_sus my Sav_iour, the same as of old,/While I was wand’_ring a_far from the fold,/Gent_ly and long did He plead with my soul,/Call_ing for me, for me!/Call_ing for me! ${O:1}_Call_ing for me!/Call_ing for me! ${O:1}_Call_ing for me!/Gent_ly and long did He plead with my soul,/Call_ing for me, for me!
+E5:Je_sus my Sav_iour shall come from on high/Sweet is the pro_mise as wea_ry years fly;/Oh, I shall see Him des_cen_ding the sky,/Com_ing for me, for me!/Com_ing for me! ${O:1}_Com_ing for me!/Com_ing for me! ${O:1}_Com_ing for me!/Oh, I shall see Him des_cend_ing the sky,/Com_ing for me, for me!

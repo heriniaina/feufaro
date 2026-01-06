@@ -1,0 +1,8 @@
+M0:|c:Bb|m:4/4|t:EWS 77 O the deep, deep love of Jesus!|a: Williams - Samuel Trevor Francis 1834-1925|h:EBENEZER Thomas John Williams 1869-1944|u:https://hymnary.org/hymn/SRPR1906/page/193
+I0:ffpm-99-2.txt:^(Y|M|N2|N3|N4)
+N2:#m, mm--S-lSSltlSl ss--sSll-S-l dd--ttll--SS lltdttdtltd lltdS-lSSltlSl ss--sSll-S-l
+N3:#l, ddtlmrdmm--mrd dtdrdrmfmrmd ss--sfmm--mr ddrmffms--s mm--mrd mm--mrd dtdrdrmfmrmd
+N4:#r, ll--m-fmm--l-l ds--dtlr-m-l dmrdsSldtlmm ll--ssls--d ddtlm-fmm--l-l d,s--dtlr-m-l
+E1:O the deep, deep love of Je_sus!/Vast, un_mea_sured, bound_less, free,/${D:rol_ling as a migh_ty o_cean/in its full_ness o_ver me./}Un_der_neath me, all a_round me,/is the cur_rent of thy love;/lead_ing on_ward, lead_ing home_ward,/to thy glo_rious rest a_bove.
+E2:O the deep, deep love of Je_sus!/Spread his praise from shore to shore;/${D:how he lo_veth, e_ver lo_veth,/chang_eth ne_ver, ne_ver_more;/}how he watch_es o'er his loved ones,/died to call them all his own;/how for them he in_ter_ce_deth,/watch_eth o'er them from the throne.
+E3:O the deep, deep love of Je_sus!/Love of ev'_ry love the best:/${D:'tis an o_cean vast of bles_sing,/'tis a ha_ven sweet of rest./}O the deep, deep love of Je_sus!/'Tis a heav'n of heav'ns to me;/and it lifts me up to glo_ry,/for it lifts me up to thee./

@@ -1,0 +1,9 @@
+M0:|t:FFPM 147 Lasa ny Mpanavotsika|a:Dr Rabary 1877-1913|r:8.7.8.7.4.7|h:W.L. Viner, 1790-1867|c:A|m:4/4
+U0:z0:4(22)44 (22)(22)44/ 4(22)(22)4 448/ 4(22)44 4444 4(22)44 4(22)(44)/ 4(22)44 4(22)44/ 4(22)(22)4 4(22)8
+N1:dt,l,s,m,l,-d-s,m,mrdl,-rdt,d mmfsmfrmdmmfsmfm-r- dt,l,s,m,l,d-s,m,mrdl,-rdt,-d
+N2:m,s,f,m,m,f,-f,-m,m,s,s,-s,f,l,s,s,s, s,s,-s,l,l,s,s,m,dt,l,s,s,f,s,-s,f, m,f,-m,m,f,f,-m,d,s,s,-s,f,l,s,-f,m,
+N3:dd-ddd-d-dddt,dd-fmrm ddrmmrt,dddd-dDrd-t,- s,l,t,dT,l,l,t,ds,dt,dd-fmr-d
+N4:d,d,-d,d,f,s,l,t,d,d,d,r,m,f,-r,s,s,d, dd-dDrs,dd,l,s,f,m,l,r,m,f,s,- d,d,-d,d,d,d,-dd,d,r,m,f,-r,s,s,-d,
+Y1:Lasa ny Mpanavotsika,/Ao andanitra ary,/Mba hanoman-trano tsara,/Hito_erantsika ao./Mifalia, mifalia,/Ho tafiditra ao tokoa.
+Y2:Lasa ny Mpisorontsika/Ao an-danitra arỳ/Ho Mpisolo vava ko_a/Ho an'olo-marobe./Matoki_a/Matoki_a/Tsy ho very Hi_anao.
+Y3:Lasa ny Mpanjakantsika/Ao an-danitra arỳ,/Mba handray ny fanjakana/Mety ho anjarany./Mihobi_a/Mihobi_a/Asandrato re ny feo.

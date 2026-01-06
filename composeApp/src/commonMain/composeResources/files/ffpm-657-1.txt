@@ -1,0 +1,10 @@
+M0:|c:A|m:4/4 Miadana|r:878747|a:J. Andrianaivoravelona 1835-1897|h:CALVARY John Stanley 1712-1786 (Treasury, 305)|u:https://hymnary.org/tune/calvary_stanley|t:FFPM 657 (1) Lasa re ilay nazoto
+U0:z0:C4 C4 (44)(44)(44)8/ (84)4 C4 8(44) G/ C4 (44)(44) 88 88/ (444)4 (444)4 8(44) G/ ${m:4/4 Miadana kely}C4 (44)$Q4z4/ C4(44)$Q4z4/ (444)4(444)4 8(44)G
+N1:#s, drmrdtlssdd rmFs'dtl-s rrdtlsdrmm m--mrdtlsF-s dddtt lllss m--mf--fmr-d
+N2:#r, sssfs-fss-m s-lsssF-s sls-r-ssss d--dtlsmrr-r mss-smffmm s--sl--lssfm
+N3:#l, mtdtd-dtd-d tddrmrrdt trr-t-dtdd dtddr--dtldt ddmrrddd-d d--dd--ddt-d
+N4:#d, d'sdrm-f-m-d sd'ltd'r'r-s sFs-f-msd'2 drmFsltd'r'r-s dms-slfd'-d drmdfslfss-d'
+Y1:Lasa re ilay nazoto,/Nody ao an-tany soa,/I\zay nanompo tamin-joto,/Ka nahefa be tokoa/Indro, faly Indro, faly/Fa mijinja voka-tsoa.
+Y2:Lasa nody fa vo_antso:/«Mi_akara,» hoy ny Ray,/Ka fafao, ny ranomaso,/Jeso Tompo no mandray,/Faly, ravo, Faly, ravo,/Fa tafakatra\ ao, tokoa.
+Y3:Lasa re ilay nihafy/Ory tena, be nanjo,/Fa nanohitra\ ady mafy/Nefa mba nahery fo./Ka nandresy Ka nandresy/Fahavalo maro be.
+Y4:Afaka\ ady ka nifaly,/Fa tsenaina hatratỳ;/Afaka\ ota, afa-jaly,/Ka mihoby, hatrarỳ/Hoy ny Tompo: Hoy ny Tompo:/«Mandrosoa, ka mifalia.»

@@ -1,0 +1,10 @@
+M0:|c:Ab|m:3/4|t:EWS 72 More about Jesus would I know|a:Eliza Edmunds Hewitt 1851-1920|h:SWENEY John Robson Sweney|r:LM|u:https://hymnary.org/hymn/JS1889/page/109|r:88886688
+U0:z0:62484 84C/ 62484 84C/ 62484 84C/ 62484 84C/ C624 CC/ C624 CC/ 62484 84C/ 62484 84C
+N1:#s, s4ld3 r4fm3 s'4fm3 rmfmrdtd mslsdd rrmfmm s'4fm3 rmfmrdtd
+N2:#m, m4fm3 s16 fs3lsfm smfm3 s14 fs3lsfm
+N3:d'5s3 t4r'd'3 m'4r'd'3 ld'td'f'm'r'd' 5ss ttd'r'd'2 m'4r'd'3 ld'td'f'm'r'd'
+N4:d8 s5d'11 fmrmfssd 7s4d2 d'8 fmrmfssd
+E1:More a_bout Je_sus would I know,/More of His grace to oth_ers show;/More of His sav_ing full_ness see,/More of His love who died for me./${R=}More, more a_bout Je_sus,/More, more a_bout Je_sus;/More of His sav_ing full_ness see,/More of His love who died for me.
+E2:More a_bout Je_sus let me learn,/More of His ho_ly will dis_cern;/Spir_it of God, my teach_er be,/Show_ing the things of Christ to me.
+E3:More a_bout Je_sus in His Word,/Hold_ing com_mun_ion with my Lord;/Hear_ing His voice in ev'_ry line,/Mak_ing each faith_ful say_ing mine.
+E4:More a_bout Je_sus on His throne,/Rich_es in glo_ry all His own;/More of His king_dom's sure inc_rease;/More of His com_ing, Prince of peace.

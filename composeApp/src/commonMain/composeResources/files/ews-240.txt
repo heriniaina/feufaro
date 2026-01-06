@@ -1,0 +1,13 @@
+M0:|T:Even me|c:G|m:6/4|t:EWS 240 Lord, I hear of showers of blessings|a:Elisabeth Harris Codner 1824-1919|r:878737|h:William Batchelder Bradbury 1816-1868|u:https://hymnary.org/page/fetch/CM1868/33/high
+U0:z0:8484 8484 / 8484 84${DC}C/84C 84$QC/ 8484 $Q8$Q4$QC
+N1:mfsdfmmr rmfrdt,d smsmdm mfsdmrd
+N2:#s, s10 lls3 dsd dsd sltddts
+N3:#t, drmmrddttddfmrm mdm sms ddrmsfm
+N4:#r, d4tdsssdffssd, ddd ${s:ddd}d,3 dlsdssd,
+E1:Lord, I hear of show’rs of bles_sing/Thou art scatt’r_ing full and free,/${D:Show’rs the thirs_ty land re_fresh_ing;/Let some drops now fall on me./}${R=}E_ven me, e_ven me,/Let some drops now fall on me.
+E2:Pass me not, O gra_cious Fa_ther!/Sin_ful though my heart may be;/${D:Thou might’st leave me, but the ra_ther/Let Thy mer_cy fall on me.}
+E3:Pass me not, O ten_der Sa_vior!/Let me love and cling to Thee;/${D:I am long_ing for Thy fa_vor;/While Thou’rt call_ing, call for me.}
+E4:Pass me not, O Lord, the Spi_rit!/Thou canst make the blind to see;/${D:By the Wit_ness of Thy me_rit,/Speak the word of power to me.}
+E5:Have I been in sin long sleep_ing,/Long been slight_ing, griev_ing Thee?/${D:Has the world my heart been keep_ing?/O for_give and res_cue me;}
+E6:Love of God, so pure and change_less!/Blood of Christ, so rich and free!/${D:Grace of God, so strong and bound_less!/Mag_ni_fy them all in me.}
+E7:Pass me not! Thy lost one bring_ing,/Bind my heart, O Lord, to Thee;/${D:While the streams of life are spring_ing,/Bles_sing o_thers, oh, bless me.}

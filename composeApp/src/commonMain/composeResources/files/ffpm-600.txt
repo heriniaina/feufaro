@@ -1,0 +1,12 @@
+M0:|c:C|m:3/4 Miadanadana|t:FFPM 600 Ry raiko ô! Izaho atỳ mpivahiny|a:S. Rampisa -1952|r:4879
+Q0:${N:New}U0:z0:C84 C/C84 C/ 444444CC444444C/ ${rit...}42222C84C
+U0:z0:C84 $QC/C84 $QC/ 444444CC444444$QC/ ${rit...}42222C84$QC
+N1:#m smfsmdrd 5tlsmf4mfs sdtlsm'drd
+N2:mdrmsmfm f6mdr4drm 3sfmsmfm
+N3:#m s4ddtd l4tdds11 d4td
+N4:#s, d5s'2d 9t3s3d6s'3d
+Y1:Ry Raiko ô! Ry Raiko ô!/I\zaho atỳ mpivahiny/Manina ny tranonao,/Ka mba tariho/Ny zanakao.
+Y2:Ry Raiko ô! Ry Raiko ô!/Indro, Satana milofo/Mba hanangoly anay,/Ka mba vonje_o/Ny zanakao.
+Y3:Ry Raiko ô! Ry Raiko ô!/Maizina sady malama,/Sarotra ny lalanay,/Ka mba tantano/Ny zanakao.
+Y4:Ry Raiko ô! Ry Raiko ô!/Maro ny zava-mihatra,/I\zay mampanahy anay/Ka mba tohano/Ny zanakao.
+Y5:Ry Raiko ô! Ry Raiko ô!/Aoka\ ani_e ny Fanahy/No mba hitarika\ anay/Ho tonga any/An-tranonao.

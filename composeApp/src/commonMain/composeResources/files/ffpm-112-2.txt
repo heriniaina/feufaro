@@ -1,0 +1,7 @@
+M0:|t:FFPM 112 (2) Tsy ny hahazo zavatra|c:Ab|m:2/4 Milantolanto|h:William Henry Havergal 1793-1870
+I0:ffpm-112-1.txt:^(M|U|N)
+U0:z0:42244 224/ 42244 8/42244 224/ 422448
+N1:#s, ssdmrdls ssdmdr fmrdrmdl ssdmrd
+N2:#r, mmmsfmfm 6s 3fms3f rmmsfm
+N3:#t, d4td8t rdtdtd3 td3td
+N4:#d, d4slfd 4lls sd'slsd'mf sdlssd

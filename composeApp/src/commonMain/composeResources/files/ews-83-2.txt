@@ -1,0 +1,13 @@
+M0:|a:Horatius Bonar 1808-1889|c:D|m:3/4|r:8784|h:Charles Edward Pollack 1853-1928|t:EWS 83 (2) Light of life, so softly shining|u:https://hymnary.org/page/fetch/WoM1901/47/high
+U0:z8:${x2}31  6231 44/31 6231 8/${x0} 31 312231  31431 6231 8/31 6231 4431 6231 8
+N1: drmlsmrd msd'd'tls fmfrmfsm sd'tsfrd mfs--dtls--drmlsmr mrddd'ttld'lsmfrd
+N2: ddddddtd dmmmrrr  rdrt,drmd mmrmrt,d drm--msfm--dt,d4t, dt,ddmssfffmdrt,d
+N3: mfsfmsfm sssssd't ssssssd's sssssfm  zzd'3zzzd'3s3fmss sfmmsd'3ld'2ssfm
+N4: dddddds,dddddrrs, s,4d6sss,s,d       zzdddzzzdddmrd4s, 3d3mffffsss,s,d
+O1:v34:__Shine on me,_4shine on me,
+E1:Light of Life, so soft_ly shin_ing/From the cross of Cal_va_ry;/Ne_ver wan_ing, nor de_clin_ing,/Shine on me, oh, shine on me./${R=}${O:1}Shine on me,_3oh, shine on me,_3Light of Life, oh, shine on me,/With the love of Je_sus beam_ing, Shine on me, oh, shine on me.
+E2:Light of life, so sweet_ly gleam_ing/Down up_on our trou_bled sea,/With the love of Je_sus beam_ing,/Shine on me, oh, shine on me!
+E3:Light of Life, that knows no fad_ing,/From all chang_es Thou art free;/Ho_ly Light, that knows no shad_ing,/Shine on me, oh, shine on me!
+E4:Light of Life, that knows no set_ting,/Day and night Thy beams I see;/Joy and peace and life be_get_ting,/Shine on me, oh, shine on me!
+E5:Light of Life, in days of glad_ness,/To Thy ra_diance I would flee;/Be my strength in days of sad_ness,/Shine on me, oh, shine on me!
+E6:Light of life, all health be_stow_ing,/Lift we up our eyes to Thee;/From the cross of Je_sus flow_ing,/Shine on me, oh, shine on me!

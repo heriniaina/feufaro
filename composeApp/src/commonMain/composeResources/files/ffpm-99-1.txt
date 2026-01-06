@@ -1,0 +1,11 @@
+M0:|c:E|m:9/4|t:FFPM 99 (1) Ry fitiavan'i Jesosy|a:S. Trevor Francis 1834-1925 Nad. G. Mondain 1872-1954 (Dikany malalaka)|h:James McGranahan 1840-1907|r:8787
+U0:zO:84 K484 CC/84 K484 O/84 K484 CC/84 K484 O/84 8484(44)4 CC/84 8484(44)4 O/(44)4 (G4)4(44)4 CC/84 K484 O/(44)4 (G4) 4(44)4 CC/(44)4 (G4) 484 O
+N1:#t, slsfrmdm mfmrtrd dmrsFls#rt 3dlmFs lss--ffmrms lss--ffmrm d,msdtlsfmlr lsslsls sltdtdmfstl lrlsd, fmrd,
+N2:#s, ddt4sd 4ts4 dttddtr5ddt zzf3tt-tdm zzf3tt-td sdmms'fmrDrr ttdmffm sFfmrmdrms'f d-dd-dtss
+N3:mmfffsms slsfffm mssslFs4FFsls zzt3ss-ssd' zzt3ss-ss ms3d'3tTll ffmd'ttd' s-ss-ssd'5lfm-lsfm
+N4:#s, ddrrssd 5s3d 3ssrrs4r4s zzs'3ss-sdd zzs'3ss-sd d-dd-ddrmff s6d s'-s'd-dd-dfff-f,s-s3d
+O1:v1:Tompo, Za_3nakondry tsara/Ampy re_3
+Y1:Ry fitiavan’i Jesosy/‘Zay voahombo ho anay,/Ony be sy mahavonjy,/Aoka\ ho lasanao ‘zahay./${R=}${O:1}_2Tompo Zanak'ondry tsara._3Ampy re ilay ranao,/Tsy helohin’ny Mpitsara,/Zay mpanota afakao./Tsy helohin'ny Mpitsara,/Zay mpanota afakao.
+Y2:Fa misento ny fanahy/‘Zay etỳ an-tany ‘zao;/Malahelo sy manahy,/Sao vo_an’izay natao:
+Y3:Ny mpanota dia ho very,/Ra\ha tsy mba mi_ova\ izao;/Fa hahazo tena hery,/Raha mino tsara\ Anao:
+Y4:Enga\ anie ka mba hi_ely/Ho\ an’izao tontolo i\zao/I\lehy ony mahafaly/Manadio sy manavao

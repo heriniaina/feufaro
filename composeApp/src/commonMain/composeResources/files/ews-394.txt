@@ -1,0 +1,10 @@
+M0:|c:G|m:4/4|t:EWS 394 When trials and temptations|a:Abram Metzler 1854-1918|h:SWEET REST IN HEAVEN William Batchelder Bradbury (1816-1868)|r:7676DR|u:https://hymnary.org/page/fetch/CHMC1927/356/high|T:Be not afraid
+U0:zC:4 4444 84/4 4444 C/4 4444 84/4 4444 ${DC}C/22 844 C22 844 C/22 8$Q422 8$Q4/22 (44)44 C
+N1:#s, smmrmfm rddrrm smmrmfm rdmrtd drmmms fmrrmf mrdmddrf mrdmrtd
+N2:#s, sssssls fmssss sddtddd lsssss dddddm rdttdt dtddsslr dlsdtss
+N3:#l,s,ddssfd dddttd mssssls fmsfrm mfssss sssfmr sfmsmmfl'sfmsfrm
+N4:#r, sddtdfffd,mssd sddsdff fssssd dddddd ddssss ssddddff ffs-ssd,
+E1:Fare_well, all earth_ly trea_sure,/I bid you all a_dieu;/Fare_well, all earth_ly ho_nor,/I want no more of you./${D:I want my un_ion ground_ed/On God's e_ter_nal Son,/Bey_ond the power of Sa_tan,/Where sin can ne_ver come./}${R=}There is sweet rest in heav'n,/There is sweet rest in heav'n,/There is sweet rest,/There is sweet rest,/There is sweet rest in heav'n
+E2:I want my name eng_ra_ven/A_mong the right_eous ones,/Who see my Fa_ther's glo_ry,/And wear a star_ry crown./${D:For these, the bet_ter rich_es,/I'm wil_ling to pass through/All earth_ly tri_bu_la_tion,/And count it my just due.}
+E3:I'm wil_ling to be cleans_ed,/And bear the dai_ly cross;/I'm wil_ling to be purg_ed/From e_very kind of dross./${D:I see the fi_ery fur_nace,/And feel its cleans_ing flame;/The fruit of it is ho_ly,/The gold will still re_main.}
+E4:All earth_ly tri_bu_la_tion/Is but a mo_ment here;/And O, if we are faith_ful,/A crown of life we'll wear!/${D:We shall be pure and ho_ly,/And feed on ang_els' food,/Re_joic_ing in bright glo_ry/A_round the throne of God.}

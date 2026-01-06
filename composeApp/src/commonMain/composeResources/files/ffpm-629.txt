@@ -1,0 +1,11 @@
+M0:|c:D|m:6/4 Miadana /2|t:FFPM 629 Ry Jeso Mpamonjy, Mpanavotra anay|a:P. Ranaivo 1861-1946|r:11.11.11.11R|h:(Voice of Praise, 497)
+Q0:${N:New}U0:zK:4 444444 4448/4 444822 4448/4 444444 4448/4 444444 4448/y 82244/y 82244(22) 8484 (84)8/y 82244/y 82244(22) 8484 K
+U0:zK:4 444444 4448/4 444822 4448/4 444444 4448/4 444444 4448/y 82244/y 82226(22) 8484 (84)8/y 82244/y 82244(22) 8484 K
+N1:ddmmmsssmls ssrmflllsFs ddmmmsssmls 4ltttltls lss--m-lss--m-d'- ttltr'd'tlss-- m-lss--m-d'-ttltd'
+N2:#s, ssdddmdtd 4ttdrfffmRm d5mmmdfmmr6drdt fmm--d-fmm--d-m- f5mffmm--d-fmm - - d-m-rrffm
+N3:#r mms7fm mrs3d3sls mms3d6 s3Fs3F3s z3s4z3s4 d-r'4tdr' z3d3sz3s4d-s5
+N4:#s, d7sd 4s6d 16ttrs'3r3s z3d4z3d5ms'5-s z3d4z3d5ms'4d
+Y1:Ry Jeso Mpamonjy, Mpanavotra\ anay!/Tafangona eto anio izahay/Hidera sy mba hankalaza Anao,/Fa Tompo namonjy anay Hi_anao;//Fiveranana :/Haleloia! Haleloia! Hosana an'ny Avo!/Haleloia! Haleloia! Hosana ho Anao!
+Y2:Ry Jeso, Sakaiza tsy mety mandao!/Sakaiza tsy mba mahafoy H_ianao,/Mijery anay raha misy manjo,/Ho aron'ny tena sy tokin'ny fo:
+Y3:Ry Jeso, Mpanjaka Mpi_aro anay!/Handroso hi_ady tokoa izahay,/Ka di_a vonjeo handresy izao,/Fa tsy mba ho resy\ izay manana\ Anao:
+Y4:Ry Jeso, Mpitarika\ anay ho arý,/Tariho\ izahay tsy hivily atý./Ka di_a hamantana ao aminao,/Fa faly mi_andry anay Hi_anao:

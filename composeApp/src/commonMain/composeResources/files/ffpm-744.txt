@@ -1,0 +1,4 @@
+M0:|a:Ole Eilertsen 1860-1894|r:8787D|h:DURCHBRECHER Johann Anastasius Freylinghausen 1670-1739|t:FFPM 744 He, ny andro mora lasa|c:D|m:4/4|u:https://hymnary.org/page/fetch/LHPN1913/179/high
+I0:ffpm-116.txt:^(M|Y)
+Y1:He! Ny andro mora lasa,/O, ry mpivahiny ô!/${D:Tsy ho ela, kely sisa,/Di_a hody hi_anao!/}Tsy mba fantatrao akory,/I\zay hahafatesanao:/Ko_a aza mba matory,/Sao ho very hi_anao.
+Y2:Mi_omàna, ry sakaiza,/Aza mba tamàna\ atỳ,/${D:Fa ny eto tsy mateza,/Mi_aingà mba ho arỳ!/}Ao ny Tomponao, Jesosy,/Hampihaingo tsara\ anao/Fa ny rany no mamotsy/Ny akanjo ho anao.//

@@ -1,0 +1,4 @@
+M0:|c:D|m:4/4|a:Charles Wesley (1707-1788)|r:8787D|t:EWS 41 (116) Come, Thou long expected Jesus|h:DURCHBRECHER Johann Anastasius Freylinghausen 1670-1739|u:https://hymnary.org/page/fetch/ALH1930/593/high
+I0:ews-85.txt:^(M|E)
+E1:Come, thou long ex_pec_ted Je_sus,/born to set thy peo_ple free;/from our fears and sins re_lease us,/let us find our rest in thee./Is_rael's strength and con_so_la_tion,/hope of all the earth thou art;/dear de_sire of e_very na_tion,/joy of e_very long_ing heart.
+E2:Born thy peo_ple to de_li_ver,/born a child and yet a King,/born to reign in us for_e_ver,/now thy gra_cious king_dom bring./By thine own e_ter_nal spi_rit/rule in all our hearts a_lone;/by thine all suf_fi_cient me_rit,/raise us to thy glo_rious throne.

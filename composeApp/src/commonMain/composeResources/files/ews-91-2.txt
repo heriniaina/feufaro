@@ -1,0 +1,6 @@
+M0:|H:FFPM 116|a:John Bakewell 1721-1819; alt: Augustus Montague Toplady 1740-1778|r:8787D|h:DURCHBRECHER Johann Anastasius Freylinghausen 1670-1739|t:EWS 91 (116) Hail, O once despised Jesus|c:D|m:4/4|u:https://hymnary.org/page/fetch/ALH1930/593/high
+I0:ews-85.txt:^(M|E)
+E1:Hail, O once des_pis_ed Je_sus!/Hail, O Ga_li_le_an King!/You have suf_fered to re_lease us,/hope to give and peace to bring./Hail, O u_ni_ver_sal Sa_vior,/bear_er of our sin and shame;/by your me_rits we find fa_vor:/life is gi_ven through your name.
+E2:Pas_chal Lamb, by God ap_point_ed,/all our sins on you were laid;/by al_migh_ty love an_oint_ed,/you have full a_tone_ment made./Ev'_ry sin has been for_gi_ven/through the pow_er of your blood;/op_en is the gate of hea_ven,/we are re_con_ciled to God.
+E3:Je_sus, heav'n_ly hosts a_dore you,/seat_ed at your Fa_ther's side./Cru_ci_fied this world once saw you;/now in glo_ry you a_bide./There for sin_ners you are plead_ing,/and our place you now pre_pare,/e_ver for us in_ter_ced_ing/till in glo_ry we ap_pear.
+E4:Wor_ship, ho_nor, pow'r, and bles_sing,/you are wor_thy to re_ceive;/loud_est prais_es, with_out ceas_ing,/right it is for us to give./Help, O bright an_ge_lic spi_rits,/all your nob_lest an_thems raise;/help to sing our Sa_vior's me_rits,/help to chant Im_ma_nuel's praise.

@@ -1,0 +1,10 @@
+M0:|c:G|m:6/4|t:EWS 75 |r:11.8.11.8.11.9.11.8|u:https://hymnary.org/hymn/CS1944a/page/26|a:Judson Wheeler Van DeVenter 1855-1939|h:Judson Wheeler Van DeVenter 1855-1939 Arr. J.R. Baxter, Jr.|t:EWS 75 The Heart That was Broken for Me (There came from the skies)
+U0:zK:4 (44)22822 4448/4 822444 K/4 822822 4448/4 444444 K/4 444822 4448/22 444444 4448/22 444822 444$Q8/4 822264 K
+N1:#l, s,m-rmfmrddrm 3rdtdrd s,m3rrmf3m 3rdtdrd mrrmfsfmdrm mfsmrdtdr--- mfsFsl'ssfdrm mrmfmmrd
+N2:#r, msdtTlsfmmss dsfmrmfm msddtTTlltd dsfmrmfm #f, dttdrmrddtd ssddtlSltddt ssddddTTlllS SllSssfm
+N3:#s, dd-dddttddtd ddls5 dds'4Drrrd ddtdssss s'11 drms'fmmms'FFs' drmRmmddddld dfmrddts
+N4:#d, dd-ddfssllsd' d4s3 d5sfmrrsd ds6d d's6d'm'r'd' 5slmlslrs d'5lmmfffm mfffsssd
+E1:There came from the skies in the days long a_go,/The Lord with a mes_sage of love;/The world know Him not; He was treat_ed with scorn/This won_der_ful gift from a_bove./${R=}They crown’d Him with thorns,/He was beat_en with stripes,/He was smit_ten and nailed to the tree; to the tree/But the pain in His heart was the hard_est to bear,/The heart that was bro_ken for me.
+E2:He came to His own to the ones that He lov’d/The sheep that had wan_der’d a_stray;/They heard not His voice; but the friend of man_kind/Was halt_ed and dri_ven a_way.
+E3:The birds have their nest, and the fox_es have holes,/But He had no place for His head;/A pal_let of stone on the cold moun_tain_side,/Was all that He had for His bed.
+E4:I can_not re_ject such a Sa_viour as He;/Dis_ho_nor and wound Him a_gain;/I'll go to His feet and re_pent of my sin,/Be wil_ling to suf_fer the pain./${R!}I'll take up my cross, I will walk by His side,/For the path_way of du_ty I see; clear_ly see/I will fol_low my Lord and a_bide in His heart,/The heart that was bro_ken for me.

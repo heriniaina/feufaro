@@ -1,0 +1,7 @@
+M0:|a:J. Randriambeloson|c:Ab|m:9/4|r:8787D|t:FFPM 122 (2) Hitako izao sakaiza ny fahasambarana|h:James McGranahan 1840-1907
+I0:ffpm-122-1.txt:^(M|U|N)
+U0:zO:(44)4 CC(44)4 CC/ (44)4K4(44)4 O/(44)4 CC(44)4 CC/(44)4 K4(44)4 O/(44)4 K4(44)4 CC/(44)4 K4(44)4 O/(44)4 K4(44)4/ CC/(44)4 K484 Kz4
+N1:#s, sdrmmmrdrr strfffmrm sdrmmmrdrr stdrrrdtd drmffldfmm sdmrrrdrm    drmffldfmm sdms'fmrd
+N2:#m, m-fsssfmss s-ssss-ss m-fsssfmss s-ssss-ss mfsllfllss m-ssss-ss    mfsllfllss msdm'rdtd
+N3:#s, d-dddd-dtt t-trrrdtd d-dddd-dtt trmfffmrm d-dddd-ddd d-dtttltd    d-dddd-ddd dms'4fm
+N4:d-dddd-d#s, ss s-ssss-s#d, d d-dddd-dss s-ssss-sd d'-d'fff-fdd d-dsss-sd' d'-d'f3-fd2 d'-d'ssssd

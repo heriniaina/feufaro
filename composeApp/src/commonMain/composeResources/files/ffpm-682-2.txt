@@ -1,0 +1,7 @@
+M0:|c:G|m:4/4|t:FFPM 682 (2) Hianao, Jehovah Tompo|a:Rabehiandrana 1912-|h:James McGranahan 1840-1907|u:https://hymnary.org/tune/o_god_let_people_praise_thee_mcgranahan
+I0:ffpm-682-1.txt:^(M|U|N)
+U0:zC:4 6244 84/4 6244 C/4 6244 48/4 4462 C/4 6244 (422)4/4 4(22)(22)4 (444)/4 6244 48/4 4462 C
+N1:#s, sdtrdfm rdmrdt smrfms'f rdtmrd srdtss'-fm dl-s's'fmr-- smrfms'f rdtmrd
+N2:#f, ssstddd tlllFs sdtdTll lsstts 6dr-d 3d-r-dtdt sdtdTl 3ssttd
+N3:s,mrfmls fmdr4 sflsdd fmrsfm s,t,drfms- ssfswswssFf rsflsdd fmrsfm
+N4:#f, sd6 slsFr,s td4f3 s4d ssltrdtwd mf'm-t-dtls td4f3 s4d

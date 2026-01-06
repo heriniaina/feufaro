@@ -1,0 +1,9 @@
+M0:|c:C|m:4/4 Antonony|h:Gordon C. Ruud 1920-1970|a:Ole Eilertsen 1860-1894|t:FFPM 679 Moa te-hiara-dia
+U0:z0: ${x3} 4444 4(22)44/${x0} (44)4(22) 4(22)${DC}8/ 4444 6244/ 4444 4444/ 6244 6244/ 844 8(44) G
+N1:smltdtlls fmrflsffm #s ssdrmrdtl tdrdtllws #m dsmsdrdt lmfsltdr m'm'rsddtm ltdrtwd
+N2:dddrddwdd rdt,rfmrrd mfs4-sf swsswsFws mrdrssff mDrDrrms 5llsm fssfrfm
+N3:#m msffsfwfm s6-ss dtdtddwdd rdtdrm'rdt s3tddrs l5Slt ddrrm'4 drdlsws
+N4:#s, ddfrmfwdd tds3twdd drms'dmwff fmrrwd'r'ws' dtdfmmrr DDrmfml's' #m ddttllmm ffmfswd,
+Y1:Mo_a te-hi_ara-di_a?/Mo_a te-hi_ara-di_a?/O! ry havana malala,/Ho ao Kanana\ izao?/${D:Eny, te-hi_ara-di_a,/Eny, te-hi_ara-di_a,/Fa antsoin'ilay Mpamonjy,/Ho ao Kanana\ izao:/}${R=}Dera, dera, halelo_ia!/Dera, dera, halelo_ia!/An'Andri_amanitsika,/I\zay ao ambony ao.
+Y2:Kristy re no làlantsika,/Vatolampy, arontsika,/Izy no mitondra\ antsika/Ho ao Kanana\ izao./${D:Tano izahay, ry Tompo;/Hatanjaho ny mpanompo./Ka tsilovy ny haleha/Ho ao Kanana\ izao!}
+Y3:Tazana erỳ sahady/Perla re ny vavahady,/Volamena ny tanàna/Erỳ Kanana\ erỳ./${D:E! hahita ny Mpamonjy,/Ka hifaly fa tra-bonjy,/Sy hidera re ny vonjy/Erỳ Kanana\ erỳ.}

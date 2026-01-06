@@ -1,0 +1,10 @@
+M0:|c:Bb|m:4/4|t:FFPM 99 (2) Ry fitiavan'i Jesosy|a:S. Trevor Francis 1834-1925 Nad. G. Mondain 1872-1954 (Dikany malalaka)|h:EBENEZER Thomas John Williams 1869-1944|r:8787
+U0:z0:4(t)(y)4 4(t)(y)4/ 4(t)(y)4 (y)(y)${DC}8/ 4(t)44 4(t)44/ 4(t)44 4(t)8/ 4(t)(y)4 4(t)(y)4/ 4(t)(y)4 (y)(y)8 
+N1:#l, lltdt-lttdrdtl mrmfmrdrdt-l mdrmrrdltdtt lltdrrdrdrm lltdt-lttdrdtl mrmffrdrdt-l
+N2:#m, mm--S-lSSltlSl ss--sSll-S-l dd--ttll--SS lltdttdtltd mm--S-lSSltlSl ss--sSll-S-l
+N3:#l, ddtlmrdmm--mrd dtdrdrmfmrmd ss--sfmm--mr dltdrfms--s mm--mrd mm--mrd dtdrdrmfmrmd
+N4:#r, ll--m-fmm--l-l ds--dtlr-m-l d,mrd,sSldtlmm lltdssls--d ddtlm-fmm--l-l d,s--dtlr-m-l
+Y1:Ry fitiavan’i Jesosy/‘Zay voahombo ho anay,${D:Ony be sy mahavonjy,/Aoka\ ho lasanao ‘zahay.}\${R=}Tompo, Zanakondry tsara/Ampy re ilay ranao,/Tsy helohin’ny Mpitsara,/Zay mpanota afakao.
+Y2:Fa misento ny fanahy/‘Zay etỳ an-tany ‘zao;/${D:Malahelo sy manahy,/Sao vo_an’izay natao:}
+Y3:Ny mpanota dia ho very,/Ra\ha tsy mba mi_ova\ izao;/${D:Fa hahazo tena hery,/Raha mino tsara\ Anao:}
+Y4:Enga\ anie ka mba hi_ely/Ho an’izao tontolo i\zao/${D:I\lehy ony mahafaly/Manadio sy manavao}

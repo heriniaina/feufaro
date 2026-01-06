@@ -1,0 +1,7 @@
+M0:|c:F|m:3/4|t:FFPM 657 (2) Lasa re ilay nazoto|a:J. Andrianaivoravelona 1835-1897|r:878747|h:Ch. Rasoanaivo 1876-1966
+I0:ffpm-657-1.txt:^(M|U|N)
+U0:z8:${x2}y 62y 44/y 62y 8/${x0} ${f}y 44/y 44/${ff}y 62y 8
+N1:    mfmmmrrd drrrdrm mfmmmrrd ffmdrrd mmmrrrrd llsdrmd
+N2:#s, drddtttd ddllddt dddddttd dddssss ddtttttd dddsttd
+N3:    llllSSSl llllllS slsssffm llsmffm ssSSSSSl ffmmfsm
+N4:#m, llllmmml lsffffm ddddsSSl ffssssd ddm'mmmmlffssssd

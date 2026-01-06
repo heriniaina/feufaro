@@ -1,4 +1,4 @@
-M0:|c:Eb|m:4/4 Malefadefaka|t:FFPM 192 Andriananahary, Aba Ray|a:Kyrie, Latina 1800 nad. O. Eilertsen 1860-1894|r:10.8.8.10.7|h:F. Vogel 1807-1892
+M0:|c:Eb|m:4/4 Malefadefaka|t:FFPM 192 Andriananahary, Aba Ray|a:Kyrie, Latina 1800 nad. Ole Eilertsen 1860-1894|r:10.8.8.10.7|h:F. Vogel 1807-1892
 Q0:${N:New}U0:z0:42244 22228/ 82222 444/4 222244 C/4 22222222 C/4 42244 Cz4
 U0:z0:42244 22228/ 82222 444/4 222244 Az2/4 22222222 8z4/4 42244 8z8
 N1:mrdlsfmrfm/ smdrmfmr/ smFsltls/ sd'tlslsfmr/ smsfmrd

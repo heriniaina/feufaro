@@ -1,0 +1,10 @@
+M0:|a:J. Randriambeloson|c:F|m:4/4|r:8787D|t:FFPM 122 (1) Hitako izao sakaiza ny fahasambarana|h:Joseph Franz Haydn (1732-1809)
+U0:z0:6244 44(22)4/(22)444 4(22)8/ 4(22)44 44(22)4/ (22)444 4(22)8/  44(22)4 44(22)(22)/ 4(22)62 4(22)8/ 62(22)4 62(22)4/ 4(22)(22)(22) 4(22)8
+N1:drmrfmrt,d l-sfmrmds d-rmrfmrt,d l-sfmrmds rmrt,s,fmrt,s,- sf-mmF-Fs d'ttls lssfm rmfslfrdmrd
+N2:#s, dtdtrdt-s ltdrdrd-t d-ddtrdt-s ltdtddd-t sss-ssss-s- sltdddd-t ddd-dddt-d tt-d-l-st-d
+N3:#t, mfssssf-m f-sssll-s mF-ssssf-m s-sssFr-r tdt-trdt-t- mr-dllr-r ssf-mfss-s ss-sdrfmf-m
+N4:#f, dddstds-df'-mtdfF-s l-lsstds-df'-mrdll-s sss-stds-sf mfsllrr,-s mmf'-df'mr-d sf-m,-f-ss-d
+Y1:Hitako izao, sakaiza/Ny fahasambarana/Ka ny foko faly, ravo,/Manam-pi_adanana/Teo am-pototry ny hazo/Nijalian’ny Tompoko,/Te_o aho no nahazo/Famelana heloka!
+Y2:He, ny indrafo niriko/Efa azoko tokoa/Ka Jesosy no fidiko/Fa\ Izy fototry ny soa!/He, ny rany sarobidy/Nanadio ny otako/I\zaho efa vo_avidy/Lanitra no lovako!
+Y3:Tena so_a mahagaga/I\zao nomenao a\hy izao,/Fa izaho i\zay mpanota/Di_a nohavaninao!/Ka izaho dia hidera/I\zato fiti_avanao/Ary ko_a hanambara,/Jeso ô, ny herinao!
+Y4:Ry Mpamonjy ô, mba raiso/I\zao fisaorako izao/Ka izay rehetra ahy/Dia atolotro Anao,/Raha tonga re ny fetra/Hi_alako sasatra,/Ento aho hito_etra/Eo anilanao arỳ!

@@ -1,4 +1,4 @@
-M0:|c:Ab|m:4/4 Miadanadana|t:FFPM 725 Alina ny andro|a:W.E. Cousins 1840-1939|h:(Old St. Co., P.88)|r:PM
+M0:|c:Ab|m:4/4 Miadanadana|t:FFPM 725 Alina ny andro|a:William Edward Cousins 1840-1939|h:(Old St. Co., P.88)|r:PM
 U0:z0:4444 88/ 4444 84/4 88 G/ 4444 448/ 4444 444/4 88 C/488G
 N1:#s, mdtrds mdtrds sltd s'mrtdmr s'mrtdmr rmFs tdrd
 N2:#m, s5m s5m mffs 17 lt fmfm

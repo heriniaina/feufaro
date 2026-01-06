@@ -1,0 +1,16 @@
+Q0:${N:New}M0:|c:D|m:4/4|r:PM|a:Ramahandry - Rainijohnson|h:(Major, 188)|t:FFPM 687 Ny tranon'ny Raiko
+M0:|c:G|m:4/4|r:PM|a:Ramahandry - Rainijohnson|h:(Major, 188)|t:FFPM 687 Ny tranon'ny Raiko
+U0:zC:(22) 4224(22) 4224/(22) 422422 4224/(22) 4224(22) 4224/(22) 422422 4228/ 4y8 4228 4y8 4228 4y8 4224/4 4444 C
+Q0:${N:New}N1:#m mfsltdmfsltd dwt4ltdlls mfsltdmfsltd dwt4ltdrrd lltdssms r,r,mflsFs lltdssms slltrd
+N1:#m mfsltdmfsltd dwt4ltdlls mfsltdmfsltd dwt4ltdrrd lltdssms r,r,mflsms lltdssms sllttd
+Q0:${N:New}N2:#t, drmffmdrmffm mwr4drmffm drmffmdrmffm mwr4drmffm ffslmmdm ttdrfmRm ffslmmdm mffrfm
+N2:#t, drmffmdrmffm mwr4drmffm drmffmdrmffm mwr4drmffm ffslmmdm ttdrfmdm ffslmmdm mffrfm
+Q0:${N:New}N3:#f dwd5-d5- s7d4- d5-d5- s7tts f4d4 s6ls d9 llsss
+N3:#f dwd5-d5- s7d4- d5-d5- s7ttd f4d4 s4fsss d9 llsss
+Q0:${N:New}N4:#s, dwd5wd5 ms'fmrssd 5-d5-d5 ms'fmrs3s's'd f4d4 s'4d4 f4d5 ffssd
+N4:#s, dwd5wd5 ms'fmrs'2d 5-d5-d5 ms'fmrs'5d f4d4 s'4d4 f4d5 frs's'd
+Y1:Ny tranon'ny Raiko Trano madio/Tsy misy mahory na zava-manjo,/Avi_a, ry malahelo! Hankao/Mizora, fa Izy hampiditra\ anao./${R=}Sambatra re, i\zay tonga ao: Sambatra re, i\zay tonga ao/Faly tokoa/Faly tokoa/izay tafiditra\ ao.
+Y2:Mandalo izao fi_ainana\ izao,/Ka aza sondriana atỳ hi_anao/Ny ratsy izay mitaona reseo,/Ny any an-danitra no mba irio
+Y3:He, ao no ho hitantsika tokoa/Ny tavan'ilay Zanakondry madio;/Ny mpino tetỳ no efa ao koa,/Maniry hihaona\ amintsika tokoa.
+Y4:Tsy misy manjo i\zay afa-mankao,/Na andro mahory hitseran'ny fo;/Fa any tsy misy alina koa,/Tanàna mazava, fonenana soa,
+Y5:Ny mino rehetra ory tetỳ/Tafakatra any ka faly tokoa,/Mihira ny famonjen'i Jeso,/Midera ny fi_andri_anan'ny Ray.

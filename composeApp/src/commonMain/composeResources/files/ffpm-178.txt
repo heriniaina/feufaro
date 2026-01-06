@@ -1,4 +1,4 @@
-M0:|c:C|m:4/4|t:FFPM 178 Avia Fanahy ô, Midìna|a:W.E. Cousins 1840-1939|h:ST. GEORGE Henri John Gauntlett 1805-1876|u:https://hymnary.org/tune/st_george_gauntlett
+M0:|c:C|m:4/4|t:FFPM 178 Avia Fanahy ô, Midìna|a:William Edward Cousins 1840-1939|h:ST. GEORGE Henri John Gauntlett 1805-1876|u:https://hymnary.org/tune/st_george_gauntlett
 U0:zC:4 4444 C/4 4444 C/4 4444 624/4 444(22) C
 N1:m#f flsfm, / mrddtd/ slFstrrd/ #dlsmrmfm
 N2:#t, d4td/ ssmssm/ mmrrs4/ d4twd

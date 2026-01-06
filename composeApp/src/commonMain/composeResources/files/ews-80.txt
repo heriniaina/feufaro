@@ -1,0 +1,20 @@
+M0:|c:Ab|m:9/4|r:8787D|t:EWS 80 I will sing of my Redeemer|h:MY REDEEMER James McGranahan 1840-1907|a:Philip Paul Bliss 1838-1876|u:https://hymnary.org/page/fetch/NCHT1887/251/high
+U0:zO:(44)4 CC(44)4 CC/ (44)4K4(44)4 O/(44)4 CC(44)4 CC/(44)4 K4(44)4 O/${m:12/4} (44)4 848484(44)4 848484/(44)4 848484(44)4 8484C/(44)4 848484(44)4 848484/(44)4 84848484 8484C
+N1:#s, sdrmmmrdrr strfffmrm sdrmmmrdrr stdrrrdtd drmf-4fldfm-m-3 sdmr-4rrdrm-4    drmf-4fldfm-m-3 sdms'-4fmrd-4
+N2:#m, m-fsssfmss s-ssss-ss m-fsssfmss s-ssss-ss mfsl-4lflls-s-3 mssss4ss-ss-4    mfsl-4lflls-s-3 msdm'-4rdtdslls
+N3:#s, d-dddd-dtt t-trrrdtd d-dddd-dtt trmfffmrm d-d8-d8 ms'f----f fmrd6-d8-d8 ms'8 fmmffm
+N4:d-dddd-d#s, ss s-ssss-s#d, d d-dddd-dss s-ssss-sd d'-d'f7-fd7-ds5-sltd'6-d'f7-fd6 d'm'd's8 ${s:d'----}d----
+O1:v34:of my Re_deem_er, Sing, O sing of my Re_deem_er!
+O2:v24:he pur_chased me,
+O3:v34:He pur_chased me; on the cross He sealed my par_don, On the cross he sealed my par_don, paid the debt and made me free, and made me free
+O4:v23:and made me free.
+O5:v34:my dear Re_deem_er; I will praise my dear Re_deem_er!
+O6:v24:phant power I'll tell:
+O7:v34:phant power I'll tell: how the vic_to_ry he gives me, how the vic_to_ry he gives me, o_ver sin and death and hell
+O8:v23:and death and hell.
+O9:v4:With his blood
+O10:v4:His tri_um
+E1:I will sing of my Re_deem_er/and his wond_rous love to me;/on the cruel cross he suf_fer_ed,/from the curse to set me free./Sing, O sing_${O:1}_4of my Re_deem_2er!/_3With his blood_${O:2}_4he ${O:9}pur_chased me;/${O:3}_4on the cross_5he sealed my par_2don,/_3paid the debt,_5and made me free._${O:4}_5
+E2:I will tell the wond_rous sto_ry,/how my lost es_tate to save,/in his bound_less love and mer_cy,/he the ran_som free_ly gave./I will praise_${O:5}_4my dear Re_deem_2er,/_3his tri_um_${O:6}_4phant ${O:10}power I'll tell:/${O:7}_4how the vic_5to_ry he gives_2me/_3o_ver sin_5and death and hell._${O:8}_5
+E3:I will sing of my Re_deem_er/and his heaven_ly love for me;/he from death to life has brought me,/Son of God, with him to be./Sing, O sing_${O:1}_4of my Re_deem_2er!/_3With his blood_${O:2}_4he ${O:9}pur_chased me;/${O:3}_4on the cross_5he sealed my par_2don,/_3paid the debt,_5and made me free._${O:4}_5
+

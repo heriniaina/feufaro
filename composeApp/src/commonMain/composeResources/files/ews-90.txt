@@ -1,0 +1,12 @@
+M0:|t:EWS 90 Glory be to Jesus|r:6565|c:F|m:4/4|a:Italian hymn 18th century; tr: Edward Caswall 1814-1878|h:WEM IN LEIDENSTAGEN Friedrich Filitz 1804-1876)|u:https://hymnary.org/page/fetch/CMH1890/41/high
+I0:ffpm-113.txt:^(M|E|N3)
+N3:    ssssm-m mmsss smfss-s sslsm
+E1:Glo_ry be to Je_sus,/Who, in bit_ter pains,/Poured for me the life_blood/From His sac_red veins!
+E2:Grace and life e_ter_nal/In that blood I find;/Blest be His com_pas_sion,/In_fi_nite_ly kind.
+E3:Blest through end_less a_ges/Be the pre_cious stream/Which from end_less tor_ments/Doth the world re_deem.
+E4:There the faint_ing spi_rit/Drinks of life her fill;/There as in a foun_tain/Laves her_self at will.
+E5:O, the blood of Christ! it/Soothes the Fa_ther’s ire;/Opes the gate of Hea_ven;/Quells e_ter_nal fire.
+E6:A_bel's blood for venge_ance/Plead_ed to the skies;/But the blood of Je_sus/For our par_don cries.
+E7:Oft as it is sprink_led/On our guil_ty hearts,/Sa_tan in con_fus_ion/Ter_ror struck de_parts.
+E8:Oft as earth ex_ult_ing/Wafts its praise on high,/An_gel hosts, re_joic_ing,/Make their glad re_ply.
+E9:Lift we then our voic_es,/Swell the migh_ty flood;/Loud_er still and loud_er/Praise the pre_cious blood!

@@ -1,0 +1,9 @@
+M0:|c:G|m:4/4 Milantolanto P=80|t:FFPM 664 Nalain'ny Mpahary ity zaza ity|a:Stef. Ramaka1874-1957|h:Stef. Ramaka 1874-1957|r:11.8.11.8.11.9.11.8
+U0:zC:${x2} 4 422422 4224/4 422422 C/${x0}4 422422 4224/22 422422 C/22 (22)224/22 4224/${Ritenuto} 4 (22)22422 $QC
+N1:#l, s,mrmfmrddrm 3rdtdrd s,m3rrmf3m 3rdtdrd mrrmfsfmdrm mfsmrdtdr mfs-Fsl'msfdrm mr-mfmmrd
+Q0:${N:New}N2:#m, sdtTlllsltd 3s4fm s4ttTlrrd 3s4fm dttdrttdlss drm'sSlFFs ssd-d3l5S 2l-lSssfm
+N2:#m, sdtTlllsdtd 3s4fm s4ttTlrrd 3s4fm dttdrttdlss drm'sSlFFs ssd-d3l5S 2l-lSssfm
+N3:#t, msfmdffmmfm mstdrmtd mdmmffsls 5tdrmtd s5rrddtd s3m3rdt drm-RmmdDrdt 3l,rDrddtd
+N4:#m, d4f3slsd ds6d, d4rrDrttd ds6d, #r, ds6lfrd, d4mlrrs 4d4llrffm mf-mrsssd,
+Y1:Nalain'ny Mpahary ity zaza\ ity/Ho sambatra mandrakizay./Mi_andry antsika nilaozany\ atỳ,/Fa mbola hihaona indray./${R=}Onòny ny fonao, ry mana-manjo,/Ao an-danitra izy izao,/Ravo izy izao,/Fa ny lapan'ny Ray/Fonenana mandrakizay.
+Y2:Nafahana amin'ny loza etỳ/Ka tretrika izy izao,/Ny nofo ho lo no alevina\ atỳ/Fa any ny tena vaovao.

@@ -1,0 +1,5 @@
+M0:|a:alt. Basil Woodd 1760-1831|r:8787D|h:DURCHBRECHER Johann Anastasius Freylinghausen 1670-1739|t:EWS 217 Hail, O Source of every blessing|c:D|m:4/4|u:https://hymnary.org/page/fetch/LHPN1913/179/high
+I0:ews-85.txt:^(M|E)
+E1:Hail, O Source of ev'_ry bles_sing,/Fa_ther of our hu_man race!/Gen_tiles now, Your grace pos_sess_ing,/In Your courts ob_tain a place./Grate_ful now, we fall be_fore You,/In Your Church re_joice to live,/See Your glo_ry and a_dore You,/Thank_ful for the grace You give.
+E2:Once far off but now in_vit_ed,/We ap_proach Your sacr_ed throne,/In Your co_ve_nant u_nit_ed,/Re_con_ciled, re_deemed, made one./Now re_vealed to East_ern sa_ges,/See the Star of Mer_cy shine,/Myst'_ry hid in form_er a_ges,/Myst'_ry great of love Div_ine.
+E3:Hail, O all_in_vit_ing Sav_iour!/Gen_tiles now their off'_rings bring,/In Your temp_les seek Your fa_vor,/Je_sus Christ, our Lord and King./May we, bo_dy, soul, and spi_rit,/Live de_vot_ed to Your praise,/Glor_ious realms of bliss in_he_rit,/Grate_ful anth_ems e_ver raise.

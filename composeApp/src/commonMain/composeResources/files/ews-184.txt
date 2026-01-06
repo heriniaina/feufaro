@@ -1,0 +1,10 @@
+M0:|a:Katherine Hankey 1834-1911|r:7676D|h:William Howard Doane 1832-1915|t:EWS 184 Tell me the old, old story|c:C|m:4/4|u:https://hymnary.org/page/fetch/AS1936/71/high
+U0:z0:4y44 84/4 444(y) (84)/4 44(22)(22) (44)$Q4/4 4(22)4(22) Cz4/ (22)y44 (y)8/4 (22)(22)44 C/4 44(22)(22) (44)$Q4/4 4(22)4(22) Cz4/ 4y44 84z4/ 4y4484z4/ 4y44 84/4 44(22)$Q4 G
+N1:#r  mmfssls sdddmFs- sdddtlsltd lsfmrsfm rdrmffmfs sFsltdFs  sdddtlsltd lsfmrsfm mmfssls #s ttdrrrd mmrdddl lsdtdrd
+N2:#l, ddrmmfm mmmmdRmr fmmmsfmfsl fmrdtmrd tltdrrdrm mr-r-Frr  fmmmsfmfsl fmrdtmrd ddrmmfm    ffmfffm ssfmsff fmmrmfm
+N3:#f  ssssddd dllll-dt ssss-d-d-d dds-ss-s s-sssss-d dltdtldt  ssss-d-d-d dds-ss-s sssdddd    rrdtttd ddssTld ddss-ss
+N4:   ddddddd dllll-s- sddd-d-f-f fss-s,2-d s,-s,4d-d dr-r-rrs, sddd-d-f-f fss-s,2-d dddddfd    ssssssd dddddff fsss-s,d
+E1:Tell me the old, old sto_ry/Of un_seen things a_bove,/Of Je_sus and His glo_ry,/Of Je_sus and His love./Tell me the sto_ry simp_ly,/As to a lit_tle child;/For I am weak and wea_ry,/And help_less and de_filed./${R=}Tell me the old, old sto_ry;/Tell me the old, old sto_ry,/Tell me the old, old sto_ry/Of Je_sus and His love.
+E2:Tell me the sto_ry slow_ly,/That I may take it in/That won_der_ful re_demp_tion,/God's re_me_dy for sin./Tell me the sto_ry oft_en,/For I for_get so soon;/The ear_ly dew of morn_ing/Has passed a_way at noon.
+E3:Tell me the sto_ry soft_ly,/With earn_est tones and grave;/Re_mem_ber I’m the sin_ner/Whom Je_sus came to save./Tell me the sto_ry al_ways,/If you would real_ly be,/In a_ny time of trou_ble,/A com_for_ter to me.
+E4:Tell me the same old sto_ry/When you have cause to fear/That this world's emp_ty glo_ry/Is cost_ing me too dear./Tell me the sto_ry al_ways,/If you would real_ly be,/In a_ny time of trou_ble,/A com_for_ter to me.

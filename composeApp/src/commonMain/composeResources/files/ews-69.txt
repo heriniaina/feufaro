@@ -1,0 +1,6 @@
+I0:ews-9.txt:^(M|E)
+M0:|t:EWS 69 A good high Priest is come|a:John Cennick 1718-1755|c:G|m:4/4|r:6.6.6.6.8.8.
+E1:A good High Priest is come,/sup_ply_ing Aa_ron's place,/and ta_king up his room,/dis_pens_ing life and grace;/the law by Aa_ron's priest_hood came,/but grace and truth by Je_sus' name.
+E2:He once temp_ta_tions knew/of ev_ery sort and kind,/that He might suc_cor show/to ev'_ry temp_ted mind;/in ev'_ry point the Lamb was tried/like us, and then for us He died.
+E3:He died, but lives a_gain,/and by the throne He stands,/there shows how He was slain,/op'n_ing His pier_cèd hands;/our Priest a_bides and pleads the cause/of us who have trans_gressed His laws.
+E4:I o_ther priests dis_claim,/and laws and off'_rings too;/none but the bleed_ing Lamb/the migh_ty work can do;/He shall have all the praise: for He/has loved, and died, and lives for me./

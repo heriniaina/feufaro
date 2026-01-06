@@ -1,4 +1,4 @@
-M0:|c:Eb|m:4/4 Miadanadana|r:10.10.10.10|t:FFPM 255 Ny ran'ny Zanak'ondry latsaka|a:Jens Marius Giverholt 1848-1916 Nad. O. Eilertsen 1860-1894|h:(Melodiboken, 218)|u:https://hymnary.org/tune/ak_lammets_blod_det_dyrebare_blod
+M0:|c:Eb|m:4/4 Miadanadana|r:10.10.10.10|t:FFPM 255 Ny ran'ny Zanak'ondry latsaka|a:Jens Marius Giverholt 1848-1916 Nad. Ole Eilertsen 1860-1894|h:(Melodiboken, 218)|u:https://hymnary.org/tune/ak_lammets_blod_det_dyrebare_blod
 Q0:${N:New}U0:z8:${x3} z2222 622222 8/${x0} z2222 222244 8
 Q0:${N:New}N1:ssfmsddfmr/ rrft,rrdmrd/ ssd'trfflls/ sld'sfmrft,d
 Q0:${N:New}N2:#s, drrd4rdt/ t6lttd/ dr6dtd/ tddrrdllss

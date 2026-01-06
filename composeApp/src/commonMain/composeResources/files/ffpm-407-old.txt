@@ -1,0 +1,2 @@
+I0:ffpm-407.txt:^(U|N)
+I1:ffpm-640.txt:^(M|Y|Q)

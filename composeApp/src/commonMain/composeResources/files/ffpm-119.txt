@@ -1,0 +1,9 @@
+M0:|t:FFPM 119 Hianao, ry Tompon'aiko|a:Ernst Christoph Homburg 1605-1681 nad. P. Pedersen 1839-1880|r:87878877|h:Ludwig Mathias Lindeman 1812-1887|c:Ab|m:4/4
+U0:z0:6244 4444/ 624(22) 4(22)${DC}8/ 4444 4444/ 6244 4444/ 4444 448/ 4444 448
+N1:#s, dslsdms'r mmrs-lt-s ttsm,mmdl fmfmrddt drmdmfs' fmrddtd
+N2:#m, msffmlss  sFss-sF-s sFmmmSll  llSlSllS lsssddT  lsfmsss
+N3:#s, dddtddrt  dltt-mrdt stttttdm  rmrmmmmm mrdms'fd ddtdrrm
+N4:#r, dmfsllts d,2tmrd,r-s  mRmsSmld r'dtdtlmm ltddTlm fsSlssd,
+Y1:Hi_anao ry Tompon’aiko,/Maty no\ho ny otako;/${D:Tsy mba takatry ny saiko,/I\zany fijali_anao,/}Nefa sitrakao nijaly,/Hahazo_ako mifaly,/Ry Jesosy, Hi_anao/No isaorako izao.
+Y2:Safotry ny fandatsana/Hi_anao, Mpanavotra,/${D:Handovako fanjakana/Feno voninahitra./}Vo_aratra, vo_a_eso,/Ary vo_asatro-tsilo/No\ho ny hadiso_ako,/Ko_a dia isaorako.
+Y3:Ti_anao i\zahay mpanota/Helokay no nentinao;/${D:Resinao ny tambin’ota,/Izahay nafahanao;/}Vo_alo_anao ny trosa,/Izahay mpanota kosa/Tonga olom-potsinao,/Ka derainay Hi_anao.

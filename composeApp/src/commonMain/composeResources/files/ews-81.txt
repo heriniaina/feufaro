@@ -1,0 +1,10 @@
+M0:|c:F|m:3/4|t:EWS 81 The hour in dark Gethsemane|a:Edward Payson Hammond 1831-1910|h:Asa Hull (1828-1907)|r:CMD|u:https://hymnary.org/page/fetch/MPH1908/37/high
+U0:z8:4 2244 224/4 6222 8/4 2262 224/4 6222 ${DC}8/
+N1:  mmrrffmm ssmdmr mfslllss sssfrd
+N2:  ddttrrdd mmdddt dddddddd dttttd
+N3:#r ssssssss ddssss sfmfffmm mrrrfm
+N4:#f,dssssddd dddmds dlsffddd dssssd
+E1:The hour in dark Ge_thse_ma_ne/I ne_ver shall for_get,/When Christ a_lone the bat_tle fought,/In grief and bloo_dy sweat./${R=}${D:Ge_thse_ma_ne, Ge_thse_ma_ne,/I must re_mem_ber thee,/Where God’s e_ter_nal son I saw/In prayer on bend_ed knee.}
+E2:When I a_mong thy so_lemn trees,/In spi_rit gazed a_round;/I saw the bur_den of my sin/On him with judg_ment bound.
+E3:I saw him temp_ted to des_pair,/By an_guish, grief, bent low;/The depth of pain he suf_fered there/No man can ful_ly know.
+E4:If e_ver, Lord, my love to thee/Should cold and fruit_less be,/O show me in Ge_thse_ma_ne/Thy suf_fering there for me.

@@ -1,4 +1,4 @@
-M0:|c:E|m:3/4|r:L.M.|t:FFPM 501. Namely Mafy Loatra|a:W.E. Cousins 1840-1939|h:H.P. Smith, 1825-1898
+M0:|c:E|m:3/4|r:L.M.|t:FFPM 501. Namely Mafy Loatra|a:William Edward Cousins 1840-1939|h:H.P. Smith, 1825-1898
 U0:z0:4448484C/44484(44)4C/44484(44)4(44)/48484(44)4C
 N1:#rmmmfmrrr/ssfmddtls/slsdttlsf-/mrd, fmrltd,
 N2:#s,d5llt/tdrdmmrdt/rrrddd-ddt/dtlrdl-ss

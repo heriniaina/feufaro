@@ -1,0 +1,7 @@
+M0:|t:EWS 32 (675) Your hand, o Lord, in days of old|c:F|m:4/4|h:ST MICHAELS Charles Henry Purday|a:Edward Hayes Plumptre (1821-1891)|r:14.14.14.14|u:https://hymnary.org/tune/st_michaels_55435
+I1:ews-32.txt:^(M|U|N)
+U0:zC:4 6244 6244 4444 (84)/4 6244 6244 4(22)44 (84)/ 4 6244 6244 4444 C/4 6244 6244 4(22)44 (84)
+N1:#l, ssfmsfmrfmdlrdt   ssfmsfmrfmfrdtrd  srdtsfmrrmmFFs ssfmsfmrfmfrdtrd
+N2:#f, mmrddtdtrdsfls-   dddddtdtrdl-sss-  stlssrdtrddrdt mmrddtdtrdl-sss-
+N3:#t, ssssssssssddfmr   mmlsssssssf-mrfm ss'ddlsssssllll ssssssssssf-mrfm
+N4:#f, ddddmrdstdm,fr,s- ddddmrdstdf-ssd- sssssssstdlrr,s ddddmrdstdf-ssd-

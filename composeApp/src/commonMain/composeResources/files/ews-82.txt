@@ -1,0 +1,10 @@
+M0:|c:G|m:4/4|r:PM|a:John Lawley 1859-1922|h:SWEET REST IN HEAVEN William Batchelder Bradbury 1816-1868|t:EWS 82 (782) Come, with me visit Calvary|u:https://hymnary.org/page/fetch/SoV1890/255/high|T:To the uttermost he saves
+U0:zC:4 4444 84/4 4444 C/4 4444 84/4 4444 ${DC}C/22 4444 C22 4444 C/22 44422 44$Q4/22 224(44) 8z4
+N1:#s, dmmrmfm rddrrm smmrmfm rdmrtd drmmmms'fmrrrmf mrdmmddrmf mrddmrtd
+N2:#s, sddtddd lssttd sddtdtd lsssss ssddddm rdtttdt dtdddssldr llssssss
+N3:    mssssls fmmsss mssssss fmdffm mssssss ssssfmr sfmssmmfll sfmmdffm
+N4:#m, dddsddd fs4d   dddsdrd fs4d   dtddddd tdsssss ssd5fmr,   mfsssssd
+E1:Come, with me vis_it Cal_vary/Where our re_deem_er died;/His blood now fills the foun_tain,/‘Tis deep, ‘tis full, ‘tis wide./${D:He died from sin to se_ver/Our hearts and lives comp_lete;/He saves and keeps for e_ver/Those liv_ing at his feet./}${R=}To the ut_ter_most he saves,/To the ut_ter_most he saves;/Dare you now be_lieve/And his love re_ceive?/To the ut_ter_most he saves.
+E2:God’s great, free, full sal_va_tion/Is of_fered here and now;/Comp_lete blood-_bought re_demp_tion/Can be ob_tained by you./${D:Reach out faith’s hand, now claim_ing,/The cleans_ing flood will flow;/Look up just now, be_liev_ing,/His ful_ness you shall know.}
+E3:I will sur_ren_der ful_ly/And do my Sa_viour’s will;/He shall now make me ho_ly/And with him_self me fill./${D:He’s sav_ing, I’m be_liev_ing,/This bles_sing now I claim;/His Spi_rit I’m re_ceiv_ing,/My heart is in a flame.}
+E4:I’ve wond_rous peace through trust_ing,/A well of joy with_in;/This rest is e_ver_last_ing,/My days fresh tri_umphs win./${D:He gives me heaven_ly mea_sure,/Pressed down and run_ning o’er;/O what a price_less trea_sure,/Glo_ry for e_ver_more!}

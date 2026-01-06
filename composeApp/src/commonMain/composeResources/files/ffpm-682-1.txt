@@ -1,0 +1,9 @@
+M0:|c:Bb|m:4/4|t:FFPM 682 (1) Hianao, Jehovah Tompo|a:Rabehiandrana 1912-|h:Rabehiandrana 1912-
+U0:zC:4 4444 (44)4/4 444(22) C/4 4444 (44)4/4 4444 C/4 4444 (422)4/z22 4444 C/(22) (22)(22)4(22) (44)4/(22) 4462 C
+N1:#f, d,3m,sdwt sdmrrwd ssFfrfwm dtstls sdddsm-rd df'4m swlwtwdDwrmf mrdmrdd
+N2:#d, d4rmr3 sslsfm dDrrfrwd rrmrdt, ssmmmsfwm mfffss mwfwfwmmwfsl slssfmm
+N3:#m, d4tdls td3twd mmlsstwd FsssFs sdssddt-d Tltdrm' dwdwrwdlwlDr Drm'dtdd
+N4:#d, d'tlsfmFs fmdfswd dl,rt,t,s,sd l,t,drrs, smddms-Sl sfsltd' dmfmrsllsfmr mfsssdd
+Y1:Hianao, Jehova\h Tompo,/No itoki_ako,/Ka tsy matahotra\ aho/Fa manana Anao./Ry harambato mafy,/I\zay ao mandrakizay,/Ny foko tsy hanahy/Fa miankina\ aminao.
+Y2:Mitsoka mafy loatra/Ny rivo-daza re,/Kanefa tsy hihoatra/Ny fefy lehibe./Ry Aron'ny tanora,/Ry Tokin-dehibe/Ho heriko\ isan'ora/Ny herinao anie!
+Y3:Ra\ha tonga re ny fetra,/Ny andro tapitra,/Haneno ny trompetra,/Hihovitrovitra./Kanefa matoki_a,/Ry foko, fa Jeso/Hitantana ny di_a/Ho eo anilanao.

@@ -1,0 +1,7 @@
+M0:|c:G|m:4/4|r:87877788|a:Thomas Hansen Kingo 1634-1703 Nad. L. Dahle 1843-1925 sy M.J. Meeg 1851-1924|h:Louis Bourgeois 1510-1561|t:FFPM 331 Mba soraty ao am-poko
+U0:z0:4444 (22)(22)44/ 4444 44${DC}6z2/ 444(22) (22)46z2/ 44(22)(22) (22)(22)6z2/ 4444 444$Q4/ 4444 44(44)Cz4
+N1:drmrd-t,-l,s, drmfmrd mfsf-m-rm ssl-s-f-m-r msfmdrmd msfmrmr-d
+N2:#m, ssssmFs-Fs ssslsfm dltl-sltd sTl-dtl-slt drdtlltl sdddddt-s
+N3:#t, mrdtd-r-rt dtdddtd drrdrm-ss mddfmrdrm-s sslrmlSm mmfslssfm
+N4:#m, dtdsl-tdrs msdfssd lrsltd-sd dmf-s-ltd-s dtlSlfml dTlsfss-d,
+Y1:Mba soraty ao am-poko,/Jeso, ny Anaranao!/${D:Mba arovy tsy haloto/Ny kasen’ny tananao./}Hi_anao, Jesosy ô,/No ho voninahitro!/Hi_anao, ry Vo_ahombo/No Mpanjakako sy Tompo!

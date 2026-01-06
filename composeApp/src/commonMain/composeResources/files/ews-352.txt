@@ -1,0 +1,10 @@
+M0:|c:Bb|m:2/4|t:EWS 352 He wills that I should holy be|a:Charles Wesley 1707-1788|h:ERNAN Lowell Mason 1792-1872|r:LM|u:https://hymnary.org/page/fetch/SAM1880/31/high
+I0:ffpm-242-1.txt:^(M|E|N3|N4)
+N3:#s, dsddmr-r-d ddddtrr-rdt dsddmr-r-d ddddd-s-s-s
+N4:#d, ddddds-s-d fffds-r-r-s ddddds-s-d fffmd-s-s-d
+E1:He wills that I should ho_ly be;/That ho_li_ness I long to feel,/That full di_vine con_for_mi_ty/To all my Sa_viour’s right_eous will.
+E2:On thee, O God, my soul is stayed,/And waits to prove thine ut_most will;/The pro_mise, by thy mer_cy made,/Thou canst, thou wilt in me ful_fil.
+E3:Thy lov_ing Spi_rit, Christ, a_lone/Can lead me forth and make me free,/Burst eve_ry bond through which I groan/And set my heart at li_ber_ty.
+E4:Now let thy Spi_rit bring me in,/And give thy ser_vant to poss_ess/The land of rest from in_bred sin,/The land of per_fect ho_li_ness.
+E5:Lord, I be_lieve thy power the same,/The same thy grace and truth en_dure;/And in thy bles_sèd hands I am,/And trust thee for a per_fect cure.
+E6:Come, Sa_viour, come and make me whole,/En_tire_ly all my sins re_move;/To per_fect health res_tore my soul,/To per_fect ho_li_ness and love.

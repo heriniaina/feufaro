@@ -1,0 +1,9 @@
+M0:|c:D|m:2/4|a:Gustava Kielland 180-1889 Nad. M. Lono 1866-1917|h:Gustava Kielland 1800-1889|t:FFPM 798 Izahay zazakely manatona Anao
+U0:z4:z22 422 422 422 4/z22 422 422 (62) 4/ z22 422 422 422 4/z22 422 422 (62) 8/ y22224 / y22224/ 4(22)(22)4 (22)4422 22222222 8$Q6
+N1:dsssmddllls sd'sfmsmr-d dsssmddllls sd'smmfrr-d #m ddtdrts ddtdrts dt-l-sf-#t,mrd mrmflssftrd
+N2:#t, ddrrdddfffm tdrdddddtd ddrrdddddrm rdrdddddtd mmfffff mmfffff mmrdrmdrdtd drDrmrrtttd
+N3:dmffsssflld' sssssmsf-m dmffsssfffm sssssfff-m sssssss sssssss ls-ltd'lssfm sllllssssfm
+N4:#s, ddrrmmmfffd fmtddsss-dddrrmmmfltd fmtddrrs-d ddrdtrs' ddrdtrs' lm-f-dltdsd dfmrdttrs'sd
+Y1:I\zahay zazakely manatona\ Anao/Ry Jeso i\zay teraka\ androany/Fa tonga hanavotra\ anay Hi_anao/Ka faly\ izahay no\ho izany/${R=}Mitehafa tanana/Dera no asandratra/Mihobi_a, mifali_a/Fa Kristy Tompo teraka ho\ antsika.
+Y2:I\zahay zazakely maniry izao/Ho tena sakaiza toko_a./Ka avy\ izahay mba hanaraka\ Anao,/Ry Jeso Mpanjaka Tsitoha.
+Y3:I\zahay zazakely mangataka\ Anao/Hamory ny zaza rehetra,/Fa be ny ankizy mi_andry Anao/Ho Tompon'ny tany rehetra.

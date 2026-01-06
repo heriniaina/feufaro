@@ -1,0 +1,7 @@
+M0:|T:Near the cross|t:EWS 88 Jesus, keep me near the cross|a:Frances Jane (Fanny) Crosby 1820-1915|r:7676D|h:William Howard Doane 1832-1915|c:F|m:6/4|u:https://hymnary.org/page/fetch/TH41952/269/high
+I0:ffpm-115.txt:^(U|Y|M)
+U0:z0:8484 848z4/ 8484 C8z4/ 8484 84(44)z4/ 8484 C8z4/ 84C84C/ 8484 CC/ 8484 848z4/ 8484 C8z4
+E1:Je_sus, keep me near the cross,/There a pre_cious foun_tain;/Free to all, a heal_ing stream,/Flows from Calv'_ry's moun_tain./${R=}In the cross, in the cross/Be my glo_ry e_ver,/Till my ran_somed soul shall find/Rest bey_ond the ri_ver.
+E2:Near the cross, a tremb_ling soul,/Love and mer_cy found me;/There the Bright and Morn_ing Star/Shed His beams a_round me.
+E3:Near the cross! O lamb of God,/Bring its scenes be_fore me;/Help me walk from day to day/With its sha_dow o'er me.
+E4:Near the cross! I'll watch and wait,/Hop_ing, trust_ing e_ver;/Till I reach the gold_en strand,/Just bey_ond the ri_ver.

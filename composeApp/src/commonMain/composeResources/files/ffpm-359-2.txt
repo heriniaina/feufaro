@@ -1,0 +1,7 @@
+M0:|c:Bb|m:3/4 Miadana|r:CM|t:FFPM 359 (2) Tsy renao va ny feon'ny Ray|a:J.A. Houlder 1844-1932|h:RETURN Thomas Hastings 1784-1872|u:https://hymnary.org/text/return_o_wanderer_to_thy_homehttps://hymnary.org/text/return_o_wanderer_to_thy_home
+I0:ffpm-359-1.txt:^(M|U|N)
+U0:z8:4 8484 (44)48/4  (44)4(44)4 8/4 84(44)4 (44)4 8/4 (44)4(44)4 8
+N1:#s, smrdsldls sltdrfmr smrd-ss'-fm ssltdmrd
+N2:#m, mmfmmflfm mfsss-ss fmfmsmmsss mf-ss-fm
+N3:#s, sstddd-dd ddrmtrdt tdtd-ddmrd dd-rd-td
+N4:#d, d6-d3f-mrt,ds sd3mss-td' df-fmssd

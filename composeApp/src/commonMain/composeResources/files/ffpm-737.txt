@@ -1,4 +1,4 @@
-M0:|c:Bb|m:4/4 Marisidrisika|t:FFPM 737 Ry Ray, tahionao|r:13.13.12.6.6|a:Ph. Rajohanesa 1879-1976|h:C. Malan 1787-1864
+M0:|c:Bb|m:4/4 Marisidrisika|t:FFPM 737 Ry Ray, tahionao|r:13.13.12.6.6|a:Ph. Rajohanesa 1879-1976|h:Henri Abraham Cesar Malan 1787-1864
 U0:zC:4 6244 C4 44(22)(22) (422)4/4 444(22) C4 4444 (844) G/ 82222 C4 4(22)44 C/4 4444 C4 4444 G/ 844 8(44) C
 N1:#s, sddmrd sllrdtls-f,m, sddm-rrdtltdtl-s fmrdtd sdtdrmr sddrrm sddrrm ltdrt-d
 N2:#d, smmsfmmffl-sfmr-d s4F-s7F-s 14 rms4 ml4S lfslsfm

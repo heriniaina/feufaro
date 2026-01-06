@@ -1,14 +1,27 @@
-M0:|c:D|m:4/4 Miadanadana|r:SM|t:Grace! 'tis a charming sound|a:(Maintimolaly) |h:(Union, 3)47|u:https://hymnary.org/page/fetch/SCS1911/246/high
-A7:z0:4y  (211)(22) 6/2 (22)(22) (22)(22) (44)/ 4y  2222 4211 2222/ 4y      2222 4/z22 y22  y22  y22  y22  2222 4228
+M0:|c:D|m:4/4|r:SM|t:EWS 234 Grace! 'tis a charming sound|h:CRANBROOK Thomas Clark 1775-1859|u:https://hymnary.org/page/fetch/SCS1911/246/high|a:Philip Doddridge (1702-1751)
 U0:z0:862 (44)(44)  C/4 (44)(44) (44)(44) (88)/ 862 4444 862  4444/ 444(22) 4444 8/z44 6244 6244 6244 6244 4444 88 G
 N1:#r dslsfmrd, sdtlslsfmmr ssltsltd z6 r'-r'-dtr'rFs sdddsd -Z #t rmmmrm -Z mr-d-dtd
 N2:#l, mdfmrdtd mmsfmd-tddt ttdrtdrd z6 s-s-Fsrrrr z4tmmmss -z s5ffsfmrm
 N3:#m sdddssfm dd-d-dss-s- z7 mmfsmdlt ttl-ssFlt z4ssddtd-ztddmdllslsss
 N4:dmfs-s,wd dd-d-fmrds,-  z7 ddrmdmFs ssr-st,rrs, smdmsd -z sd'3sd' -z d(fr)(mf)ss,d
-E1:Grace! 'tis a charm_ing sound/Har_mo_nious to my ear;/Heaven with the e_cho shall re_sound,/_6Heaven_2with the e_cho shall re_sound,/And all the earth shall hear./_2And all the earth shall hear./_2And all_2the_2earth shall hear.
-E2:Grace first contrived the way/To save rebellious man;/And all the steps that grace display/Which drew the wondrous plan.
-E3:Grace first inscribed my name/In God’s eternal book;/’Twas grace that gave me to the Lamb,/Who all my sorrows took.
-E4:Grace taught my wandering feet/To tread the heavenly road;/And new supplies each hour I meet,/While pressing on to God.
-E5:Grace taught my soul to pray/And made mine eyes o’erflow;/’Twas grace which kept me to this day,/And will not let me go.
-E6:Grace all the works shall crown,/Through everlasting days;/It lays in heaven the topmost stone,/And well deserves the praise.
-E7:O let Thy grace inspire/My soul with strength divine/May all my powers to Thee aspire,/And all my days be Thine./
+O1:v34:_7Heaven with the e_cho shall re_sound, Heaven
+O2:v23:_4And all the earth shall hear,/_2And all the earth shall hear/And all the
+O3:v34:_7And all the steps that grace dis_play/And
+O4:v23:_4Which drew the wond_rous plan./_2Which drew the wond_rous plan./Which drew the
+O5:v34:_7Twas grace that gave me to the Lamb,/’Twas
+O6:v23:_4Who all my sor_rows took./_2Who all my sor_rows took./Who all my
+O7:v34:_7And new sup_plies each hour I meet,/And
+O8:v23:_4While pres_sing on to God./_2While pres_sing on to God./While pres_sing
+O9:v34:_7Twas grace which kept me to this day,/’Twas
+O10:v23:_4And will not let me go./_2And will not let me go./And will not
+O11:v34:_7It lays in heaven the top_most stone,/It 
+O12:v23:_4And well de_serves the praise./_2And well de_serves the praise./And well de
+O13:v34:_7May all my powers to Thee as_pire,/May
+O14:v23:_4And all my days be Thine./_2And all my days be Thine./And all my
+E1:Grace! 'tis a charm_ing sound/Har_mo_nious to my ear;/${O:1}Heaven with the e_cho shall re_sound,/_6Heaven_2with the e_cho shall re_sound,/${O:2}And all the earth shall hear./_2And all the earth shall hear./_2And all_2the_2earth shall hear.
+E2:Grace first cont_rived the way/To save re_bel_lious man;/${O:3}And all the steps that grace dis_play/_6And_2all the steps that grace dis_play/${O:4}Which drew the wond_rous plan./_2Which drew the wond_rous plan./_2Which drew_2the_2wond_rous plan.
+E3:Grace first ins_cribed my name/In God’s e_ter_nal book;/${O:5}’Twas grace that gave me to the Lamb,/_6’Twas _grace that gave me to the Lamb,/${O:6}Who all my sor_rows took./_2Who all my sor_rows took./_2Who all _my _sor_rows took.
+E4:Grace taught my wande_ring feet/To tread the heaven_ly road;/${O:7}And new sup_plies each hour I meet,/_6And _new sup_plies each hour I meet,/${O:8}While pres_sing on to God./_2While pres_sing on to God./_2While pres_2sing _on to God.
+E5:Grace taught my soul to pray/And made mine eyes o’er_flow;/${O:9}’Twas grace which kept me to this day,/_6’Twas _grace which kept me to this day,/${O:10}And will not let me go./_2And will not let me go./_2And will _not _let me go.
+E6:Grace all the works shall crown,/Through e_ver_last_ing days;/${O:11}It lays in heaven the top_most stone,/_6It _lays in heaven the top_most stone,/${O:12}And well de_serves the praise./_2And well de_serves the praise./_2And well _de_2serves the praise.
+E7:O let Thy grace ins_pire/My soul with strength di_vine/${O:13}May all my powers to Thee as_pire,/_6May _all my powers to Thee as_pire,/${O:14}And all my days be Thine./_2And all my days be Thine./_2And all _my _days be Thine.

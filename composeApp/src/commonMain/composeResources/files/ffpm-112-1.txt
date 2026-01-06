@@ -1,0 +1,12 @@
+M0:|t:FFPM 112 (1) Tsy ny hahazo zavatra|c:Eb|m:4/4 Mitalaho|a:Edward Caswall 1814-1878 (avy amin'i St. Francis Xavier 1506-1552) Nad. C.T. Price 1847-1933|h:John Stainer 1840-1901|r:CM
+U0:zC:4 4444 4(22)$Q4/4 4444 C/4 4444 44$Q4/4 4444 C
+N1:drmlsf-sm rfmrdr rmfsd'2tt lsdffm
+N2:#l, d5rr-d rdtldt tdtdmmrr drddtd
+N3:mfsfsls-s sdmlms 6S3 lfmrss
+N4:dddfmr#f,t-d tlsfls sdrm4f' 2tdssd
+Y1:Tsy ny hahazo zavatra/Arỳ an-danitra/No iti_avako Anao/Ry Andriamanitra.
+Y2:Tsy no\ho ny atahorako/Ny fijali_ana,/Fa no\ho ny fiti_avanao,/No iti_avako.
+Y3:Voahombo, vo_alefona,/Voalatsa Hi_anao:/Nahinjitra ny tànanao/Tambony hazo teo.
+Y4:Iza\ho no ni_aretanao/Ny fijali_ana;/Ny ranao nanavotana\ a\hy/I\zay fahavalonao.
+Y5:Ka moa tsy fiti_avana/Havaliko Anao?/Ny foko no atolotro/Anao, ry Tompo ô!
+Y6:Ry Jeso Kristy masina\ ô!/Deraiko Hi_anao,/Fa Hi_anao Mpanjakako/Sy Andrimanitro!
