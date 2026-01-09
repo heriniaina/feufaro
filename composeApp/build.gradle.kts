@@ -13,6 +13,13 @@ plugins {
 }
 
 kotlin {
+    linuxX64 {
+        binaries {
+            executable {
+
+            }
+        }
+    }
     androidTarget {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
@@ -21,7 +28,20 @@ kotlin {
     }
     
     jvm("desktop")
-    
+
+    afterEvaluate {
+        afterEvaluate {
+            tasks.configureEach {
+                if (
+                    name.startsWith("compile")
+                    && name.endsWith("KotlinMetadata")
+                ) {
+                    println("disabling $name")
+                    enabled = false
+                }
+            }
+        }
+    }
     sourceSets {
         val desktopMain by getting
         
@@ -30,7 +50,11 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.koin.android) // Koin Android-specific extensions
             implementation(libs.koin.androidx.compose)
-
+            implementation("com.google.zxing:core:3.5.4")
+            implementation("androidx.camera:camera-view:1.5.2")
+            implementation("androidx.camera:camera-core:1.5.2")
+            implementation("androidx.camera:camera-camera2:1.5.2")
+            implementation("androidx.camera:camera-lifecycle:1.5.2")
         }
         commonMain.dependencies {
             implementation(compose.components.resources)
@@ -57,6 +81,9 @@ kotlin {
             implementation(libs.cafe.voyager.koin)
             implementation(libs.androidx.material.icons.extended)
             implementation(kotlin("stdlib-jdk8"))
+            implementation(compose.desktop.currentOs)
+            //implementation("org.jetbrains.compose.foundation:foundation-desktop")
+
             //implementation(libs.ktmidi)
         }
         commonTest.dependencies {
@@ -65,6 +92,8 @@ kotlin {
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
+            implementation("com.google.zxing:core:3.5.4")
+            implementation("com.google.zxing:javase:3.5.4")
         }
     }
 }

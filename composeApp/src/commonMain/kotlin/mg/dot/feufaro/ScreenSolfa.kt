@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import mg.dot.feufaro.solfa.LazyVerticalGridTUO
+import mg.dot.feufaro.ui.MainScreenWithDrawer
 import kotlin.math.roundToInt
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
@@ -61,82 +62,105 @@ object ScreenSolfa : Screen {
         val coroutineScope = rememberCoroutineScope()
         val scrollState = rememberScrollState()
 
-        Box(
-            Modifier.fillMaxSize()
-        ) {
-            Column(
-                Modifier
-                    .verticalScroll(scrollState)
-                    .pointerInput(Unit) {
-                        detectTapGestures(
-                            onDoubleTap = { offset ->
-                                menuPosition = offset
-                                showContextualMenu = true
-                            }
-                        )
-                    },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                if (showContextualMenu) {
-                    Popup(
-                        alignment = Alignment.TopStart,
-                        offset = IntOffset(
-                            menuPosition.x.roundToInt(),
-                            menuPosition.y.roundToInt()
-                        ),
-                        onDismissRequest = {
-                            showContextualMenu = false
-                        }
-                    ) {
-                        ContextualMenu(onMenuItemClick = { item ->
-                            println("Clicked: $item")
-                            showContextualMenu = false
-                        })
-                    }
-                }
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                ) {
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth()
-                            .windowInsetsPadding(WindowInsets.safeDrawing)
-                            .padding(start = 8.dp, end = 8.dp, top = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        val measureString: String by sharedScreenModel.measure.collectAsState()
-                        val songTitle: String by sharedScreenModel.songTitle.collectAsState()
-                        val songKey: String by sharedScreenModel.songKey.collectAsState()
-                        Text(text = songTitle, fontWeight = FontWeight.Bold)
-                        Text(
-                            text = songKey,
-                            modifier = Modifier.background(Color(0xff, 0xea, 0xe7))
-                                .padding(horizontal = 4.dp)
-                        )
-                        Text(text = measureString)
-                        Text(text = "Stanza: $stanza")
-                        ScreenTranspose.Content()
-                    }
-                    LazyVerticalGridTUO(
-                        gridTUOData,
-                        gridWidthPx = gridWidthPx,
-                        onGridWidthMeasured = { width -> gridWidthPx = width }
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        MGButton(onClick = {
-                            //showContent = !showContent
+        var isScanning by remember { mutableStateOf(false) }
+        var qrCodeResult by remember { mutableStateOf("Aucun code scanné") }
 
-                            solfaScreenModel.loadNextInPlaylist()
-                        }, modifier = Modifier.height(40.dp)) {
-                            val nextLabel: String by sharedScreenModel.nextLabel.collectAsState()
-                            Text(nextLabel)
+        /* if (isScanning) {
+             ScannerScreen(
+                 onScanComplete = { result ->
+                     qrCodeResult = result
+                     isScanning = false
+                 },
+                 onClose = {
+                     isScanning = false
+                 }
+             )
+         } else {*/
+
+        MainScreenWithDrawer(
+            solfaScreenModel,
+            sharedScreenModel,
+            qrCodeResult = qrCodeResult,
+            onScannerButtonClick = {
+                isScanning = true
+            }
+        ) { paddingValues ->
+            Box(
+                Modifier.fillMaxSize().padding(paddingValues)
+            ) {
+                Column(
+                    Modifier
+                        .verticalScroll(scrollState)
+                        .pointerInput(Unit) {
+                            detectTapGestures(
+                                onDoubleTap = { offset ->
+                                    menuPosition = offset
+                                    showContextualMenu = true
+                                }
+                            )
+                        },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    if (showContextualMenu) {
+                        Popup(
+                            alignment = Alignment.TopStart,
+                            offset = IntOffset(
+                                menuPosition.x.roundToInt(),
+                                menuPosition.y.roundToInt()
+                            ),
+                            onDismissRequest = {
+                                showContextualMenu = false
+                            }
+                        ) {
+                            ContextualMenu(onMenuItemClick = { item ->
+                                println("Clicked: $item")
+                                showContextualMenu = false
+                            })
                         }
-                        MGButton(onClick = {
-                            /*println("Load btn clicked")
+                    }
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                    ) {
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth()
+                                .windowInsetsPadding(WindowInsets.safeDrawing)
+                                .padding(start = 8.dp, end = 8.dp, top = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            val measureString: String by sharedScreenModel.measure.collectAsState()
+                            val songTitle: String by sharedScreenModel.songTitle.collectAsState()
+                            val songKey: String by sharedScreenModel.songKey.collectAsState()
+                            Text(text = songTitle, fontWeight = FontWeight.Bold)
+                            Text(
+                                text = songKey,
+                                modifier = Modifier.background(Color(0xff, 0xea, 0xe7))
+                                    .padding(horizontal = 4.dp)
+                            )
+                            Text(text = measureString)
+                            Text(text = "Stanza: $stanza")
+                            ScreenTranspose.Content()
+                        }
+                        LazyVerticalGridTUO(
+                            gridTUOData,
+                            gridWidthPx = gridWidthPx,
+                            onGridWidthMeasured = { width -> gridWidthPx = width }
+                        )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            MGButton(onClick = {
+                                //showContent = !showContent
+
+                                solfaScreenModel.loadNextInPlaylist()
+                            }, modifier = Modifier.height(40.dp)) {
+                                val nextLabel: String by sharedScreenModel.nextLabel.collectAsState()
+                                Text(nextLabel)
+                            }
+                            MGButton(onClick = {
+                                /*println("Load btn clicked")
                             launchFilePicker(
                                 mimeTypes = arrayOf("text/plain"),
                                 onFileSelected = { path ->
@@ -147,48 +171,49 @@ object ScreenSolfa : Screen {
                                     }
                                 }
                             )*/
-                            solfaScreenModel.loadCustomFile()
-                        }) {
-                            val loadFile: String by sharedScreenModel.loadFile.collectAsState()
-                            Text(loadFile)
-                        }
-                    }
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth()
-                            .windowInsetsPadding(WindowInsets.safeDrawing)
-                            .padding(start = 8.dp, end = 8.dp, top = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        val nbStanzas: Int by sharedScreenModel.nbStanzas.collectAsState()
-                        for (i in 1..nbStanzas) {
-                            MGButton(
-                                enabled = (i != stanza.toInt()),
-                                onClick = {
-                                    sharedScreenModel.setStanza(i)
-                                    coroutineScope.launch {
-                                        scrollState.animateScrollTo(0)
-                                    }
-                                },
-                                modifier = Modifier.padding(horizontal = 4.dp)
-                            ) {
-                                Text("$i")
+                                solfaScreenModel.loadCustomFile()
+                            }) {
+                                val loadFile: String by sharedScreenModel.loadFile.collectAsState()
+                                Text(loadFile)
                             }
                         }
-                        val songAuthor: String by sharedScreenModel.songAuthor.collectAsState()
-                        val songComposer: String by sharedScreenModel.songComposer.collectAsState()
-                        val songRhythm: String by sharedScreenModel.songRhythm.collectAsState()
-                        Text(text = songAuthor, fontStyle = FontStyle.Italic)
-                        Text(text = songRhythm)
-                        Text(text = songComposer)
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth()
+                                .windowInsetsPadding(WindowInsets.safeDrawing)
+                                .padding(start = 8.dp, end = 8.dp, top = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            val nbStanzas: Int by sharedScreenModel.nbStanzas.collectAsState()
+                            for (i in 1..nbStanzas) {
+                                MGButton(
+                                    enabled = (i != stanza.toInt()),
+                                    onClick = {
+                                        sharedScreenModel.setStanza(i)
+                                        coroutineScope.launch {
+                                            scrollState.animateScrollTo(0)
+                                        }
+                                    },
+                                    modifier = Modifier.padding(horizontal = 4.dp)
+                                ) {
+                                    Text("$i")
+                                }
+                            }
+                            val songAuthor: String by sharedScreenModel.songAuthor.collectAsState()
+                            val songComposer: String by sharedScreenModel.songComposer.collectAsState()
+                            val songRhythm: String by sharedScreenModel.songRhythm.collectAsState()
+                            Text(text = songAuthor, fontStyle = FontStyle.Italic)
+                            Text(text = songRhythm)
+                            Text(text = songComposer)
 
+                        }
                     }
                 }
+                MyVerticalScrollbar(
+                    scrollState,
+                    modifier = Modifier.align(Alignment.CenterEnd)
+                ) {}
             }
-            MyVerticalScrollbar(
-                scrollState,
-                modifier = Modifier.align(Alignment.CenterEnd)
-            ) {}
         }
     }
 

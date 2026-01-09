@@ -19,4 +19,7 @@ class SolfaScreenModel(
     fun loadCustomFile() {
         solfa.loadFile()
     }
+    fun loadFromFile(path: String) {
+        solfa.parse(path)
+    }
 }

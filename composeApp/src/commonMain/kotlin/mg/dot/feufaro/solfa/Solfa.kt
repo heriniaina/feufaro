@@ -2,10 +2,12 @@ package mg.dot.feufaro.solfa
 
 import SharedScreenModel
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mg.dot.feufaro.FileRepository
+import mg.dot.feufaro.getConfigDirectoryPath
 import mg.dot.feufaro.launchFilePicker
 import mg.dot.feufaro.midi.MidiPitch
 import mg.dot.feufaro.midi.MidiWriterKotlin
@@ -144,20 +146,28 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     }
 
     fun loadFile() {
-        println("Load btn clicked")
-        launchFilePicker(
-            mimeTypes = arrayOf("text/plain"),
-            onFileSelected = { path ->
-                if (path != null) {
-                    println("fichier $path");
-                    sharedScreenModel.reset()
-                    parse(path)
-                    //loadSolfa()
-                } else {
-                    println("Pas de dichier")
+        val screenModelScope= CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        screenModelScope.launch {
+            val initialPath = fileRepository.readLastDirectoryPath()
+            val homedir = getConfigDirectoryPath();
+
+            launchFilePicker(
+                mimeTypes = arrayOf("text/plain"),
+                onFileSelected = { path ->
+                    if (path != null) {
+                        println("fichier $path");
+                        sharedScreenModel.reset()
+                        parse(path)
+                        screenModelScope.launch {
+                            fileRepository.saveLastDirectoryPath(path)
+                        }
+                        //loadSolfa()
+                    } else {
+                        println("Pas de dichier")
+                    }
                 }
-            }
-        )
+            )
+        }
     }
 
     fun parse(sourceFile: String) {
@@ -170,6 +180,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 println("Opening $sourceFile raised exception {${e.message}")
                 emptyList()
             }
+            val contentString = fileRepository.readFileLines(sourceFile).joinToString("\n")
+            sharedScreenModel.setFileContent(contentString, sourceFile)
             T.clear()
             N.clear()
             L.clear()

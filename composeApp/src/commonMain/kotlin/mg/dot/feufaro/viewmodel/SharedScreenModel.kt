@@ -1,9 +1,18 @@
 // commonMain/kotlin/mg/dot/feufaro/viewmodel/SharedScreenModel.kt
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import cafe.adriel.voyager.core.model.ScreenModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.stateIn
+import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.solfa.TimeUnitObject
+import mg.dot.feufaro.data.getDrawerItems
 
 class SharedScreenModel() : ScreenModel {
     private val _nextLabel = MutableStateFlow<String>("Next ...")
@@ -44,7 +53,44 @@ class SharedScreenModel() : ScreenModel {
     var _hasMarker = MutableStateFlow<Boolean>(false)
     val hasMarker: StateFlow<Boolean> = _hasMarker.asStateFlow()
 
-    fun appendData(otherData: String) {
+    private val _searchTitle = MutableStateFlow<String>("")
+    val searchTitle: StateFlow<String> = _searchTitle.asStateFlow()
+
+    @OptIn
+    val filteredSongs: StateFlow<List<DrawerItem>> = searchTitle
+        .mapLatest { currentTitle ->
+            val searchTxt = if (currentTitle == "") "" else currentTitle.trim()
+            return@mapLatest if(searchTxt.isEmpty()) {
+                emptyList()
+            } else {
+                getDrawerItems().filter { item ->
+                    item.title.contains(searchTxt, ignoreCase = true)
+                }
+            }
+        }.stateIn (
+            scope = CoroutineScope(Dispatchers.Default),
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+    private val _fileContent = mutableStateOf<String?>(null)
+    val fileContent: State<String?> = _fileContent
+
+    private val _isQRCodeVisible = mutableStateOf(false)
+    val isQRCodeVisible: State<Boolean> = _isQRCodeVisible
+
+    private val _activeFilePath = mutableStateOf("")
+    val activeFilePath: State<String> = _activeFilePath
+
+    fun setFileContent(content: String?, path: String) {
+        _fileContent.value = content
+        _activeFilePath.value = path
+    }
+    fun toggleQRCodeVisibility() {
+        _isQRCodeVisible.value = !_isQRCodeVisible.value
+    }
+    fun updateSearchTxt(searchValue: String) {
+        _searchTitle.value = searchValue
+    }    fun appendData(otherData: String) {
         _nextLabel.value += otherData
     }
 
