@@ -153,9 +153,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
             launchFilePicker(
                 mimeTypes = arrayOf("text/plain"),
+                initialDirectory = initialPath,
                 onFileSelected = { path ->
                     if (path != null) {
-                        println("fichier $path");
                         sharedScreenModel.reset()
                         parse(path)
                         screenModelScope.launch {

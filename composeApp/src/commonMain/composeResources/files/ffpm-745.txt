@@ -3,5 +3,5 @@ U0:zC:(22) (22)4(22)4 (44)4/4(22)(22)(22)(22) ${DC}C/(22) (22)(22)(22)(22) (422)
 I1:ffpm-722.txt:^(M|Y|U)
 Y1:Henoy ry Jeso Tompo:/Ny fitarainanay,/${D:Fa amin’alahelo/No ipetrahanay;/}Ny fonay mba maniry/Hitovy aminao,/Kanefa be ny ratsy/Misakana anay.
 Y2:Nateraky ny nofo,/Ka nofo izahay;/${D:Nanompo tompo ratsy,/Ka very hatrizay!/}Ny razanay nanota/Ka nodimbiasanay:/Ry Tomponay Tsitoha,/Havaozy izahay!
-Y3:Ny asam-pamonjena/Natolotra Anao;/${D:Tsy hisy tsy ho vita/Izay natombokao;/}Ra\hao resy avoko_a/Ny fahavalonao,/Hiposaka toko_a/Ny tena taom-baovao!
-Y4:Ny tavanao malala,/Ry Jeso Tomponay,/${D:Ho tena masoandro,/I\zay hifali_anay./}Ry nosatrohan-tsilo,/Faingàna Hi_anao,/Hanangana ny maty,/Hitondra aim-baovao!
+Y3:Ny asam-pamonjena/Natolotra Anao;/${D:Tsy hisy tsy ho vita/Izay natombokao;/}Ra\ha resy avoko_a/Ny fahavalonao,/Hiposaka toko_a/Ny tena taom-baovao!
+Y4:Ny tavanao malala,/Ry Jeso Tomponay,/${D:Ho tena maso_andro,/I\zay hifali_anay./}Ry nosatrohan-tsilo,/Faingàna Hi_anao,/Hanangana ny maty,/Hitondra aim-baovao!
