@@ -1,0 +1,10 @@
+M0:|t:FFPM 142 Tafatsangana tokoa|a:(Hira latina 1400) Charles Wesley 1707-1788 Anglikana|r:P.M.|h:(Lyra Davidica, 1708)|c:C|m:2/4
+U0:z0:4444 44(44)/ (222222)(22) (422)8/ 4444 (22)(22)(44)/ (222222)(22) (422)8/ 4(22)4(22) 4(22)8/ (222222)(22) (422)8/ (22)(22)4(22) 44(44)/ (222222)(22) (422)8
+N1:   dmsdflls mfsdf-mfmr-d   fslsf-m-mr mfsdf-mfmr-d t#md-rs-dr-m'   tdrsd-tdtl-s    sltsdm-flls   dtdsltdrdt-d
+N2:#t,ddrddffm d----td-dt-d   dddddtd-dt d----td-dt-d   rr-rs-sf-m    s----Fs-sF-s    tdrtdd-dffm   mfsmf-mfmsfm
+N3:#m mssmfdd- s-----sfs-fm   fmfslfs-s- s-----sfs-fm   s-Fst-d-td    r-----rdr-dt    s-s-ss-fdd-   dsd--sd--r-d
+N4:ddt,dl,f,d-  drm-r-dl,s,--dl,dfmr-mfs- drm-r-dl,s,--d s,l,-t,sfmr-d slt-l-smr--s, s-f-mdT,l,f,d-  drmdfslfs--d
+Y1:Tafatsangana tokoa, Halelo_ia!/Jeso Kristy Tompo soa, Halelo_ia!/Maty nefa velona, Halelo_ia!/Mihirà, ry olona, Halelo_ia!
+Y2:Fo_ana ny fasana, Halelo_ia!/Indro, Jeso velona, Halelo_ia!/Toky tsy mamitaka, Halelo_ia!/Mihirà ry olona, Halelo_ia
+Y3:Andro lehibe tokoa, Halelo_ia!/Andro fihobi_ana, Halelo_ia!/Afaka ny tahotra, Halelo_ia!/Mihirà ry olona, Halelo_ia!
+Y4:Haja, laza,\ aterinay, Halelo_ia!/Jeso ô! Mpanjakanay, Halelo_ia!/Raiso re ny saotranay, Halelo_ia!/Raiso koa ny tenanay, Halelo_ia

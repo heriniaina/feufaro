@@ -1,0 +1,6 @@
+M0:|t:EWS 102 Christ the Lors is risen today, Christian hastens...|a:Charles Wesley 1707-1788|r:74747474|h:EASTER HYMN (book: Lyra Davidica, 1708)|c:D|m:2/4|u:https://hymnary.org/page/fetch/CSBC1906/420/high
+I0:ews-98.txt:^(M|E)
+E1:Christ the Lord is ris'n to_day; Al_le_lu_ia!/Chris_tians, hast_en on your way; Al_le_lu_ia!/see the place where he was laid; Al_le_lu_ia!/praise him for the ran_som paid. Al_le_lu_ia!
+E2:For the sheep the Lamb has bled, Al_le_lu_ia!/sin_less in the sin_ners' stead. Al_le_lu_ia!/"Christ is ris'n," to_day we cry; Al_le_lu_ia!/now he lives, no more to die. Al_le_lu_ia!
+E3:Christ, the vic_tim un_de_filed, Al_le_lu_ia!/God and sin_ners re_con_ciled, Al_le_lu_ia!/while, in strange and awe_some strife, Al_le_lu_ia!/met to_geth_er death and life. Al_le_lu_ia!
+E4:Christ, who once for sin_ners bled, Al_le_lu_ia!/now the first-born from the dead, Al_le_lu_ia!/throned in end_less might and pow'r, Al_le_lu_ia!/lives and reigns for_e_ver_more. Al_le_lu_ia!/

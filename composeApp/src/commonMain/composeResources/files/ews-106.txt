@@ -1,0 +1,6 @@
+M0:|t:EWS 106 Jesus Christ is ris'n today|a:(Unknown translator, Latin Hymn "Surrexit Christus hodie")|r:74747474|h:EASTER HYMN (book: Lyra Davidica, 1708)|c:D|m:2/4|u:https://hymnary.org/page/fetch/CSBC1906/420/high
+I0:ews-98.txt:^(M|E)
+E1:Je_sus Christ is ris'n to_day, Al_le_lu_ia!/our tri_umph_ant ho_ly day, Al_le_lu_ia!/who did once up_on the cross, Al_le_lu_ia!/suf_fer to re_deem our loss. Al_le_lu_ia!
+E2:Hymns of praise then let us sing, Al_le_lu_ia!/un_to Christ, our heav'n_ly King, Al_le_lu_ia!/who en_dured the cross and grave, Al_le_lu_ia!/sin_ners to re_deem and save. Al_le_lu_ia!
+E3:But the pains which he en_dured, Al_le_lu_ia!/our sal_va_tion have pro_cured; Al_le_lu_ia!/now a_bove the sky he's King, Al_le_lu_ia!/where the an_gels e_ver sing. Al_le_lu_ia!
+E4:Sing we to our God a_bove, Al_le_lu_ia!/praise e_ter_nal as his love; Al_le_lu_ia!/praise him, all ye heav'n_ly host, Al_le_lu_ia!/Fa_ther, Son, and Ho_ly Ghost. Al_le_lu_ia!/

@@ -1,0 +1,4 @@
+M0:|t:EWS 416 The day is fast declining|a:Wilhelm Andreas Wexels 1797-1866; Vigleik E Boe 1872-1953|r:7.6.7.6.D|h:Hans Leo Hassler 1561-1612|c:D|m:4/4|u:https://hymnary.org/page/fetch/CHMC1927/90/high
+I0:ews-94.txt:^(M|E)
+E1:The day is fast de_clin_ing/And night is draw_ing near;/${D:Thy mer_cy, Lord, is shin_ing,/Di_spell_ing all our fear./}Our sins for_give, O Fa_ther,/Pro_tect us great and small,/Thy ho_ly an_gels ga_ther/To watch a_round us all.
+E2:When dark_ness earth has blind_ed/And day has passed from sight,/${D:We are, O Lord, re_mind_ed/Of death’s ap_proach_ing night./}Il_lu_mine Thou our pass_age,/O Je_sus, dear_est Friend,/Send us Thy glad_some mess_age,/Grant us a bless_ed end./

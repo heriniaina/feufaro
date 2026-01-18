@@ -1,0 +1,9 @@
+M0:|t:FFPM 107 Maniry mafy aho|a:Elizabeth Cecilia Clephane 1830- 1869 Nad. Gunerius Taraldsen Torvik 1871-1954|c:Eb|h:Frederick Charles Maker 1844-1927|m:4/4 Mieritreritra|
+U0:zC:4 6244 844 6244 C/4 6244 4444 6244 C/4 6244 4444 6244 C/4 6244 4444 6244 C
+N1:    sssFlsmdrmffmmd'd'd'tlsfmrrRRmmmrdrmfsslllmfftlsfmms f mdmrd
+N2:#t, mmmRRmddtddtdrd d d rmmrdddddtddtdtddddddDDrrffftddd d ddttd
+N3:#m  ssslFssssslssSl l l SllllllllSssfmfslTTllllllrdtsssT l smsfm
+N4:#s, dddddddmfmrsdtl l l tdDrmffffmddddddddmffmlrrssssddm,f,ssssd
+Y1:Maniry mafy aho, ry Jeso Tompo ô, Hi_aloka\ eo ambany hazo fijali_anao. Tsy misy toeran-kafa, re 'zay tena mamiko; Ny hazofijali_anao no fi_arovako.
+Y2:Ny Hazo-fijalianao no itazanako/Ny tenanao izay nijaly mba ho avotro;/Ka di_a kotsan-dranomasom-piti_avana/Ny tavako, ry Tompo ô! Fa afa-keloka.
+Y3:Am-pototry ny hazo i\zay nijali_anao/No ito_erako hohazavain'ny tavanao,/Ataoko fati_antoka ny zava-mora lo,/Ny hazo-fijali_anao no tombondahiko.

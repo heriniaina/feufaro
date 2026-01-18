@@ -1,0 +1,9 @@
+M0:|t:EWS 99 Thine is the glory Resurrected One|a:Edmond-Louis Budry 1854-1932 tr: Richard Birch Hoyle 1875-1939|c:F|r:556565655565|m:4/4|h:JUDAS MACCABEUS George Frederick Haendel 1685-1759|u:https://hymnary.org/page/fetch/LSSJ1898/53/high
+U0:z0:862 88/ (22)(22)44 G/ (22)(22)44 88/ 4(22)4(22) G/ (22)(22) 44 88/ 4444 G/ (22)(22)44 88/ 4(22)4(22)${DC}G/
+N1:smfsd   rmfsfmr   sfslssd's fm-rr-d  mrmfmmrd fmrdt, dt,drddlF slsF-ss
+N2:#s, ddtdd tdrmrdt d-d-dddd  td-dt-d  dtdrddtl rdtlS  lSltlldd  tdtld-t
+N3:msfms   s-s-sss   s-s-sssm  fs-sf-m  s-s-ssfm Slfmm  m-m-mmFl  sm-rr-r
+N4:#s,dmrdm s'-s-tds mrmfmmmd  rmfs's-d d-d-ddsl tdrlm  l-l-llrr  md-rr,-s
+E1:Thine is the glo_ry, Re_sur_rect_ed One!/End_less is the vi_ctr’y now for us be_gun!${D:Thine is the glo_ry, Re_sur_rect_ed One!/End_less is the vi_ctr’y now for us be_gun!}/An_gels clothed in glo_ry rolled the stone a_way,/leav_ing on_ly grave_clothes where his bo_dy lay./${R=}Thine is the glo_ry, Re_sur_rect_ed One!/End_less is the vi_ctr'y now for us be_gun!
+E2:Lo! Je_sus meets us. Ris_en from the tomb,/lov_ing_ly he greets us, scat_ters fear and gloom.${D:Thine is the glo_ry, Re_sur_rect_ed One!/End_less is the vi_ctr’y now for us be_gun}/Let our doubt_ing spi_rits find a voice to sing:/Christ who died is liv_ing; death has lost its sting.
+E3:Thine was the suff’r_ing, mine the end_less life./Sin holds no do_mi_nion; love wins o_ver strife.${D:Thine is the glo_ry, Re_sur_rect_ed One!/End_less is the vi_ctr’y now for us be_gun}/What then shall I of_fer? Songs that ne_ver cease!/Thou hast won the vi_ct’ry, glo_rious Prince of Peace!/

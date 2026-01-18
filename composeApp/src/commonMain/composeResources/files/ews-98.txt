@@ -1,0 +1,14 @@
+M0:|t:EWS 98 Christ the Lors is risen today, Sons of men...|a:Charles Wesley 1707-1788|r:P.M.|h:EASTER HYMN (book: Lyra Davidica, 1708)|c:D|m:2/4|u:https://hymnary.org/page/fetch/CSBC1906/420/high
+I0:ffpm-142.txt:^(M|Y|N3|N4)
+N3:#m mssmfdd- s-----sfs-fm   fmfslfs-s- s-----sfs-fm   s-Fst-d-td    r-----rdr-dt    s-s-ss-fdd-   dsd--sd-dr-d
+N4:ddt,dl,f,d-  drm-r-dl,s,--dl,dfmr-mfs- drm-r-dl,s,--d s,l,-t,sfmr-d slt-l-smr--s, s-f-mdt,l,f,d-  drmdfslfs--d
+E1:"Christ the Lord is risen to_day," Al_le_lu_ia!/Sons of men and an_gels say, Al_le_lu_ia!/Raise your joys and tri_umphs high, Al_le_lu_ia!/Sing ye heav’ns, and earth re_ply, Al_le_lu_ia!
+E2:Love’s re_deem_ing work is done, Al_le_lu_ia!/Fought the fight, the bat_tle won, Al_le_lu_ia!/Lo! Our sun’s ec_lipse is o’er, Al_le_lu_ia!/Lo! He sets in blood no more, Al_le_lu_ia!
+E3:Vain the stone, the watch, the seal, Al_le_lu_ia!/Christ has burst the gates of hell, Al_le_lu_ia!/Death in vain for_bids His rise, Al_le_lu_ia!/Christ has o_pened pa_ra_dise, Al_le_lu_ia!
+E4:Lives a_gain our glo_rious king, Al_le_lu_ia!/Where, O death, is now thy sting? Al_le_lu_ia!/Dy_ing once He all doth save, Al_le_lu_ia!*/Where thy vic_to_ry, O grave? Al_le_lu_ia!
+E5:Soar we now, where Christ has led, Al_le_lu_ia!/Fol_low_ing our\ ex_alt_ed head, Al_le_lu_ia!/Made like Him, like Him we rise, Al_le_lu_ia!/Ours the cross the grave the skies, Al_le_lu_ia!
+E6:What tho’ once we pe_rished all, Al_le_lu_ia!/Part_ners in our pa_rents’ fall, Al_le_lu_ia!/Se_cond life we all re_ceive, Al_le_lu_ia!/In our heav’n_ly A_dam live, Al_le_lu_ia!
+E7:Ris’n with Him, we up_ward move, Al_le_lu_ia!/Still we seek the things a_bove, Al_le_lu_ia!/Still pur_sue, and kiss the Son, Al_le_lu_ia!/Seat_ed on His Fa_ther’s throne, Al_le_lu_ia!
+E8:Scarce on earth a thought bes_tow, Al_le_lu_ia!/Dead to all we leave be_low, Al_le_lu_ia!/Heav’n our aim, and loved a_bode, Al_le_lu_ia!/Hid our life with Christ in God, Al_le_lu_ia!
+E9:Hid till Christ our life ap_pear, Al_le_lu_ia!/Glo_rious in His mem_bers here, Al_le_lu_ia!/Joined to Him, we then shall shine, Al_le_lu_ia!/All im_mor_tal, all di_vine, Al_le_lu_ia!
+E10:Hail the Lord of earth and Heaven, Al_le_lu_ia!/Praise to Thee by both be given, Al_le_lu_ia!/Thee we greet tri_umph_ant now, Al_le_lu_ia!/Hail the re_sur_rect_ion Thou, Al_le_lu_ia!/11 King of Glo_ry, Soul of Bliss, Al_le_lu_ia!/E_ver_last_ing life is this, Al_le_lu_ia!/Thee to know, Thy power to prove, Al_le_lu_ia!/Thus to sing, and thus to love, Al_le_lu_ia!/

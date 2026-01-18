@@ -1,4 +1,4 @@
-M0:|c:Ab|m:4/4|t:EWS 381 (782) Farewell all earthly treasure|a:Mary W. Bone|h:SWEET REST IN HEAVEN William Batchelder Bradbury (1816-1868)|r:7676DR|u:https://hymnary.org/page/fetch/SoZ1918/112/high
+M0:|c:G|m:4/4|t:EWS 381 (782) Farewell all earthly treasure|a:Mary W. Bone|h:SWEET REST IN HEAVEN William Batchelder Bradbury (1816-1868)|r:7676DR|u:https://hymnary.org/page/fetch/SoZ1918/112/high
 U0:zC:4 4444 84/4 4444 C/4 4444 84/4 4444 ${DC}C/22 844 C22 844 C/22 8422 8$Q4/22 (44)44 C
 N1:#s, dmmrmfm rddrrm smmrmfm rdmrtd drmmms fmrrmf mrdmddrf mrdmrtd
 N2:#s, sdddddd lssttd ssddddd lsssss ssdddm rdttdr dtddssll lls-tss

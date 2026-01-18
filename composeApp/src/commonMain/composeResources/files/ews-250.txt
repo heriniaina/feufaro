@@ -1,0 +1,9 @@
+M0:|t:EWS 250 Let me be yours forever|a:stz 1: Nicolaus Selneccer 1530-1592; tr: Matthias Loy 1828-1915|r:7.6.7.6.D|h:Hans Leo Hassler 1561-1612|c:C|m:4/4|u:https://hymnary.org/page/fetch/CHMC1927/90/high
+U0:zC:4 (22)4(22)4 84/4 444(22) ${DC}C/4 4(22)44 (422)4/4 444(22) C/4 4444 (44)4/4 (22)444 C
+N1:#r  ml-sf-mrm tddtt-l dts-ltd--d slsff-m dtrdtl-t mf-mrrm
+N2:#l, ddrmltdlt mmmfmrd mmmrdffmrm mfmrr-D mmrmrr-r dd-dtlt
+N3:#m  lltdf-slS    tlllS-l lst-lflsfs dddll-l  lsssssFs   sl-sslS
+N4: lf-dr-mfm #s,Sldrm-l #d lmm-frd--d dfdrfsl lm#s,tdsr-s dltds'fm
+E1:Let me be yours for_e_ver,/my faith_ful God and Lord;/${D:let me for_sake you nev_er/nor wand_er from your Word./}Lord, do not let me wa_ver/but give me stead_fast_ness,/and for such grace and fa_vor/your ho_ly name I'll bless.
+E2:Lord Je_sus, my sal_va_tion,/my light, my life div_ine,/${D:my on_ly con_so_la_tion,/to you I all re_sign,/}for you have dear_ly bought me/with blood and bit_ter pain./Let me, since you have sought me,/e_ter_nal life ob_tain.
+E3:O gra_cious Ho_ly Spi_rit,/my com_fort_er and guide,/${D:grant that in Je_sus' me_rit/I al_ways may con_fide,/}him to the end con_fess_ing/whom I have known by faith./Give me your cons_tant bles_sing/and grant a Chris_tian death.
