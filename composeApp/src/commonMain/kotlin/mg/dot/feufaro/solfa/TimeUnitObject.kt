@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import mg.dot.feufaro.data.GridTUOData
 import kotlin.math.min
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -302,9 +304,9 @@ fun TimeUnitComposable(
             }
             AutoResizingText(
                 text = text,
-                minFontSize = 8.sp,
+                minFontSize = 18.sp,
                 maxFontSize = 18.sp,
-                maxLines = 1,
+                maxLines = 2,
                 fontStyle = fontStyle,
                 fontWeight = fontWeight,
                 modifier = Modifier.fillMaxWidth()
@@ -419,9 +421,9 @@ fun TimeUnitComposable(
         }
         AutoResizingText(
             text = tuo.lyricsAsMultiString(stanzaNumber),
-            minFontSize = 8.sp,
+            minFontSize = 16.sp,
             maxFontSize = 16.sp,
-            maxLines = 1,
+            maxLines = 2,
             modifier = Modifier.fillMaxWidth()
         )
     }
@@ -431,6 +433,7 @@ fun TimeUnitComposable(
 fun bestTUOWidth(items: List<TimeUnitObject>): Dp {
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
+
     var maxWidth by remember { mutableStateOf(0.dp) }
     LaunchedEffect(items) {
         maxWidth = 0.dp
@@ -494,7 +497,8 @@ fun AutoResizingText(
             fontWeight = fontWeight,
             // Le modificateur drawWithContent est utilisé pour retarder le dessin
             // jusqu'à ce que la taille de police finale soit déterminée.
-            modifier = Modifier.fillMaxWidth() // Le modifier du Text interne peut être ajusté
+            softWrap = false,
+            modifier = Modifier.fillMaxWidth()
                 .drawWithContent {
                     if (readyToDraw) {
                         drawContent()
@@ -557,7 +561,7 @@ fun LazyVerticalGridTUO(
                         .fillMaxWidth(flowRowSize)
                         .combinedClickable(
                             onClick = {
-                                println("Clicked: ${oneTUO.numBlock} / relative index: $relativeIndex")
+                                println("Clicked: ${oneTUO.numBlock} / relative index: $relativeIndex FL $flowRowSize GC $gridColumnCount")
                             } ,
                             onDoubleClick = {
                                 println("Double-Clicked: ${oneTUO.numBlock} / relative index: $relativeIndex")

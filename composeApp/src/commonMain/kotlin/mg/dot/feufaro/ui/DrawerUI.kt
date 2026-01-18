@@ -2,12 +2,21 @@ package mg.dot.feufaro.ui
 
 import SharedScreenModel
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -18,16 +27,22 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.*
 import kotlinx.coroutines.*
 import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.getDrawerItems
 import mg.dot.feufaro.getPlatform
+import mg.dot.feufaro.midi.MediaPlayer
+//import mg.dot.feufaro.midi.MidiPlayer
+//import mg.dot.feufaro.midi.StopMidi
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
+import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,42 +70,348 @@ fun MainScreenWithDrawer(
     var isSearchActive by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
 
+    var isExpanded by remember { mutableStateOf(false) }
+
+
+
+var isDragging by remember { mutableStateOf(false) }
+var isPlay by remember { mutableStateOf(false) }
+var isPos by remember { mutableStateOf(true) }
+var isPlayMid by remember { mutableStateOf(false) }
+var currentPos by remember { mutableStateOf(0f) }
+var duration by remember { mutableStateOf(0f) }
+var midiFile = "whawyd3.mid"
+var refreshTrigeer by remember { mutableStateOf(0)}
+
+var volumelevel by remember { mutableStateOf(0.8f) }
+
+val mediaPlayer = remember(refreshTrigeer) {
+    MediaPlayer(filename = midiFile, onFinished = {
+        isPos = true
+        isPlay = false
+        currentPos = 0f
+//        isPlayMid = true
+        println("fin de lecture du whawyd3.mid")
+
+    }).apply { setVolume(volumelevel) }
+}
+
+LaunchedEffect(isPlay, isPos, mediaPlayer) {
+    if (isPlay && !isPos) {
+        val d = mediaPlayer.getDuration().toFloat()
+        if (d > 0) duration = d
+        while (isPlay && !isPos) {
+            if(!isDragging) {
+                val p = mediaPlayer.getCurrentPosition().toFloat()
+                if (p >= 0) currentPos = p
+            }
+            delay(100)
+        }
+    }
+}
+
     LaunchedEffect(isSearchActive) {
         if (isSearchActive) {
             focusRequester.requestFocus()
         }
     }
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            SimpleDrawerContent(
-                items, solfaScreenModel, sharedScreenModel, currentActivePath, drawerState, scope,
-                onScannerButtonClick = {
-                    scope.launch { drawerState.close() }
-                    onScannerButtonClick()
-                }
+    ModalNavigationDrawer(drawerState = drawerState, drawerContent = {
+        SimpleDrawerContent(
+            items,
+            solfaScreenModel,
+            sharedScreenModel,
+            currentActivePath,
+            drawerState,
+            scope,
+            onScannerButtonClick = {
+                scope.launch { drawerState.close() }
+                onScannerButtonClick()
+            },
+            onSongSelected = { newSong ->
+                mediaPlayer?.stop()
+                isPos = true
+                isPlay = false
+                currentPos = 0f
+                refreshTrigeer++
+            }
             )
-        },
-        content = {
-            Scaffold(
-                contentWindowInsets = WindowInsets(0, 0, 0, 0),
-                topBar = {
-                    TopAppBar(
-                        modifier = Modifier
-                                    .height(55.dp)
-                                    .windowInsetsPadding(WindowInsets.statusBars),
-                        title = {
-                            Column (
-                                modifier= Modifier
-                                                    .fillMaxSize()
-                                                    .verticalScroll(scrollState)
+    }, content = {
+        Scaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0), topBar = {
+            TopAppBar(
+                modifier = Modifier.height(55.dp).windowInsetsPadding(WindowInsets.statusBars), title = {
+                Column(
+                    modifier = Modifier.fillMaxSize().verticalScroll(scrollState)
+                ) {
+                    Text(
+                        songTitle,
+                        modifier = Modifier.weight(1f, fill = true),
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }, navigationIcon = {
+                IconButton(onClick = {
+                    scope.launch { drawerState.open() }
+                }) {
+                    Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu")
+                }
+            }, actions = {/* Text(
+                                text = measure,
+                                modifier = Modifier.weight(1f, fill = false),
+                                fontSize = 20.sp,
+                                maxLines = 2,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Spacer(Modifier.width(8.dp))*/
+                Text(
+                    text = songKey,
+                    fontSize = 25.sp,
+                    fontWeight = FontWeight.Black,
+                )
+                Spacer(Modifier.width(8.dp))
+
+            }, colors = TopAppBarColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                actionIconContentColor = MaterialTheme.colorScheme.onPrimary,
+                navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
+                scrolledContainerColor = MaterialTheme.colorScheme.onPrimary,
+            )
+            )
+        }, floatingActionButton = {
+            Row(
+                modifier = Modifier.fillMaxWidth() //horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(5.dp), horizontalAlignment = Alignment.End,
+                    verticalArrangement = Arrangement.spacedBy(7.dp)
+                ) {
+                    AnimatedVisibility(
+                        visible = isExpanded and !isPlayMid,
+                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                    ) {
+                        FloatingActionButton(
+                            onClick = {
+                                sharedScreenModel.toggleQRCodeVisibility()
+                                isExpanded = false
+                            }, modifier = Modifier.alpha(0.45f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.QrCode,
+                                contentDescription = "share qr",
+                                tint = Color.Blue
+                            )
+                        }
+                    }
+
+
+                    AnimatedVisibility(
+                        visible = isExpanded and !isPlayMid,
+                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                    ) {
+                        FloatingActionButton(
+                            onClick = {}, modifier = Modifier.alpha(0.45f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Print,
+                                contentDescription = "Imprimer",
+                                tint = Color.Blue
+                            )
+                        }
+                    }
+
+                    AnimatedVisibility(
+                        visible = isExpanded,
+                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                    ) {
+                        FloatingActionButton(
+                            onClick = {
+                                    isPlayMid = !isPlayMid
+                                    if(mediaPlayer.getCurrentPosition() != 0L) {
+                                        mediaPlayer?.seekTo(0)
+                                        mediaPlayer?.stop()
+                                    }
+                            }, modifier = Modifier.alpha(0.45f)
+                        ) {
+                            Icon(
+                                imageVector = if(isPlayMid) Icons.Filled.StopCircle else Icons.Filled.PlayCircle,
+                                contentDescription = "Jouer",
+                                tint = Color.Blue
+                            )
+                        }
+                    }
+                    if (!isPlayMid) {
+                        FloatingActionButton(
+                            onClick = {
+                                isExpanded = !isExpanded
+                                refreshTrigeer++
+                            }, modifier = Modifier.alpha(0.45f)
+                        ) {
+                            Icon(
+                                imageVector = if (isExpanded) Icons.Filled.Close else Icons.Filled.Menu,
+                                contentDescription = "MenuFermer",
+                                tint = Color.Blue
+                            )
+                        }
+                    }
+                    AnimatedVisibility(
+                        visible = isPlayMid,
+                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                    ) {
+                        Box(
+                            modifier = Modifier.fillMaxWidth(0.9f)
+                        ) {
+                            MidiControlPanel(
+                                isPause = isPos,
+                                currentPos = currentPos,
+                                volume = volumelevel,
+                                duration = duration,
+                                onPlayPauseClick = {
+                                    if(isPlay){
+                                        mediaPlayer?.pause()
+                                        isPlay = false
+                                        isPos = true
+                                    } else {
+                                        if(currentPos == 0f) {
+                                            mediaPlayer?.seekTo(0)
+                                        }
+                                        mediaPlayer?.play()
+                                        mediaPlayer?.setVolume(volumelevel)
+                                        isPlay = true
+                                        isPos = false
+                                    }
+                                   /* if(!isPlay) {
+                                        if (currentPos == 0f) mediaPlayer.seekTo(0)
+                                        mediaPlayer?.play()
+                                        isPlay = true
+                                        isPos = false
+                                    } else {
+                                        mediaPlayer?.stop()
+                                        isPlay = false
+                                        isPos = true
+                                    }*/
+
+                                    println("je clique pause = $isPos play = $isPlay")
+//                                    if(isPos) {
+//                                        mediaPlayer.play()
+//                                        isPos = false
+//                                    } else {
+//                                        mediaPlayer.pause()
+//                                        isPos = true
+//                                    }
+                                    /*if (isPlayMid) {
+//                                        mediaPlayer.seekTo(0f.toLong())
+                                        mediaPlayer.play()
+                                        isPlayMid = false
+                                    }*/
+                                },
+                                onSeek = { newPos ->
+                                    currentPos = newPos
+                                    isDragging = true
+                                    mediaPlayer.seekTo(newPos.toLong())
+                                    scope.launch {
+                                        delay(100)
+                                        isDragging = false
+                                    }
+                                },
+                                mediaPlayer = mediaPlayer,
+                                onVolumeChange = { newVolume ->
+                                    volumelevel = newVolume
+                                    mediaPlayer?.setVolume(newVolume)
+                                    println("Changement volume $newVolume -l $volumelevel")
+                                }
+                            )
+                            /*Row(
+                                modifier = Modifier.align(Alignment.Center).padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
+                                Slider(
+                                    value = currentPos,
+                                    onValueChange = { newPos ->
+                                        currentPos = newPos
+                                        mediaPlayer?.seekTo(newPos.toLong())
+                                    },
+                                    valueRange = 0f..duration
+                                )
+                            }
+                            Button(
+                                onClick = {
+                                    isPos = !isPos
+                                    if(isPlay) mediaPlayer?.pause() else mediaPlayer?.play()
+                                    if(isPos) mediaPlayer?.pause() else mediaPlayer?.play()
+                                }
+                            ) {
+                                Text(if (isPos) "Pause" else "play Midi")
+                            }*/
+                        }
+                    }
+                }
+            }
+
+        }) { paddingValues ->
+
+            Box(
+                modifier = Modifier.fillMaxSize().padding(paddingValues).windowInsetsPadding(WindowInsets.ime)
+            ) {
+                content(PaddingValues(0.dp))
+                if (sharedScreenModel.isQRCodeVisible.value) {
+                    QRDisplay(sharedScreenModel = sharedScreenModel)
+                } else {
+                    if (filteredSongs.isNotEmpty()) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().fillMaxHeight().align(Alignment.TopCenter)
+                                .background(MaterialTheme.colorScheme.surface).border(
+                                    1.dp,
+                                    MaterialTheme.colorScheme.outlineVariant,
+                                    shape = MaterialTheme.shapes.medium
+                                )
+                        ) {
+                            if (filteredSongs.isNotEmpty()) {
+                                LazyColumn(Modifier.fillMaxSize()) {
+                                    itemsIndexed(filteredSongs) { index, item ->
+                                        ListItem(
+                                            headlineContent = { Text(item.title) },
+                                            //supportingContent = { Text(item.contentTitle, maxLines = 1) },
+                                            modifier = Modifier.clickable {
+                                                sharedScreenModel.updateSearchTxt("")
+                                                sharedScreenModel.reset()
+                                                solfaScreenModel.loadFromFile(item.path)
+                                                isSearchActive = false
+                                            })
+                                        HorizontalDivider()
+                                    }
+                                }
+                            } else {
+                                content(paddingValues)
+                            }
+                        }
+                    }
+
+
+                    Box(
+                        modifier = Modifier.fillMaxSize().fillMaxWidth(0.75f).align(Alignment.Center)
+                            .padding(paddingValues)
+                    ) {
+                        Row(
+                            modifier = Modifier.align(Alignment.TopEnd).padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Column(
+
+                            ) {
+
                                 AnimatedContent(
-                                    targetState = isSearchActive,
-                                    label = "Search Transition"
-                                ) {
-                                    targetIsActive ->
-                                    if(targetIsActive) {
+                                    targetState = isSearchActive, label = "Search Transition"
+                                ) { targetIsActive ->
+                                    if (targetIsActive) {
                                         TextField(
                                             value = textInput,
                                             onValueChange = { newValue ->
@@ -98,276 +419,76 @@ fun MainScreenWithDrawer(
                                                 sharedScreenModel.updateSearchTxt(newValue)
                                             },
                                             placeholder = {
-                                                Text("Rechercher...")
+                                                Text("... ...")
                                             },
-                                            leadingIcon = {
+                                            /*leadingIcon = {
                                                 Icon(
                                                     imageVector = Icons.Default.Search,
                                                     contentDescription = "Icône de recherche",
-                                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    tint = MaterialTheme.colorScheme.primary
                                                 )
-                                            },
+                                            },*/
                                             textStyle = MaterialTheme.typography.titleLarge.copy(
                                                 fontSize = 17.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSurface
                                             ),
-                                            modifier = Modifier
-                                                .focusRequester(focusRequester)
-                                                .fillMaxWidth()
-                                        )
-                                    } else {
-                                        Text(songTitle,
-                                            modifier = Modifier.weight(1f, fill = true),
-                                            maxLines = 1,
-                                            softWrap = false,
-                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.focusRequester(focusRequester).fillMaxWidth(0.45f)
+                                                .border(
+                                                    width = 2.dp,
+                                                    color = Color.Gray,
+                                                    shape = RoundedCornerShape(8.dp)
+                                                )
+                                                .alpha(0.6f)
                                         )
                                     }
                                 }
                             }
-                        },
-                        navigationIcon = {
-                            IconButton(onClick = {
-                                scope.launch { drawerState.open() }
-                            }) {
-                                Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu")
-                            }
-                        },
-                        actions = {
-                            if (isSearchActive) {
-                                IconButton(onClick = {
-                                    textInput = ""
-                                    isSearchActive = false
-                                }) {
-                                    Icon(Icons.Default.Close, contentDescription = "Annuler la recherche")
-                                }
-                            } else {
-                                Text(
-                                    text = measure,
-                                    modifier = Modifier.weight(1f, fill = false),
-                                    fontSize = 20.sp,
-                                    maxLines = 2,
-                                    softWrap = false,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                Text(
-                                    text = songKey,
-                                    fontSize = 25.sp,
-                                    fontWeight = FontWeight.Black,
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                IconButton(onClick = {
-                                    isSearchActive = true
-                                }) {
-                                    Icon(Icons.Default.Search, contentDescription = "Rechercher")
-                                }
-                            }
+                            Column(
 
-                        },
-                        colors = TopAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                            actionIconContentColor = MaterialTheme.colorScheme.onPrimary,
-                            navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
-                            scrolledContainerColor = MaterialTheme.colorScheme.onPrimary,
-                        )
-                    )
-                },
-                floatingActionButton = {
-                    FloatingActionButton (
-                        onClick = {
-                            sharedScreenModel.toggleQRCodeVisibility()
-                        },
-                        modifier = Modifier.alpha(0.5f)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Share,
-                            contentDescription = "Partager",
-                            tint = Color.Blue
-                        )
-                    }
-                }
-            ) {
-                paddingValues ->
-
-                Box(modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .windowInsetsPadding(WindowInsets.ime)
-                ){
-                    content(PaddingValues(0.dp))
-                if (sharedScreenModel.isQRCodeVisible.value) {
-                    QRDisplay(sharedScreenModel = sharedScreenModel)
-                } else {
-                        if (filteredSongs.isNotEmpty()) {
-                             Column(
-                                modifier = Modifier
-                                    .fillMaxWidth(0.65f)
-                                    .heightIn(max = 350.dp)
-                                    .align(Alignment.TopCenter)
-                                    .background(MaterialTheme.colorScheme.surface)
-                                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape = MaterialTheme.shapes.medium)
-                            ){
-                                if (filteredSongs.isNotEmpty()) {
-                                    LazyColumn(Modifier.fillMaxSize()) {
-                                        itemsIndexed(filteredSongs){ index, item ->
-                                            ListItem(
-                                                headlineContent = { Text(item.title) },
-                                                supportingContent = { Text(item.path, maxLines = 1) },
-                                                modifier = Modifier.clickable {
-                                                    sharedScreenModel.updateSearchTxt("")
-                                                    sharedScreenModel.reset()
-                                                    solfaScreenModel.loadFromFile(item.path)
-                                                    isSearchActive = false
-                                                }
-                                            )
-                                            HorizontalDivider()
-                                        }
-                                    }
-                                } else if (songTitle.trim().isNotEmpty() && songTitle != sharedScreenModel.songTitle.value) {
-                                    Text(
-                                        text = "Aucune chanson trouvée pour \"$songTitle\"",
-                                        modifier = Modifier.padding(16.dp)
+                            ) {
+                                IconButton(
+                                    onClick = {
+                                        isSearchActive = !isSearchActive
+                                        sharedScreenModel.updateSearchTxt("")
+                                        textInput = ""
+                                    }, modifier = Modifier.size(56.dp).alpha(0.45f).background(
+                                            color = Color.Blue, shape = CircleShape
+                                        )
+                                ) {
+                                    Icon(
+                                        if(isSearchActive) Icons.Default.Close else Icons.Default.Search,
+                                        contentDescription = "la recherche",
+                                        tint = Color.White
                                     )
-                                } else {
-                                    content(paddingValues)
                                 }
                             }
+
                         }
                     }
+
+
                 }
             }
         }
-    )
+    })
 }
+/*
 
-@Composable
-fun SimpleDrawerContent(
-    items: List<DrawerItem>,
-    solfaScreenModel: SolfaScreenModel,
-    sharedScreenModel: SharedScreenModel,
-    activePath: String = Solfa.currentFile,
-    drawerState: DrawerState,
-    scope: CoroutineScope,
-    onScannerButtonClick: () -> Unit
-) {
-    var searchTxt by remember { mutableStateOf("") }
+var isPlay by mutableStateOf(false)
+    private set
 
-    val context = getPlatform()
-
-
-    ModalDrawerSheet(
-        modifier = Modifier.width(300.dp)
-    ) {
-        Box (
-            modifier = Modifier.fillMaxSize()
-        )
-        {
-            val lazyListState = rememberLazyListState()
-            ScrollableDrawerContent(
-                lazyListState = lazyListState,
-                modifier = Modifier.fillMaxSize()
-            ) {
-                LazyColumn(
-                    state = lazyListState,
-                ){
-                    stickyHeader {
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            modifier = Modifier.fillParentMaxWidth()
-                        ) {
-                            Text(
-                                "Liste des solfa disponibles",
-                                style = MaterialTheme.typography.titleLarge
-                            )
-                        }
-                    }
-                    itemsIndexed(items){ index, item ->
-                        val isSelected = item.path == activePath
-                        val title = item.title
-                        var isFfpm = false
-                        var isEws = false
-                        var isFF = false
-
-                        if (title.startsWith("ffpm")) {
-                            isFfpm = true
-                        } else if(title.startsWith("ews")) {
-                            isEws = true
-                        } else {
-                            isFF = true
-                        }
-                        NavigationDrawerItem(
-                            label = {
-                                Text(item.title)
-                            },
-                                icon = {
-                                    val isIcon = when {
-                                        isFfpm -> Icons.Filled.MenuBook
-                                        isEws -> Icons.Filled.MusicNote
-                                        isFF -> Icons.Filled.Book
-                                        else -> Icons.Filled.Menu
-                                    }
-                                    Icon(
-                                        isIcon,
-                                        contentDescription = "",
-                                        tint = Color.Blue
-                                    )
-                                },
-                            badge = {
-                                Icon(
-                                    Icons.Filled.Menu,
-                                    contentDescription = ""
-                                )
-                            },
-                            selected = if(isSelected){ true } else { false },
-                            onClick = {
-                                scope.launch {
-                                    drawerState.close()
-                                }
-                                sharedScreenModel.reset()
-                                solfaScreenModel.loadFromFile(item.path)
-                            }
-                        )
-                    }
-                }
-                Box(
-                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .align(Alignment.BottomCenter)
-                                        .padding(16.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Row (
-
-                        ) {
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Button(
-                                onClick = {
-                                    onScannerButtonClick()
-                                }
-                            ) {
-                                Text("Scanner")
-                            }
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Button(
-                                onClick = {
-                                scope.launch {
-                                    drawerState.close()
-                                }
-                                solfaScreenModel.loadCustomFile()
-                                }
-                            ) {
-                                Text("Importer")
-                            }
-                        }
-                    }
-                }
-            }
+fun playMidi() {
+    if(!isPlay) {
+        isPlay = true
+        MidiPlayer("whawyd3.mid") {
+            isPlay = false
         }
     }
 }
+fun stopMidi() {
+    if(isPlay) {
+        StopMidi()
+        isPlay = false
+    }
+}*/

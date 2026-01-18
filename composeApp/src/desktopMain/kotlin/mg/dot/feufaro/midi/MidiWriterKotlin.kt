@@ -17,31 +17,31 @@ actual class MidiWriterKotlin actual constructor(private val fileRepository: Fil
     private val lastPitch : MutableList<Int> = mutableListOf()
     private val useChord : Boolean = true
     actual fun addNote( voiceNumber: Int, note: Int, velocity: Int, tick: Long) {
-        var channel: Int = voiceNumber - 1
-        if (useChord) {
-            channel = channel / 2
-        }
-        var note = note
+        val channel = (voiceNumber -1).coerceIn(0, 3)
+        var finalNote = note
+
         if (voiceNumber == 3 || voiceNumber == 4) {
-            note -= 12
+            finalNote -= 12
         }
         if (lastPitch.size > voiceNumber && lastPitch[voiceNumber] > 0) {
-            noteOff.setMessage(ShortMessage.NOTE_OFF, channel, lastPitch[voiceNumber], 0)
-            val n2 = noteOff.clone() as MidiMessage
-            track.add(MidiEvent(n2, tick))
+            val offMsg = ShortMessage()
+            offMsg.setMessage(ShortMessage.NOTE_OFF, channel, lastPitch[voiceNumber], 0)
+            track.add(MidiEvent(offMsg, tick))
         }
-        var velocity = velocity
-        if (note <= 0) {
-            note = 40
-            velocity = 0
+        var finalVelocity = velocity
+        var midiNote = finalNote
+        if (finalNote <= 0) {
+            midiNote = 40
+            finalVelocity = 0
         }
-        noteOn.setMessage(ShortMessage.NOTE_ON, channel, note, velocity)
-        val n1: MidiMessage = noteOn.clone() as MidiMessage
-        track.add(MidiEvent(n1, tick))
+        val onMsg = ShortMessage()
+        onMsg.setMessage(ShortMessage.NOTE_ON, channel, midiNote, finalVelocity)
+        track.add(MidiEvent(onMsg, tick))
+
         while(lastPitch.size <= voiceNumber) {
             lastPitch.add(0)
         }
-        lastPitch[voiceNumber] = note
+        lastPitch[voiceNumber] = midiNote
     }
     actual fun save(filePath: String) {
         val parseScope = CoroutineScope(Dispatchers.Default)
