@@ -87,6 +87,7 @@ object ScreenSolfa : Screen {
         ) { paddingValues ->
             Box(
                 Modifier.fillMaxSize().padding(paddingValues)
+                    .padding(horizontal = 16.dp)
             ) {
                 Column(
                     Modifier
