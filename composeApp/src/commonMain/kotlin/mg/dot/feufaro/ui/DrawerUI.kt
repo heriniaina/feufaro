@@ -38,8 +38,6 @@ import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.getDrawerItems
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.midi.MediaPlayer
-//import mg.dot.feufaro.midi.MidiPlayer
-//import mg.dot.feufaro.midi.StopMidi
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
 import java.io.File
@@ -74,11 +72,7 @@ fun MainScreenWithDrawer(
 
 
 
-//var isDragging by remember { mutableStateOf(false) }
-//var isPlay by remember { mutableStateOf(false) }
-//var isPos by remember { mutableStateOf(true) }
 var isPlayMid by remember { mutableStateOf(false) }
-//var currentPos by remember { mutableStateOf(0f) }
 val isPlay by sharedScreenModel.isPlay.collectAsState()
 val isPos by sharedScreenModel.isPos.collectAsState()
 var isDragging = sharedScreenModel.isDragging
@@ -90,39 +84,15 @@ var refreshTrigeer by remember { mutableStateOf(0)}
 val volumelevel by sharedScreenModel.volumeLevel.collectAsState()
 
 val player = sharedScreenModel.mediaPlayer
-/*val mediaPlayer = remember(refreshTrigeer) {
-    MediaPlayer(filename = midiFile, onFinished = {
-        isPos = true
-        isPlay = false
-        currentPos = 0f
-//        isPlayMid = true
-        println("fin de lecture du whawyd3.mid")
 
-    }).apply { setVolume(volumelevel) }
-}*/
 LaunchedEffect(isPlay, isPos) {
     if (isPlay && !isPos) {
-//        while (isPlay && !isPos) {
         while (true) {
             sharedScreenModel.updateProgress()
             delay(100)
         }
     }
 }
-
-/*LaunchedEffect(isPlay, isPos, mediaPlayer) {
-    if (isPlay && !isPos) {
-        val d = mediaPlayer.getDuration().toFloat()
-        if (d > 0) duration = d
-        while (isPlay && !isPos) {
-            if(!isDragging) {
-                val p = mediaPlayer.getCurrentPosition().toFloat()
-                if (p >= 0) currentPos = p
-            }
-            delay(100)
-        }
-    }
-}*/
 
     LaunchedEffect(isSearchActive) {
         if (isSearchActive) {
@@ -145,14 +115,9 @@ LaunchedEffect(isPlay, isPos) {
                 onScannerButtonClick()
             },
             onSongSelected = { newSong ->
-//                mediaPlayer?.stop()
-//                isPos = true
-//                isPlay = false
-//                currentPos = 0f
                 sharedScreenModel.loadNewSong("whawyd3.mid")
-//                refreshTrigeer++
             }
-            )
+        )
     }, content = {
         Scaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0), topBar = {
             TopAppBar(
@@ -174,15 +139,7 @@ LaunchedEffect(isPlay, isPos) {
                 }) {
                     Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu")
                 }
-            }, actions = {/* Text(
-                                text = measure,
-                                modifier = Modifier.weight(1f, fill = false),
-                                fontSize = 20.sp,
-                                maxLines = 2,
-                                softWrap = false,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Spacer(Modifier.width(8.dp))*/
+            }, actions = {
                 Text(
                     text = songKey,
                     fontSize = 25.sp,
@@ -250,11 +207,6 @@ LaunchedEffect(isPlay, isPos) {
                         FloatingActionButton(
                             onClick = {
                                 isPlayMid = !isPlayMid
-//                                if(isPlayMid) sharedScreenModel.stopMidi()
-//                                    if(mediaPlayer.getCurrentPosition() != 0L) {
-//                                        mediaPlayer?.seekTo(0)
-//                                        mediaPlayer?.stop()
-//                                    }
                             }, modifier = Modifier.alpha(0.45f)
                         ) {
                             Icon(
@@ -294,45 +246,8 @@ LaunchedEffect(isPlay, isPos) {
                                     volume = volumelevel,
                                     duration = duration,
                                     onPlayPauseClick = {
-                                        sharedScreenModel.togglePlayPause()/*if(isPlay){
-                                        mediaPlayer?.pause()
-                                        isPlay = false
-                                        isPos = true
-                                    } else {
-                                        if(currentPos == 0f) {
-                                            mediaPlayer?.seekTo(0)
-                                        }
-                                        mediaPlayer?.play()
-                                        mediaPlayer?.setVolume(volumelevel)
-                                        isPlay = true
-                                        isPos = false*/
-                                    },
-                                    /* if(!isPlay) {
-                                         if (currentPos == 0f) mediaPlayer.seekTo(0)
-                                         mediaPlayer?.play()
-                                         isPlay = true
-                                         isPos = false
-                                     } else {
-                                         mediaPlayer?.stop()
-                                         isPlay = false
-                                         isPos = true
-                                     }*/
-
-                                    //                                    println("je clique pause = ${sharedScreenModel.isPlay} play = ${sharedScreenModel.isPos}")
-                                    //                                    if(isPos) {
-                                    //                                        mediaPlayer.play()
-                                    //                                        isPos = false
-                                    //                                    } else {
-                                    //                                        mediaPlayer.pause()
-                                    //                                        isPos = true
-                                    //                                    }
-                                    /*if (isPlayMid) {
-//                                        mediaPlayer.seekTo(0f.toLong())
-                                        mediaPlayer.play()
-                                        isPlayMid = false
-                                    }
-                                }*/
-                                    onSeek = { newPos -> //                                    currentPos = newPos
+                                        sharedScreenModel.togglePlayPause()
+                                    onSeek = { newPos ->
                                         sharedScreenModel.setDragging(true)
                                         sharedScreenModel.seekTo(newPos)
                                         scope.launch {
@@ -342,7 +257,7 @@ LaunchedEffect(isPlay, isPos) {
                                         println("DrawerUI:335: mihetsika $newPos")
                                     },
                                     mediaPlayer = player,
-                                    onVolumeChange = { newVolume -> //                                    volumelevel = newVolume
+                                    onVolumeChange = { newVolume ->
                                         sharedScreenModel.setVolume(newVolume)
                                         println("Changement volume $newVolume -l $volumelevel")
                                     },
@@ -350,29 +265,6 @@ LaunchedEffect(isPlay, isPos) {
                             } else {
                                 Text("Sélectionner un morceau")
                             }
-                            /*Row(
-                                modifier = Modifier.align(Alignment.Center).padding(16.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Slider(
-                                    value = currentPos,
-                                    onValueChange = { newPos ->
-                                        currentPos = newPos
-                                        mediaPlayer?.seekTo(newPos.toLong())
-                                    },
-                                    valueRange = 0f..duration
-                                )
-                            }
-                            Button(
-                                onClick = {
-                                    isPos = !isPos
-                                    if(isPlay) mediaPlayer?.pause() else mediaPlayer?.play()
-                                    if(isPos) mediaPlayer?.pause() else mediaPlayer?.play()
-                                }
-                            ) {
-                                Text(if (isPos) "Pause" else "play Midi")
-                            }*/
                         }
                     }
                 }
@@ -444,13 +336,6 @@ LaunchedEffect(isPlay, isPos) {
                                             placeholder = {
                                                 Text("... ...")
                                             },
-                                            /*leadingIcon = {
-                                                Icon(
-                                                    imageVector = Icons.Default.Search,
-                                                    contentDescription = "Icône de recherche",
-                                                    tint = MaterialTheme.colorScheme.primary
-                                                )
-                                            },*/
                                             textStyle = MaterialTheme.typography.titleLarge.copy(
                                                 fontSize = 17.sp,
                                                 fontWeight = FontWeight.Bold,
@@ -496,22 +381,3 @@ LaunchedEffect(isPlay, isPos) {
         }
     })
 }
-/*
-
-var isPlay by mutableStateOf(false)
-    private set
-
-fun playMidi() {
-    if(!isPlay) {
-        isPlay = true
-        MidiPlayer("whawyd3.mid") {
-            isPlay = false
-        }
-    }
-}
-fun stopMidi() {
-    if(isPlay) {
-        StopMidi()
-        isPlay = false
-    }
-}*/
