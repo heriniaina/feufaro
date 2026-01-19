@@ -64,7 +64,7 @@ class SharedScreenModel() : ScreenModel {
                 emptyList()
             } else {
                 getDrawerItems().filter { item ->
-                    item.title.contains(searchTxt, ignoreCase = true)
+                    item.contentTitle.contains(searchTxt, ignoreCase = true)
                 }
             }
         }.stateIn (
