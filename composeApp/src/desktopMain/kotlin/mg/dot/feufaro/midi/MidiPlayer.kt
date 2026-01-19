@@ -8,9 +8,11 @@ import java.io.ByteArrayInputStream
 import java.io.File
 import javax.sound.midi.MidiSystem
 import javax.sound.midi.Sequencer
-import javax.sound.midi.ShortMessage
-import javax.sound.midi.Synthesizer
-import javax.sound.sampled.*
+import javax.sound.midi.Synthesizer //import javax.sound.midi.ShortMessage
+//import javax.sound.midi.Synthesizer
+import javax.sound.sampled.AudioFormat
+import javax.sound.sampled.AudioSystem
+import javax.sound.sampled.FloatControl
 
 //private var sequencer: javax.sound.midi.Sequencer?= null
 actual class MediaPlayer actual constructor(
@@ -20,11 +22,12 @@ actual class MediaPlayer actual constructor(
     private var sequencer: Sequencer? = try {
         MidiSystem.getSequencer(false)
     } catch (e: Exception){
+
         println("Erreur impossible obtenir  ${e.message}")
         null
     }
 
-    private var synthetizer: Synthesizer? = MidiSystem.getSynthesizer()
+    private var synthetizer = MidiSystem.getSynthesizer() as Synthesizer?
 
     private var pointA: Long = -1L
     private var pointB: Long = -1L
@@ -37,24 +40,28 @@ actual class MediaPlayer actual constructor(
     private var currentTempo: Float = 1.0f
 
     init {
-        sequencer?.open()
-        synthetizer?.open()
+        try {
+            sequencer?.open()
+            synthetizer?.open()
+            val transmitter = sequencer?.transmitter
+            val synthReceiver = synthetizer?.receiver
+            transmitter?.receiver = synthReceiver
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
 
-        val transmitter = sequencer?.transmitter
-        val synthReceiver = synthetizer?.receiver
-        transmitter?.receiver = synthReceiver
-
-            val file = File(filename)
-            if (file.exists()){
-                sequencer?.sequence = MidiSystem.getSequence(file)
-                applyVoiceStates()
-                sequencer?.addMetaEventListener { meta ->
-                    if(meta.type == 47){
-                        onFinished()
-                    }
+        val file = File(filename)
+        if (file.exists()){
+            sequencer?.sequence = MidiSystem.getSequence(file)
+            applyVoiceStates()
+            sequencer?.addMetaEventListener { meta ->
+                if(meta.type == 47){
+                    onFinished()
                 }
             }
+        }
     }
+
     actual fun play(){
         if (sequencer!!.isOpen){
             sequencer?.start()
@@ -67,7 +74,8 @@ actual class MediaPlayer actual constructor(
     actual fun stop(){
         sequencer?.stop()
         sequencer?.microsecondPosition = 0
-//        disableLoop()
+        clearLoop()
+        release()
     }
     actual fun getDuration(): Long {
         return (sequencer?.microsecondLength ?: 0L) / 1000
@@ -80,7 +88,7 @@ actual class MediaPlayer actual constructor(
     }
     fun release() {
         sequencer?.close()
-//        synthetizer?.close()
+        synthetizer?.close()
     }
     actual fun setVolume(level: Float) {
         try {
@@ -209,32 +217,18 @@ actual class MediaPlayer actual constructor(
         sequencer?.tempoFactor = factor
     }
     fun getTempo(): Float = currentTempo
-}
+    private val MS8PER_NOTE = 500L
 
-
-/*
-
-private var sequencer: javax.sound.midi.Sequencer?= null
-actual fun MidiPlayer(filename: String, onFinished: () -> Unit) {
-    val file = File(filename)
-    if (file.exists()){
-        StopMidi()
-        sequencer = MidiSystem.getSequencer().apply {
-            open()
-            sequence = MidiSystem.getSequence(file)
-            addMetaEventListener { meta ->
-                if(meta.type == 47){
-                    onFinished()
+    fun seekToNote(index: Int) {
+        try {
+            sequencer?.let { sequencer ->
+                if (sequencer.isOpen) {
+                    val targetPos = index * MS8PER_NOTE * 1000
+                    sequencer.microsecondPosition = targetPos
                 }
             }
-            start()
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 }
-
-actual fun StopMidi() {
-    if(sequencer?.isRunning == true){
-        sequencer?.stop()
-        sequencer?.close()
-    }
-}*/

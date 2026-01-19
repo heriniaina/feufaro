@@ -42,6 +42,9 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.withStyle
+import SharedScreenModel
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.delay
 
 val FEUFAROO_TRIOLET_COLOR = Color.DarkGray
 val FEUFAROO_KEY_CHANGE_COLOR = Color.Blue
@@ -228,13 +231,14 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
 fun TimeUnitComposable(
     tuo: TimeUnitObject,
     stanzaNumber: Int,
-    gridColumnCount: Int
+    gridColumnCount: Int,
+    gridActive: Boolean
 ) {
     val col = if (tuo.getNum() % 2 == 0) Color(0xff, 0xfa, 0xf7) else  Color(0xfb, 0xf3, 0xff)
     val currentDensity = LocalDensity.current
     Column(
         modifier = Modifier
-            .background(col)
+            .background(if(gridActive) Color.Cyan.copy(alpha = 0.5f) else col)
     ) {
         if (TimeUnitObject._hasMarker) {
             val lineHeight = 20.sp
@@ -511,6 +515,7 @@ fun AutoResizingText(
 fun LazyVerticalGridTUO(
     viewModel: GridTUOData,
     gridWidthPx: Int,
+    sharedScreenModel: SharedScreenModel,
     onGridWidthMeasured: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -547,6 +552,16 @@ fun LazyVerticalGridTUO(
 
         val currentStanza = viewModel.stanza
 
+        val currentPos by sharedScreenModel.currentPos.collectAsState()
+        val duration by sharedScreenModel.duration.collectAsState()
+        val isPlay by sharedScreenModel.isPlay.collectAsState()
+        val displayedList = tuoList.drop(1)
+        val nbTotalDesRow = displayedList.size
+        val activeRowIndex = if (duration > 0f) {
+            ((currentPos / duration) * nbTotalDesRow).toInt().coerceIn(0, nbTotalDesRow - 1)
+        } else {
+            -1
+        }
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
 
@@ -556,12 +571,16 @@ fun LazyVerticalGridTUO(
            // state = lazyGridState
         ) {
             tuoList.drop(n=1).forEachIndexed { relativeIndex, oneTUO ->
+                val isActive = (relativeIndex == activeRowIndex)
                 Box(
                     modifier = Modifier
                         .fillMaxWidth(flowRowSize)
+                        .background(Color.Transparent)
                         .combinedClickable(
                             onClick = {
-                                println("Clicked: ${oneTUO.numBlock} / relative index: $relativeIndex FL $flowRowSize GC $gridColumnCount")
+                                sharedScreenModel.updatePositionFromPartition(relativeIndex, nbTotalDesRow)
+                                println("590: relative $relativeIndex active? $isActive")
+                                println("TimeUnitObj:566 Clicked: ${oneTUO.numBlock} / relative index: $relativeIndex FL $flowRowSize totaRow $nbTotalDesRow")
                             } ,
                             onDoubleClick = {
                                 println("Double-Clicked: ${oneTUO.numBlock} / relative index: $relativeIndex")
@@ -571,7 +590,8 @@ fun LazyVerticalGridTUO(
                     TimeUnitComposable(
                         tuo = oneTUO,
                         currentStanza,
-                        gridColumnCount
+                        gridColumnCount,
+                        gridActive = isActive
                     )
                 }
             }

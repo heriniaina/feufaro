@@ -149,6 +149,7 @@ object ScreenSolfa : Screen {
                         LazyVerticalGridTUO(
                             gridTUOData,
                             gridWidthPx = gridWidthPx,
+                            sharedScreenModel = sharedScreenModel,
                             onGridWidthMeasured = { width -> gridWidthPx = width }
                         )
                         FlowRow(

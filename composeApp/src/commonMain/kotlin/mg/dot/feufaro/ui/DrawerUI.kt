@@ -74,18 +74,23 @@ fun MainScreenWithDrawer(
 
 
 
-var isDragging by remember { mutableStateOf(false) }
-var isPlay by remember { mutableStateOf(false) }
-var isPos by remember { mutableStateOf(true) }
+//var isDragging by remember { mutableStateOf(false) }
+//var isPlay by remember { mutableStateOf(false) }
+//var isPos by remember { mutableStateOf(true) }
 var isPlayMid by remember { mutableStateOf(false) }
-var currentPos by remember { mutableStateOf(0f) }
-var duration by remember { mutableStateOf(0f) }
+//var currentPos by remember { mutableStateOf(0f) }
+val isPlay by sharedScreenModel.isPlay.collectAsState()
+val isPos by sharedScreenModel.isPos.collectAsState()
+var isDragging = sharedScreenModel.isDragging
+val currentPos by sharedScreenModel.currentPos.collectAsState()
+val duration by sharedScreenModel.duration.collectAsState()
 var midiFile = "whawyd3.mid"
 var refreshTrigeer by remember { mutableStateOf(0)}
 
-var volumelevel by remember { mutableStateOf(0.8f) }
+val volumelevel by sharedScreenModel.volumeLevel.collectAsState()
 
-val mediaPlayer = remember(refreshTrigeer) {
+val player = sharedScreenModel.mediaPlayer
+/*val mediaPlayer = remember(refreshTrigeer) {
     MediaPlayer(filename = midiFile, onFinished = {
         isPos = true
         isPlay = false
@@ -94,9 +99,18 @@ val mediaPlayer = remember(refreshTrigeer) {
         println("fin de lecture du whawyd3.mid")
 
     }).apply { setVolume(volumelevel) }
+}*/
+LaunchedEffect(isPlay, isPos) {
+    if (isPlay && !isPos) {
+//        while (isPlay && !isPos) {
+        while (true) {
+            sharedScreenModel.updateProgress()
+            delay(100)
+        }
+    }
 }
 
-LaunchedEffect(isPlay, isPos, mediaPlayer) {
+/*LaunchedEffect(isPlay, isPos, mediaPlayer) {
     if (isPlay && !isPos) {
         val d = mediaPlayer.getDuration().toFloat()
         if (d > 0) duration = d
@@ -108,12 +122,15 @@ LaunchedEffect(isPlay, isPos, mediaPlayer) {
             delay(100)
         }
     }
-}
+}*/
 
     LaunchedEffect(isSearchActive) {
         if (isSearchActive) {
             focusRequester.requestFocus()
         }
+    }
+    LaunchedEffect(Unit) {
+        sharedScreenModel.loadNewSong("whawyd3.mid")
     }
     ModalNavigationDrawer(drawerState = drawerState, drawerContent = {
         SimpleDrawerContent(
@@ -128,11 +145,12 @@ LaunchedEffect(isPlay, isPos, mediaPlayer) {
                 onScannerButtonClick()
             },
             onSongSelected = { newSong ->
-                mediaPlayer?.stop()
-                isPos = true
-                isPlay = false
-                currentPos = 0f
-                refreshTrigeer++
+//                mediaPlayer?.stop()
+//                isPos = true
+//                isPlay = false
+//                currentPos = 0f
+                sharedScreenModel.loadNewSong("whawyd3.mid")
+//                refreshTrigeer++
             }
             )
     }, content = {
@@ -231,11 +249,12 @@ LaunchedEffect(isPlay, isPos, mediaPlayer) {
                     ) {
                         FloatingActionButton(
                             onClick = {
-                                    isPlayMid = !isPlayMid
-                                    if(mediaPlayer.getCurrentPosition() != 0L) {
-                                        mediaPlayer?.seekTo(0)
-                                        mediaPlayer?.stop()
-                                    }
+                                isPlayMid = !isPlayMid
+//                                if(isPlayMid) sharedScreenModel.stopMidi()
+//                                    if(mediaPlayer.getCurrentPosition() != 0L) {
+//                                        mediaPlayer?.seekTo(0)
+//                                        mediaPlayer?.stop()
+//                                    }
                             }, modifier = Modifier.alpha(0.45f)
                         ) {
                             Icon(
@@ -250,6 +269,7 @@ LaunchedEffect(isPlay, isPos, mediaPlayer) {
                             onClick = {
                                 isExpanded = !isExpanded
                                 refreshTrigeer++
+                                sharedScreenModel.loadNewSong("whawyd3.mid")
                             }, modifier = Modifier.alpha(0.45f)
                         ) {
                             Icon(
@@ -267,13 +287,14 @@ LaunchedEffect(isPlay, isPos, mediaPlayer) {
                         Box(
                             modifier = Modifier.fillMaxWidth(0.9f)
                         ) {
-                            MidiControlPanel(
-                                isPause = isPos,
-                                currentPos = currentPos,
-                                volume = volumelevel,
-                                duration = duration,
-                                onPlayPauseClick = {
-                                    if(isPlay){
+                            if(player != null) {
+                                MidiControlPanel(
+                                    isPause = isPos,
+                                    currentPos = currentPos,
+                                    volume = volumelevel,
+                                    duration = duration,
+                                    onPlayPauseClick = {
+                                        sharedScreenModel.togglePlayPause()/*if(isPlay){
                                         mediaPlayer?.pause()
                                         isPlay = false
                                         isPos = true
@@ -284,49 +305,51 @@ LaunchedEffect(isPlay, isPos, mediaPlayer) {
                                         mediaPlayer?.play()
                                         mediaPlayer?.setVolume(volumelevel)
                                         isPlay = true
-                                        isPos = false
-                                    }
-                                   /* if(!isPlay) {
-                                        if (currentPos == 0f) mediaPlayer.seekTo(0)
-                                        mediaPlayer?.play()
-                                        isPlay = true
-                                        isPos = false
-                                    } else {
-                                        mediaPlayer?.stop()
-                                        isPlay = false
-                                        isPos = true
-                                    }*/
+                                        isPos = false*/
+                                    },
+                                    /* if(!isPlay) {
+                                         if (currentPos == 0f) mediaPlayer.seekTo(0)
+                                         mediaPlayer?.play()
+                                         isPlay = true
+                                         isPos = false
+                                     } else {
+                                         mediaPlayer?.stop()
+                                         isPlay = false
+                                         isPos = true
+                                     }*/
 
-                                    println("je clique pause = $isPos play = $isPlay")
-//                                    if(isPos) {
-//                                        mediaPlayer.play()
-//                                        isPos = false
-//                                    } else {
-//                                        mediaPlayer.pause()
-//                                        isPos = true
-//                                    }
+                                    //                                    println("je clique pause = ${sharedScreenModel.isPlay} play = ${sharedScreenModel.isPos}")
+                                    //                                    if(isPos) {
+                                    //                                        mediaPlayer.play()
+                                    //                                        isPos = false
+                                    //                                    } else {
+                                    //                                        mediaPlayer.pause()
+                                    //                                        isPos = true
+                                    //                                    }
                                     /*if (isPlayMid) {
 //                                        mediaPlayer.seekTo(0f.toLong())
                                         mediaPlayer.play()
                                         isPlayMid = false
-                                    }*/
-                                },
-                                onSeek = { newPos ->
-                                    currentPos = newPos
-                                    isDragging = true
-                                    mediaPlayer.seekTo(newPos.toLong())
-                                    scope.launch {
-                                        delay(100)
-                                        isDragging = false
                                     }
-                                },
-                                mediaPlayer = mediaPlayer,
-                                onVolumeChange = { newVolume ->
-                                    volumelevel = newVolume
-                                    mediaPlayer?.setVolume(newVolume)
-                                    println("Changement volume $newVolume -l $volumelevel")
-                                }
-                            )
+                                }*/
+                                    onSeek = { newPos -> //                                    currentPos = newPos
+                                        sharedScreenModel.setDragging(true)
+                                        sharedScreenModel.seekTo(newPos)
+                                        scope.launch {
+                                            delay(100)
+                                            sharedScreenModel.setDragging(false)
+                                        }
+                                        println("DrawerUI:335: mihetsika $newPos")
+                                    },
+                                    mediaPlayer = player,
+                                    onVolumeChange = { newVolume -> //                                    volumelevel = newVolume
+                                        sharedScreenModel.setVolume(newVolume)
+                                        println("Changement volume $newVolume -l $volumelevel")
+                                    },
+                                )
+                            } else {
+                                Text("Sélectionner un morceau")
+                            }
                             /*Row(
                                 modifier = Modifier.align(Alignment.Center).padding(16.dp),
                                 verticalAlignment = Alignment.CenterVertically,

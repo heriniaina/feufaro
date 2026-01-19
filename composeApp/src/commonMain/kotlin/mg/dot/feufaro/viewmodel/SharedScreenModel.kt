@@ -1,6 +1,8 @@
 // commonMain/kotlin/mg/dot/feufaro/viewmodel/SharedScreenModel.kt
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import cafe.adriel.voyager.core.model.ScreenModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -11,8 +13,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import mg.dot.feufaro.data.DrawerItem
-import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.data.getDrawerItems
+import mg.dot.feufaro.solfa.TimeUnitObject
+import mg.dot.feufaro.midi.MediaPlayer
 
 class SharedScreenModel() : ScreenModel {
     private val _nextLabel = MutableStateFlow<String>("Next ...")
@@ -90,7 +93,113 @@ class SharedScreenModel() : ScreenModel {
     }
     fun updateSearchTxt(searchValue: String) {
         _searchTitle.value = searchValue
-    }    fun appendData(otherData: String) {
+    }
+
+    private var _mediaPlayer by mutableStateOf<MediaPlayer?>(null)
+    val mediaPlayer: MediaPlayer? get() = _mediaPlayer
+
+    private val _isPlay = MutableStateFlow(false)
+    val isPlay = _isPlay.asStateFlow()
+
+    private val _isPos = MutableStateFlow(true)
+    val isPos = _isPos.asStateFlow()
+
+    private val _isDragging = MutableStateFlow(true)
+    val isDragging = _isDragging.asStateFlow()
+
+    private val _currentPos = MutableStateFlow(0f)
+    val currentPos = _currentPos.asStateFlow()
+    private val _duration = MutableStateFlow(0f)
+    val duration = _duration.asStateFlow()
+
+    private val _volumeLevel = MutableStateFlow(0.8f)
+    val volumeLevel = _volumeLevel.asStateFlow()
+
+    private val _isPlayMid = MutableStateFlow(false)
+    val isPlayMid = _isPlayMid.asStateFlow()
+
+    private var midiFile = "whawyd3.mid"
+
+    fun loadNewSong(newMidiFile: String) {
+        _mediaPlayer?.stop()
+        _isPos.value = true
+        _isPlay.value = false
+        _currentPos.value = 0f
+        _mediaPlayer = MediaPlayer(filename = newMidiFile, onFinished = {
+            _isPos.value = true
+            _isPlay.value = false
+            _currentPos.value = 0f
+            println("fin de lecture du Midi $newMidiFile")
+        })
+        println("New media Player crée $newMidiFile")
+    }
+//    val mediaPlayer =
+
+    fun togglePlayPause() {
+        _mediaPlayer?.let { player ->
+            if (_isPlay.value) {
+                _isPlay.value = false
+                _isPos.value = true
+                player.pause()
+            } else {
+                _isPlay.value = true
+                _isPos.value = false
+                player.play()
+                player.setVolume(_volumeLevel.value)
+                if(currentPos.value == 0f) {
+                    player.seekTo(0)
+                }
+            }
+            println("128: Status de isPlay ${_isPlay.value} \nisPos ${_isPos.value} \ncurrentPos ${_currentPos.value} \n volume ${_volumeLevel.value}")
+    //        _isPlay.value = !_isPlay.value
+        }
+    }
+    fun stopMidi() {
+        _mediaPlayer?.let { player ->
+            _isPlay.value = false
+            _isPos.value = true
+            player.pause()
+        }
+    }
+    fun seekTo(pos: Float) {
+        _currentPos.value = pos
+        _mediaPlayer?.let { player ->
+            player.seekTo(pos.toLong())
+            }
+    }
+
+    fun setDragging(dragState: Boolean) {
+        _isDragging.value = dragState
+    }
+    fun setVolume(level: Float) {
+        _volumeLevel.value = level
+        _mediaPlayer?.let { player ->
+            player.setVolume(level) }
+    }
+    fun updateProgress(){
+        _mediaPlayer?.let { player->
+            if (_isPlay.value) {
+                val p = player.getCurrentPosition().toFloat()
+                val d = player.getDuration().toFloat()
+
+                if (p >= 0) _currentPos.value = p
+                if ((d > 0) && _duration.value != d) _duration.value = d
+            }
+        }
+    }
+    var currentNoteIndex by mutableStateOf(0f)
+
+    fun updatePositionFromPartition(index: Int, totalRow: Int) {
+        val duration = _duration.value
+        if(totalRow > 0) {
+            currentNoteIndex = index.toFloat()
+            val newPos = (currentNoteIndex / totalRow.toFloat()) * duration
+            seekTo(newPos)
+            println("Shared:196 currentNoteIndex $currentNoteIndex, Index $index et curret = ${_currentPos.value}")
+        }
+    }
+
+    fun appendData(otherData: String) {
         _nextLabel.value += otherData
     }
 
