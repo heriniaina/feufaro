@@ -84,7 +84,6 @@ var refreshTrigeer by remember { mutableStateOf(0)}
 val volumelevel by sharedScreenModel.volumeLevel.collectAsState()
 
 val player = sharedScreenModel.mediaPlayer
-
 LaunchedEffect(isPlay, isPos) {
     if (isPlay && !isPos) {
         while (true) {
@@ -117,7 +116,7 @@ LaunchedEffect(isPlay, isPos) {
             onSongSelected = { newSong ->
                 sharedScreenModel.loadNewSong("whawyd3.mid")
             }
-        )
+            )
     }, content = {
         Scaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0), topBar = {
             TopAppBar(
@@ -247,6 +246,7 @@ LaunchedEffect(isPlay, isPos) {
                                     duration = duration,
                                     onPlayPauseClick = {
                                         sharedScreenModel.togglePlayPause()
+                                    },
                                     onSeek = { newPos ->
                                         sharedScreenModel.setDragging(true)
                                         sharedScreenModel.seekTo(newPos)

@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AvTimer
 import androidx.compose.material.icons.filled.Church
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ClearAll
@@ -339,7 +340,7 @@ fun MidiControlPanel(
                     onClick = {
                         showBPMTools = !showBPMTools
                     }) {
-                    Icon(imageVector = Icons.Default.MusicNote, contentDescription = "Tempo")
+                    Icon(imageVector = Icons.Default.AvTimer, contentDescription = "Tempo")
                 }
                 AnimatedVisibility(visible = showBPMTools){
                     Box(

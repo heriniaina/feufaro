@@ -68,17 +68,6 @@ object ScreenSolfa : Screen {
         var isScanning by remember { mutableStateOf(false) }
         var qrCodeResult by remember { mutableStateOf("Aucun code scanné") }
 
-        /* if (isScanning) {
-             ScannerScreen(
-                 onScanComplete = { result ->
-                     qrCodeResult = result
-                     isScanning = false
-                 },
-                 onClose = {
-                     isScanning = false
-                 }
-             )
-         } else {*/
 
         MainScreenWithDrawer(
             solfaScreenModel,
@@ -165,17 +154,6 @@ object ScreenSolfa : Screen {
                                 Text(nextLabel)
                             }
                             MGButton(onClick = {
-                                /*println("Load btn clicked")
-                            launchFilePicker(
-                                mimeTypes = arrayOf("text/plain"),
-                                onFileSelected = { path ->
-                                    if (path != null) {
-                                        println("fichier $path");
-                                    } else {
-                                        println("Pas de dichier")
-                                    }
-                                }
-                            )*/
                                 solfaScreenModel.loadCustomFile()
                             }) {
                                 val loadFile: String by sharedScreenModel.loadFile.collectAsState()

@@ -1,4 +1,3 @@
-// commonMain/kotlin/mg/dot/feufaro/viewmodel/SharedScreenModel.kt
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
@@ -133,7 +132,6 @@ class SharedScreenModel() : ScreenModel {
         })
         println("New media Player crée $newMidiFile")
     }
-//    val mediaPlayer =
 
     fun togglePlayPause() {
         _mediaPlayer?.let { player ->
@@ -151,7 +149,6 @@ class SharedScreenModel() : ScreenModel {
                 }
             }
             println("128: Status de isPlay ${_isPlay.value} \nisPos ${_isPos.value} \ncurrentPos ${_currentPos.value} \n volume ${_volumeLevel.value}")
-    //        _isPlay.value = !_isPlay.value
         }
     }
     fun stopMidi() {
