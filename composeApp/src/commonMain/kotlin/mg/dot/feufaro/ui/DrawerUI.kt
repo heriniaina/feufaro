@@ -378,7 +378,7 @@ LaunchedEffect(isPlay, isPos, mediaPlayer) {
                                     itemsIndexed(filteredSongs) { index, item ->
                                         ListItem(
                                             headlineContent = { Text(item.title) },
-                                            //supportingContent = { Text(item.contentTitle, maxLines = 1) },
+                                            supportingContent = { Text(item.contentTitle, maxLines = 1) },
                                             modifier = Modifier.clickable {
                                                 sharedScreenModel.updateSearchTxt("")
                                                 sharedScreenModel.reset()
