@@ -122,15 +122,18 @@ LaunchedEffect(isPlay, isPos) {
             TopAppBar(
                 modifier = Modifier.height(55.dp).windowInsetsPadding(WindowInsets.statusBars), title = {
                 Column(
-                    modifier = Modifier.fillMaxSize().verticalScroll(scrollState)
+                    modifier = Modifier.fillMaxSize().verticalScroll(scrollState),
+                    verticalArrangement = Arrangement.Center
                 ) {
-                    Text(
-                        songTitle,
-                        modifier = Modifier.weight(1f, fill = true),
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    Row {
+                        Text(
+                            songTitle,
+                            modifier = Modifier.weight(1f, fill = true),
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }, navigationIcon = {
                 IconButton(onClick = {
