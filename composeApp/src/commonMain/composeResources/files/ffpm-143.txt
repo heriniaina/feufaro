@@ -1,27 +1,10 @@
-Y1:Vi- ta i- zao ny fa- ndre- se- na Hale- loi-a!Je- so Kri- sty no ho- bi- na, Ha-le- loi-a!A- zo re ny fa- mo- nje- na, Ha-le- loi-a!Ve- ri- nay ta- ry E- de- na, Ha-le- loi-a!
-
-2. Ka izao dia arahabaina, Haleloia!
-'Lay Mpanjakanay hajaina, Haleloia!
-Ka na zovy mitaraina, Haleloia!
-Misy vonjy azo maina, Haleloia!
-
-3. Betlehema ni andohana, Haleloia!
-Kalvary niafarana, Haleloia!
-Fasana tsy nahatana, Haleloia!
-Toro teo 'lay menarana, Haleloia!
-
-4. Saro-bidy re ny rany! Haleloia!
-Ny fiti avany tsy lany, Haleloia!
-Ny fatoranay vahany, Haleloia!
-Ka hobio nareo, ry tany, Haleloia!
-
-t:143 Vita izao ny fandresena
-h:E.J. Hopkins, 1818 - 1901
-a:I. Rajaonson
-r:8.4.8.4. D
-c:C
-m:4/4
-N1:s–sltd'ltsd'–r'm'r'–d'–s–sltd'ltsd'–r'm'r'–d'–m–fslfmrrrmr–s–s–smfsd'lsd'–r'm'r'–d'–
-N2:m–mffsfrrs–lsf–m–s–sfissfisrs–lff–m–d–rddl,dt,t,d–r'–ddt,s–m–mddssilms–fifif–m–
-N3:#td–ddfmrrtd––ddtd–m–mrrddrtd––ddtd#t,–s–fmmrmffm–slff–t–#td–dmrddddm–rddtd–
-N4:d–dfrmfssm–fds–d–d–d'd'tllssm–frs–d–d–ddl,rrs,s,l,–f,r,s,–s,–d–dllmmfms–lrs–d–
+M0:|t:FFPM 143 Vita izao ny fandresena|h:Edward John Hopkins, 1818-1901|a:I. Rajaonson|r:8.4.8.4. D|c:C|m:4/4
+U0:z0:6244 4444/(84)4 (44)8/ 6244 4444/ (84)4(44)8/${c:G}6244 4444/ (84)4(44)${c:C}8/ 6244 4444/ (84)4(44)8 
+N1:ssltd'lts/d'r'm'r'-d'/ssltd'ltsd'r'm'r'-d'/mfslfmrr/drmr-s/ssmfsd'ls/d'r'm'r'-d'
+N2:mmffsfrr/slsf-m/ssFssFsr/slff-m/drddl,dt,t,/d-ddt,s/mmddsSlm/sFFf-m
+N3:#t dddfmrrt/d-ddtd/mmrrddrt/d-ddtd#t, sfmmrmff/mlff-t/#t ddmrdddd/mrddtd
+N4:ddfrmfss/mfds-d/dd'd'tllss/mfrs-d/dddl,rrs,s,/l,f,r,s,-s,/ddllmmfm/slrs-d
+Y1:Vita\ izao ny fandresena/Haleloi_a!/Jeso Kristy no hobina,/Haleloi_a!/Azo re ny famonjena,/Haleloi_a!/Verinay tarỳ Edena,/Haleloi_a!
+Y2:Ka izao dia ara\habaina,/Haleloi_a!/'Lay Mpanjakanay hajaina, Haleloi_a!/Ka na zovy mitaraina, Haleloi_a!/Misy vonjy azo maina, Haleloi_a!
+Y3:Betlehema ni\andohana, Haleloi_a!/Kalvary ni_afarana, Haleloi_a!/Fasana tsy nahatana, Haleloi_a!/Toro teo 'lay menarana, Haleloi_a!
+Y4:Saro-bidy re ny rany! Haleloi_a!/Ny fiti\avany tsy lany, Haleloi_a!/Ny fatoranay vahany, Haleloi_a!/Ka hobionareo, ry tany, Haleloi_a!

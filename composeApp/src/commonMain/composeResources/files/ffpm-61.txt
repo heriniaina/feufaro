@@ -1,4 +1,4 @@
-M0:|c:G|m:4/4 Miadanadana|h:P. Nilsen-Lund 1842-1914|a:Cecil Frances Alexander, 1818-1895 Nad. C. Borchgrevink 1841-1919|r:878777
+M0:|c:G|m:4/4 Miadanadana|h:P. Nilsen-Lund 1842-1914|a:Cecil Frances Alexander, 1818-1895 Nad. C. Borchgrevink 1841-1919|r:878777|t:FFPM 61 Tany Betlehema fahiny
 B0:https://dacb.org/stories/madagascar/nilsen-lund-peder/
 U0:z0:442222 42z2/44 22226${DC}z2 442222 6z2/44 22226z2
 Q0:${N:New}U0:z0:442222 42z2/44 2222${DC}8 442222 6z2/44 22228

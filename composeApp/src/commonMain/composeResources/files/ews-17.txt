@@ -1,4 +1,4 @@
-M0:|h:Siraslund Gesangbuch, 1665|c:G|m:3/4
+M0:|h:Siraslund Gesangbuch, 1665|c:G|m:3/4|t:EWS 17 Praise to the Lord, the Almighty
 U0:z0:444624444444(444)C/444624444444(444)C/444C/4444(22)(22)C/444444(42222)C
 N1:ddsmrdt,l,s,l,t,dr--dddsmrdt,l,s,l,t,dr--dssslmfssf-m-rs,l,t,drmr----d
 N2:s,l,s,dt,l,s,f,m,f,f,m,l,s,f,m,s,l,s,dt,l,s,f,m,f,f,m,l,s,f,m,drddddrdl,t,d-t,s,f,f,m,l,S,l,--s,f,m,

@@ -1,5 +1,5 @@
 I0:ews-13.txt:E\d+|M0:|O:
-M0:|a:Fulbert of Chartres, tr: Robert Campbell|h:Thomas Jarman (1776-1861)|t:EWS 21 Sing, choirs of new Jerusalem|c:G|m:4/4
+M0:|a:Fulbert of Chartres, tr: Robert Campbell|h:Thomas Jarman (1776-1861)|t:EWS 21 Sing, choirs of new Jerusalem|c:G|m:4/4|t:EWS 21 Ye choirs of new Jerusalem
 O1:v3:In strains of ho_ly_joy, _2in strains of ho_ly_joy _2in strains of ho_ly_joy In strains of ho__ly_joy.
 O2:v3:To wake the\ im_pris_oned dead, _2To wake the\ im_pris_oned dead _2To wake the\ im_pris_oned dead To wake the\ im_pris__oned dead.
 O3:v3:Where Je_sus goes be_fore, _2Where Je_sus goes be_fore _2Where Je_sus goes be_fore Where Je_sus goes _be_fore.

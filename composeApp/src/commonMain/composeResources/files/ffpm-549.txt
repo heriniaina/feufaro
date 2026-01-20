@@ -1,4 +1,4 @@
-M0:|c:F|m:4/4 Faingampaingana|r:8 (im-10)|t:549. Jesosy no asandratro|n:19|l:15|a:Rajaobelona 1868-1938|h:P. Nilsen-Lund
+M0:|c:F|m:4/4 Faingampaingana|r:8 (im-10)|t:549. Jesosy no asandratro|n:19|l:15|a:Rajaobelona 1868-1938|h:P. Nilsen-Lund|t:FFPM 549 Jesosy no asandratro
 S0:/|:! 
 T0:{:(D.R)|M:M!M.,R:M.,F|S:-!-/(D.R)|M:M!M.,S:F.,M|R:-!-/(D.R)|M:M!M.,R:M.,S|L:-!-/L|S.,M:D.,R!M:R|D:-!-/(R.M)|F:F!M.,M:R.,R|D:-!-/R|M:L!S.,S:F.,F|S:-!-/(D.R)|M:M!M.,R:M.,S|L:-!-/L|S.,M:D.,R!M:R|D:-!-/(R.M)|F:-!-:R|S.,L:S.,F!M/S|L.,L:S.,F!M:R|D:-!-}
 N1:drmmmrmfs/drmmmsfmr/drmmmrmsl/lsmdrmrd/ rmffmmrrd/rmlssFFs/drmmmrmsl/lsmdrmrd/ rmfrslsfm/sllsfmrd
