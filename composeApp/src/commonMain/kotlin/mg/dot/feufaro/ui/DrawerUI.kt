@@ -299,6 +299,10 @@ LaunchedEffect(isPlay, isPos) {
                                                 sharedScreenModel.reset()
                                                 solfaScreenModel.loadFromFile(item.path)
                                                 isSearchActive = false
+                                                isPlayMid = false
+                                                isExpanded = false
+                                                sharedScreenModel.stopMidi()
+                                                sharedScreenModel.seekTo(0f)
                                             })
                                         HorizontalDivider()
                                     }
