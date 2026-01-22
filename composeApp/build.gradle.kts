@@ -83,6 +83,7 @@ kotlin {
             implementation(kotlin("stdlib-jdk8"))
             implementation(compose.desktop.currentOs)
             //implementation("org.jetbrains.compose.foundation:foundation-desktop")
+            implementation("com.russhwolf:multiplatform-settings-no-arg:1.3.0")
 
             //implementation(libs.ktmidi)
         }

@@ -1,12 +1,14 @@
 package mg.dot.feufaro.solfa
 
 import SharedScreenModel
+import androidx.compose.runtime.remember
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mg.dot.feufaro.FileRepository
+import mg.dot.feufaro.SaveSettings
 import mg.dot.feufaro.getConfigDirectoryPath
 import mg.dot.feufaro.launchFilePicker
 import mg.dot.feufaro.midi.MidiPitch
@@ -146,19 +148,21 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
     fun loadFile() {
         val screenModelScope= CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        val stateSettings = SaveSettings()
+
         screenModelScope.launch {
-            val initialPath = fileRepository.readLastDirectoryPath()
+            val initialPath = stateSettings.loadLastUsedDir()
             val homedir = getConfigDirectoryPath();
 
             launchFilePicker(
                 mimeTypes = arrayOf("text/plain"),
-                initialDirectory = initialPath,
+                initialDirectory = if (initialPath.isNotBlank()) initialPath else homedir,
                 onFileSelected = { path ->
                     if (path != null) {
                         sharedScreenModel.reset()
                         parse(path)
                         screenModelScope.launch {
-                            fileRepository.saveLastDirectoryPath(path)
+                            stateSettings.saveLastUsedDir(path)
                         }
                         //loadSolfa()
                     } else {
