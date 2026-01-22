@@ -1,4 +1,4 @@
-M0:|c:Bb|m:4/4|r:L.M.|a:Thomas Hansen Kingo 1634-1703 Nad. C. Borchgrevink, 1841-1919|h:B. Gesius 1560-1613 (eo ho eo)
+M0:|c:Bb|m:4/4|r:L.M.|a:Thomas Hansen Kingo 1634-1703 Nad. C. Borchgrevink, 1841-1919|h:B. Gesius 1560-1613 (eo ho eo)|t:FFPM 103 Ny hazo fijaliana
 U0:zC:${x3} 44444444/${x0} 4444444$Q4
 N1:#f, m, lSltrdt/ tdrmdrtd/ mrdtlsfm, /tdrmldtl
 N2:#d, mmmdflmS/ Slsssffm/ sssffsrt/ mml4Sl

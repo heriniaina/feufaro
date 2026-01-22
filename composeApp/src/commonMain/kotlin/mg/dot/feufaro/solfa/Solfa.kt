@@ -23,6 +23,7 @@ import mg.dot.feufaro.midi.MidiWriterKotlin
 //@todo: ews-80.txt ${m:12/4}
 //@todo: ews-81.txt ${R=}${D:....}
 //@todo: bug ffpm-629.txt sssszd au lieu de ssss-d(-rrrrtdr)
+//@todo: bug ews-103.txt Triolet adds one blank
 
 class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository: FileRepository) {
     private val T: MutableList<PTemplate> = mutableListOf()

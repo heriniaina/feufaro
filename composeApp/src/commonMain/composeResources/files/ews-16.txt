@@ -1,4 +1,4 @@
-M0:|h:Genevan Psalter, 1551 Edition, attr. Louis Bourgeois (1510-1561)|c:G|m:4/4|a:Paraphrased, William Kethe -c. 1954; Thomas Ken (1637-1711)|r:LM
+M0:|h:Genevan Psalter, 1551 Edition, attr. Louis Bourgeois (1510-1561)|c:G|m:4/4|a:Paraphrased, William Kethe -c. 1954; Thomas Ken (1637-1711)|r:LM|t:EWS 16 All people that on earth do dwell
 U0:z8:84444888/84444888/84444888/84(22)4(22)(44)(44)8
 N1:ddt,l,s,drmmmmrdfmrdrmrdl,t,dsmd-rf-m-r-d-
 N2:s,s,s,m,m,m,s,s,s,s,dt,dddt,ds,s,s,s,l,f,m,s,s,d-t,l,t,d-t,-s,
