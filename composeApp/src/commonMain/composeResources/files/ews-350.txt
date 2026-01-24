@@ -1,0 +1,12 @@
+M0:|t:EWS 350 Come ye sinners poor and needy|a:Joseph Hart 1712-1768|r:8.7.8.7.4.7|h:DISMISSAL William Litton Viner 1790-1867|c:A|m:4/4|u:https://hymnary.org/page/fetch/NCH1921/295/high
+U0:z0:4(22)44 4444/ 4(22)44 44${Fine}8/ 4(22)44 4444/ 4(22)44 44${DC}8/
+N1:#s, dtlsm,ldsm,mrdlrdtd mmfs'mfrmd mmfs'mfmr 
+N2:#m, msfmmffmd d'lsflsss sl-slfsss  ss-s llss
+N3:#s, sstdddddd s'fmrfmrm dd-ddltdm  ddrm dddt
+N4:#d, dd-ddfld'd drmfrssd d'l-mlrsd'd d'2-mlfds
+E1:Come, ye sin_ners, poor and need_y,/weak and wound_ed, sick and sore;/Je_sus rea_dy stands to save you,/full of pi_ty, love, and power./${D:He is a_ble, He is a_ble,/He is will_ing, doubt no more.}
+E2:Come, ye thirs_ty, come and wel_come,/God's free boun_ty glo_ri_fy;/true be_lief and true re_pent_ance,/ev'_ry grace that brings you nigh./${D:With_out mo_ney, with_out mo_ney,/Come to Je_sus Christ and buy.}
+E3:Let not con_science make you ling_er,/nor of fit_ness fond_ly dream;/all the fit_ness he re_quir_eth/is to feel your need of him./${D:This He gives you, this He gives you,/’Tis the Spi_rit’s ris_ing beam.}
+E4:Come, ye wear_y, hea_vy la_den,/lost and ru_ined by the fall;/if you tar_ry till you're bet_ter,/you will ne_ver come at all./${D:Not the right_eous, not the right_eous,/Sin_ners Je_sus came to call.}
+E5:View Him pros_trate in the gar_den;/On the ground your Ma_ker lies./On the blood_y tree be_hold Him;/Sin_ner, will this not suf_fice?/${D:“It is fi_nished!” “It is fi_nished!”/Sin_ner, will not this suf_fice?}
+E6:Lo! th’in_car_nate God as_cend_ed,/Pleads the me_rit of His blood:/Ven_ture on Him, ven_ture whol_ly,/Let no o_ther trust in_trude./${D:None but Je_sus, none but Je_sus,/Can do help_less sin_ners good.}

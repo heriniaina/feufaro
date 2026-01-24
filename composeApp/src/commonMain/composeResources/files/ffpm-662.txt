@@ -1,0 +1,8 @@
+M0:|t:FFPM 662 O, ry Mpamonjy, avia Hianao.|a:Anna T hunem, 1875-1920|r:10.10.10.10.D|h:TRIUMPH Abraham Down Merrill 1796-1878(Pilgrimssonger, 1859)|c:G|m:3/4 Miadanadana
+U0:z0:624624 624C/ 624624 444${DC}C/ 624624 624C/ 624624 444C/ 624624 624C/ 624624 444C
+N1:#t, dtdrdrmrdr drmfmrdmrd sfmfmrmrdr sfmfmrmrds dtdrdrmrdr sfmfmrdmrd
+N2:#s, ssstltdtst ssslllsdts dtdsstdsst dtdsstdslt ssstltdtdt dtdlllsdtd
+N3:    mfmssssfms mrdrmfmsfm sssrmssfms sssrmsssFs mfmssssfms sssrmfmsfm
+N4:#f, drdsssddds dtdfffsssd mrdtdsddds mrdtdsdtls drdsssddds mrdfffsssd
+Y1:O,ry Mpamonjy, avia Hi_anao,/Indro misento ny fonay izao;/${D:Ny alahelo mamely anay,/Ko_a mitady Anao izahay!/}Iza no aron'izay ory fo,/Sady mpanampy ny mana-manjo,/Fa tsy ny Tompo mahery sy to?/Dia Hi_anao, Izay be indrafo
+Y2:Jeso Mpamonjy ô, mba i_antrao, I\zay malahelo mi_antso Anao!/${D:Ny mitomany tsy hitanao va?/Fantatray fa Hi_anao tsy handà/}Dia manatòna ka mba mijere/Ny ranomaso izay mitete!/Fa Hi_anao no mahay manome/Fampi_ononana be di_a be.

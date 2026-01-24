@@ -1,0 +1,12 @@
+M0:|t:EWS 109 Rejoice the Lord is King|a:Charles Wesley 1707-1788|r:666688|h:John Darwall 1731-1789|c:D|m:4/4|u:https://hymnary.org/page/fetch/THfY1941/114/high
+U0:zC:4 4444 C/4 4444 C/4 4444 4444 8(44) C/4 88 C4 444/4 4444 8(44) C
+N1:dmdsmd' tlsfmr rmdlsFrr'd'tl-s sltd' drmfsltd'r'd't-d'
+N2:#s,dddrdm mfdtdt tddmmrrrmr-dt ddfm  dsdfmdmm r m rfm
+N3:#m msmssd ddssss ssmddlFsssF-s mffs  sssddlSl l l l-l
+N4:#t,dddtdl sfmrds,2ddl,2rdtdrr-s,dfrd  mtdlsfmlfs s,-d
+E1:Re_joice, the Lord is King:/Your Lord and King a_dore!/Re_joice, give thanks and sing,/And tri_umph ev_er_more./${R=}Lift up your heart,/Lift up your voice!/Re_joice, a_gain I say, re_joice!
+E2:Je_sus, the Sav_ior, reigns,/The God of truth and love;/When He has purged our stains,/He took his seat a_bove;
+E3:His king_dom can_not fail,/He rules o'er earth and heav'n;/The keys of death and hell/Are to our Je_sus giv'n:
+E4:He sits at God’s right hand/Till all His foes sub_mit,/And bow to His com_mand,/And fall be_neath His feet:
+E5:He all His foes shall quell,/Shall all our sins des_troy,/And ev_ery bo_som swell/With pure se_ra_phic joy;
+E6:Re_joice in glo_rious hope!/Our Lord and judge shall come/And take His ser_vants up/To their e_ter_nal home:

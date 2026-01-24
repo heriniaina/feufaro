@@ -1,0 +1,8 @@
+M0:|t:EWS 361 (336) Guide me, O Thou Great Jehovah|a:William Williams 1717-1791; tr: Peter Williams 1723-1796|h:DISMISSAL William Litton Viner 1790-1867|c:A|m:4/4|u:https://hymnary.org/hymn/MHTB1917/page/504|r:878747
+I0:ews-350.txt:^(M|E)
+E1:Guide me, O my great Re_deem_er,/pil_grim through this bar_ren land;/I am weak, but you are migh_ty;/hold me with your power_ful hand./${D:Bread of hea_ven, bread of hea_ven,/feed me now and e_ver_more.}
+E2:Feed me with the hea_venly man_na,/In this bar_ren wil_der_ness;/Be my sword, and shield, and ban_ner/Be my robe of right_eous_ness./${D:Fight and con_quer, fight and con_quer/All my foes by sove_reign grace.}
+E3:O_pen now the crys_tal foun_tain,/where the heal_ing wa_ters flow./Let the fire and clou_dy pil_lar/lead me all my jour_ney through./${D:Strong De_li_verer, strong De_li_verer,/e_ver be my strength and shield.}
+E4:Lord, I trust Thy migh_ty pow_er,/Wond_rous are Thy works of old;/Thou de_li_ver’st Thine from thrall_dom,/Who for naught them_selves had sold:/${D:Thou didst con_quer, Thou didst con_quer,/Sin, and Sa_tan and the grave.}
+E5:When I tread the verge of Jor_dan,/bid my anx_ious fears sub_side./Death of death, and hell's Des_truc_tion,/land me safe on Ca_naan's side./${D:Songs of prais_es, songs of prais_es/I will e_ver sing to you.}
+E6:Mus_ing on my ha_bi_ta_tion,/Mus_ing on my heav’n_ly home,/Fills my soul with ho_ly long_ings:/Come, my Je_sus, quick_ly come;/${D:Va_ni_ty is all I see;_ /Lord, I long to be with Thee!}

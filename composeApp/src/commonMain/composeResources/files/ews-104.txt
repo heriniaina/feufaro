@@ -1,0 +1,11 @@
+M0:|a:Philip Doddridge 1702-1751|h:ANVERN Lowell Mason 1792-1872|c:F|m:3/4|t:EWS 104 Triumphant Zion, lift thy head|u:https://hymnary.org/page/fetch/SFTM1868/339/high|r:8888
+U0:z4:z2222 6222 6/222 6222 $Q6/222 6222 (42)   222 224(22) (42)   222 2${Ritard}24(22) (4$Q2)
+N1:s,s,dmdrt,d  ddmsmfrm dddlld'lsm ssssfrrfms  sdssfrrssm
+N2:#s, sssdslss ssdmdrtd dddddd dd- ms'dtrttrd- dmdtttt-dd
+N3:#r  mmmssfrm mmsdslss dddffl fms sdmrssssm  msssrssrms
+N4:#m, ddddmfsd dddddffd dddf4 d-  dm'dssssd-  dm'dssss-dd
+E1:Tri_umph_ant Zi_on! lift thy head/From dust and dark_ness, and the dead;/Tho’ humbl_ed long, aw_ake at length,/And gird thee with thy Sa_viour’s strength./And gird thee with thy Sa_viour’s strength.
+E2:Put all thy beau_teous gar_ments on,/And let thy ex_cel_lence be known;/The world thy glo_ries shall con_fess,/Decked in the robes of right_eous_ness./Decked in the robes of right_eous_ness.
+E3:No more shall foes un_clean in_vade,/And fill thy hal_lowed walls with dread;/No more shall hell’s in_sult_ing host/Their vict'_ry and thy sor_rows boast./Their vict'_ry and thy sor_rows boast.
+E4:God from on high has heard thy prayer;/His hand thy ru_in shall re_pair;/Nor will thy watch_ful Mo_narch cease/To guard thee in e_ter_nal peace./To guard thee in e_ter_nal peace.
+E5:Grace shall dis_pose thy heart and voice/To share, and e_cho back her joys;/Nor will her watch_ful mo_narch cease/To guard her in e_ter_nal peace./To guard her in e_ter_nal peace./

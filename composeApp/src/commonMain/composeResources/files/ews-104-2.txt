@@ -1,0 +1,15 @@
+M0:|a:Philip Doddridge 1702-1751|h:Joseph Beers Trowbridge 1875-|c:Bb|m:4/4|t:EWS 104 (2) Triumphant Zion, lift thy head|u:https://hymnary.org/page/fetch/GMC1929/13/high|r:8888
+U0:zA:222 4444 A222 4444 A222 4444 A222 4444 Cz4/ 444(22) 44(22)22 4444 444z4/ 84(22) 44(22)22 4444 4(22)4z4 444(22) 44(22)22 4444 4(22)4z4 (44)44 4444 88 A
+N1:#s, sltdtdrm dddfmrdt ssltTtdr ssltdrmf m-d-ls-- sltdrmdl-- lt-Dr--Drmfrtsm--- m-d-ls--ltdrDrmf--- f-mrs'fmdmrd
+N2:#m, ssssfmss dddfslss ssssssss ssssssss s-m-mm-- mffmfss(fsf) ff-ll--lllllsff--- s-m-mm--ffmlsfll--- s-sss ssssfm
+N3:#s  sssssssd dddddddr ttdrDrlt ttdrdtdr ddss-ddd -zzssdddDr rr-mf--zzzrrrtd---   ddss-ddd-zzlllllr-r r-ttd tdddtd
+N4:#t, ssfmrdtd #mdtTlsfms s8 #d  sssfmrds dddd-ddd -zzdddmfmr lSs-flr'-zzrfssdmsd' dddd-ddd-zzfmrDrflr'tlsfmrdmss,d
+O1:v34:O Church of Christ, a_rise,_3Church of Christ, lift up thy head,
+O2:v4:ho_ly might_3dust and dark_ness and the dead
+O3:v3:_3
+O4:v34:thy long_ing eyes to heav'n,_3See, thy Sav_iour now ap_pears
+E1:Tri_umph_ant Zi_on! lift thy head/From dust and dark_ness, and the dead;/Tho’ humbl_ed long, aw_ake at length,/And gird thee with thy Sa_viour’s strength./${R=}Rise ${O:1}_crowned with light, _O Church of Christ lift up thy head_3Rise in thy ${O:2}might _${O:3}from dust and dark_ness and the dead;_3Lift ${O:4}_up thine eyes_2Be_hold the Sav_iour now ap_pears_3Glo_rious in pow'r the Mo_narch of the years
+E2:Put all thy beau_teous gar_ments on,/And let thy ex_cel_lence be known;/The world thy glo_ries shall con_fess,/Decked in the robes of right_eous_ness.
+E3:No more shall foes un_clean in_vade,/And fill thy hal_lowed walls with dread;/No more shall hell’s in_sult_ing host/Their vict'_ry and thy sor_rows boast.
+E4:God from on high has heard thy prayer;/His hand thy ru_in shall re_pair;/Nor will thy watch_ful Mo_narch cease/To guard thee in e_ter_nal peace.
+E5:Grace shall dis_pose thy heart and voice/To share, and e_cho back her joys;/Nor will her watch_ful mo_narch cease/To guard her in e_ter_nal peace.

@@ -1,0 +1,7 @@
+I0:ffpm-215-1.txt:^(U|N|M)
+M0:|a:Hira alemàna Nad. L. Dahle 1843-1925|r:P.M.|h:(Pilgrimssonger)|c:F|m:4/4 Miadanadana|t:FFPM 215 (2) Ny teny masina sy to
+U0:z4:z2222 6222 4/z2222 6222 4/z2222 6222 4$Q2222 6222 4$Q2222 6222 4z2222 6222 4
+N1:s,s,dmdrt,d  ddmsmfrm dddlld'lsm ssssfrfms ssmssltd' d'tlsmfrd
+N2:#s, ssssllss dddddltd dddddd ddd dddttttdd tdddddrm  d ddddtts
+N3:    mmmmmffm sssslfss sssffl fms mmmrssssm smdmmfss  l sfmdsfm
+N4:#f, ddddlfsd mmmmmrsd mmmf'4 dd  dddssssdd rdsdmrrd  f ffssssd

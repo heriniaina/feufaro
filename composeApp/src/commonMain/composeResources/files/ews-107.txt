@@ -1,0 +1,5 @@
+M0:|t:EWS 107 In the hour when guilt assails me|a:Horatius Bonar (1888: 1808-1889|c:Bb|r:8.7.8.7. D|h:George Coles Stebbins 1846-1945|m:3/4|u:https://hymnary.org/hymn/GH61891/page/54
+I0:ffpm-145.txt:^(M|Y)
+E1:In the hour when guilt as_sails me,/On His gra_cious name I call,/Then I find the heav’n_ly full_ness,/Christ, my right_eous_ness, my all!/${R=}All my song, when stand_ing yon_der,/Shall be “Christ, my joy, my all!”/This shall e_ver be my anth_em,/“Christ my glo_ry, Christ my all!”/This shall e_ver be my anth_em,/“Christ my glo_ry, Christ my all!”
+E2:In the night when sor_row clouds me,/And the burn_ing tear_drops fall,/Then I sing the song of pa_tience,/Christ, my broth_er and my all!
+E3:In the day when this im_mor_tal/Shall fling off its mor_tal thrall,/Then my song of res_ur_rec_tion/Shall be “Christ, my all in all!”

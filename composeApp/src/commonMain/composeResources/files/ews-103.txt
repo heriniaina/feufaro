@@ -1,0 +1,8 @@
+M0:|t:EWS 103 Go, and search the tomb of Jesus|a:Robert Cleaver Chapman 1803–1902|r:8.7.8.7.4.7|h:DISMISSAL William Litton Viner 1790-1867|c:A|m:4/4|u:https://hymnary.org/hymn/SAM1900/page/162
+U0:z0:${mf}4(22)44 (22)(22)44/ 4(22)(22)(22) 4(22)8/ ${f}4(22)44 4444/ 4(22)44 44(4${>}t)${=}/      ${mf}4(22)44 (22)(22)44/ 4(22)(22)(22) 4(22)8
+N1:#s, dtlsm,l-d-sm,mrdl-r-dt-d mmfs'mfrmd mmfs'mfmrzzz dtlsm,l-d-sm, mrdl-r-dt-d
+N2:#m, msfmmf-f-mm  ss-f-l-s-fm ss-ssssss  ss-s sssslsf msfmm f-f-mm  ss-f-l-s-fm
+N3:#s, dd-ddd-d-dd  dtdr-lfmr-d ddrmdrrdm  ddrm drdtzzz dd-dd d-d-dd  dtdr-lfmr-d
+N4:#d, df-ddfsltd'd drmfrmfss-d d'2-d'2t2d'4-   d'2td'sfmr df-ddfsltd'd  drmfrmfss-d  
+E1:Go, and search the tomb of Je_sus,/Where the Lord of glo_ry lay;/Je_sus is not there, but ris_en,/And has borne our sins a_way,/It is fi_nished! It is fi_nished/Cap_tive led cap_ti_vi_ty.
+E2:Could not all our sins re_tain Him,/Pri_soned in the guard_ed cave?/These He blot_ted out in dy_ing,/By His cross He spoiled the grave:/Lo! He's ri_sen! Lo! He's ri_sen!/Yes, the Lord is risen in_deed.

@@ -1,0 +1,9 @@
+M0:|c:A|t:FFPM 240 (2) Alahady andro tsara|a:J. Richardson 1844-1922|h:Henry Thomas Smart 1813-1879|r:8.7.8.7. D|m:4/4|
+U0:z0:444(22) 4(22)44/ 444(22) 448/ 4444 (22)(22)44/4(22)44 4(22)8/ 6244 (22)4(22)4/ 44(22)4 44(44)/ 4(22)44 4(22)4(22) 4444 4(22)8
+N1:#s, dsdr-m-fmr   s'drmfmrm mrms'd-t-tl rr-s'tll-s' sltrd-tl-s drmfs'fmr-   ds-drm-fmr-  s'dfmrr-d
+N2:#m, sr,ms-ss-ss smll-sss ssssmFs-sF   ltlsssF-s sssls-sf-m m'ss-ssss-  ss-sssd-ss- smlss-fm
+N3:#t, mrdt-d-rdt dddd-dtd dtdrm-r-rr   drdtrmrdt  tdrfm-rdrm dtdrmtdt-  dt-dtd-rdt- dddddt-d
+N4:#d, d'tlsfmd-ssmlfmrssd d'sd'tl-tdr'r Fr-mrdr-s sssrmfsltd' lsd'-mrdsf msfmrdl-s-f mlfdss-d
+Y1:Alahady, andro tsara,/Andro fitsaharanay,/Nitsangananao, ry Tompo!/Andronao, Mpanavotray./Eny, maminay ny andro,/Andro fi_angonanay,/Hiderana\ Anao Mpamonjy,/Sy ny voninahitrao.
+Y2:Tovy aminay ny teny/I\zay nataonao fahizay,/Tamin’ny Apositoly/Fony vory toy izao:/«Raha misy roa na telo/Amin’ny Anarako/Vory mba hi_antso Ahy,/Ao no hi_angonako.»
+Y3:Mba soraty ao am-ponay,/Tompo ô! Ny didinao,/Hi_asanay saina tsara/Eto anatrehanao,/Mba avia, ry Jeso Tompo!/Tomo_era aminay,/Hitandremanay ny andro/I\zay natokana\ ho Anao.
