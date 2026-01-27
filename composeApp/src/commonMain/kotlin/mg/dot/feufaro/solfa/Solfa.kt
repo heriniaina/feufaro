@@ -187,6 +187,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             }
             val contentString = fileRepository.readFileLines(sourceFile).joinToString("\n")
             sharedScreenModel.setFileContent(contentString, sourceFile)
+            O.clear()
             T.clear()
             N.clear()
             L.clear()
