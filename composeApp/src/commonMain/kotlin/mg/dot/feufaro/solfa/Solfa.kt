@@ -175,6 +175,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     }
 
     fun parse(sourceFile: String) {
+        O.clear()
         currentFile = sourceFile
         val parseScope = CoroutineScope(Dispatchers.Default)
         parseScope.launch {
