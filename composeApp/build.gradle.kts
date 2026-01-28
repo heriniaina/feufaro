@@ -97,6 +97,15 @@ kotlin {
             implementation("com.google.zxing:javase:3.5.4")
         }
     }
+    targets.all {
+        compilations.all {
+            compileTaskProvider.configure {
+                compilerOptions {
+                    freeCompilerArgs.add("-Xexpect-actual-classes")
+                }
+            }
+        }
+    }
 }
 
 android {
