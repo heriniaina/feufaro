@@ -15,7 +15,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.Button
 import androidx.compose.material3.DrawerState
@@ -103,7 +103,7 @@ val midi = "whawyd3.mid"
                             },
                                 icon = {
                                     val isIcon = when {
-                                        isFfpm -> Icons.Filled.MenuBook
+                                        isFfpm -> Icons.AutoMirrored.Filled.MenuBook
                                         isEws -> Icons.Filled.MusicNote
                                         isFF -> Icons.Filled.Book
                                         else -> Icons.Filled.Menu
