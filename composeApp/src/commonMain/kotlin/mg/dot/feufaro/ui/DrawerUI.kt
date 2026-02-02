@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.*
 import kotlinx.coroutines.*
 import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.getDrawerItems
+import mg.dot.feufaro.getConfigDirectoryPath
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.midi.MediaPlayer
 import mg.dot.feufaro.solfa.Solfa
@@ -78,7 +79,7 @@ val isPos by sharedScreenModel.isPos.collectAsState()
 var isDragging = sharedScreenModel.isDragging
 val currentPos by sharedScreenModel.currentPos.collectAsState()
 val duration by sharedScreenModel.duration.collectAsState()
-var midiFile = "whawyd3.mid"
+val midiFile = "whawyd3.mid"
 var refreshTrigeer by remember { mutableStateOf(0)}
 
 val volumelevel by sharedScreenModel.volumeLevel.collectAsState()
@@ -99,7 +100,7 @@ LaunchedEffect(isPlay, isPos) {
         }
     }
     LaunchedEffect(Unit) {
-        sharedScreenModel.loadNewSong("whawyd3.mid")
+        sharedScreenModel.loadNewSong("${getConfigDirectoryPath()}$midiFile")
     }
     ModalNavigationDrawer(drawerState = drawerState, drawerContent = {
         SimpleDrawerContent(
@@ -114,7 +115,7 @@ LaunchedEffect(isPlay, isPos) {
                 onScannerButtonClick()
             },
             onSongSelected = { newSong ->
-                sharedScreenModel.loadNewSong("whawyd3.mid")
+                sharedScreenModel.loadNewSong("${getConfigDirectoryPath()}$midiFile")
             }
             )
     }, content = {
@@ -223,7 +224,7 @@ LaunchedEffect(isPlay, isPos) {
                             onClick = {
                                 isExpanded = !isExpanded
                                 refreshTrigeer++
-                                sharedScreenModel.loadNewSong("whawyd3.mid")
+                                sharedScreenModel.loadNewSong("${getConfigDirectoryPath()}$midiFile")
                             }, modifier = Modifier.alpha(0.45f)
                         ) {
                             Icon(

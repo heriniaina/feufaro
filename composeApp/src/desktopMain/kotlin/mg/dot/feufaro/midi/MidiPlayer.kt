@@ -9,6 +9,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import mg.dot.feufaro.FileRepository
+import mg.dot.feufaro.getConfigDirectoryPath
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.util.prefs.Preferences
@@ -67,6 +68,10 @@ actual class MediaPlayer actual constructor(
                     onFinished()
                 }
             }
+        } else {
+            // Créeons une fichier vide au 1er lancement de l'application, après MidiWriterKotlin l'écrasera
+            val f0file = File("${getConfigDirectoryPath()}whawyd3.mid")
+            f0file.createNewFile()
         }
     }
 
