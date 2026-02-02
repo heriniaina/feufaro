@@ -1,3 +1,4 @@
+@file:JvmName("MainKt")
 package mg.dot.feufaro
 
 import androidx.compose.runtime.DisposableEffect
@@ -9,6 +10,7 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+//import androidx.compose.ui.window.rememberWindowState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -19,6 +21,7 @@ import org.koin.compose.KoinContext
 import org.koin.core.context.GlobalContext.startKoin
 import org.koin.core.context.KoinContext
 import org.koin.core.logger.Level
+import mg.dot.feufaro.WindowState as MyWindowState
 
 
 fun main() = application {
@@ -32,10 +35,14 @@ fun main() = application {
     println("FileRepository initialized for Desktop: $fileRepository")
 
     val stateManager = remember { SaveSettings() }
-    val windowState = remember { stateManager.loadWindowState() }
+    val saved: MyWindowState = stateManager.loadWindowState()
+    val composeWindowState = rememberWindowState(
+        position = WindowPosition(saved.x.dp, saved.y.dp),
+        size = DpSize(saved.width.dp, saved.height.dp)
+    )
 
     Window(
-        state = windowState,
+        state = composeWindowState,
         onCloseRequest = {
             exitApplication();
         },
@@ -46,7 +53,13 @@ fun main() = application {
         }
         DisposableEffect(Unit){
             onDispose {
-                stateManager.saveWindowState(windowState)
+                val stateToSave = MyWindowState(
+                    x = composeWindowState.position.x.value.toInt(),
+                    y = composeWindowState.position.y.value.toInt(),
+                    width = composeWindowState.size.width.value.toInt(),
+                    height = composeWindowState.size.height.value.toInt()
+                )
+                stateManager.saveWindowState(stateToSave)
             }
         }
     }

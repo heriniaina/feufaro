@@ -2,10 +2,10 @@ package mg.dot.feufaro
 
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.set
-import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import mg.dot.feufaro.WindowState
 
 actual class SaveSettings actual constructor() {
     actual val settings: Settings = Settings()
@@ -29,18 +29,17 @@ actual class SaveSettings actual constructor() {
 
     actual fun loadWindowState(): WindowState {
         val bounds = loadWindowBounds()
-        return WindowState(
-            size = DpSize(bounds[0].dp, bounds[1].dp),
-            position = WindowPosition(bounds[2].dp, bounds[3].dp)
+        return WindowState(bounds[0], bounds[1],
+            bounds[2], bounds[3]
         )
     }
 
     actual fun saveWindowState(state: WindowState) {
         saveWindowBounds(
-            state.size.width.value.toInt(),
-            state.size.height.value.toInt(),
-            state.position.x.value.toInt(),
-            state.position.y.value.toInt()
+            state.width,
+            state.height,
+            state.x,
+            state.y
         )
     }
 }
