@@ -1,5 +1,5 @@
 M0:|c:C|m:4/4 Mavitrika|t:FFPM 137 Vita izao ny fandresena|h:S. Randrianandraina 1912-|a:S. Randrianandraina 1912-|r:15.12.7.0.7.7.7.0.7.10
-U0:z0:${f}4444 6244 6244 448/ ${c:G}4(22)44 4(22)44 44(422)Cz4/ ${c:C}${mf}4(22)44 4(22)8/ ${Organa...} 4(22)44 4(22)8/ ${f}4(22)44 (22)(22)(422) / ${<}6244${=}${>} (22)(22)8/ ${mf} 4(22)44 (22)(22)8 / ${Organa...} 6244 (1111)(22)8 / ${f} 4(22)44 (22)(22)(422)/ ${f} 62(2222) 624(22) 8$Q8 $QCz4
+U0:z0:${f}4444 6244 6244 448/ ${c:G}4(22)44 4(22)44 44(422)Cz4/ ${c:C}4(22)${mf}44 4(22)8/ ${Organa...} 4(22)44 4(22)8/ ${f}4(22)44 (22)(22)(422) / ${<}6244${=}${>} (22)(22)8/ ${mf} 4(22)44 (22)(22)8 / ${Organa...} 6244 (1111)(22)8 / ${f} 4(22)44 (22)(22)(422)/ ${f} 62(2222) 624(22) 8$Q8 $QCz4
 N1:dms#s dmrdlsslddtd/#d mwfslswfmdmfmwrd/  mwfslswfm/ #d' mwfslswfm/ fwmrdrwwddtw/ #d d'lsdfmrwd/ mwfslswwfm/ #d' mfslswwwwfm/ fwmrdrwwddtw/ #t ddd-zzttdmrdtd
 N2:s, dmmsssfddfmffm/ #s, dwtdddtwdlddttws/dwtdddtwd/ #m dwtdddtwd/ sswsmlwwlssw/ s#s,fdllwtws/ dwtdddtltd/ #sdtdddrdtltd/ #d sswsmlFslssw/ sslfslsfmlwsfm
 N3:#m msdddtddssldrrd/ sswslsswsmssswfm/ sswslssws/ sswslssws/ f'wm'rddwwdrrw/ ddsmfwsfm/ sswslswsws/ ssslsw3sws/ rwm'rddwdwrrw/ dddwzzrtddwsss
