@@ -1,5 +1,5 @@
 M0:|c:G|m:4/4|r:99999999999999|t:FFPM 211 Ilay boky izay nodorana|a:Ratovondrahety Rafihavanana 1919-|h:Ratovondrahety Rafihavanana 1919-
-U0:zC:y 44yy (444)/y 44yy (4y${>}4)/${=}${pp Recitativo crescendo}y 44yy (4y${<}4)/${=}${p}y 44yy (4y${<}4)/${mf}${=}y 44yy (4y${<}4)/${=}${f}y 44yy (44${<}4)/${=}${f}y 44yy (44${<}4)/${=}${ff}y 44yy ${>}4${=}${f} yy/ ${f}y 44yy 4yyy 44yy yy4/y 44yy 4yy/y 44yy yy4${f}y 44yy ${<}4${=}y4/${ff} y${Rit...}y4${>}4${=}${p}y y$Q4
+U0:zC:y 44yy (444)/y 44yy (4y${>}4)/${=}${pp}y ${Recitativo crescendo}44yy (4y${<}4)/${=}${p}y 44yy (4y${<}4)/${mf}${=}y 44yy (4y${<}4)/${=}${f}y 44yy (44${<}4)/${=}${f}y 44yy (44${<}4)/${=}${ff}y 44yy ${>}4${=}${f} yy/ ${f}y 44yy 4yyy 44yy yy4/y 44yy 4yy/y 44yy yy4${f}y 44yy ${<}4${=}y4/${ff} y${Rit...}y4${>}4${=}${p}y y$Q4
 N1:#s, ssdddrmfs--/ ddl'fddfl's'---/ s6llt---/ s4llttd---/ ssslttddr---/ ssltddrrm--/ sltdrrmmf--/ ssltdrmfs'w4/ s's'ffrrddtw4/ ddrsmmrr(d-) w3/ #t, ssslffmmrw4/ ttdrmrdm(s-)sw3/ #s, ssltddrsmwwf/ ffms'mddt(d-)w3
 N2:#f, ssdddtdddtd/ d9mrd/ s6fffrmf/ s9mfs/ s9tls/ sslfssttd,ls/ ssfm,l5dt/ s5tddtw4/ ssf7ssff/ mmffssffm,m,ffm,/ t9ddtt/ sfmsssddttddt/ rrsfms4wwf/ llsdsmfr,m,5
 N3:#s, ssdm#t, s5fm/ ssfllddfmsfm/ ttrfr5tdr/ ffmmf4mdrm/ s4f5w3/ mmfrs5mm/ tdrdrrdrfww/ rrmfssddr#s, s4/ ssllttddrmmrr/ ddllt4ddrrd/ s's'ffrrmmfw4/ mrdtdrmdrrmmr/ ttdssdtdrd4/dddmdlls6
