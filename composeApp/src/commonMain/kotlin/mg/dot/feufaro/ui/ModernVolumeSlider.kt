@@ -29,45 +29,47 @@ fun ModernVolumeSlider(
     volume: Float,
     onVolumeChange: (Float) -> Unit
 ) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .height(42.dp)
-            .background(Color.White.copy(alpha = 0.1f), CircleShape)
-            .padding(horizontal = 12.dp, vertical = 4.dp)
-    ) {
-        Icon(
-            imageVector = when {
-                volume == 0f -> Icons.AutoMirrored.Filled.VolumeOff
-                volume < 0.5f -> Icons.AutoMirrored.Filled.VolumeDown
-                else -> Icons.AutoMirrored.Filled.VolumeUp
-            },
-            contentDescription = null,
-            tint = if (volume > 0) Color.Black else Color.Gray,
-            modifier = Modifier.size(20.dp)
-        )
+    Column {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .height(42.dp)
+                .background(Color.White.copy(alpha = 0.1f), CircleShape)
+                .padding(horizontal = 12.dp, vertical = 4.dp)
+        ) {
+            Icon(
+                imageVector = when {
+                    volume == 0f -> Icons.AutoMirrored.Filled.VolumeOff
+                    volume < 0.5f -> Icons.AutoMirrored.Filled.VolumeDown
+                    else -> Icons.AutoMirrored.Filled.VolumeUp
+                },
+                contentDescription = null,
+                tint = if (volume > 0) Color.Black else Color.Gray,
+                modifier = Modifier.size(20.dp)
+            )
 
-        Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(4.dp))
 
-        Slider(
-            value = volume,
-            onValueChange = onVolumeChange,
-            modifier = Modifier.fillMaxWidth(0.30f),
-            colors = SliderDefaults.colors(
-                activeTrackColor = Color(0xFFF59E0B),
-                inactiveTrackColor = Color.White.copy(alpha = 0.2f),
-                thumbColor = Color.Transparent
-            ),
-            track = { sliderState ->
-                SliderDefaults.Track(
-                    sliderState = sliderState,
-                    modifier = Modifier.height(15.dp),
-                    thumbTrackGapSize = 0.dp
-                )
-            },
-            thumb = {
-                Box(Modifier.size(0.dp))
-            }
-        )
+            Slider(
+                value = volume,
+                onValueChange = onVolumeChange,
+                modifier = Modifier.fillMaxWidth(0.30f),
+                colors = SliderDefaults.colors(
+                    activeTrackColor = Color(0xFFF59E0B),
+                    inactiveTrackColor = Color.White.copy(alpha = 0.2f),
+                    thumbColor = Color.Transparent
+                ),
+                track = { sliderState ->
+                    SliderDefaults.Track(
+                        sliderState = sliderState,
+                        modifier = Modifier.height(15.dp),
+                        thumbTrackGapSize = 0.dp
+                    )
+                },
+                thumb = {
+                    Box(Modifier.size(0.dp))
+                }
+            )
+        }
     }
 }
