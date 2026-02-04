@@ -1,0 +1,7 @@
+M0:|t:FFPM 665 (2) Ry mpisaona malahelo|a:Hira anglikana.|r:8.7.8.7.D.|c:Ab|m:4/4 Milamina|p:82
+U0:z0:44624444/ 222244G/ 44624444/ 22224(22)G/ 62222288/ 6222211(88)/62222288/ 22224(21)1G
+I0:ffpm-665-1.txt:^(M|U|N)
+N1:#s, smmrdllrttlsfmrsmmrdlldttlsrltdmmfmrdldsdmrdr-ms'mmfmrdldttlsrlt-d
+N2:#m, mssslfflfffssssmssslfflffffff-msslsssffsssfms-sds slsssffffffff--m
+N3:#l, dddddddrrrdtrdtdddddddrrrdttr-dddddtddldddtdt-dmd dddtddlrrdttr--d
+N4:#d, dddmffffsssstd'sdddmffffssssss-dddddrmffmmdsls-d'-ddddrmffssssss--d

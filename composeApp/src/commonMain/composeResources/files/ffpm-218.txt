@@ -1,0 +1,10 @@
+M0:|t:FFPM 218 Mba miangavy, tompo o|a:Wilhelm II Sachsen - Weimar 1598 -1662 Nad. L. Dahle 1843 - 1925|c:Eb|m:4/4|r:LM Miadana
+U0:zC:4 4(22)44 44$Q4/4 444(22) 44$Q4/4 444(22) 44$Q4/(22) 4(22)(22)4 44$Q4
+N1:    dms-mrmFs lsmrd-mrd rmmrs-sFs m-fm-r-ddt,d
+N2:#m, ddr-dtldt dtdtl-dtl sddttdrrr d-dd-dtlsf m
+N3:    mltlsfmrr frdsmfsfm rssssltls s-fs-l-rmr d
+N4:#f, dls-drdls fsltd-ssl tdms'm-rdtdtllsf-Fssd,
+Y1:Mba mi_angavy, Tompo ô,/Iraho ny Fanahinao,/Vangi_o ny mpanomponao/Amp_ianaro izy\ izao!
+Y2:Ampaladio ny sofinay/Handraisanay ny teninao,/Tendre_o koa ny lelanay,/Hahaizanay hidera\ Anao.
+Y3:Hi_ely be ny lazanao/Ambara-pahatonganao/Hitsara\ izao tontolo\ izao,/Hampody ny navotanao.
+Y4:Fanahy, Zanaka sy Ray,/Mba raiso ny fisaoranay;/Ka ra\ha hi_ala\ atỳ i\zahay,/Hidera\ Anao rahatrizay./

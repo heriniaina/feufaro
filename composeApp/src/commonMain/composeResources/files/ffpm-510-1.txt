@@ -1,0 +1,8 @@
+M0:|t:FFPM 510 (1) Jeso ny hamarinanao|a:Nicolaus Ludwig, Graf von Zinzendorf 1700-1760 Nad. R.G. Hartley 1836-1870|c:F|m:2/4 Milantolanto|r:L.M.|h:George Frederick Haendel 1685-1759
+U0:z4:4 62 44 44 4/4 44 44 (22)4 4/4 (22)(22) 44 (22)(22) 4/4 62 4(22) 4(22) $Q4
+Q0:${N:Old}U0:z4:4 62 44 44 4/4 44 44 (22)4 4/4 (22)(22) 44 (22)(22) 4/4 62 4(22) 4(22) 4
+I0:ffpm-510-2.txt:^(M|U|N)
+N1:dmfsmltd' d'slsmd-rm sld'tlsmflsfm d'tlsdrmr-d
+N2:ddt,dddrm mdddt,l,-s,s, dd-d-ds,l,dt,rd mrt,dd-dt,-d
+N3:mssssffs ssfsssffm mflsfmdf-s- sssssm-ssfm
+N4:ddrmdfrd dmfms,l,-t,d dd-d-ddd-d-d dsfml,-s,s,-d

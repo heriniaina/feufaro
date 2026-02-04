@@ -1,0 +1,7 @@
+M0:|t:FFPM 601 (2) Misaotra anao, Jesosy o|a:L. Stueland, 1843-1930|r:8.7.8.7.8.8.7.|h:J. Klug 1500 (eo ho eo)|c:G|m:4/4 Miadanadana
+I0:ffpm-601-1.txt:^(M|U|N)
+U0:zC:4 4444 444/4 444(22) (44)4/4 4444 444/4 4444 (44)4/4 4(22)44 444/4 4444 444/4 44(22)(22) (44)$Q4
+N1:    ddmrdrrm dmfsm-r-d ddmrdrrm dmfsmr-d mmr-dt,dmr rdt,ds,drm dmfs-m-r-d
+N2:#m, sdtlddtd ldddd-dts lssSlllS ldddddts ddt-ls msl ssf ms slS lllstd-dtd
+N3:#t, mmmfsffm fsfms-f-m fmdrmfl,tdslssf-m sFFsrrddl, tdrdtdl,t  dDrmfslf-m
+N4:d #d,lsfmrsd fmrdmfs-d fddtlffm lsfmds-d drrmFslsF  smr lf mfm lsfmrmfs-d

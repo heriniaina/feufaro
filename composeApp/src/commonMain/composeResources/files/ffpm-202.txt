@@ -1,4 +1,4 @@
-M0:|c:D|m:4/4|r:64646664|a:T. Rowlands 1852-1921|h:Ch. Rasoanaivo 1876-1966|t:FFPM 202 Ry Ray malala ô
+M0:|c:D|m:4/4|r:64646664|a:Thomas Rowlands 1852-1921|h:Ch. Rasoanaivo 1876-1966|t:FFPM 202 Ry Ray malala ô
 U0:z0:844628/ 844Cz4/ 844624/4 8(44)Cz4/ 844624/4 6244(84)/4 6244C/4 8(44)Cz4
 Q0:${N:New}U0:z0:844628/ 844G/ 844624/4 8(44)G/ 844624/4 6244(84)/4 6244C/4 8(44)G
 N1:smdlls/smdr/ smdlls ltlws/ fmrlss sssFd'2t/ td'2s3/ lmrwd

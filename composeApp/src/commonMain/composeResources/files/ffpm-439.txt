@@ -1,0 +1,9 @@
+M0:|t:FFPM 439 Mba taomy aho e|a:Thomas Rowlands 1852-1921|c:G|m:4/4 Moramora|h:Robert Lowry 1826-1899|r:6.4.6.4.6.6.6.4.
+U0:z0:844 628/ (44)44 (88)/ 844 628/ (44)62 G/ 844 628/ 844 628/ 844 628/ (44)62 G
+N1:#l, mfmrlrdtltds,mfmrlrdtmrd rrmfmrmmfsfm sfmrmfdtmrd
+N2:#m, slsllls-ffm- dddllls-dtd ttdrdtsssdss dssllls-dtd
+N3:    dddfffmrdrd- slsfffmrsfm ssssssddrmrd mrdrDrmrsfm
+N4:#r, dddfffs-ssd- dddfffs-ssd ssssssdddddd dtdfmrs-ssd,
+Y1:Mba taomy aho e,/Ry Tompo ô!/Ho tonga zanakao/Madio am-po./Mba taomy aho e,/Ho tia Anao tokoa!/Ny fo atolotro/Mba raisonao.
+Y2:Tariho aho e,/Ry Jeso ô!/Aza ilaozanao,/Fa be manjo./Trotroy an-tratranao/Ny ondrikelinao,/Ka ento mody i\zao/Ilay nania.
+Y3:Di_ovy aho e,/Fanahy ô!/Dini\ho sy hazavao/Ny to_etro./Di_ovy aho e,/Ny fo ovay ho vao,/Ka ny fanahiko/Onenonao.

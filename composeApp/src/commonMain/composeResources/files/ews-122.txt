@@ -1,0 +1,9 @@
+M0:|t:EWS 122 Come, Christians, Join to sing|c:Ab|m:4/4|r:6666D|h:MADRID (Spain)  Benjamin Carr 1768-1831|a:Christian Henry Bateman 1813-1889|u:https://hymnary.org/page/fetch/PBP1915/723/high|p:104
+U0:z0:844 448/ 4444 (44)${DC}8/844 448/ 844 448/ 844 448/ 4444 (44)8
+N1:#s, dtdlds mdfrdtd  mrmfmr mrmfmr  dtdlds mdfrdtd
+N2:#m, sssffm ssllsfm  ssssss ssssss  sssffm ssllsfm
+N3:#t, mrdddd dmdfmrd  dtdrdt dtdtdt  mrdddd dmdfmrd
+N4:#d, dsmfld' 3ffs-d d'sd'tds dsmrds dsmfld' 3ffs-d
+E1:Come, Chris_tians, join to sing/Al_le_lu_ia! A_men!/${D:loud praise to Christ our King;/Al_le_lu_ia! A_men!/}let all, with heart and voice,/be_fore his throne re_joice;/praise is his gra_cious choice:/Al_le_lu_ia! A_men!
+E2:Come, lift your hearts on high,/Al_le_lu_ia! A_men!/${D:let prais_es fill the sky;/Al_le_lu_ia! A_men!/}he is our guide and friend,/to us he'll con_des_cend;/his love shall ne_ver end:/Al_le_lu_ia! A_men!
+E3:Praise yet our Christ a_gain;/Al_le_lu_ia! A_men!/${D:life shall not end the strain;/Al_le_lu_ia! A_men!/}on hea_ven’s bliss_ful shore,/his good_ness we’ll a_dore,/sing_ing for_ev_er_more,/"Al_le_lu_ia! A_men!"/

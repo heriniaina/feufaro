@@ -1,0 +1,9 @@
+M0:|t:EWS 123 Blessed assurance|a:|r:9.10.9.9.9.9.9.9.|c:D|m:9/4|u:https://hymnary.org/page/fetch/EHCS1885/133/high|h:ASSURANCE Phoebe Palmer Knapp 1839-1908|a:Frances Jane (Fanny) Crosby 1820-1915
+U0:zO:444 CC 444 O/ 444 C84 444O/ 444 CC  444 O/ 444 CC  444 O/ 444CC 444 O/ 444 CC  444 O/ 444 CC  444 O/ 444 CC  624 O
+N1:   mrdssfsls  smsd'ttlsFs  mrdssfsls  drmfrdrt,d   sssd'sllls  sssld'ttlt  td'r'd'slsls   dr.mfr.dr.t,d
+N2:   dddmmdddd  mdmm.rrrrrr  dddmmdddd dddrl,dt,s,s, mmmm.mfffm  mmmfs.ssFs  ff.f.m.mfmfm   dt,drl,dt,s,s,
+N3:#m sfmsslmfm  ssss.ssdtlt  sfmsslmfm  mfslfmff.m   ddds.ddddd  ddddd.rrrr  sl.t.d.ddddd   ss.slf.mf.r,m
+N4:#f,ddddddddd  dddd.rrrrrs  ddddddddd  dddffsss.d  dddddf'f'f'd dddf'mrrrs' s's's'dddddd   mr.dff.ss.s.d
+E1:Bless_ed as_su_rance, Je_sus is mine!/Oh, what a fore_taste of glo_ry di_vine!/Heir of sal_va_tion, pur_chase of God,/born of his Spi_rit, washed in his blood./${R=}This is my sto_ry, this is my song,/prais_ing my Sa_vior all the day long./This is my sto_ry, this is my song,/prais_ing my Sa_vior all the day long.
+E2:Per_fect com_mu_nion, per_fect de_light,/vi_sions of rap_ture now burst on my sight./An_gels des_cend_ing bring from a_bove/e_choes of mer_cy, whis_pers of love.
+E3:Per_fect sub_mis_sion, all is at rest./I in my Sa_vior am hap_py and bless’d,/watch_ing and wait_ing, look_ing a_bove,/filled with his good_ness, lost in his love.
