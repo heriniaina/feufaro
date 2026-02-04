@@ -1,0 +1,10 @@
+M0:|t:FFPM 201 Midìna, Tomponay|a:G. Cousins 1842-1926|r:6.6.4.6.6.6.4.|h:Benjamin Milgrove 1731-1810 (Union, 279)|c:C|m:3/4 Faingampaigana
+U0:z0:444 624/ 444 624/ 444C/ ${p}444 624 444 624 444 62$Q4/ 444C 444 (222222) 444 (222222)/ 44462$Q4/ 444C
+N1:#f d,m,sdrd  rlrtls  drtd m,ldtSl ldmrdt sdrmrd  drtd dsdl-z4   rlrt-z4   sdrmrd  drtd
+N2:   dmsd'r'd' ffFsrm  mfrm l,mmrmd z6     dmssfm  sfrm mdmd-z4   frfr-z4   msssfm  sfrm
+N3:#m d,msdrd   z6      dlss z6      mldtlS dstdtd  dlss ssslsltdl llltltdrt ddtdtd  dlss
+N4:   dmsd'r'd' z6      lfsd z6   dl,l,rrm md'sd'sl mfsd dmdfmfslf rfrsFslts dmsd'sl mfsd
+Y1:Midìna, Tomponay!/Ampionao izahay/Hidera\ Anao/Ray so_a tia anay,/Hery sy tanjakay,/Zay hotompo_inay/Mandrakizay./Mandrakizay./Mandrakizay./Zay hotompo_inay/Mandrakizay.
+Y2:Avi_a, Jeso ô!/Reseo ny rafinay/Ho lavonao;/Arovy izahay/amin'ny herinao;/Ny fitarainanay/Heno_inao/Heno_inao/Heno_inao/Ny fitarainanay/Heno_inao
+Y3:Fanahy Masina\ ô!/Tariho izahay/Hanaiky 'zao;/Mahery Hi_anao,/Ny fonay anjakao,/Aza ilaozanao,/Mpananatra\ ô!/Mpananatra\ ô!/Mpananatra\ ô!/Aza ilaozanao,/Mpananatra\ ô!
+Y4:Ry Telo 'zay Iray!/Dera mandrakizay/Omena\ Anao;/Ny voninahitrao/Aoka ho hitanay,/Ka raisonao 'zahay,/Ho aminao./Ho aminao./Ho aminao./Ka raisonao 'zahay,/Ho aminao.

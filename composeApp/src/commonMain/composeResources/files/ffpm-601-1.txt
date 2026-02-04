@@ -1,0 +1,9 @@
+M0:|t:FFPM 601 (1) Misaotra anao, Jesosy o|a:L. Stueland, 1843-1930|r:8.7.8.7.8.8.7.|h:Andrianjafy Abe, 1912-1984|c:G|m:4/4|
+U0:zC:${x2}4 4444 624/4 444(22) (44)$Q4/${x0}4 4444 624/4 444(22) 44$Q4/4 444(22) (44)$Q(8)
+N1:s,drmfsfm lsfmfmr-d s,drmfsfm lsfmfmr-d sllrrssd mrdt,dt,l,l,s, sdrmfmr-d
+N2:#m, mssssddd ddtdrddts mssssddd ddtdd-dtd dddttddd lsFss-sFs dltdd-dtd
+N3:#t, ddtdrmrd fssss-lsm ddtdrmrd fsssl-sfm mffssssm drrrmrddt mmssl-sfm
+N4:#s, d,m,sddddd fmrdtdf,sd dm,sddddd fmrdf,-s-d mffs's'mml dtlsd,-r,r,s mlsdf,-s-d
+Y1:Misaotra\ Anao, Jesosy ô,/Ny olom-bo_avonjy,/Fa be dia be ny indrafo/Nataonao ry Mpamonjy./Fa tonga ory Hi_anao,/Ny ainao no natolotrao/Hisolo ny mpanota.
+Y2:Ampibebaho izahay/Ho olonao mano_a;/Ny ota iverasanay/Esory avoko_a./Ny fifali_ana vaovao/No aoka mba hasolonao/Ny alahelom-ponay.
+Y3:Ampi_o izahay izao/Hino_anay ny teny/I\zay nolazain'ny vavanao,/Fa tanjakay ireny:/Izao no angatahinay,/Mba hatanjaho izahay,/Hanaraka izany.

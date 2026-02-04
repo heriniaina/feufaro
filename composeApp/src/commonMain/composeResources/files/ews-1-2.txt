@@ -1,0 +1,3 @@
+M0:|t:EWS 1 (425) From all that dwell below the skies|a:Isaac Watts 1674-1748|c:Eb|r:L.M.|h:DOVERSDALE Samuel Stanley 1767-1822|m:3/4|u:https://hymnary.org/page/fetch/SAM1880/292/high
+I0:ews-1.txt:^(M|T|N)
+I1:ews-112.txt:^(M|E)

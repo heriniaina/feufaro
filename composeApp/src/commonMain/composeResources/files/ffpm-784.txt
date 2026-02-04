@@ -1,0 +1,12 @@
+M0:|t:FFPM 784 Jeso be fitia|a:Thomas Rowlands 1852-1921|c:Ab|r:65.65.|h:Sabine Baring-Gould 1834-1924|m:4/4
+U0:z0:444488/ 4444G/444488/444(22)G
+N1:    mmffsm ffmmr mmrdfm mmrr-d
+N2:#r, ssldts llsss ssssls lslsfm
+N3:#t, ddddrm ddddt tttddd dddt-d
+N4:#d, ddllsd'ffdds mmslfd lmfs-d
+Y1:Jeso be fiti_a!/Zaza izahay,/Avy mitaraina/Mihainoa anay.
+Y2:Bodo sy adala,/I\ndreo ny zanakao;/Jeso ô, malala!/Aza lavinao.
+Y3:Mpiandry ondry mora!/Mba tarihonao;/Tano tsy hani_a/Ny\ ondrikelinao.
+Y4:Aza\ avela\ hitady/Laza aman-jo!/Fa Hianao irery/No mahafa-po.
+Y5:Ti_anao ny zaza,/Jeso! fantatray,/Ka manolo-tena/Ho Anao i\zahay.
+Y6:Jeso be fiti_a/Zaza izahay,/Avy mba hidera;/Mihainoa anay.

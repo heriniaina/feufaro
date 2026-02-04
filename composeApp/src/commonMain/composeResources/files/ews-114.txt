@@ -1,0 +1,7 @@
+M0:|t:EWS 114 Savior, thy dying love|a:Sylvanus Dryden Phelps 1816-1895|c:G|m:4/4|h:SOMETHING FOR JESUS Robert Lowry 1826-1899|r:6.4.6.4.6.6.6.4.|u:https://hymnary.org/page/fetch/GHSS1875/27/high
+I0:ffpm-439.txt:^(M|N4|Y)
+N4:#r, dddfffs-ssd,-dddfffs-ssd ssssssdddddd dtdfmrs-ssd,
+E1:Sa_vior, Thy dy_ing love/Thou ga_vest me,/Nor should I aught with_hold,/Dear Lord, from Thee:/In love my soul would bow,/My heart ful_fill its vow,/Some off'r_ing bring Thee now,/Some_thing for Thee.
+E2:At the blest mer_cy seat,/Plead_ing for me,/My fee_ble faith looks up,/Je_sus, to Thee:/Help me the cross to bear,/Thy wond_rous love de_clare,/Some song to raise, or pray'r,/Some_thing for Thee.
+E3:Give me a faith_ful heart,/Like_ness to Thee,/That each de_part_ing day/Hence_forth may see/Some work of love be_gun,/Some deed of kind_ness done,/Some wand'r_er sought and won,/Some_thing for Thee.
+E4:All that I am and have,/Thy gifts so free,/In joy, in grief, thro' life,/Dear Lord, for Thee!/And when Thy face I see,/My ran_som'd soul shall be,/Thro' all e_ter_ni_ty,/Some_thing for Thee.

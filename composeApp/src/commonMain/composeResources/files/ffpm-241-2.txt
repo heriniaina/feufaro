@@ -1,0 +1,8 @@
+M0:|a:M.D. Rakotondranisa, 1890 - 1938|r:7.6.7.6. D|h:Ch. Rasoanaivo, 1876 - 1966|c:D|m:4/4|t:FFPM 241 (2) Ry Jeso ô! Midìna
+U0:zC:(22) 624(22) 44z4/4 624(22) C/(22) 62(22)(22) 44z4/4 4462 C/${c:A}4 6262 44z4/4 4462 C/${c:D}4 624(22) 44z4/4 4462 C
+I0:ffpm-241-1.txt:^(M|U|N)
+N1:    mfsslsfmd  ssmsfmr  drmslsltd's lsmrmd  dddrrmd  fmsrrd  ssmd'tlsm  lsmrmd
+N2:#s, drmmfrtdd  mmdmrdt  d-ddd-d-dd  fmdttd  ssssssm, lsdttd  fmdfrtdd   fmdttd
+N3:#r  s-dddtlsm  ddsss-s  mfsmfmfssm  ddsfsm  msmt,t,d,4 mffm  tdslsfms   ddsfsm
+N4:#s, d-dddd-dd  ddddtds  d-ddd-drmm fs's'ssd dddssd,d,f,ssssd s'dddd-dd, fs'sssd
+

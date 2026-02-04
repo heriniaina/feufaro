@@ -1,0 +1,9 @@
+M0:|t:FFPM 631 Ry Jesosy Tompo tsara|a:Ramala, 1876 - 1916|h:Hubert Platt Main 1839-1925|c:D|m:4/4 Miadanadana
+U0:z0:6244 6242z2/4462 G/6244 6242z2/4462 G/ 4444 6242z2/ 4444 6242z2/ 4462 4442z2/ 4444 G
+N1:#r sssmdlsmllsmrsssmdlsmsdr'tdrrrmsffrmmmflssmddddr'ddlssdtd
+N2:mmmdffmdddddt,mmmdffmdmmfrmt,t,t,dmrrt,dddrfmmdmfssffffmmmfm
+N3:#r sssslddsffssssssslddsdssssssssssssssssdddssssTllldddsss
+N4:#s, ddddffddffmdsddddffddddssdssssssssdddddddddrmmffffs's's'sd
+Y1:Ry Jesosy Tompo tsara, Ry Mpamonjy, ô!/Sambatra\ aho, mananjara Manana Anao;/Fa na maro ny mpandrafy Ta-hamely ahy mafy,/Hi_anao mahay manafy Hery ny anao.
+Y2:Be ny manodidina\ ahy/Efa lasana;/Manakaiky, mampanahy,/Re ny fasana;/Nefa, ry Mpamonjy so_a,/Tena sitrakao toko_a/Ny hitantana\ ahy ko_a/Ao an-dàlana.
+Y3:Eny, i\zaho manantena,/Ry Mpamonjy ô!/Fa hahazo famonjena/Any aminao./Ra\ha hilaozako ny tany,/I\zaho tsy mba hitomany,/Fa hi_akatra hankany/Anatrehanao.

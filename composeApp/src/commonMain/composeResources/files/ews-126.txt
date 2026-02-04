@@ -1,0 +1,10 @@
+M0:|t:EWS 126 Glory to God on high|r:6646664|c:C|m:3/4 Faingampaigana|h:GLORIA (Milgrove) Benjamin Milgrove 1731-1810|a:James Allen 1734-1804|u:https://hymnary.org/page/fetch/HCC1907/104/high
+U0:z0:444 624/ 444 624/ 444C/ 444 624/ 444 62(22)/ (22)(22)4 4(22)4/ 444C/ ${f}444 (84)/ 444 (84)/ ${cres}(22)(22)44(22)4/ ${ff}${rall.}444C
+N1:#f d,m,sdrd  rlrtls  drtd m,ldtSl ldmrdt- s-d-rm-rd  drtd dsdl-   rlrt-   s-d-rm-rd  drtd
+N2:   dmsd'r'd' lllfff  mfrm m.mmfmm mmmmmmf mrdmss-fm  sfrm msmfs   FlFs-   sfm-ss-fm  sfrm
+N3:#m d,msdrd   f'3rdt  dlss d.dltrd dllSlSs s-ldtd-td  dlss ddddD   rrrr-   dtd-td-td  dlss
+N4:   dmsd'r'd' rfrsss  lrsd l.mdrml lmdt,l,mrdt,l,lsd's-l mrsd dmdfm rFrsf mrdd'sd's-l  mrsd
+E1:Glo_ry to God on high!/Let heaven and earth re_ply,/'Praise, praise his name!'/An_gels his love a_dore,/Who all our sor_rows bore/and saints cry ev_er_more,/'Wor_thy the Lamb!'/'Wor_thy the Lamb!'/'Wor_thy the Lamb!'/and saints cry ev_er_more,/'Wor_thy the Lamb!'
+E2:All those a_round the throne/cheer_ful_ly join in one,/prais_ing his name;/we, who have felt his blood/seal_ing our peace with God,/sound his dear fame a_broad,/'Wor_thy the Lamb!'/'Wor_thy the Lamb!'/'Wor_thy the Lamb!'/sound his dear fame a_broad,/'Wor_thy the Lamb!'
+E3:Join, all the ran_somed race,/our Lord and God to bless:/praise, praise his name;/in him we will re_joice,/mak_ing a cheer_ful noise,/shout_ing with heart and voice,/'Wor_thy the Lamb!'/'Wor_thy the Lamb!'/'Wor_thy the Lamb!'/shout_ing with heart and voice,/'Wor_thy the Lamb!'
+E4:Though we must change our place,/yet we will ne_ver cease/prais_ing his name;/to him we'll tri_bute bring,/hail him our gra_cious King;/and with_out ceas_ing sing,/'Wor_thy the Lamb!/'Wor_thy the Lamb!/'Wor_thy the Lamb!/and with_out ceas_ing sing,/'Wor_thy the Lamb!/

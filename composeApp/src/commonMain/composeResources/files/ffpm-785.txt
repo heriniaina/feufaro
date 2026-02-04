@@ -1,0 +1,8 @@
+M0:|t:FFPM 785 Izahay ankizy|a:Ramino 1869-1943|c:Ab|r:65.65.|h:Sabine Baring-Gould 1834-1924|m:4/4
+I0:ffpm-784.txt:^(M|Y)
+Y1:Izahay ankizy/Te-hidera\ Anao,/Ry Jeso Mpamonjy!/Ka henoy izao.
+Y2:Zanaky ny Avo,/Jeso Tomponay,/Faly sady ravo/Ra\ha hatoninay.
+Y3:Te-hifalifaly/Izahay izao;/Hira mifamaly,/Ti_anay hatao.
+Y4:Te-hiravoravo/Miaraka\ aminao/Nefa mavomavo/Ka antsoy izao.
+Y5:Te-hisoka-bava/Hankalaza\ Anao;/Hira lalandava/Satrinay hatao.
+Y6:Sambatra ny zaza!/I\zay trotro_inao;/Na kamboty aza,/Tonga zanakao.
