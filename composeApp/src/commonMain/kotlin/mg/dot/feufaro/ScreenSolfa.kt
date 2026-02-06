@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
@@ -64,6 +65,7 @@ object ScreenSolfa : Screen {
         val gridTUOData = GridTUOData(measure, tuoList, stanza)
         val coroutineScope = rememberCoroutineScope()
         val scrollState = rememberScrollState()
+        var  viewportHeight by remember { mutableStateOf(0) }
 
         var isScanning by remember { mutableStateOf(false) }
         var qrCodeResult by remember { mutableStateOf("Aucun code scanné") }
@@ -75,7 +77,8 @@ object ScreenSolfa : Screen {
             qrCodeResult = qrCodeResult,
             onScannerButtonClick = {
                 isScanning = true
-            }
+            },
+            solfaScrollState = scrollState
         ) { paddingValues ->
             Box(
                 Modifier.fillMaxSize().padding(paddingValues)
@@ -91,6 +94,9 @@ object ScreenSolfa : Screen {
                                     showContextualMenu = true
                                 }
                             )
+                        }
+                        .onGloballyPositioned { coordinates ->
+                            viewportHeight = coordinates.size.height
                         },
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -192,7 +198,7 @@ object ScreenSolfa : Screen {
                         }
                         Row (
                             modifier = Modifier
-                                .height(199.dp)
+                                .height(75.dp)
                         ) {
                         }
                     }

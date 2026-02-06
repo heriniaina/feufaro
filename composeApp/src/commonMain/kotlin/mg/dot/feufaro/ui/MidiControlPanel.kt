@@ -1,6 +1,11 @@
 package mg.dot.feufaro.ui
 
 import androidx.compose.animation.*
+import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.ExperimentalAnimationSpecApi
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -34,6 +39,7 @@ fun MidiControlPanel(
     currentPos: Float,
     volume: Float,
     duration: Float,
+    solfaScrollState: ScrollState,
     onPlayPauseClick: () -> Unit,
     onSeek: (Float) -> Unit,
     onVolumeChange: (Float) -> Unit,
@@ -62,6 +68,25 @@ fun MidiControlPanel(
     var showSATBTools by remember { mutableStateOf(false) }
     var expandedCtl by remember { mutableStateOf(false) }
     val platform = getPlatform().name
+    val coroutineScope = rememberCoroutineScope()
+
+    LaunchedEffect(currentPos, duration, solfaScrollState.viewportSize, solfaScrollState.maxValue) {
+        if (duration > 0f && solfaScrollState.maxValue > 0) {
+            val progress = (currentPos / duration).coerceIn(0f, 1f)
+            val viewportHeight = solfaScrollState.viewportSize.toFloat()
+            val totalContentHeight = solfaScrollState.maxValue + viewportHeight
+
+            val targetY = (progress * (totalContentHeight-200)) - (viewportHeight / 2)
+            val finalTarget = targetY.coerceIn(0f, solfaScrollState.maxValue.toFloat())
+            solfaScrollState.animateScrollTo(
+                value = finalTarget.toInt(),
+                animationSpec = tween (
+                    durationMillis = 300,
+                    easing = LinearEasing
+                )
+            )
+        }
+    }
     LaunchedEffect(tempo) {
         currentBpm = mediaPlayer.getCurrentBPM()
     }
@@ -80,7 +105,7 @@ fun MidiControlPanel(
 
         tempo = newFactor
         mediaPlayer?.setTempo(newFactor)
-        println("tempo : $tempo")
+//        println("tempo : $tempo")
     }
     Column(
         modifier = Modifier.fillMaxWidth()
@@ -93,7 +118,6 @@ fun MidiControlPanel(
             Column(
                 modifier = modifier
                     .fillMaxWidth(if (platform.startsWith("Android")) 1f else 0.6f)
-                    .padding(16.dp)
                     .background(color = Color.Gray.copy(alpha = 0.5f), shape = RoundedCornerShape(size = 5.dp)),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {

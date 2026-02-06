@@ -50,6 +50,7 @@ fun MainScreenWithDrawer(
     sharedScreenModel: SharedScreenModel,
     qrCodeResult: String,
     onScannerButtonClick: () -> Unit,
+    solfaScrollState: ScrollState,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -79,7 +80,7 @@ val isPos by sharedScreenModel.isPos.collectAsState()
 var isDragging = sharedScreenModel.isDragging
 val currentPos by sharedScreenModel.currentPos.collectAsState()
 val duration by sharedScreenModel.duration.collectAsState()
-val midiFile = "whawyd3.mid"
+val midiFile = "whawyd3.mid" //What do we gain by all our hard work?
 var refreshTrigeer by remember { mutableStateOf(0)}
 
 val volumelevel by sharedScreenModel.volumeLevel.collectAsState()
@@ -248,6 +249,7 @@ LaunchedEffect(isPlay, isPos) {
                                     currentPos = currentPos,
                                     volume = volumelevel,
                                     duration = duration,
+                                    solfaScrollState,
                                     onPlayPauseClick = {
                                         sharedScreenModel.togglePlayPause()
                                     },
