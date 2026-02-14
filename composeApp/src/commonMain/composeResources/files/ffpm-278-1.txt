@@ -1,0 +1,3 @@
+M0:|c:C|m:3/4 Miadanadana|t:FFPM 278 (1) Mba ampio, ry Tompo soa|a:Anna Thunem 1875-1920|h:Elevine Heede 1820-1883|r:8.7.8.7.D
+I0:ffpm-278-2.txt:^(M|U|N)
+I1:ffpm-190.txt:^(M|Y)

@@ -24,6 +24,7 @@ import mg.dot.feufaro.midi.MidiWriterKotlin
 //@todo: ews-81.txt ${R=}${D:....}
 //@todo: bug ffpm-629.txt sssszd au lieu de ssss-d(-rrrrtdr)
 //@todo: bug ews-103.txt Triolet adds one blank
+//@todo: bug ffpm-167-1.txt shoud start with : and not |
 
 class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository: FileRepository) {
     private val T: MutableList<PTemplate> = mutableListOf()

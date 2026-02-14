@@ -1,0 +1,18 @@
+M0:|t:EWS 130 All hail the power|r:P.M.|c:Bb|m:3/4|h:DIADEM James Ellor 1819-1899|a:Edward Perronet 1751-1836, stz 8,9: John Rippon 1751-1836|u:https://hymnary.org/page/fetch/CH1910/252/high
+U0:z8:4 (44)4 (y4)(22) (44)4 8/ (22) 6222 (44)/4 (44)4 84 8/ (22) 84 (44)(22) (44)4 (y4)/4 4(22)(22) 4(22)(22) 4(22)(22) 4(22)(22) 4(22)22 4(22)(22) 44/ 4 (y22)22 (224)(22) 8
+N1:#s, sd-rmfs'd-rdtd  tlssllsd   dlffmrd   drmmmrd-rdtdrm  s'(f-mrfm-rdmr-dtrd)d-zz ff-zz rr-zz m..ms'drm-f-m--r-d
+N2:#m, ms-ss--.sTlsss  s-smffr,-  sfllsfm   s-sss-sTlsss--  s..ll-zzss-zzss-zzs.s-fm l-sfm s---- s..ss.s---l-d--tss
+N3:#t, dmdtdrm.mf-mrm  rdtdddd-   mfdddtd   mrdddrm-fmrmfs  m.(r-dtrd-rmdt-drfm)m-zz rr-zz(t-drt d).dm.mrd-d-dmsf-m
+N4:#d, ddmsd'--d'-fssd zzzzzzzz   df-fssd   d-d'3td'-fssd-- d.ff-zzdd-zzss-zz(d'-Tls f-mrd s-lts d')dzzzzd'ffs--s-d
+O1:v3:_3Him
+O2:v2:Him,_2crown Him,_2crown Him,_2crown Him,_And crown Him Lord of All,
+O3:v4:Him,_2crown Him,_2crown Him,_2crown_11him;_2and crown Him
+E1:All hail the power of Je_sus' Name!/Let an_gels pros_trate fall;/Let an_gels pros_trate fall;/Bring forth the roy_al di_ad_em,/${R=}and crown ${O:2}${O:3}_9Him,_2Crown Him,_3crown ${O:1}Him,_2crown Him;_And crown Him_2Lord of all.
+E2:Let high_born se_raphs tune the lyre,/and as they tune it, fall/and as they tune it, fall/Be_fore His face Who tunes their choir,
+E3:Crown Him, ye morn_ing stars of light,/who fixed this float_ing ball;/who fixed this float_ing ball;/Now hail the strength of Is_rael's might,
+E4:Crown Him, ye mar_tyrs of your God,/who from His al_tar call;/who from His al_tar call;/Ex_tol the Stem of Jess_e's Rod,
+E5:Ye seed of Is_rael's chos_en race,/ye ran_somed from the fall,/ye ran_somed from the fall,/Hail Him Who saves you by His grace,
+E6:Hail Him, ye heirs of Da_vid's line,/whom Da_vid Lord did call,/whom Da_vid Lord did call,/The God in_car_nate, Man di_vine,
+E7:Sin_ners, whose love can ne'er for_get/the worm_wood and the gall,/the worm_wood and the gall,/Go spread your tro_phies at His feet,
+E8:Let eve_ry tribe and eve_ry tongue/be_fore Him pros_trate fall/be_fore Him pros_trate fall/And shout in u_ni_ver_sal song/the crownèd Lord of all.
+E9:O that, with yon_der sac_red throng,/we at His feet may fall,/we at His feet may fall,/Join in the ev_er_last_ing song,/

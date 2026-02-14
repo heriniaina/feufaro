@@ -1,0 +1,7 @@
+M0:|t:FFPM 551 (2) Tsy lany fahoriana|a:Ph. Rajohanesa 1879-1976|h:Arthur Henry Mann 1850-1929|r:7.6.7.6. D|c:Eb|m:4/4 Faingampaingana.
+I0:ffpm-181.txt:^(M|Y|I)
+I1:ffpm-551-1.txt:^(M|I)
+I2:ews-135.txt:^(M|E|U|N3|N4)
+U0:zC:4 4(22)4(22) 84/4 4(22)44 C/4 6244 84/4 6244 (84)/4 4(22)4(22) 84/4 4(22)44 C/4 6244 84/4 6244 C/
+N3:#s, dsl-td-mr   ttr-dfm  m.mml's's'f s'Fmrddt  tdsltd-mr  ttr-dfm  mmml's'2frmrdrd ls
+N4:#d,d'dd-ddmss   ss-sltd' d'llt.D'D'r' rrrrrs-  sdd-ddmss  ss-sltd' d'lltD'2r'rssssdfd 

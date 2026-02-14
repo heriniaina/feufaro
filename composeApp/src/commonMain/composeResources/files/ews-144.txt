@@ -1,0 +1,9 @@
+M0:|t:EWS 144 Come, Holy Ghost, in love|c:F|m:4/4|r:6.6.4.6.6.6.4.|u:https://hymnary.org/page/fetch/SSH1905/509/high|h:KIRBY BEDON  Edward Bunnett 1887|a:Robert II, King of France; tr: Ray Palmer 1808-1887
+I0:ffpm-174.txt:^(M|N2|N3|Y)
+N2:#s, dddtddt tttttdm rmdt- DDDDDr- rttttd dddtTl- sltd
+N3:    sssfsls ssssss- ssrrs smmlsfl ssssfm sddrmfR msfm
+E1:Come, Ho_ly Ghost, in love/Shed on us from a_bove/Thine own bright ray./Di_vine_ly good Thou art;/Thy sacr_ed gifts im_part/To glad_den each sad heart./O come to_day!
+E2:Come, tend'r_est Friend and best,/Our most de_light_ful Guest,/With sooth_ing pow'r./Rest which the wea_ry know,/Shade mid the noon_tide glow,/Peace when deep griefs o'er_flow,/Cheer us this hour.
+E3:Come, Light se_rene and still,/Our in_most bo_soms fill,/Dwell in each breast./We know no dawn but Thine;/Send forth Thy beams di_vine/On our dark souls to shine/And make us blest.
+E4:Ex_alt our low de_sires,/Ex_tin_guish pas_sion's fires,/Heal ev'_ry wound./Our stub_born spi_rits bend,/Our ic_y cold_ness end,/Our de_vious steps at_tend/While heav'n_ward bound.
+E5:Come, all the faith_ful bless;/Let all who Christ con_fess/His praise em_ploy./Give vir_tue's rich re_ward,/Vic_to_rious death ac_cord/And, with our glor_ious Lord,/E_ter_nal joy.

@@ -1,0 +1,12 @@
+M0:|t:FFPM 770 Hajain'ny saiko|a:J. Andrianaivoravelona, 1835 - 1897|c:Eb|r:P.M.|h:(Feon-kira alemàna)|m:2/4|
+U0:z0:422 (22)4/ 2222${<}(22)${=}4/ 422 4(22) 448/ 422 (22)4/ 422 (22)22/ ${<}222${=}24${>}4${=}8
+N1:dddrt,dmmmmfrmsd'lsfmfmrslssmffsffrmmmmsfmrd
+N2:s,s,s,s,s,ddddrt,ddmddt,dr,dt,dddDrrmrrt,ddddmrdt,d
+N3:mmmfrmssssssmsfsssssmfsllssssssslslsfm
+N4:ddds,ddddds,dddfmrdt,ds,ddfl,rt,s,s,s,dddl,m,f,s,s,d
+Y1:Hajain'ny saiko,/Fototry ny aiko/Itsaohan'ny fanahiko,/Tokana\ iriko,/Malala tiako, Hianao Jeso Mpamonjiko.
+Y2:Mety malazo/Ny_2voninkazo,/Ny ahi-maitso ko_a re!/Fa misy lova/Tsy mba mi_ova:/Jesosy Perla so_a e!
+Y3:Ao lalandava/Ny andro mazava,/Ny kintana, ny volana;/Jesosy\ irery/Tompon'ny hery/Tsy azo iho_arana.
+Y4:He, igagàna/Ny hatanorana,/Fa na mahafinaritra,/Mety mihena/Ny herin-tena;/Jesosy no maharitra.
+Y5:Tsy misy fetra/Zavatra rehetra/Hianao Jesosy, Tokiko,/akaiky ahy,/Zoky Mpi_ahy,/Ny tsara\ indrindra amiko.
+Y6:Raha ho lasa,/Fa vita ny asa,/Tohano aho, Jeso ô!/Ampi_o aho,/Sy atanjaho,/Ho sambatra\ eo an-tratranao.

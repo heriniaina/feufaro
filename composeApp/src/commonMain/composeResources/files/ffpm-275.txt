@@ -1,0 +1,11 @@
+M0:|t:FFPM 275 Raisonao, ry Tompo soa|a:Ph. Razafindraoty 1908-1983|c:Ab|r:87876767|h:William Howard Doane 1832-1915|m:4/4
+U0:z0:44yy 88/ 44 yy G/ 44yy 88/ 44yy C/y 4224y 4224/y 4444 C/y 4224y 44$Q4/y 4444 G
+N1:#s, sdmrdrds  ldtldls  srdtdrmd  rsmrdtd  dtl---dls---  drmsdmr    mrd---dt(l-d)  drmdmrd
+N2:#m, mmsfmfmm  flsflfm  ssssssss  sssssfm  msf---lfm---  sssmsdt    sfm---ms(f-l)  llsssfm
+N3:#t, dddddddd  ddddddd  tfmrmtdm  ftdfmrd  zzzdddzzzddd  dtddmss    zzzdddddddd    dddmdtd
+N4:#d, dddddddd  ffffffd  ssssssdd  ssssssd  zzzfffzzzddd  msd'd'd'ds zzzddddmfff    ffssssd
+O1:v34:_3Raiso re,_4ho Anao, Ho fanati-tsitrakao!/_3Raiso re, ho Anao, Anao
+Y1:Raisonao ry Tompo so_a,/Ny fanatitray izao;/Hamasino avoko_a/I\zay atolotray Anao;/${R=}${O:1}Raiso re,_4ho Anao,_3/Ho fanati-tsitrakao!/Raiso re,_4ho Anao,_2/Ho fanati-tsitrakao!
+Y2:He, Anao, ry Tompo so_a/'Zay rehetra\ anananay/Ny harena, vola ko_a,/Taminao, Jehova\h Ray.
+Y3:Na dia kely aza, Tompo,/Ka tsy mendrika Anao,/Raiso\ ho entina hanompo/Sy hanao ny sitrakao.
+Y4:Indro, Tompo, raiso ko_a/Tena, fo, fanahinay,/Mba ho fi_asana ko_a/Eo an-tànanao i\zahay.

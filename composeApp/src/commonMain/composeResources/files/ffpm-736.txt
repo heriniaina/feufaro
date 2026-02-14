@@ -1,0 +1,10 @@
+U0:zC:8484 84(84) 8/4 84 (44)4 K/4 84 84 C 8/4 84 (44)4 C/ C 84 84 C 8/4 8484 C/ C 84 84 (84) 8/4 (44)4 84 C
+M0:|t:FFPM 736 Mba tahionao, ry Jehovah|a:Razanaka, 1860(eo ho eo)-1914|c:Eb|r:P.M.|h:J. Stainer 1840-1901|m:6/4
+N1:    mmfmrmd-d  rmfsmls  sd'tltd's  slssfmr  rrDrmff  ddt,drm  sd'd'ttl-s  fmfsmrd
+N2:#s, dddtltd-d  tdtd-dd  tdddrdd    dddr-dt  tlltDrr  ddsltd   rd.d.ddd-d  tdrmdtd
+N3:    ssfsffmls  fsss-fm  fsslsss    sfss-ss  slllsll  lsssfm   rm.m.mmf-s  ss-ssfm
+N4:#s, dtlsf,sdfm rdrm-fd  rmmffmm    mfmt-ds  sfs'fmrr fmfmrd   tllssf,fm   rd-m,ssd
+Y1:Mba tahionao, ry Jehova\h!/Ny tanindrazanay,/Ho tsara sy hi_ova,Hambininao anie!/Ho tany i\zay mandroso/Sy sambatra tokoa,/Ka hanjakan'i Jeso/Mpamonjy Tompo soa.
+Y2:Mba tahio ny firenena/I\zay monina\ eto i\zao,/Handroso hihatsara,/Hatahotra Anao,/Handao ny fomba ratsy/I\zay manadala re;/Hanary koa ny sampy/Mampidi-doza è!
+Y3:Mba tahionao ny mpitondra/Nampanapahinao,/Arovy isan'andro/Mba tsy handà Anao;/Tariho lalandava/Hi_ankina\ Aminao;/Ome_o fahendrena/Hanao ny sitrakao.
+Y4:Mba tahio koa, ry Jehova\h!/Ny fi_angonanao/Handroso lalandava/Homban'ny herinao,/Hanerana ny tany/Itoeranay izao,/Ka isam-bazan-tany/Hi_ondrika\ Aminao.

@@ -1,0 +1,11 @@
+M0:|t:FFPM 819 (1) Andriamanitra Tompo ô ! Fizarana I|a:Anglikana (Litany for Children)|h:J.J. Dykes 1823-1876|c:D|m:4/4|r:7.7.7.7.
+U0:z0:6244 4(22)8/ 4(22)44 628/ 62(22)4 44(422)/ ${p}4462 4(22)8
+N1:    mmrmfsls  slsmdmrr  mrmfsld'tl- smsfm-rd
+N2:#t, dddddd-d  dd-ddddt  dtdrmff.tdr mdmrd-td
+N3:#r  ssfslsfm  dd-sssls  sss-sfl.slt dsllsf-m
+N4:    dddddd-d  mfmdmsFs  dfmrdf,ff-- dd#f, ffss-d
+Y1:Andriamani\tra/Tompo ô!/Ray, Fanahy, Zanaka,/Mihainoa anay izao,/Ry_2Telo I\zay Iray.
+Y2:Jeso Zanak'i Maria,/Naka endrik'olona/Tonga zaza toa anay:/Mihaino_a, Jeso ô!
+Y3:Notafi_an-dreninao/Lamban-jaza Hi_anao/Tao anaty vilona:/Mihaino_a, Jeso ô!
+Y4:Novangi_an'olona/I\zay ni_andry ondriny/Tao an-tsaham-Betlehe\ma;/Mihaino_a, Jeso ô!
+Y5:Notezaina Hi_anao/Notrotroin'i Simeona,/Notompoin'i Ana koa;/Mihaino_a, Jeso ô!

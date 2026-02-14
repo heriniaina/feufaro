@@ -1,0 +1,11 @@
+M0:|t:EWS 132 Fairest Lord Jesus|c:F|r:P.M.|m:4/4|u:https://hymnary.org/page/fetch/SFTM1868/227/high|h:CRUSADERS' HYMN (Silesian Folk melody,) Arr: Richard Storrs Willis 1819-1900|a:(Unknown)
+U0:z0:844 (44)8/ 6244 (44)8/ 844 8(44) 88 $Q8z8/ 844 (44)8/ 844 (44)4/4 4444 8(44) G 
+N1:    dddrt,d  mmmmfrm  sd'lsfmfmr  slssmf  fsffrm  mmmsfmr-d
+N2:#s, sssls.s  dddDrtd  dd.ddrdtdt  dddD-r  lllt-d  ddddddt-d
+N3:    mmmfr.m  sslllss  ml.fms-sss  sfmm-r  rDrr-d  sslTlssfm
+N4:#m, dddfs.d  dtlsfsd  df.sdtdrds  mfsl-r d,r,mf-d dtlmfss-d
+E1:Fair_est Lord Je_sus,/ru_ler of all na_ture,/O thou of God and man the Son,/Thee will I che_rish,/Thee will I ho_nor,/thou, my soul's glo_ry, joy, and crown.
+E2:Fair are the mea_dows,/fair_er still the wood_lands,/robed in the bloom_ing garb of spring:/Je_sus is fair_er,/Je_sus is pur_er/who makes the woe_ful heart to sing.
+E3:Fair is the sun_shine,/fair_er still the moon_light,/and all the twinkl_ing star_ry host:/Je_sus shines bright_er,/Je_sus shines pur_er/than all the an_gels heaven can boast.
+E4:All fair_est beau_ty,/hea_ven_ly and earth_ly,/Won_drous_ly, Je_sus,\ is found in Thee;/None can be near_er,/fair_er or dear_er,/Than Thou, my Sa_vior, art to me.
+E5:Beau_ti_ful Sa_vior!/Lord of all the na_tions!/Son _of God and Son of Man!/Glo_ry and ho_nor,/praise, a_do_ra_tion,/now and for_ev_er_more be thine.

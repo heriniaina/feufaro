@@ -1,0 +1,9 @@
+M0:|t:FFPM 219 Ry mpampianatra mahay|a:B. Ringwaldt 1530-1599 Nad. L. Dahle 1843-1925|r:8.7.8.7.8.8.7.|h:J. Klug, 1500 (eo ho eo)|c:G|m:4/4 Miadanadana
+U0:zC:4 4444 444/4 444(22) (44)4/4 4444 444/4 4444 (44)4/4 4(22)44 444/4 4444 444/4 44(22)(22) (44)$Q4
+N1:    ddmrdrrm dmfsm-r-d  ddmrdrrm   dmfsmr-d  mmr-dt,dmr  rdt,ds,drm  dmfs-m-r-d
+N2:#m, sdtlddtd ldddd-dts  lssSlllS   ldddddts  ddt-ls.msl  ssfmsslS    lllstd-dtd
+N3:    mmmfsffm fsfms-f-m  fmdrmfl,t, dslssf-m  sFFsrrddl,  t,drdt,dl,t,dDrmfslf-m
+N4:#d,d'lsfmrsd fmrdmfs-d  fddtlffm   lsfmds-d  drrmFslsF   smrlfmfm    lsfmrmfs-d
+Y1:Ry Mpampi_anatra mahay,/Fanahy Mpanazava,/Ampi_anaro izahay/Handroso lalandava./Ny indrafon'ny Tomponay/Velaro eo imasonay/Ho fantatray mazava.
+Y2:Mivory eto izahay/Handre ny tenin'aina,/Ka hazavao ho fantatray/Ny hevitra lazaina;/Ovay ny sainay sy ny fo/Hamantatra sy hankatò/Ny tenin'ny Mpamonjy.
+Y3:Ra\ha hodimandry izahay,/Ka tonga ny anjara,/Bitsiho ao an-tsofinay/Ny tokin'aina tsara:/Ataovy mora hitanay/Ny tavan'ny Mpanavotray,/I\zay hery mahavonjy.

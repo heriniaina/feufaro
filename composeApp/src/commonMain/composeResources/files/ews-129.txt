@@ -1,0 +1,7 @@
+M0:|t:EWS 129 Glory ever be to Jesus|a:Frances Jane (Fanny) Crosby 1820-1915|c:Ab|m:4/4|r:8787D|h:Ira David Sankey 1840-1908|u:https://hymnary.org/hymn/GH51887/page/16
+I0:ffpm-318.txt:^(M|N1|N4|Y)
+N1:#l, s,ddrdtltds,  s,rrmrdtdr  s,ddrdtltdr  mssfmrdtd  rrrmfmrmff  mmmssFmFs  s,ddrdtltdr  mssfmrdtd
+N4:#r, d.ddfs-s-d,d, s.ssss-s-s  d.ddfs-s-ls  dmf-f-ssd, sssss-s-ss  ddddr'-r-s d.ddfs-s-ls  dmf-f-ssd,
+E1:Glo_ry ev_er be to Je_sus,/God’s own well be_lov_èd Son;/By His grace He hath re_deemed us,/It is fi_nished, all is done./${R=}Saved by grace through faith in Je_sus,/Saved by His own pre_cious blood,/May we in His love a_bid_ing,/Fol_low on to know the Lord.
+E2:Oh the wea_ry days of wand’r_ing,/Long_ing, hop_ing for the light;/These at last all lie be_hind us,/Je_sus is our strength and might.
+E3:In His safe and ho_ly keep_ing,/’Neath the sha_dow of His wing,/Glad_ly in His love con_fid_ing,/May our souls His prais_es sing./

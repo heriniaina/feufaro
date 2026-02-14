@@ -1,0 +1,9 @@
+M0:|t:FFPM 278 (2) Mba ampio, ry Tompo soa|a:Anna Thunem 1875-1920|h:Pastora Randrianantenaina Auberlin Rasoloson - 1946|c:A|m:4/4|r:8.7.8.7. D|
+U0:z0:62yy (44)8/ 62yy (44yy)/ 62yy (44)(44)/ 62yy G/ 62yy 8(44)/ 62yy (4444)/ 62yy (44)(44)/ 62yy G
+N1:    s,mfmrdd-t,  rDrmfrm-r---  s,mfmrdd-l,-   s,l,t,dmrd rDrmsfmd-   rdl,t,dmr---  s,mfmrdd-l,-  s,l,t,dmrd
+N2:#m, m.slslsF-s.  sssssssFs-f-  m.slsfslsr,-   s.l.t.dttd tTtdrrdd-   lll.s.FFs--f  m.slsfslfr,-  sltdsfm
+N3:#l, d.dddddldr   tTtdrrd-t---  d.dddtTl-d.-   s,l.t.dsfm ssssrssm-   rrr.r.ddt-dt  d.dddtdf-d-   s,ltdts,s,
+N4:#d, d.dddddr-s.  ssssttd'lsfmr d.dddrmf-f.F   s.l.td'ssd ssssltd'ls  dFF.s.lrsfmr  d.dddrmf-fF   sltd'ssd
+Y1:Mba ampio, ry Tompo so_a/Izahay navotanao,/Fa mikasa mba hano_a/Sy hanaraka Anao:/${R=}Hitanao fa kely hery/Izahay mpanomponao/Tsy mahe-fa ra\ha irery,/Ko_a mba tarihonao.
+Y2:Izahay manolo-tena/Mba hi_asa ho Anao,/Ka maniry, manantena/Fa hanampy Hi_anao;
+Y3:Ti_anay hi_ara-di_a/Aminao rahatrizay/Ka tantano tsy hani_a/Amin'ny alehanay,

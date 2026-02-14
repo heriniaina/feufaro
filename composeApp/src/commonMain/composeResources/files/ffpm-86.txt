@@ -2,7 +2,7 @@ M0:|t:FFPM 86 Jereo ny Mpamonjy|a:Thomas Hansen Kingo, 1634-1703 Nad. C. Borchgr
 U0:zC:(22) (22)4(22)4 (44)$Q4/4(22)(22)(22)(22) ${DC}C/(22) (22)(22)(22)(22) (422)$Q4/ 4 (22)4(22)(22) C/4 (22)(22)44 (44)$Q4/(22) (22)(22)44 C
 N1: m- l-  s  f-  m r -   m t d'- d'- tl  t- l   d'-tl  s-  l-  t- d' --   d's l-  s  f-  f- m   d't-  r'- d' t l  - t m- f-  m-  r  s m 
 N2: d- dr  m  r-  d d  t, d r m-  m-  m-  mr d   m- r-  rd  d-  f- f  mr  m m mr  D  r-  r- D   r r-  s-  s  s s  Fs dt,l,t, d-  d  t,d 
-N3: l- lt  d' lt  d l  s  s S l-  l-  l-  S- l   ls f-  s-  f-  fs l  sf  s d'l-  l  l-  l- l   l sl  t-  d' r'm' r'r's- f-  s-  s  r s 
+N3: l- lt  d' lt  d'l  s  s S l-  l-  l-  S- l   ls f-  s-  f-  fs l  sf  s d'l-  l  l-  l- l   l sl  t-  d' r'm' r'r's- f-  s-  s  r s 
 N4: ls f-  m  r-  df,  s, dt,l,t, dr  m-  m- l,  l,-r-  m-  fm  r- d --    d d f-  m  rm  fs l   Fs-  sf  m  r d  r s d- r-  mf  s  s,d 
 Y1:Jere_o ny Mpamonjy, Izay mi_akatra/${D:Ho ao Jerosalema Hanao ny avotra;/}Na di_a be ny ratsy Mikendry Azy ao,/Ny mba hamonjy azy/No ti_any hatao.
 Y2:Tsy biby manandaza/No nitaingenany,/${D:Tsy ny hitady laza/No nihavi_any;/}Kanefa manankery/Handresy ho anao;/Ny ratrany irery/No aina ho anao.

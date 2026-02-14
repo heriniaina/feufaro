@@ -1,0 +1,7 @@
+M0:|t:EWS 145 O Holy Spirit, grant us grace|r:8.7.8.7.8.8.7.|c:G|m:4/4 Miadanadana|a:Bartholomaüs Ringwaldt 1530-1599; tr English: Oluf Hanson Smeby 1851-1929; tr Danish: S. Jonasson|h:LUTHER Martin Luther (1483-1546)|u:https://hymnary.org/hymn/LHPN1913/page/118
+I0:ffpm-219.txt:^(M|N2|N4|Y)
+N2:#m, sdtlddtd ldddd-dts  lssSlllS   ldddddts  ddt-ls.msl  ssfmsslS    lllstd-dts
+N4:#d,d'lsfmrsd fmrdmfs-d fdd'tlffm   lsfmds-d  drrmFslsF   smrlfmfm    lsfmrmfs-d
+E1:O Ho_ly Spi_rit, grant us grace/that we our Lord and Sa_vior/in faith and fer_vent love emb_race/and tru_ly serve him e_ver,/so that when death is near at hand/we at his cross may firm_ly stand/and there find our sal_va_tion.
+E2:Help us that we your sav_ing Word/in faith_ful hearts may trea_sure;/let e’er that bread of life af_ford/new grace in rich_est mea_sure./Make us to die to ev'_ry sin;/each day cre_ate us new with_in/that fruits of faith may flou_rish.
+E3:Then when our earth_ly race is run,/death’s bit_ter hour im_pend_ing,/may your good work in us be_gun/con_ti_nue till life’s end_ing,/un_til we glad_ly may com_mend/our souls in_to our Sa_vior’s hand/to rest in peace e_ter_nal.

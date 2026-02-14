@@ -1,0 +1,9 @@
+M0:|t:EWS 231 I love to hear the story|r:7.6.7.6. D|c:G|m:4/4|u:https://hymnary.org/page/fetch/RS1900/801/high|h:ANGEL'S STORY Arthur Henry Mann 1850-1929|a:Emily Huntington Miller 1833-1913
+U0:zC:4 4(22)4(22) 84/4 4(22)44 C/4 6244 84/4 6244 (84)/4 4(22)4(22) 84/4 4(22)44 C/4 6244 84/4 6244 C
+N1:#t, mm-mrd-dt  s,f-fmrm  m.ssf.m.m.f  mrdtdr-  Rm-mrd-dt s,f-fmrm  mlsfmsfl,dtl,td dd
+N2:#m, ss-sfmsss   sst-dss  d.DDr.l.l.l  llFFFf-  fms-fmsss  sst-dss  dDDr.l.llfsfffm ff
+N3:#s, dsl-td-mr   ttr-dfm  m.mml'm.s'f s'Fmrddt  tdsltd-mr  ttr-dfm  mmml's'mfrmrdrd ls
+N4:#d,d'dd-ddmss   ss-sltd' d'llt.D'D'r' 3 rrrs-  sdd-ddmss  ss-sltd' d'lltD'2r'rssssdfd 
+E1:I love to hear the sto_ry/which an_gel voic_es tell,/how once the King of Glo_ry/came down on earth to dwell./I am both weak and sin_ful,/but this I sure_ly know,/the Lord came down to save me,/be_cause He loved me so.
+E2:I’m glad my bless_èd Sa_viour/was once a child like me,/to show how pure and ho_ly/His litt_le ones might be;/and, if I try to fol_low/His foot_steps here be_low,/He ne_ver will for_get me,/be_cause He loves me so.
+E3:To sing His love and mer_cy/my sweet_est songs I’ll raise;/and, though I can_not see Him,/I know He hears my praise;/For He has kind_ly pro_mised/that e_ven I may go/to sing a_mong His an_gels,/be_cause He loves me so./

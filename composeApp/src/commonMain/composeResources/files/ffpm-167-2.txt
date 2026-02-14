@@ -1,0 +1,10 @@
+M0:|t:FFPM 167 (2) Midera ny Anaranao|a:E. Perronet 1726-1792 Nad. Elizabeth Rowlands, 1853-1916 Agnes Marthe Fredoux Peake 1870-1955||r:86875|h:W. Shrubsole 1760-1806|c:Bb|m:4/4 Matotra
+U0:zC:4 4444 4(22)4/4 4(22)44 C/4 4444 4(22)4/4 88 88 88/ 88 8(44) C
+N1:   s,dddrmrdr   s,l,s,f,m,r,m,  s,dddrmrdr  s,ddmmss   mfmr-d
+N2:#m, mslsssF-s   sfd,-d,td,      mslsssF-s   fmmllss    slss-s
+N3:#s, dmddtdd-t   ddslsf,s        dmddtdd-t   tdddddd    mddtfm
+N4:#d, ddfmsd'l-s  mfmfssd         ddfmrdl-s   sddllmm    dfss-d
+Y1:Midera ny Anaranao/‘Zahay, ry Tompo ô,/Ka hira no ventesinay/Hoe: ${R=}${O:1}haja, saotra, hery/Mba raiso\ ho Anao!
+Y2:He, vo_ahombo I_anao/Nisolo heloka/Ka mendrika hanaovanay/Hoe:
+Y3:Endrey ny fiti_avanao/Endrey ny herinao!/Tra-pamonjena izahay/Ka
+Y4:Ra\ha tonga ao an-danitra/‘Zahay mpanomponao,/Hitohy re ny hiranay/Hoe

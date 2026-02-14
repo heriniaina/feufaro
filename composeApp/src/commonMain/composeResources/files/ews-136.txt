@@ -1,0 +1,8 @@
+M0:|t:EWS 136 Bow, ye mortals, bow before Him|c:Ab|r:87876767|m:4/4|h:PRECIOUS NAME William Howard Doane 1832-1915|a:Mark Hill Forscutt 1834–1903|u:https://hymnary.org/page/fetch/ZP1903/128/high
+U0:z0:44yy 88/ 44 yy Cz4/ 44yy 88/ 44yy C/y 422422 4224/22 4444 C/y 422422 44$Q4/22 4444 Cz4
+I0:ffpm-275.txt:^(M|U|Y|O|N2)
+N2:#m, mmsfmfmm  flsflfm  ssssssss  sssssfm  msf---lfm---  sssmsdt    sfm---ms(f-l)  lSsssfm
+O1:v34:_3Pre_cious name,_4O how sweet, Hope of earth and joy of heav'n/_4Precious name, O how sweet, how sweet
+E1:Bow, ye mor_tals, bow be_fore Him/Bow and keep His sac_red word/Bow in rev'_rence and a_dore Him/Bow, con_fess your Sa_vior Lord/${R=}${O:1}Pre_cious name,_4O how sweet!/_3Hope of earth and joy of heav'n;/Pre_cious name,_4O how sweet!/_2Hope of earth and joy of heav'n.
+E2:Bow, ye an_gels, chant His prais_es,/Strike your lyres with one ac_cord,/While each voice me_lo_dious rais_es/Pae_ans un_to Christ the Lord.
+E3:Men and an_gels, se_raphs join_ing,/In one grand har_mo_nious chord,/Voice and ins_tru_ment com_bin_ing,/All, con_fess that Christ is Lord./

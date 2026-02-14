@@ -1,0 +1,10 @@
+M0:|t:FFPM 197 (1) Haleloia, deraina|a:Ph. Rajohanesa 1879 -1976|h:F. Mendelssohn-Bartholdy 1809-1847|r:7.6.7.6. D|c:Eb|m:4/4 Faingampaingana.
+U0:zC:${x2}4 4462 84/4 4462 C/${x0}4 6244 84/4 6244 C/4 4444 84/4 4462 C
+N1:smdt,dmrdfmllssd'sfmmrllrft,dmmrrrfmmssssFtd'sfmmrllrft,d
+N2:smdt,ddt,s,ddrrsfmddddddddt,s,s,ddt,t,t,t,ddmmmmrrsmrddddddt,s,s,
+N3:smdt,dsfmlsttd'td'd'llllfrrrfmssssssssd'd'd'd'lfmstslllrrrfm
+N4:smdt,df,s,s,s,s,ffmrdmlsffff,f,s,s,dds,s,s,t,rddmmmmrs,ddrmffff,f,s,s,d
+Y1:Halelo_ia, deraina/Andria_manitray,/Mpanjaka fototr'aina/Mpikarakara\ anay/Ny zava-bo_ahary/Dia eo an-tananao,/Ka tena lavorary/Ny fandaharanao.
+Y2:Halelo_ia, deraina/Hianao, Mpamonjinay!/Nijaly, noratraina,/Ka maty solonay,/Anefa naharesy/Ny fahavalonay,/Natsangana handresy/Mba ho fi_ainanay.
+Y3:Halelo_ia, deraina/Hianao, Fanahy ô!/Ny herinao no aina/Hamelona tokoa;/Hianao mikarakara/Ny fi_angonanao,/Manova manatsara/Izao tontolo\ izao.
+Y4:Halelo_ia, deraina/Ny Telo I\zay Iray!/Hobina sy hiraina,/Fa Andriamanitray,/He, Tompo foto-tso_a/I_ainanay atỳ,/Ka ho izany ko_a/Mandrakizay doria.

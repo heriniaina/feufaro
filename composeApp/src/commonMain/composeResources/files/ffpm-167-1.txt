@@ -1,0 +1,12 @@
+M0:|t:FFPM 167 (1) Midera ny Anaranao|a:E. Perronet 1726-1792 Nad. Elizabeth Rowlands, 1853-1916|r:P.M.|h:J. Ellor 1819-1899 Agnes Marthe Fredoux Peake 1870-1955|c:Bb|m:3/4
+U0:z8:4 (44)4 (y4)4 (44)4 8/ (y) 6222 (44)/4 (44)4 8(22) 8/ (22) 84 (44)4 (44)4 (y4)/ 4 4(22)(22) 4(22)(22) 4(22)(22) 4(22)(22) 4(2222) 4(22)(22) 44/ 4 (y4)4 84 8
+N1:#s, sd-rmfs'drdtd  tlslsf,m,s  dlffmr-d   drmmmrdrdtdrm  s'(f-m)rf(m-r)dm(r-d)trdd-zz ff-zz rr-zz mms'drmrdtd
+N2:#m, ms-ss--slsss   f-mfmr,ms   sfllssfm   mfsss-slsss-z   sll-zzss-zzss-zzss-zz ll-fm ss-zz sss.s--lsfm
+N3:#t, dmdtdrmmfmrm   r-mddddm    mr-ddt-d   mrdmdrmfmrmrd m(r-d)tr(d-r)md(t-d)rfmm-zz rr-zz tt-zz ddm.mfsfmrd
+N4:#d, ddmsd'--d'fssd zzzzzzzz    df-fss-d   d-d'3td'fssd-z d'ff-zzdd-zzss-zz(d-t)ls f-mrd (s-l)ts d'd3--fssd
+O1:v4:haja, _saotra, _hery, _ha_ja, haja, sao_tra,
+O1:v2:haja, _saotra, _hery
+Y1:Midera ny Anaranao/‘Zahay, ry Tompo ô,/‘Zahay, ry Tompo ô,/Ka hira no ventesinay/Hoe: ${R=}${O:1}ha_ja, sao_tra, he_ry haja _haja, saotra,_hery,/Mba raiso ho Anao!
+Y2:He, vo_ahombo I_anao/Nisolo heloka/Nisolo heloka/Ka mendrika hanaovanay/Hoe:
+Y3:Endrey ny fiti_avanao/Endrey ny herinao!/Endrey ny herinao!/Tra-pamonjena izahay/Ka
+Y4:Ra\ha tonga ao an-danitra/‘Zahay mpanomponao,/‘Zahay mpanomponao,/Hitohy re ny hiranay/Hoe

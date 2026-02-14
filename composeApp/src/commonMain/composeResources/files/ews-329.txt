@@ -1,0 +1,14 @@
+M0:|t:EWS 329 Come unto me, ye weary|a:William Chatterton Dix 1837-1898|h:Felix Mendelssohn-Bartholdy 1809-1847|r:7.6.7.6. D|c:Eb|m:4/4|u:https://hymnary.org/page/fetch/CSHY1928/138/high
+U0:zC:${x2}4 4462 84/4 4462 C/${x0}4 6244 84/4 4444 C/4 4462 84/4 88 4444 C/ 88
+N1:#t, smdtdmr  dfmlls sd'sfmmr  llrftd  mmrrrfm  ssffls  sd'sfmmr llrf--td
+N2:s#s, mdtddt  dddttd s'mddddd  dddtss  dsssstd  mmRRfm  fm.ddddd dd--tlss
+N3:   smdt,dsf  mlssss td'2llll  lrrrfm  sssssss  sstttt  td'2llll frrr--fm
+N4:#s,s'mdtdss  sssffm rd.mlsff  ff,2ssd dttttrd  dttttm  rdml's'ffff,2s--sd
+O1:v2:__which can
+O2:v2:__at break
+O3:v2:__er than
+O4:v2:__dear Lord
+E1:"Come un_to me, ye wear_y,/and I will give you rest."/O bless_ed voice of Je_sus,/which comes to hearts op_pressed!/It tells of be_ne_dic_tion,/of par_don, grace, and peace,/of joy that hath no end_ing,/of love ${O:1}which can_3not cease.
+E2:"Come un_to me, dear wand'_rers,/and I will give you light."/O lov_ing voice of Je_sus,/which comes to cheer the night!/Our hearts were filled with sad_ness,/and we had lost our way,/but thou hast brought us glad_ness/and songs ${O:2}at break_3of day.
+E3:"Come un_to me, ye faint_ing,/and I will give you life."/O cheer_ing voice of Je_sus,/which comes to aid our strife!/The foe is stern and ea_ger,/the fight is fierce and long,/but thou hast made us might_y,/and strong_${O:3}er than_3the strong.
+E4:"And who_so_ev_er com_eth/I will not cast him out."/O pa_tient love of Je_sus,/which drives a_way our doubt,/which, though we be un_worth_y/of love so great and free,/in_vites us ve_ry sin_ners/to come, ${O:4}dear Lord,_3to thee!/A_men

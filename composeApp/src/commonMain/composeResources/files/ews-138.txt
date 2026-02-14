@@ -1,0 +1,6 @@
+M0:|c:Db|m:3/4|t:EWS 138 Come now, everlasting Spirit|a:Charles Wesley 1707-1788|h:PILGRIM SONG Elevine Heede 1820-1883|r:8.7.8.7.D|u:https://hymnary.org/page/fetch/TPMP1882/215/high
+I0:ffpm-190.txt:^(M|N2|N4|Y)
+N2:#l, drmsffmd/ ddmddtd/ drmsffmd/ mmrFsFs/ ssf4mm/ mmssfms/ ffmdmsff/ sfmmdtd
+N4:#s, dddmffdd/ mfs's'ssd/ dddmffdd/ #d ddr4s/ s6dd/ d4sls/ ssdddmff/ ffssss,d
+E1:Come now, ev_er_last_ing Spi_rit,/bring to eve_ry thank_ful mind/all the Sa_viour’s dy_ing me_rit,/suffe_rings for all hu_man_kind;/True Re_cor_der of his pass_ion,/now the li_ving faith im_part,/now re_veal his great sal_va_tion,/preach his gos_pel to our heart.
+E2:Come as Wit_ness of his dy_ing;/come Re_mem_bran_cer di_vine,/let us feel your power, ap_ply_ing/Christ to eve_ry soul, and mine./Let us groan thine in_ward Groan_ing/Look on him we pierc'd and grieve,/All re_ceive the Grace A_ton_ing,/All the Sprink_led Blood re_ceive. /

@@ -1,0 +1,9 @@
+M0:|t:FFPM 452 (1) Tompo ô, ovay ny foko|a:G. Cousins 1842-1926|r:8.7.8.7.8.7|h:Nar. G.C. Stebbins, 1846 - 1959|c:F|m:4/4 Falifaly
+U0:z0:6244 6244/ 622222 ${DC}G/ 6244 6244/ 622222 (844)/ 6244 6244 622222 G
+N1:    mRmdsFsm rDrfmrd lSlfsFsm lsfmrdt,sf mRmdsFsmrDrfmrd
+N2:#f, dddddddd tTttdtd dddddddd ddtdsFs.tr ddddddddtTttdtd
+N3:    sFsmmRms fmfrsfm fmfrmRms fssssrr.s- sFsmmRmsfmfrsfm
+N4:#s, dddddddd ssssssd fffldddd fmrdtls.-- ddddddddssssssd
+Y1:Tompo ô! ovay ny foko/Mba ho mora\ anarina/${D:Toy ny an'ny zazakely/Tsotra sady marina,/}Tsy mi_alo\na, tsy maditra,/Fa manao ny sitrakao,/Tsy mi_alo\na, tsy maditra,/Fa manao ny sitrakao.
+Y2:Zaza, ka tsy te-hifidy/I\zay homenao ahy\ anio,/${D:Ny ho azoko ampitso/Dia ankinina\ aminao;/}Ko_a tsy manahy aho,/Fa\ efa ni_antohanao./Ko_a tsy manahy aho,/Fa\ efa ni_antohanao.
+Y3:Zaza, tsy maharo tena,/Fa mi_ankina\ amin-dray./${D:Tsy mahery, tsy mba hendry,/Ary tsy mahay mande\ha;/}Hi_anao no Raiko ti_a,/Raiko be fahari-po/Hi_anao no Raiko ti_a,/Raiko be fahari-po

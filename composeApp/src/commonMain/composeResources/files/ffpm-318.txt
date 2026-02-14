@@ -1,0 +1,10 @@
+M0:|t:FFPM 318 Mandrosoa, ry mpanarato|a:Johanesa Rakotovao 1899-1966|c:Ab|m:4/4|r:8787D Marisidrisika|h:Ira David Sankey 1840-1908
+U0:z0:4462 (22)(22)44/ 4462 (22)(22)8/ 4462 (22)(22)44/ 44(22)(22) 448/ 4462 (22)(22)44/ 4462 (22)(22)8/ 4462 (22)(22)44/ 44(22)(22) 448
+N1:#l, s,ddrdtltds,  s,rrmrdtdr  s,ddrdtltdr  mssfmrdtd  rrrmfmrmff  mmmssFmFs  s,ddrdtltdr  mssfmrdtd
+N2:#m, m.sslsff-mm.  s.sssfmfms  m.sslsff-ms  sTl-l-sfm  sssss-s-ss  sssstld-t  m.sslsff-ms  sTl-l-sfm
+N3:#t, d.mmfmrdrdd.  t.ttdtdrdt  d.mmfmrdrdt  dddrsfmrd  tttdrdtdrt  dddmr-r-r  d.mmfmrdrdt  dddrsfmrd
+N4:#r, d.ddfs-s-dd.  s.ssss-s-s  d.ddfs-s-ls d,mf-frssd, sssss-s-ss  ddddr'-r-s d.ddfs-s-ls  dmf-frssd
+Y1:Mandrosoa, ry mpanarato,/Aza ketraka izao!/Mandroso_a tsy mi_ato,/Jeso re no herinao./Ka ny jentilisa maro,/Havana sy tapaka,/Mba toroy ampa\hafantaro/An'Ilay Mpanafaka!
+Y2:Mandrosoa, ry mpanarato,/Mi_ezaha fatratra,/Ka na iza hisahato,/Aza mba matahotra./Notolorana adidy/Hi_anao, ka mi_asà!/Na ho mamy na mangidy,/Aza fay na mba mandà!
+Y3:Mandrosoa, ry mpanarato,/Ao an-drano lalina!/Misy ve hitora-bato?/Anehoy fitiavana!/Raha kivy ny mpanota/Noho ny haratsiny,/Ento any Gologota/Amin'ny Mpamonjiny.
+Y4:Mandroso_a re no baiko/I\zay mifehy a\hy izao,/Ka ny tena sy ny aiko/Raiso, Tompo, ho Anao!/He, afoiko manontolo/I\zay ananako izao,/Ary raisonao daholo/Mba ho voninahitrao!

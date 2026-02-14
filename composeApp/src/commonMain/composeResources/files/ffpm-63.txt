@@ -1,0 +1,9 @@
+M0:|t:FFPM 63 Tany finaritra|a:B.S. Ingemann 1789-1862 Nad O. Strand 1887-1941|c:F|r:P.M.|h:(Feon-kira alemàna)|m:4/4 Milantolanto
+U0:z0:844 448/ (44)44 448/ 844 844 88 Cz4/ 844 448/ 844444/4 4444 8(44) Cz4
+N1:   dddrt,d m-mmfrmsd'lsfmfmrslssmffsffrmmmmsfmr-d
+N2:#s, slllss d-ddrtdddddrdrdtdddDDrtttrtdrdddrdt-s
+N3:   mmmfrm  s-lllssmlfmssssssfslllsrstssSlTllssfm
+N4:#f, dllfsddtlsfsddfldddtdsmf'mllrsssssdtlsffss-d
+Y1:Tany finaritra,/Tarafin-danitra;/Mirana ny mpivahiny ao,/I\njao fihobi_ana/Am-pandehanana/Mankany Paradisa\ izao.
+Y2:Andro mihelina,/Tao-mitsingerina,/Ifandimbiasan'ny olona,/Tsy lefy hanitra;/Ny soan'ny lanitra,/Mamelon-kira velona.
+Y3:Teny na_e_ly,/Hiran'anje_ly;/O! mifali_a, ry reraka!/Fa fi_adanana/No andehanana,/Fa ny Mpamonjy teraka!

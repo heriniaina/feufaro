@@ -1,0 +1,11 @@
+M0:|t:FFPM 176 Avia, Fanahy Masina ô|a:W.E. Cousins 1840-1939|c:Eb|r:L.M.|h:Henry Baker 1835-1910|m:3/4
+U0:z0:${x3}444 84 84 C/${x0} 444 (44)(22) (44)4 C
+N1:mmmsdrrmsssfsmfrrrrrrFFsmmmmrd-d-t,d
+N2:ddddddt,dddddt,drt,t,t,t,l,t,ddt,ddT,l,-l,-s,-s,s,
+N3:ssssmlssssd'lsslssssFsllsssssf-mrmfm
+N4:dddm,l,f,s,dmmmrs,df,s,s,s,s,rrrrs,dddf,-f,-s,-s,d
+Y1:Avia, Fanahy Masina\ ô!/Midìna eto aminay;/Fenoy ny haso_avanao/Ny fonay noforoninao.
+Y2:Tongava, ry Mpananatra\ ô!/Nomen'Andri_amanitra/Ho loharano velona/Hibo_iboika ao am-po.
+Y4:Reseo ny fahavalonay/Onòny koa ny tahotray;/Tantano ao an-dalana/Ha\hatraranay ny lanitra.
+Y3:Sokafy ny fanahinay/Hidiram-piti_avana;/Ny tenanay malemy koa/Ampaherezonao anie.
+Y5:Tahio mba hiti_avanay/Ny Ray sy Jeso Zanany,/Sy hitoki_anay Anao/Izay Fanahy Masina.

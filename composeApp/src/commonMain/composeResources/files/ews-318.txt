@@ -1,0 +1,8 @@
+M0:|t:EWS 318 Beauty around us|c:F|r:559668|m:4/4|h:CRUSADERS' HYMN (Silesian Folk melody,) Arr: Richard Storrs Willis 1819-1900|u:https://hymnary.org/page/fetch/ASB1938/17/high|a:Soren Damsgaard Rodholm 1877-1951
+U0:z0:844 (44)8/ (44)44 (44)8/ 844 844 88 Cz4/ 844 448/ 844 444/4 4444 8(44) G 
+N1:    dddrt,d  m-mmfrm  sd'lsfmfmr  slssmf  fsffrm  mmmsfmr-d
+N2:#s, sllls.s  d-dDrtd  dd.ddrdtdt  dddDDr  tttttd  ddddddt-d
+N3:    mmmfr.m  s-lllss  ml.fms-sss  sfmmmr  rmrrss  sslTlssfm
+N4:#m, dllfs.d  dtlsfsd  df.lddddds  mfsllr  sssssd  dtlmfss-d
+E1:Beau_ty a_round us,/Glo_ry a_bove us,/Love_ly is earth and the smil_ing skies;/Sing_ing we pass a_long,/Pil_grims up_on our way/Thro’ these fair lands of pa_ra_dise.
+E2:Ag_es are com_ing,/Roll on and va_nish,/Child_ren shall fol_low where fa_thers passed;/Nev_er our pil_grim song,/Joy_ful and hea_ven born,/Shall cease while time and moun_tains last.

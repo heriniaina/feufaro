@@ -1,0 +1,11 @@
+M0:|t:EWS 137 O grant us light, that we may know|c:Eb|r:L.M.|m:3/4|u:QUEBEC Henry Baker 1835-1910|a:Lawrence Tuttiett 1825-1897|u:https://hymnary.org/page/fetch/CWP1939/308/high
+U0:z0:${x3}444 84 84 C/${x0} 444 (44)4 (44)4 C
+N1:    mmmsdrrm  sssfrmfr  rrrrrFrs   mmmmrdd-t,d
+N2:#s, ddddddtd  ddddtddt  tttddddt   dtTl-ls-s.s
+N3:    ssssmlss  ssslssls  srslrrls   ssssfmrmf.m
+N4:#f, dddm,lfsd mmmrsdfs  sssFFr,rs  dddf-fs-s.d
+E1:O grant us light, that we may know/The wis_dom Thou a_lone canst give;/That truth may guide wher_e'er we go,/And vir_tue bless wher_e'er we live.
+E2:O grant us light, that we may see/Where er_ror lurks in hu_man lore./And turn our doubt_ing minds to Thee,/And love Thy simp_le word the more.
+E3:O grant us light, that we may learn/How dead is life from Thee a_part,/How sure is joy for all who turn/To Thee an un_di_vi_ded heart.
+E4:O grant us light, in grief and pain,/To lift our bur_dened hearts a_bove,/And count the ve_ry cross a gain,/And bless our Fa_ther's hid_den love.
+E5:O grant us light, when, soon or late,/All earth_ly scenes shall pass aw_ay./In Thee to find the op_en gate/To death_less home and end_less day./

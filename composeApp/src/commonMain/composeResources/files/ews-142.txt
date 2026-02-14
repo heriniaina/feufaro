@@ -1,0 +1,7 @@
+M0:|t:EWS 142 Come, Holy Spirit, raise our songs|c:Eb|r:L.M.|m:3/4|u:QUEBEC Henry Baker 1835-1910|a:Charles Wesley 1707-1788|u:https://hymnary.org/page/fetch/CWP1939/308/high
+I0:ews-137.txt:^(M|E)
+E1:Come, Ho_ly Spi_rit, raise our songs/To reach the won_ders of the day,/When with Thy fie_ry clo_ven tongues/Thou didst those glo_rious scenes dis_play.
+E2:O 'twas a most au_spi_cious hour,/Sea_son of grace and sweet de_light,/When Thou didst come with might_y power,/And light of truth di_vine_ly bright!
+E3:By this the blest dis_cip_les knew/Their ri_sen Head had en_tered heaven;/Had now ob_tained the pro_mise due,/Ful_ly by God the Fa_ther given.
+E4:Lord, we be_lieve to us and ours/The a_pos_to_lic pro_mise given;/We wait the Pen_te_cos_tal powers,/The Ho_ly Ghost sent down from heaven.
+E5:As_sem_bled here with one ac_cord,/Calm_ly we wait the pro_mised grace,/The pur_chase of our dy_ing Lord:/Come, Ho_ly Ghost, and fill the place./

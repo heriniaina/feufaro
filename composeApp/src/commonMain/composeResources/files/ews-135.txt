@@ -1,0 +1,10 @@
+M0:|t:EWS 135 O Savior, precious Savior|r:7.6.7.6. D|c:G|m:4/4|u:https://hymnary.org/page/fetch/ICH1930/308/high|h:ANGEL'S STORY Arthur Henry Mann 1850-1929|a:Frances Ridley Havergal 1836-1879
+U0:zC:4 4(22)4(22) 84/4 4(22)44 C/4 6244 84/4 6244 (84)/4 4(22)4(22) 84/4 4(22)44 C/4 6244 84/4 6244 C/88
+N1:#t, mm-mrd-dt  s,f-fmrm  m.ssf.m.m.f  mrdtdr-  Rm-mrd-dt s,f-fmrm  mlsfmsfl,dtl,td dd
+N2:#m, ss-sfmsss   sst-dss  d.DDr.l.l.l  llFFFs-  fms-fmsss  sst-dss  dDDr.l.llfsfffm ff
+N3:#s, dsl-td-mr   ttr-dfm  m.mml's's'f s'Fmrddt  tdsltd-mr  ttr-dfm  mmml's'mfrmrdrd ls
+N4:#d,d'dd-ddmss   ss-sltd' d'llt.D'D'r' 2rrrrs-  sdd-ddmss  ss-sltd' d'lltD'2r'rssssdfd 
+E1:O Sa_vior, pre_cious Sa_vior,/whom yet un_seen we love,/O name of might and fa_vor,/all oth_er names a_bove;/we wor_ship you, we bless you,/to you a_lone we sing;/we praise you, and con_fess you/our ho_ly Lord and King.
+E2:O bring_er of sal_va_tion,/who wond_rous_ly has wrought,/your_self the re_ve_la_tion/of love bey_ond our thought;/we wor_ship you, we bless you,/to you a_lone we sing;/we praise you, and con_fess you/our gra_cious Lord and King.
+E3:In you all full_ness dwell_ing,/all grace and pow'r out_pours:/the glo_ry all-_ex_cel_ling,/O Son of God, is yours;/we wor_ship you, we bless you,/to you a_lone we sing;/we praise you, and con_fess you/our glo_rious Lord and King.
+E4:O grant the con_sum_ma_tion/of this our song a_bove/in end_less a_do_ra_tion/and ev_er_last_ing love;/then shall we praise and bless you/where per_fect prais_es ring,/and ev_er_more con_fess you/our Sa_vior and our King./A_men.

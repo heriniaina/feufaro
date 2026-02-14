@@ -1,0 +1,6 @@
+M0:|t:EWS 136 Bow, ye mortals, bow before Him|c:Ab|r:87876767|m:4/4|h:PRECIOUS NAME William Howard Doane 1832-1915|u:https://hymnary.org/page/fetch/ZP1903/128/high|a:Lydia Baxter 1809-1874
+I0:ews-136.txt:^(M|E)
+E1:Take the name of Je_sus with you,/Child of sor_row and of woe./It will joy and com_fort give you,/Take it then wher_e'er you go./${R=}${O:1}Pre_cious name,_4O how sweet!/_3Hope of earth and joy of heaven;/Pre_cious name,_4O how sweet!/_2Hope of earth and joy of heaven.
+E2:Take the name of Je_sus ev_er/As pro_tec_tion ev'_ry_where./If temp_ta_tions 'round you ga_ther/Breathe that ho_ly name in prayer.
+E3:O the pre_cious name of Je_sus!/How it thrills our souls with joy,/When His lov_ing arms re_ceive us,/And His songs our tongues em_ploy!
+E4:At the name of Je_sus bow_ing,/When in heav_en we shall meet,/King of kings, we'll glad_ly crown Him/When our jour_ney is comp_lete./
