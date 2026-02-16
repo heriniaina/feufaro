@@ -10,7 +10,6 @@ actual class MidiWriterKotlin actual constructor(private val fileRepository: Fil
     private val sequence = Sequence(Sequence.PPQ, 60)
     private val track    = sequence.createTrack()
     private var tick: Long = 0
-    //private var nextTick: MidiPitch<Int> = mutableListOf()
     private var nextTick: MutableList<MidiPitch> = mutableListOf()
     private val noteOn   = ShortMessage()
     private val noteOff = ShortMessage()

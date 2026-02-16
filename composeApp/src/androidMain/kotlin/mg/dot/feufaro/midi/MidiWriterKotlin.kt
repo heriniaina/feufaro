@@ -20,7 +20,7 @@ actual class MidiWriterKotlin actual constructor(private val fileRepository: Fil
             finalNote -= 12
         }
         if (lastPitch.size > voiceNumber && lastPitch[voiceNumber] > 0) {
-            sequence.addNote(channel, lastPitch[voiceNumber], tick)
+            sequence.addSequence(channel, lastPitch[voiceNumber], tick)
         }
         var finalVelocity = velocity
         var midiNote = finalNote
@@ -28,7 +28,7 @@ actual class MidiWriterKotlin actual constructor(private val fileRepository: Fil
             midiNote = 40
             finalVelocity = 0
         }
-        sequence.addNote(channel, midiNote, tick, 90, finalVelocity)
+        sequence.addSequence(channel, midiNote, tick, 90, finalVelocity)
 
         while(lastPitch.size <= voiceNumber) {
             lastPitch.add(0)
@@ -44,9 +44,7 @@ actual class MidiWriterKotlin actual constructor(private val fileRepository: Fil
         }
     }
     actual fun addMetaMessage(type: Int, tick: Int, nbData: Int, metaByteString: String) {
-        /*val byteArray = metaByteString.toByteArray()
-        val metaMessage = MetaMessage(type, byteArray, nbData)
-        track.add(MidiEvent(metaMessage, tick.toLong()))*/
+        sequence.addMeta( type, tick, nbData, metaByteString)
     }
     actual fun process(pitches: List<MidiPitch>) {
         val lastTick = 0

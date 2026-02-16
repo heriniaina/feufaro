@@ -5,16 +5,11 @@ class MidiSequence(val resolution: Int = 60) {
     // Une liste de pistes, où chaque piste est une liste d'octets (ByteArray)
     val tracks = mutableListOf<MutableList<Byte>>()
     val out: MutableList<Byte> = mutableListOf<Byte>()
-    private var lastTick = mutableListOf<Long>()
+    private var lastTick = 0L
 
     fun getDeltaAndSync(channel: Int, currentTick: Long): Long {
-        // Si le canal demandé dépasse la taille actuelle, on remplit de 0L
-        while (lastTick.size <= channel) {
-            lastTick.add(0L)
-        }
-
-        val delta = currentTick - lastTick[channel]
-        lastTick[channel] = currentTick
+        val delta = currentTick - lastTick
+        lastTick = currentTick
         return delta
     }
     fun createTrack(): MutableList<Byte> {
@@ -44,15 +39,11 @@ class MidiSequence(val resolution: Int = 60) {
         }
     }
 
-    fun addNote(channel: Int, pitch: Int, currentTick: Long, type: Int = 80, finalVelocity: Int = 80) {
-        while (tracks.size <= channel) {
-            tracks.add(mutableListOf<Byte>(0))
-        }
-
-        val myTrack = tracks[channel]
+    fun addSequence(channel: Int, pitch: Int, currentTick: Long, type: Int = 80, finalVelocity: Int = 100) {
+        val myTrack = tracks[0]
         myTrack.addNote(channel, pitch, currentTick, type, finalVelocity)
     }
-    fun MutableList<Byte>.addNote(channel: Int, pitch: Int, currentTick: Long, type: Int = 80, finalVelocity: Int = 80) {
+    fun MutableList<Byte>.addNote(channel: Int, pitch: Int, currentTick: Long, type: Int = 80, finalVelocity: Int = 100) {
         // Calcul du Delta-Time
         val delta = getDeltaAndSync(channel, currentTick)
 
@@ -92,7 +83,7 @@ class MidiSequence(val resolution: Int = 60) {
         out.write16Bit(1)
 
         // 4. Nombre de pistes (16 bits)
-        out.write16Bit(trackCount) // trackCount = 4 is wrong, why?
+        out.write16Bit(trackCount) 
 
         // 5. Division / Résolution (16 bits)
         // Ticks par noire (votre variable 'resolution')
@@ -124,5 +115,20 @@ class MidiSequence(val resolution: Int = 60) {
         for (track in tracks) {
             writeTrackChunk( track)
         }
+    }
+    fun addMeta(type: Int, tick: Int, nbData: Int, metaByteString: String) {
+        val data = metaByteString.encodeToByteArray()
+        if (tracks.isEmpty()) {
+            tracks.add(mutableListOf<Byte>(0))
+        }
+        val outTrack = tracks[0]
+        // Un Meta Message commence toujours par FF, puis le type, puis la longueur
+        outTrack.add(0x00.toByte())        // Status byte
+        outTrack.add(0xFF.toByte())        // Status byte
+        outTrack.add(type.toByte())        // Meta-event type
+        outTrack.addAll(nbData.toLong().toVLQList())
+        // Ajout des données
+        outTrack.addAll(data.toList().take(nbData))
+
     }
 }
