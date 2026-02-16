@@ -20,7 +20,7 @@ import javax.sound.sampled.AudioFormat
 import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.FloatControl
 
-actual class MediaPlayer actual constructor(
+actual class FMediaPlayer actual constructor(
     private val filename: String,
     private val onFinished: () -> Unit
 ) {

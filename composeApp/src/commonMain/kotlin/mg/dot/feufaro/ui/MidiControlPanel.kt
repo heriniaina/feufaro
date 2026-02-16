@@ -29,7 +29,7 @@ import feufaro.composeapp.generated.resources.ic_mixer_satb
 import feufaro.composeapp.generated.resources.ic_organ
 import kotlinx.coroutines.delay
 import mg.dot.feufaro.getPlatform
-import mg.dot.feufaro.midi.MediaPlayer
+import mg.dot.feufaro.midi.FMediaPlayer
 import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -43,7 +43,7 @@ fun MidiControlPanel(
     onPlayPauseClick: () -> Unit,
     onSeek: (Float) -> Unit,
     onVolumeChange: (Float) -> Unit,
-    mediaPlayer: MediaPlayer,
+    mediaPlayer: FMediaPlayer,
     modifier: Modifier = Modifier
 ) {
     val momo = duration.toInt() - currentPos.toInt()

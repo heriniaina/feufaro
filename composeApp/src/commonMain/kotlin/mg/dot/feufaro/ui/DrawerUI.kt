@@ -38,7 +38,6 @@ import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.getDrawerItems
 import mg.dot.feufaro.getConfigDirectoryPath
 import mg.dot.feufaro.getPlatform
-import mg.dot.feufaro.midi.MediaPlayer
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
 import java.io.File
@@ -101,7 +100,7 @@ LaunchedEffect(isPlay, isPos) {
         }
     }
     LaunchedEffect(Unit) {
-        sharedScreenModel.loadNewSong("${getConfigDirectoryPath()}$midiFile")
+        sharedScreenModel.loadNewSong("$midiFile")
     }
     ModalNavigationDrawer(drawerState = drawerState, drawerContent = {
         SimpleDrawerContent(
@@ -116,7 +115,7 @@ LaunchedEffect(isPlay, isPos) {
                 onScannerButtonClick()
             },
             onSongSelected = { newSong ->
-                sharedScreenModel.loadNewSong("${getConfigDirectoryPath()}$midiFile")
+                sharedScreenModel.loadNewSong("$midiFile")
             }
             )
     }, content = {
@@ -225,7 +224,7 @@ LaunchedEffect(isPlay, isPos) {
                             onClick = {
                                 isExpanded = !isExpanded
                                 refreshTrigeer++
-                                sharedScreenModel.loadNewSong("${getConfigDirectoryPath()}$midiFile")
+                                sharedScreenModel.loadNewSong("$midiFile")
                             }, modifier = Modifier.alpha(0.45f)
                         ) {
                             Icon(

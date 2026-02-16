@@ -7,6 +7,7 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.logger.Level
 import mg.dot.feufaro.di.androidModule
+import mg.dot.feufaro.di.platformModule
 
 class AndroidApp: Application() {
     override fun onCreate() {
@@ -17,7 +18,7 @@ class AndroidApp: Application() {
             // Fournit le Context Android à Koin pour l'injection
             androidContext(this@AndroidApp)
             // Incluez votre module Koin commun (et d'autres modules Android spécifiques si vous en avez)
-            modules(commonModule, androidModule)
+            modules(commonModule, androidModule, platformModule)
         }
 
         // Optionnel : Vous pouvez ajouter un log ou un petit test ici pour vérifier que Koin démarre bien

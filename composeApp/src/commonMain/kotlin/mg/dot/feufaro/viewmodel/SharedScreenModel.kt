@@ -12,12 +12,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
+import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.getDrawerItems
 import mg.dot.feufaro.solfa.TimeUnitObject
-import mg.dot.feufaro.midi.MediaPlayer
+import mg.dot.feufaro.midi.FMediaPlayer
 
-class SharedScreenModel() : ScreenModel {
+class SharedScreenModel(private val fileRepository: FileRepository) : ScreenModel {
     private val _nextLabel = MutableStateFlow<String>("Next ...")
     val nextLabel: StateFlow<String> = _nextLabel.asStateFlow()
 
@@ -95,8 +96,8 @@ class SharedScreenModel() : ScreenModel {
         _searchTitle.value = searchValue
     }
 
-    private var _mediaPlayer by mutableStateOf<MediaPlayer?>(null)
-    val mediaPlayer: MediaPlayer? get() = _mediaPlayer
+    private var _mediaPlayer by mutableStateOf<FMediaPlayer?>(null)
+    val mediaPlayer: FMediaPlayer? get() = _mediaPlayer
 
     private val _isPlay = MutableStateFlow(false)
     val isPlay = _isPlay.asStateFlow()
@@ -124,13 +125,20 @@ class SharedScreenModel() : ScreenModel {
         _isPos.value = true
         _isPlay.value = false
         _currentPos.value = 0f
-        _mediaPlayer = MediaPlayer(filename = newMidiFile, onFinished = {
+        _mediaPlayer = null
+        try {
+            val midiFileName = fileRepository.getFileName(newMidiFile)
+            println("Opening xx129 $midiFileName")
+            _mediaPlayer = FMediaPlayer(filename = midiFileName, onFinished = {
 //            _isPos.value = true
 //            _isPlay.value = false
-            _currentPos.value = 0f
-            seekTo(0f)
-            println("fin de lecture du Midi $newMidiFile")
-        })
+                _currentPos.value = 0f
+                seekTo(0f)
+                println("fin de lecture du Midi $newMidiFile")
+            })
+        } catch(e: Exception) {
+            println("Erreur d'ouverture de mediaPlayer / ")
+        }
         println("New media Player crée $newMidiFile")
     }
 

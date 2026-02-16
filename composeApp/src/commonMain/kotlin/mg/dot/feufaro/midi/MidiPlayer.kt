@@ -2,7 +2,7 @@ package mg.dot.feufaro.midi
 
 import mg.dot.feufaro.FileRepository
 
-expect class MediaPlayer(filename: String, onFinished: () -> Unit) {
+expect class FMediaPlayer(filename: String, onFinished: () -> Unit) {
     fun play()
     fun pause()
     fun stop()

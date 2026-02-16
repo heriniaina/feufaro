@@ -223,7 +223,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             val pitches = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
             val midiWriter = MidiWriterKotlin(fileRepository)
             midiWriter.process(pitches)
-            midiWriter.save("${getConfigDirectoryPath()}/whawyd3.mid")
+            midiWriter.save("whawyd3.mid")
 
         }
     }

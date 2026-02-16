@@ -46,7 +46,9 @@ actual class MidiWriterKotlin actual constructor(private val fileRepository: Fil
     actual fun save(filePath: String) {
         val parseScope = CoroutineScope(Dispatchers.Default)
         parseScope.launch {
-            val out = fileRepository.getOutputStream(filePath)
+            val midiFileName = fileRepository.getFileName(filePath)
+            val out = fileRepository.getOutputStream(midiFileName)
+            println("write to : $midiFileName   ")
             MidiSystem.write(sequence, 1, out)
             out.close()
         }

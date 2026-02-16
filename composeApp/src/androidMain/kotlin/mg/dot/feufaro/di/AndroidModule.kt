@@ -1,6 +1,7 @@
 package mg.dot.feufaro.di
 
 import android.content.Context
+import mg.dot.feufaro.AndroidFileRepository
 import mg.dot.feufaro.config.AppConfig
 import org.koin.core.module.dsl.singleOf      // Import for Koin DSL
 import org.koin.core.module.dsl.bind         // Import for Koin DSL
@@ -18,4 +19,9 @@ val androidModule = module {
         )
     }
 
+}
+
+// androidMain/kotlin/mg/dot/feufaro/Koin.android.kt
+actual val platformModule = module {
+    single<FileRepository> { AndroidFileRepository(get()) } // get() récupère androidContext
 }

@@ -13,9 +13,10 @@ import java.io.FileInputStream
 
 private var androidMediaPlayer: MediaPlayer?= null
 
-actual class MediaPlayer actual constructor(filename: String, onFinished: () -> Unit) {
-    private var mediaPlayer: MediaPlayer? = MediaPlayer()
+actual class FMediaPlayer actual constructor(val filename: String, onFinished: () -> Unit) {
+    private var mediaPlayer: android.media.MediaPlayer? = android.media.MediaPlayer()
     private val voiceStates = mutableListOf(true, true, true, true)
+    private val midiFileName = filename
 //    private var currentGlobalVolume: Float = 0.8f
 
     private var pointA: Long = -1L
@@ -27,25 +28,30 @@ actual class MediaPlayer actual constructor(filename: String, onFinished: () -> 
     private var isLoopingAB: Boolean = false
 
     init {
-        try {
-            val file = File(filename)
-            if (file.exists()) {
-                val fis = FileInputStream(file)
-                mediaPlayer?.setDataSource(fis.fd)
-                mediaPlayer?.prepare()
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
-                    val params = mediaPlayer?.playbackParams ?: android.media.PlaybackParams()
-                    params.speed = 1.0f
-                    mediaPlayer?.playbackParams = params
-                }
-                fis.close()
+        playerScope.launch {
+            try {
+                val file = File(midiFileName)
+                if (file.exists()) {
+                    val fis = FileInputStream(file)
+                    mediaPlayer?.setDataSource(fis.fd)
+                    mediaPlayer?.setOnPreparedListener { mp ->
+                        // Ici, le player est prêt sans avoir bloqué l'UI
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+                            val params = mp.playbackParams ?: android.media.PlaybackParams()
+                            params.speed = 1.0f
+                            mp.playbackParams = params
+                        }
+                    }
+                    mediaPlayer?.prepareAsync()
 
-                mediaPlayer?.setOnCompletionListener {
-                    onFinished()
+                    mediaPlayer?.setOnCompletionListener {
+                        onFinished()
+                    }
+                    fis.close()
                 }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
     }
 
@@ -56,10 +62,19 @@ actual class MediaPlayer actual constructor(filename: String, onFinished: () -> 
         mediaPlayer?.pause()
     }
     actual fun stop() {
-        mediaPlayer?.stop()
-        mediaPlayer?.prepare()
-        mediaPlayer?.seekTo(0)
-        clearLoop()
+        try {
+            val file = File(midiFileName)
+            if (file.exists() &&
+             (mediaPlayer?.isPlaying == true)) { // Vérifie l'état avant d'agir
+                mediaPlayer?.stop()
+                mediaPlayer?.reset()
+                mediaPlayer?.prepare()
+                mediaPlayer?.seekTo(0)
+            }
+            clearLoop()
+        } catch(e: IllegalStateException) {
+            //
+        }
     }
 
     actual fun getDuration(): Long {
