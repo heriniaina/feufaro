@@ -41,6 +41,7 @@ actual class FMediaPlayer actual constructor(val filename: String, onFinished: (
                             params.speed = 1.0f
                             mp.playbackParams = params
                         }
+                        mp.pause()
                     }
                     mediaPlayer?.prepareAsync()
 
