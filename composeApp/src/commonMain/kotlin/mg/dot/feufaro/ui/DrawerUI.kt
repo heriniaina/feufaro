@@ -1,20 +1,11 @@
 package mg.dot.feufaro.ui
 
 import SharedScreenModel
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -27,20 +18,15 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.platform.*
-import kotlinx.coroutines.*
-import mg.dot.feufaro.data.DrawerItem
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import mg.dot.feufaro.data.getDrawerItems
-import mg.dot.feufaro.getConfigDirectoryPath
-import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
-import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -266,6 +252,9 @@ LaunchedEffect(isPlay, isPos) {
                                         sharedScreenModel.setVolume(newVolume)
                                         println("Changement volume $newVolume -l $volumelevel")
                                     },
+                                    onVoiceVolumeChange = { index, volume ->
+                                        player?.updateVoiceVolume(index, volume)
+                                    }
                                 )
                             } else {
                                 Text("Sélectionner un morceau")

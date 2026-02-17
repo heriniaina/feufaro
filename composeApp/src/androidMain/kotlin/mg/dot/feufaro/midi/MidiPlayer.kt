@@ -150,6 +150,12 @@ actual fun setVolume(level: Float) {
         return 120f
     }
 
+    actual fun updateVoiceVolume(voiceIndex: Int, newVolume: Float) {
+        if (voiceIndex in 0..3) {
+            //TODO: implements split voices & change volume per voices
+        }
+    }
+
     fun release() {
         mediaPlayer?.release()
         mediaPlayer = null

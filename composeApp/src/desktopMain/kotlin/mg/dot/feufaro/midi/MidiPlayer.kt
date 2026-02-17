@@ -1,14 +1,6 @@
 package mg.dot.feufaro.midi
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import mg.dot.feufaro.FileRepository
+import kotlinx.coroutines.*
 import mg.dot.feufaro.getConfigDirectoryPath
 import java.io.ByteArrayInputStream
 import java.io.File
@@ -40,7 +32,7 @@ actual class FMediaPlayer actual constructor(
     private var isLoopingAB: Boolean = false
 
     private val voiceStates = mutableListOf(true, true, true, true)
-
+    private val voiceVolumes = FloatArray(4) { 127f }
     private var currentGlobalVolume: Float = 0.8f
 
     private var currentTempo: Float = 1.0f
@@ -170,23 +162,34 @@ actual class FMediaPlayer actual constructor(
         saveVoiceStates()
         applyVoiceStates()
     }
+    actual fun updateVoiceVolume(voiceIndex: Int, newVolume: Float) {
+        if (voiceIndex in 0..3) {
+            voiceVolumes[voiceIndex] = newVolume
+            applyVoiceStates()
+        }
+    }
 
     private fun applyVoiceStates() {
         try {
             synthetizer?.channels?.let { channels ->
-                for (i in 0 until 4) {
-                    if (i < channels.size) {
-                        val isVoiceActive = voiceStates[i]
-                        val volume = if (voiceStates[i]) 127 else 0
-                        channels[i].controlChange(7, volume)
-                        channels[i].controlChange(11, volume)
-                        if(!isVoiceActive) {
-                            channels[i].controlChange(123, 0)
-                        }
+            for (i in 0 until 4) {
+                if (i < channels.size) {
+                    val volume = voiceVolumes[i].toInt()
+                    val isVoiceActive = voiceStates[i]
+                    val currentVolume = voiceVolumes[i].toInt()
+
+                    if (volume == 0) {
+                        channels[i].controlChange(123, 0)
+                        voiceStates[i] = false
+                    } else {
+                        channels[i].controlChange(7, currentVolume)
+                        channels[i].controlChange(11, currentVolume)
+                        voiceStates[i] = true
                     }
                 }
-                println("STAB màj: $voiceStates")
+            println("SATB màj: $voiceStates, Volumes: ${voiceVolumes[i]}")
             }
+        }
         } catch (e: Exception) { e.printStackTrace() }
     }
 

@@ -19,6 +19,7 @@ expect class FMediaPlayer(filename: String, onFinished: () -> Unit) {
     fun clearLoop()
     fun setTempo(factor: Float)
     fun getCurrentBPM(): Float
+    fun updateVoiceVolume(voiceIndex: Int, newVolume: Float)
 }
 
 /*

@@ -1,13 +1,14 @@
 package mg.dot.feufaro.ui
 
 import androidx.compose.animation.*
-import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.ExperimentalAnimationSpecApi
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,13 +21,20 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import feufaro.composeapp.generated.resources.Res
 import feufaro.composeapp.generated.resources.ic_mixer_satb
 import feufaro.composeapp.generated.resources.ic_organ
+import feufaro.composeapp.generated.resources.mixer_bg
+import feufaro.composeapp.generated.resources.mixer_fader
 import kotlinx.coroutines.delay
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.midi.FMediaPlayer
@@ -43,6 +51,7 @@ fun MidiControlPanel(
     onPlayPauseClick: () -> Unit,
     onSeek: (Float) -> Unit,
     onVolumeChange: (Float) -> Unit,
+    onVoiceVolumeChange: (voiceIndex: Int, newVolume: Float) -> Unit,
     mediaPlayer: FMediaPlayer,
     modifier: Modifier = Modifier
 ) {
@@ -56,6 +65,9 @@ fun MidiControlPanel(
     }
 
     val voiceStates = mediaPlayer.getVoiceStates()
+    val sliderVolumes = remember {
+        mutableStateListOf(127f, 127f, 127f, 127f)
+    }
     val labels = listOf("S", "A", "T", "B")
     listOf("Soprano", "Alto", "Ténor", "Basse")
 
@@ -168,11 +180,61 @@ fun MidiControlPanel(
                     enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
                     exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
                 ) {
-                    Row {
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Row(
+                    Row(
+                        modifier = Modifier
+                            .height(100.dp)
+                            .widthIn(max = 250.dp)
+                            .paint(
+                                painter = painterResource(Res.drawable.mixer_bg),
+                                contentScale = ContentScale.FillBounds
+                            )
+                            .padding(start = 0.dp, end = 0.dp)
+                        ,
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        for (i in 0 until 4) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxHeight()
+                                    .weight(1f),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Slider(
+                                    value = sliderVolumes[i],
+                                    onValueChange = { newValue ->
+                                        sliderVolumes[i] = newValue
+                                        mediaPlayer.updateVoiceVolume(i, newValue)
+                                    },
+                                    valueRange = 0f..126f,
+                                    modifier = Modifier
+                                        .fillMaxHeight()
+                                        .graphicsLayer {
+                                            rotationZ = -90f
+                                            transformOrigin = TransformOrigin.Center
+                                        }
+                                        .fillMaxWidth(),
+                                    thumb = {
+                                        Image(
+                                            painter = painterResource(Res.drawable.mixer_fader),
+                                            contentDescription = "Fader Thumb",
+                                            modifier = Modifier
+                                                .size(width = 20.dp, height = 20.dp)
+                                                .graphicsLayer {
+                                                    rotationZ = 90f
+                                                },
+                                            contentScale = ContentScale.Fit
+                                        )
+                                    },
+                                    colors = SliderDefaults.colors(
+                                        thumbColor = Color.Transparent,
+                                        activeTrackColor = Color.Transparent,
+                                        inactiveTrackColor = Color.Transparent
+                                    ),
+                                )
+                            }
+                        }
+                            /*Row(
                                 modifier = Modifier.padding(vertical = 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
@@ -187,8 +249,7 @@ fun MidiControlPanel(
                                         )
                                     )
                                 }
-                            }
-                        }
+                            }*/
                     }
                 }
                 AnimatedVisibility(
