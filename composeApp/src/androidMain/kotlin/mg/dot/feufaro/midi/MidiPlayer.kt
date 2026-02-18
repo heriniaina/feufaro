@@ -15,7 +15,7 @@ private var androidMediaPlayer: MediaPlayer?= null
 
 actual class FMediaPlayer actual constructor(val filename: String, onFinished: () -> Unit) {
     private var mediaPlayer: android.media.MediaPlayer? = android.media.MediaPlayer()
-    private val voiceStates = mutableListOf(true, true, true, true)
+//    private val voiceStates = mutableListOf(true, true, true, true)
     private val midiFileName = filename
 //    private var currentGlobalVolume: Float = 0.8f
 
@@ -132,11 +132,12 @@ actual fun setVolume(level: Float) {
 
     actual fun getLoopState() = Triple(pointA, pointB, isLoopingAB)
     actual fun toggleVoice(index: Int) {
-        voiceStates[index] = !voiceStates[index]
+//        voiceStates[index] = !voiceStates[index]
         println("Toggle voice $index (Limitation: Nécessite SoundFont/Fluidsynth sur Android)")
     }
 
-    actual fun getVoiceStates(): List<Boolean> = voiceStates
+//    actual fun getVoiceStates(): List<Boolean> = voiceStates
+    actual fun getVoiceVolumes(): List<Float> = MutableList(4) { 127f }
 
     actual fun changeInstru(noInstru: Int) {
     }

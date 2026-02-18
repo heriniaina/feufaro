@@ -64,9 +64,8 @@ fun MidiControlPanel(
         }
     }
 
-    val voiceStates = mediaPlayer.getVoiceStates()
     val sliderVolumes = remember {
-        mutableStateListOf(127f, 127f, 127f, 127f)
+        mediaPlayer.getVoiceVolumes().map { mutableStateOf(it) }.toMutableStateList()
     }
     val labels = listOf("S", "A", "T", "B")
     listOf("Soprano", "Alto", "Ténor", "Basse")
@@ -201,9 +200,9 @@ fun MidiControlPanel(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Slider(
-                                    value = sliderVolumes[i],
+                                    value = sliderVolumes[i].value,
                                     onValueChange = { newValue ->
-                                        sliderVolumes[i] = newValue
+                                        sliderVolumes[i].value = newValue
                                         mediaPlayer.updateVoiceVolume(i, newValue)
                                     },
                                     valueRange = 0f..126f,
@@ -234,22 +233,6 @@ fun MidiControlPanel(
                                 )
                             }
                         }
-                            /*Row(
-                                modifier = Modifier.padding(vertical = 8.dp),
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                labels.forEachIndexed { index, label ->
-                                    FilterChip(
-                                        selected = voiceStates[index],
-                                        onClick = { mediaPlayer.toggleVoice(index) },
-                                        label = { Text(label) },
-                                        colors = FilterChipDefaults.filterChipColors(
-                                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                            selectedLabelColor = MaterialTheme.colorScheme.primary
-                                        )
-                                    )
-                                }
-                            }*/
                     }
                 }
                 AnimatedVisibility(

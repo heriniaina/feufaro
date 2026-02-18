@@ -9,7 +9,7 @@ expect class FMediaPlayer(filename: String, onFinished: () -> Unit) {
     fun getDuration(): Long
     fun getLoopState(): Triple<Long, Long, Boolean>
     fun toggleVoice(index: Int)
-    fun getVoiceStates(): List<Boolean>
+    fun getVoiceVolumes(): List<Float>
     fun changeInstru(noInstru: Int)
     fun getCurrentPosition(): Long
     fun seekTo(position: Long)
