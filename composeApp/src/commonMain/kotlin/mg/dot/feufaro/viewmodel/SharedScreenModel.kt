@@ -6,6 +6,7 @@ import cafe.adriel.voyager.core.model.ScreenModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -17,6 +18,7 @@ import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.getDrawerItems
 import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.midi.FMediaPlayer
+import mg.dot.feufaro.viewmodel.MidiMarkers
 
 class SharedScreenModel(private val fileRepository: FileRepository) : ScreenModel {
     private val _nextLabel = MutableStateFlow<String>("Next ...")
@@ -122,13 +124,57 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     private val _canUpdPositionFromPartition = MutableStateFlow(false)
     val canUpdPositionFromPartition = _canUpdPositionFromPartition.asStateFlow()
 
+    private val _tuoTimestamps = MutableStateFlow<List<Long>>(emptyList())
+    val tuoTimestamps: StateFlow<List<Long>> = _tuoTimestamps
+
+    fun updateTimestamps(list: List<Long>) {
+        _tuoTimestamps.value = list
+    }
+
+    fun seekToTimestamp(micros: Long) {
+        _mediaPlayer?.seekTo(micros / 1000)
+    }
+
+    private val _midiMarkersList = MutableStateFlow<List<MidiMarkers>>(emptyList())
+    val midiMarkersList: StateFlow<List<MidiMarkers>> = _midiMarkersList
+
+    fun updateMidiData(newList: List<MidiMarkers>) {
+        _midiMarkersList.value = newList
+    }
+
+    fun getFullMarkers(): List<MidiMarkers> {
+        return _midiMarkersList.value
+    }
+
+    fun finalizeMarkers() {
+        val timestamps = _tuoTimestamps.value
+        val tuos = _tuoList.value.drop(1)
+        val newMtdList = mutableListOf<MidiMarkers>()
+
+        tuos.forEachIndexed { index, tuo ->
+            val markerText = tuo.pTemplate.markerToString()
+            if (markerText.isNotEmpty()) {
+                val ts = timestamps.getOrNull(index) ?: 0L
+                newMtdList.add(
+                    MidiMarkers(
+                        timestamp = ts,
+                        template = tuo.pTemplate.template,
+                        lastCallerMarker = tuo.pTemplate.lastCalledMarker,
+                        marker = markerText
+                    )
+                )
+            }
+        }
+        updateMidiData(newMtdList)
+        println("Markers loaded >> ok")
+    }
 
     fun loadNewSong(newMidiFile: String) {
         _mediaPlayer?.stop()
+        _mediaPlayer = null
         _isPos.value = true
         _isPlay.value = false
         _currentPos.value = 0f
-        _mediaPlayer = null
         try {
             val midiFileName = fileRepository.getFileName(newMidiFile)
             println("Opening xx129 $midiFileName")
@@ -137,8 +183,12 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 //            _isPlay.value = false
                 _currentPos.value = 0f
                 seekTo(0f)
+                _mediaPlayer?.stop()
                 println("fin de lecture du Midi $newMidiFile")
             })
+//            sync
+            _mediaPlayer?.requestSync(this)
+            finalizeMarkers()
         } catch(e: Exception) {
             println("Erreur d'ouverture de mediaPlayer / ")
         }
@@ -245,6 +295,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         } catch (e: NumberFormatException) {
             _stanza.value = 0
         }
+        loadNewSong("whawyd3.mid")
     }
 
     fun setSongKey(theSongKey: String) {

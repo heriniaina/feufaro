@@ -1,11 +1,14 @@
 package mg.dot.feufaro.midi
 
+import SharedScreenModel
 import kotlinx.coroutines.*
 import mg.dot.feufaro.getConfigDirectoryPath
 import java.io.File
 import java.util.prefs.Preferences
 import javax.sound.midi.MidiSystem
+import javax.sound.midi.Sequence
 import javax.sound.midi.Sequencer
+import javax.sound.midi.ShortMessage
 import javax.sound.midi.Synthesizer
 import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.FloatControl
@@ -48,8 +51,9 @@ actual class FMediaPlayer actual constructor(
         }
 
         val file = File(filename)
-        if (file.exists()){
-            sequencer?.sequence = MidiSystem.getSequence(file)
+        if (file.exists()) {
+            val mySequence = MidiSystem.getSequence(file)
+            sequencer?.sequence = mySequence
             loadVoiceVolumes()
             applyVoiceStates()
             sequencer?.addMetaEventListener { meta ->
@@ -65,14 +69,58 @@ actual class FMediaPlayer actual constructor(
     }
 
     actual fun play(){
-        if (sequencer!!.isOpen){
-            sequencer?.start()
-            println("La sequence vient d etre lancé ${sequencer?.isRunning}")
+        if (!sequencer!!.isOpen){
+            sequencer!!.open()
         }
+        sequencer?.start()
+        println("La sequence vient d etre lancé ${sequencer?.isRunning}")
     }
     actual fun pause(){
         sequencer?.stop()
     }
+    actual fun requestSync(sharedScreenModel: SharedScreenModel) {
+        val seq = sequencer?.sequence
+        if (seq != null) {
+            syncTuoWithMidi(seq, sharedScreenModel)
+        }
+    }
+
+    fun syncTuoWithMidi(sequence: Sequence, sharedScreenModel: SharedScreenModel) {
+        val timestamps = mutableListOf<Long>()
+        val resolution = sequence.resolution.toDouble()
+        val bpm = sequencer?.tempoInBPM?.toDouble() ?: 120.0
+        val usPerTick = (60_000_000.0 / bpm) / resolution
+
+        // détecter par 60 ticks càd par un temp (noir)
+        val totalTicks = sequence.tickLength
+        val step = 60L
+        for (tick in 0..totalTicks step step) {
+            val microsecond = (tick * usPerTick).toLong()
+            timestamps.add(microsecond)
+//            println("Note detectée au Tick: ${tick} -> Temps: ${microsecond / 1000} ms")
+        }
+
+        // Détection de tous les note y compris les /2 /4 temps
+        /*val processedTicks = mutableSetOf<Long>()
+
+        for (track in sequence.tracks) {
+            for (i in 0 until track.size()) {
+                val event = track.get(i)
+                val message = event.message
+                if (message is ShortMessage *//*&& message.command == ShortMessage.NOTE_ON *//*&& message.data2 > 0) {
+                    if (!processedTicks.contains(event.tick)) {
+                        val microsecond = (event.tick * usPerTick).toLong()
+                        timestamps.add(microsecond)
+                        processedTicks.add(event.tick)
+                        println("Note detectée au Tick: ${event.tick} -> Temps: ${microsecond / 1000} ms")
+                    }
+                }
+            }
+        }*/
+        val sortedList = timestamps.sorted()
+        sharedScreenModel.updateTimestamps(sortedList)
+    }
+
     actual fun stop(){
         sequencer?.stop()
         sequencer?.microsecondPosition = 0
