@@ -40,10 +40,13 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.withStyle
 import SharedScreenModel
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import mg.dot.feufaro.viewmodel.MidiMarkers
 
 val FEUFAROO_TRIOLET_COLOR = Color.DarkGray
 val FEUFAROO_KEY_CHANGE_COLOR = Color.Blue
@@ -252,9 +255,14 @@ fun TimeUnitComposable(
 ) {
     val col = if (tuo.getNum() % 2 == 0) Color(0xff, 0xfa, 0xf7) else  Color(0xfb, 0xf3, 0xff)
     val currentDensity = LocalDensity.current
+
+    val animatedColor by animateColorAsState(
+        targetValue = if (gridActive) Color.Cyan.copy(alpha = 0.5f) else col,
+        animationSpec = tween(durationMillis = 100) // Très court pour rester réactif
+    )
     Column(
         modifier = Modifier
-            .background(if(gridActive) Color.Cyan.copy(alpha = 0.5f) else col)
+            .background(/*if(gridActive) Color.Cyan.copy(alpha = 0.5f) else col*/animatedColor)
     ) {
         if (TimeUnitObject._hasMarker) {
             val lineHeight = 20.sp
@@ -571,14 +579,21 @@ fun LazyVerticalGridTUO(
         val currentPos by sharedScreenModel.currentPos.collectAsState()
         val duration by sharedScreenModel.duration.collectAsState()
         val isPlay by sharedScreenModel.isPlay.collectAsState()
+        val tuoTimestamps by sharedScreenModel.tuoTimestamps.collectAsState()
         val displayedList = tuoList.drop(1)
         val nbTotalDesRow = (displayedList.size-1)
-        val activeRowIndex = if (duration > 0f) {
+        val activeRowIndex = remember(currentPos, tuoTimestamps) {
+            val currentPosMicros = (currentPos * 1000).toLong()
+            val index = tuoTimestamps.indexOfLast { it <= currentPosMicros }
+            index.coerceIn(-1, nbTotalDesRow)
+        }
+        /*val activeRowIndex = if (duration > 0f) {
             ((currentPos / duration) * nbTotalDesRow).toInt().coerceIn(0, nbTotalDesRow - 1)
         } else {
             -1
-        }
+        }*/
         val measures = tuoList.drop(1).chunked(gridColumnCount)
+        val metadataList = mutableListOf<MidiMarkers>()
         Column(
             modifier = Modifier.fillMaxWidth()
         ){
@@ -681,14 +696,32 @@ fun LazyVerticalGridTUO(
                         measureTUOs.forEachIndexed { indexInMeasure, oneTUO ->
                             val globalIndex = (measureIndex * gridColumnCount) + indexInMeasure
                             val isActive = (globalIndex == activeRowIndex)
+
+                            val myTimestamp = sharedScreenModel.tuoTimestamps.value.getOrElse(globalIndex) { 0L }
+
+                            if(oneTUO.pTemplate.markerToString() != "") {
+                                metadataList.add(
+                                    MidiMarkers(
+                                        myTimestamp,
+                                        oneTUO.pTemplate.template,
+                                        oneTUO.pTemplate.lastCalledMarker,
+                                        oneTUO.pTemplate.markerToString()
+                                    )
+                                )
+                            }
                             Box(modifier = Modifier.weight(1f)
                             .combinedClickable(
                                 onClick = {
-                                    sharedScreenModel.updatePositionFromPartition(globalIndex, nbTotalDesRow)
+                                    val targetMicros = tuoTimestamps.getOrNull(globalIndex) ?: 0L
+                                    sharedScreenModel.seekToTimestamp(targetMicros)
+//                                    sharedScreenModel.updatePositionFromPartition(globalIndex, nbTotalDesRow)
                                     // println("tempNum ${oneTUO.numBlock} mesasindex ${measureIndex} & indexinM $indexInMeasure gridCount $gridColumnCount")
                                 } ,
                                 onDoubleClick = {
-                                    println("Double-Clicked: ${oneTUO.numBlock} / relative index: ")
+                                    val m = sharedScreenModel.getFullMarkers()
+                                    m.forEach { (timestamp, template, lastCallerMarker, marker) ->
+                                        println("Allmarker : $marker in $timestamp ms")
+                                    }
                                 }
                             )) {
                                 TimeUnitComposable(
