@@ -124,6 +124,12 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     private val _canUpdPositionFromPartition = MutableStateFlow(false)
     val canUpdPositionFromPartition = _canUpdPositionFromPartition.asStateFlow()
 
+    private val _dcDone = MutableStateFlow(false)
+    val dcDone = _dcDone.asStateFlow()
+
+    private val _dsDone = MutableStateFlow(false)
+    val dsDone = _dsDone.asStateFlow()
+
     private val _tuoTimestamps = MutableStateFlow<List<Long>>(emptyList())
     val tuoTimestamps: StateFlow<List<Long>> = _tuoTimestamps
 
@@ -146,6 +152,19 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         return _midiMarkersList.value
     }
 
+    fun setDcDone(state: Boolean) {
+        _dcDone.value = state
+    }
+    fun setDsDone(state: Boolean) {
+        _dsDone.value = state
+    }
+    fun getDcDone(): Boolean {
+        return _dcDone.value
+    }
+    fun getDsDone(): Boolean {
+        return _dsDone.value
+    }
+
     fun finalizeMarkers() {
         val timestamps = _tuoTimestamps.value
         val tuos = _tuoList.value.drop(1)
@@ -160,9 +179,40 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
                         timestamp = ts,
                         template = tuo.pTemplate.template,
                         lastCallerMarker = tuo.pTemplate.lastCalledMarker,
-                        marker = markerText
+                        marker = markerText,
+                        noteBefore = tuo.prevTUO!!.pTemplate!!.template,
+                        separat = tuo.sep0,
+                        note = tuo.tuNotes.getOrNull(1).toString()
                     )
                 )
+                if(markerText.contains("DC")){  // marquer la fin de mesure après un D.C.
+                    var internIn = index +1
+                    while (internIn < tuos.size) {
+                        val currentTuo = tuos[internIn]
+                        val currentNote = currentTuo.tuNotes.getOrNull(1)?.toString() ?: ""
+                        val currentSep = currentTuo.sep0 ?: ""
+
+                        // On se position sur la note apres les tiret "-" ou sur /
+                        if ((currentNote != "―" && currentNote.isNotBlank()) || (currentSep == "/")) {
+                            val currentTs = timestamps.getOrNull(internIn) ?: 0L
+                            println("Dernier '-' passé. Nouvelle note '$currentNote' trouvée à l'index $internIn (Position du saut)")
+                            newMtdList.clear()
+                            newMtdList.add(
+                                MidiMarkers(
+                                    timestamp = currentTs,
+                                    template = currentTuo.pTemplate.template,
+                                    lastCallerMarker = currentTuo.pTemplate.lastCalledMarker,
+                                    marker = "DC_GROUP_PART",
+                                    noteBefore = currentTuo.prevTUO!!.pTemplate!!.template,
+                                    separat = currentTuo.sep0,
+                                    note = currentNote
+                                )
+                            )
+                            break
+                        }
+                        internIn++
+                    }
+                }
             }
         }
         updateMidiData(newMtdList)
@@ -171,10 +221,13 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
     fun loadNewSong(newMidiFile: String) {
         _mediaPlayer?.stop()
+        _mediaPlayer?.release()
         _mediaPlayer = null
         _isPos.value = true
         _isPlay.value = false
         _currentPos.value = 0f
+        _dcDone.value = false
+        _dsDone.value = false
         try {
             val midiFileName = fileRepository.getFileName(newMidiFile)
             println("Opening xx129 $midiFileName")
@@ -184,11 +237,15 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
                 _currentPos.value = 0f
                 seekTo(0f)
                 _mediaPlayer?.stop()
+                setDcDone(false)
+                setDsDone(false)
                 println("fin de lecture du Midi $newMidiFile")
+                _mediaPlayer?.syncNavigationMonitor(this)
             })
-//            sync
+//            synchro
             _mediaPlayer?.requestSync(this)
             finalizeMarkers()
+            _mediaPlayer?.syncNavigationMonitor(this)
         } catch(e: Exception) {
             println("Erreur d'ouverture de mediaPlayer / ")
         }

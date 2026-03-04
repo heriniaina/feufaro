@@ -700,12 +700,16 @@ fun LazyVerticalGridTUO(
                             val myTimestamp = sharedScreenModel.tuoTimestamps.value.getOrElse(globalIndex) { 0L }
 
                             if(oneTUO.pTemplate.markerToString() != "") {
+                                val nott = oneTUO.tuNotes.getOrNull(1)
                                 metadataList.add(
                                     MidiMarkers(
                                         myTimestamp,
                                         oneTUO.pTemplate.template,
                                         oneTUO.pTemplate.lastCalledMarker,
-                                        oneTUO.pTemplate.markerToString()
+                                        oneTUO.pTemplate.markerToString(),
+                                        oneTUO.prevTUO!!.pTemplate!!.template,
+                                        oneTUO.sep0,
+                                        oneTUO.tuNotes.getOrNull(1).toString()
                                     )
                                 )
                             }
@@ -719,8 +723,8 @@ fun LazyVerticalGridTUO(
                                 } ,
                                 onDoubleClick = {
                                     val m = sharedScreenModel.getFullMarkers()
-                                    m.forEach { (timestamp, template, lastCallerMarker, marker) ->
-                                        println("Allmarker : $marker in $timestamp ms")
+                                    m.forEach { (timestamp, template, lastCallerMarker, marker, noteBefore, separat, note) ->
+                                        println("Allmarker : $marker in $timestamp ms & note= $note & nBefore =$noteBefore & separateur = $separat")
                                     }
                                 }
                             )) {

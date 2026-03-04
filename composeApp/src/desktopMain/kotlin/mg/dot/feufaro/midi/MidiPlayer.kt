@@ -3,13 +3,16 @@ package mg.dot.feufaro.midi
 import SharedScreenModel
 import kotlinx.coroutines.*
 import mg.dot.feufaro.getConfigDirectoryPath
+import mg.dot.feufaro.viewmodel.MidiMarkers
 import java.io.File
 import java.util.prefs.Preferences
+import javax.sound.midi.MetaMessage
 import javax.sound.midi.MidiSystem
 import javax.sound.midi.Sequence
 import javax.sound.midi.Sequencer
 import javax.sound.midi.ShortMessage
 import javax.sound.midi.Synthesizer
+import javax.sound.midi.Track
 import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.FloatControl
 
@@ -38,6 +41,17 @@ actual class FMediaPlayer actual constructor(
     private var currentTempo: Float = 1.0f
     private val playerScope = CoroutineScope(Dispatchers.Default + SupervisorJob())
     private var abJob: Job? = null
+
+    private var navigationJob: Job? = null
+    private data class NavigationStep(
+        val triggerMs: Long, // DC | DS
+        val targetMs: Long, // farany, $ ,..
+        val isHold: Boolean = false, // point d'orgue
+        var alreadyDone: Boolean = false, // done
+        var beatInDC: Int = 1,  // temps note sur le marker
+        var sustainNedd: Boolean = true
+    )
+    private val navigationSteps = mutableListOf<NavigationStep>()
 
     init {
         try {
@@ -68,6 +82,131 @@ actual class FMediaPlayer actual constructor(
         }
     }
 
+    private fun resetNavigationFlags() {
+        navigationSteps.forEach { it.alreadyDone = false }
+    }
+    private fun prepareNavigation(sharedScreenModel: SharedScreenModel) {
+        val metadataList = sharedScreenModel.getFullMarkers()
+        navigationSteps.clear()
+        var holdPos: Long = 0L
+
+        val currentBpm = sequencer?.tempoInBPM ?: 120f
+        val beatDurationMs = (60_000 / currentBpm).toLong()
+
+        metadataList.forEach { (timestamp, template, lastCallerMarker, marker, noteBefore, separat, note) ->
+            val timeMs = (timestamp / 1000)
+            when {
+                marker.contains("\uD834\uDD10") -> {
+                    holdPos = timeMs
+                    val beat = if(note.contains('•')) 2 else 1 // demi-ton sur .) ou non
+                    navigationSteps.add(FMediaPlayer.NavigationStep(timeMs, -1L, isHold = true, beatInDC = beat))
+                    println("Point d'orgue (\uD834\uDD10) mémorisée à $holdPos ms")
+                }
+                // Déclencheurs DC
+                marker == "DC_GROUP_PART" -> {
+                    var needSustaine = false
+                    var trigger = timeMs - (beatDurationMs / 2)
+
+                    navigationSteps.add(NavigationStep(trigger, targetMs = 0L, sustainNedd = needSustaine))
+                    println("Lien créé : $marker à $trigger ms vers cible 0 ms Avec Sustaine? $needSustaine")
+                }
+                /* Un Dc se place sur une note '-'*/
+                marker == "DC" -> {
+                    var needSustaine = false
+                    val trigger = timeMs
+                    // Si le marker si place près de la fin de la partition
+                    if((getDuration() - timeMs) <= beatDurationMs) {
+                        println("Fin très proche")
+                        needSustaine = true
+                    }
+                    navigationSteps.add(NavigationStep(trigger, targetMs = 0, sustainNedd = needSustaine))
+                    println("Lien créé : $marker à $trigger ms vers le début")
+                }
+            }
+        }
+    }
+    private fun startNavigationMonitor(sharedScreenModel: SharedScreenModel) {
+        var dcDone = sharedScreenModel.getDcDone()
+        val dsDone = sharedScreenModel.getDsDone()
+
+        // la durée d'un temps (noire)
+        val currentBpm = sequencer?.tempoInBPM ?: 120f
+        val beatDurationMs = (60_000 / currentBpm).toLong()
+
+        val remainingTime = getDuration() - getCurrentPosition()
+
+        navigationJob?.cancel()
+        navigationJob = playerScope.launch {
+            while (isActive) {
+                if (sequencer?.isRunning == true) {
+                    val currentPos = getCurrentPosition()
+                    val duration = getDuration()
+                    val measure = sharedScreenModel.measure.value
+                    val firstVal = measure.substringBefore("/")
+                    val mesureNum = firstVal.toIntOrNull() ?: 4
+
+                    // On cherche si on est sur un point de saut
+                    val step = navigationSteps.find {
+                        currentPos >= it.triggerMs &&
+                        currentPos < it.triggerMs + 800 &&
+                        !it.alreadyDone
+                    }
+                    if (step != null) {
+                        if (currentPos < step.triggerMs + 800) {
+                            step.alreadyDone = true
+                            val timeToFinish = duration - currentPos
+                            val isCloseToEnd = timeToFinish < (beatDurationMs * 1.5).toLong()
+//                            println("time to finish = $timeToFinish et isClo $isCloseToEnd")
+
+                        // point d'orgue
+                            if (step.isHold) {
+                                    synthetizer?.channels?.forEach { it?.controlChange(64, 127) }
+                                    sequencer?.tempoFactor = 0.0001f
+
+                                    if(step.beatInDC == 1){
+                                        delay(beatDurationMs * 2)
+                                    } else { //démi-ton sur le point d'orgue
+                                        delay(beatDurationMs)
+                                    }
+                                println("Est-ce un demi-ton ? ${step.beatInDC} Le delay /2 est : ${(beatDurationMs / step.beatInDC) * 2}  et pour 1 ${beatDurationMs * 2}")
+                                    synthetizer?.channels?.forEach { it?.controlChange(64, 0) }
+                                    sequencer?.tempoFactor = currentTempo
+                                    step.alreadyDone=false
+                            } else {
+                                    step.alreadyDone = true
+
+                                    // Sustain
+                                    if(step.sustainNedd) {
+                                        synthetizer?.channels?.forEach { it?.controlChange(64, 127) }
+                                        sequencer?.tempoFactor = 0.0001f
+
+                                        delay(beatDurationMs * (mesureNum/2))
+
+                                        synthetizer?.channels?.forEach {
+                                            it?.controlChange(64, 0)
+                                            it?.controlChange(123, 0)
+                                        }
+
+                                        delay(50) // Silence de respiration
+
+                                        sequencer?.tempoFactor = currentTempo
+                                        setVolume(currentGlobalVolume)
+                                    }
+                                    seekTo(step.targetMs)
+
+                                    if (sequencer?.isRunning == false) sequencer?.start()
+
+//                                    delay(500)
+                            }
+                        }
+                        delay(300)
+                    }
+                }
+                delay(100)
+            }
+        }
+    }
+
     actual fun play(){
         if (!sequencer!!.isOpen){
             sequencer!!.open()
@@ -83,6 +222,11 @@ actual class FMediaPlayer actual constructor(
         if (seq != null) {
             syncTuoWithMidi(seq, sharedScreenModel)
         }
+    }
+
+    actual fun syncNavigationMonitor(sharedScreenModel: SharedScreenModel) {
+        prepareNavigation(sharedScreenModel)
+        startNavigationMonitor(sharedScreenModel)
     }
 
     fun syncTuoWithMidi(sequence: Sequence, sharedScreenModel: SharedScreenModel) {
@@ -122,10 +266,13 @@ actual class FMediaPlayer actual constructor(
     }
 
     actual fun stop(){
-        sequencer?.stop()
+        //        sequencer?.stop()
         sequencer?.microsecondPosition = 0
+        navigationJob?.cancel()
+        resetNavigationFlags()
+        navigationSteps.clear()
         clearLoop()
-        release()
+//        release()
     }
     actual fun getDuration(): Long {
         return (sequencer?.microsecondLength ?: 0L) / 1000
@@ -136,7 +283,7 @@ actual class FMediaPlayer actual constructor(
     actual fun seekTo(position: Long) {
         sequencer?.microsecondPosition = position * 1000
     }
-    fun release() {
+    actual fun release() {
         sequencer?.close()
         synthetizer?.close()
         playerScope.cancel()

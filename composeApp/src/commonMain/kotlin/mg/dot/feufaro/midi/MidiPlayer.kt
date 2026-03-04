@@ -2,6 +2,7 @@ package mg.dot.feufaro.midi
 
 import SharedScreenModel
 import mg.dot.feufaro.FileRepository
+import mg.dot.feufaro.viewmodel.MidiMarkers
 
 expect class FMediaPlayer(filename: String, onFinished: () -> Unit) {
     fun play()
@@ -22,6 +23,8 @@ expect class FMediaPlayer(filename: String, onFinished: () -> Unit) {
     fun getCurrentBPM(): Float
     fun updateVoiceVolume(voiceIndex: Int, newVolume: Float)
     fun requestSync(sharedScreenModel: SharedScreenModel)
+    fun syncNavigationMonitor(sharedScreenModel: SharedScreenModel)
+    fun release()
 }
 
 /*
