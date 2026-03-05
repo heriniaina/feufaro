@@ -1,3 +1,3 @@
 I0:ews-324.txt:^(M|E)
-M0:|c:D|m:4/4|t:EWS 48 - r:8878874848|a:Birgitte Katerine Boye 1742-1824 tr: Carl Døving (1867-1937)|h:WIE SCHÖN-LEUCHTET Philipp Nicolai 1556-1608 arr. Johann Sebastian Bach 1731|u:https://hymnary.org/page/fetch/CAH2000/448/high
+M0:|c:D|m:4/4|t:EWS 48 - Rejoice, rejoice this happy morn|r:8878874848|a:Birgitte Katerine Boye 1742-1824 tr: Carl Døving (1867-1937)|h:WIE SCHÖN-LEUCHTET Philipp Nicolai 1556-1608 arr. Johann Sebastian Bach 1731|u:https://hymnary.org/page/fetch/CAH2000/448/high
 E1:Re_joice, re_joice this hap_py morn,/A Sa_vior un_to us is born,/The Christ, the Lord of glo_ry!/His low_ly birth in Beth_le_hem/The ang_els from on high pro_claim/And sing re_demp_tion's sto_ry!/My soul, ex_tol/God's great fa_vor;/Bless Him e_ver/For sal_va_tion;/Give Him praise and a_do_ra_tion!/
