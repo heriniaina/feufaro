@@ -19,15 +19,10 @@ expect class FMediaPlayer(filename: String, onFinished: () -> Unit) {
     fun setPointA()
     fun setPointB()
     fun clearLoop()
-    fun setTempo(factor: Float)
+    fun setTempo(bpm: Float)
     fun getCurrentBPM(): Float
     fun updateVoiceVolume(voiceIndex: Int, newVolume: Float)
     fun requestSync(sharedScreenModel: SharedScreenModel)
     fun syncNavigationMonitor(sharedScreenModel: SharedScreenModel)
     fun release()
 }
-
-/*
-expect fun MidiPlayer(filename: String, onFinished: () -> Unit)
-
-expect fun StopMidi()*/

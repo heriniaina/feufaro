@@ -70,9 +70,8 @@ fun MidiControlPanel(
     val labels = listOf("S", "A", "T", "B")
     listOf("Soprano", "Alto", "Ténor", "Basse")
 
-    var tempo by remember { mutableStateOf(1.0f) }
+    var tempo by remember { mutableStateOf(120.toFloat()) }
     var currentBpm by remember { mutableStateOf(mediaPlayer.getCurrentBPM()) }
-    val basseBpm = 120f
 
     var isPianoSelected by remember { mutableStateOf(true) }
 
@@ -101,23 +100,16 @@ fun MidiControlPanel(
     LaunchedEffect(tempo) {
         currentBpm = mediaPlayer.getCurrentBPM()
     }
+    fun updateTempoToBpm(newBpm: Int) {
+        tempo = newBpm.toFloat()
+        mediaPlayer?.setTempo(tempo)
+    }
     fun updateTempoByBpmStep(step: Int) {
-        val currentBpm = (basseBpm * tempo).toInt()
-        val newBpm = (currentBpm + step).coerceIn((basseBpm * 0.25f).toInt(), (basseBpm * 1.5f).toInt())
-        val newFactor = newBpm.toFloat() / basseBpm
-
-        tempo = newFactor
-        mediaPlayer?.setTempo(newFactor)
+        val currentBpm = mediaPlayer!!.getCurrentBPM()
+        val nextBpm = currentBpm.toInt() + step
+        updateTempoToBpm(nextBpm)
     }
 
-    fun updateTempoToBpm(targetBpm: Int) {
-        val clampedBpm = targetBpm.coerceIn((basseBpm * 0.25f).toInt(), (basseBpm * 1.5f).toInt())
-        val newFactor = clampedBpm.toFloat() / basseBpm
-
-        tempo = newFactor
-        mediaPlayer?.setTempo(newFactor)
-//        println("tempo : $tempo")
-    }
     Column(
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -252,7 +244,7 @@ fun MidiControlPanel(
                                     .padding(vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                if (tempo >= 0.3) { // limite 40BPM
+                                if (tempo >= 40.0) { // limite 40BPM
                                     IconButton(
                                         modifier = Modifier.background(Color(0XFF2C3130)),
                                         onClick = { updateTempoByBpmStep(-10) }) {
@@ -265,7 +257,7 @@ fun MidiControlPanel(
                                     }
                                 }
 
-                                val currentBpmInt = (basseBpm * tempo).toInt()
+                                val currentBpmInt = (tempo).toInt()
 
                                 Row(
                                     modifier = Modifier.padding(horizontal = 2.dp),
@@ -300,7 +292,7 @@ fun MidiControlPanel(
                                     }
                                 }
 
-                                if (tempo <= 1.3) { // limite 156BPM
+                                if (tempo <= 160) { // limite 160BPM
                                     IconButton(
                                         modifier = Modifier.background(Color(0XFF2C3130)),
                                         onClick = { updateTempoByBpmStep(10) }) {

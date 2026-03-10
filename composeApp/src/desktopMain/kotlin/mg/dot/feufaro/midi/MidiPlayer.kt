@@ -39,6 +39,7 @@ actual class FMediaPlayer actual constructor(
     private var currentGlobalVolume: Float = 0.8f
 
     private var currentTempo: Float = 1.0f
+    private var targetBpm: Float = 120f
     private val playerScope = CoroutineScope(Dispatchers.Default + SupervisorJob())
     private var abJob: Job? = null
 
@@ -393,14 +394,16 @@ actual class FMediaPlayer actual constructor(
         }
     }
     actual fun getCurrentBPM(): Float {
-        val currentFactor = sequencer?.tempoFactor ?: 1.0f
-        val currentBPM = (120f * currentFactor)
-        return currentBPM
+        return targetBpm
     }
 
-    actual fun setTempo(factor: Float){
-        currentTempo = factor
-        sequencer?.tempoFactor = factor
+    actual fun setTempo(bpm: Float){
+        this.targetBpm = bpm
+        sequencer?.tempoInBPM = bpm
+        boundModel?.let { modele ->
+            prepareNavigation(modele)
+        }
+        println("Tempo réglé à : $bpm BPM")
     }
     fun getTempo(): Float = currentTempo
     private val MS8PER_NOTE = 500L
