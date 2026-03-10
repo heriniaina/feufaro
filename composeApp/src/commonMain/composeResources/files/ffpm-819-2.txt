@@ -1,21 +1,10 @@
 M0:|t:FFPM 819 (2) Andriamanitra Tompo ô ! Fizarana II|a:Anglikana (Litany for Children)|h:F.A.J. Hervey|c:D|m:3/4|r:7.7.7.7.
-N1:mmmrmsffffmflsssFsdt,tld'tlsltls
-N2:#t, dddrddtttttttmmrrrsrmdrmrdrdt
-N3:sssssssssssssssslsmrfmlSltFFs
-N4:dddt,dmrrrrDrfddt,dt,na,s,dl,t,drrrs,
-Amin'ny avo-navona/Amin'ny faha teze-ras : –/Amin'ny fia-lonana;/Mamonje, ry/Jeso !
-
-7. Amin'ny hevi-tsy madio,
-Amin'ny teny ratsy koa,
-Amin'ny faha sarotam-po
-Mamonje, ry Jeso !
-
-8. Hankatò ny didinao
-Hankahala heloka,
-Mba ho zanakao tokoa;
-Mitariha, Jeso !
-
-9. Mba hazoto izahay,
-Tia fivavahana,
-Tsy ho resin'i Satana ;
-Mitariha, Jeso !
+U0:z8:22 y44 8/22 y44 (44)/22 y44 4/${f}4(22) ${dim.}8(y) 44
+N1:    mmmrmsf fffmfls- sssFstl d'tlsltls
+N2:#t, dddrddt ttttttdt mmrrrrm  drmrdrdt
+N3:    sssssss sssssss- ssslsfm  lSltF-Fs
+N4:#s, dddtdmr rrrDrfmr ddtdtsd  ltdrr-rs
+Y6:Amin'ny\ avonavona/Ami\n'ny fa\hatezerana/Amin'ny fialonana;/Mamonje, ry Jeso!
+Y7:Amin'ny\ hevi-tsy madio,/Ami\n'ny teny ratsy koa,/Ami\n'ny fa\hasarotam-po/Mamonje, ry Jeso!
+Y8:Hankatò ny didinao/Hankahala heloka,/Mba ho zanakao tokoa;/Mitariha, Jeso!
+Y9:Mba hazoto izahay,/Ti_a fivavahana,/Tsy\ ho resin'i Satana;/Mitariha, Jeso!

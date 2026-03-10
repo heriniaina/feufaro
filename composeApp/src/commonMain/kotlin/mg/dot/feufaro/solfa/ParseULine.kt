@@ -166,7 +166,7 @@ class ParseULine (var line: String, var measure: Int) {
         }
     }
     private fun parseUStage3() {
-        parsedString = parsedString.replace("-,-", "")
+        parsedString = parsedString.replace("-,-", "-")
             .replace(Regex("([:!|])-,-([:!|])"), "$1-$2")
             .replace(Regex("([:!|])-\\.-([:!|])"), "$1-$2")
             .replace(Regex(",-([:!|])"), "$1")
