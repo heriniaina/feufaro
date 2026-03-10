@@ -6,7 +6,6 @@ import cafe.adriel.voyager.core.model.ScreenModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -143,9 +142,15 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
     private val _midiMarkersList = MutableStateFlow<List<MidiMarkers>>(emptyList())
     val midiMarkersList: StateFlow<List<MidiMarkers>> = _midiMarkersList
+    private val _activeIndex = MutableStateFlow(-1)
+    val activeIndex: StateFlow<Int> = _activeIndex.asStateFlow()
 
-    fun updateMidiData(newList: List<MidiMarkers>) {
-        _midiMarkersList.value = newList
+    fun updateActiveIndex(currentPosMs: Long) {
+        val currentPosMicros = currentPosMs * 1000
+        val index = _tuoTimestamps.value.indexOfLast { it <= currentPosMicros }
+        if (_activeIndex.value != index) {
+            _activeIndex.value = index.coerceAtLeast(0)
+        }
     }
 
     fun getFullMarkers(): List<MidiMarkers> {
@@ -165,58 +170,90 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         return _dsDone.value
     }
 
-    fun finalizeMarkers() {
-        val timestamps = _tuoTimestamps.value
+    fun getTotalGridCount(): Int {
+        return _tuoList.value.drop(1).size - 1
+    }
+    fun updateAndFinalizeMidiData(rawList: List<MidiMarkers>) {
+//        val timestamps = _tuoTimestamps.value
         val tuos = _tuoList.value.drop(1)
-        val newMtdList = mutableListOf<MidiMarkers>()
 
-        tuos.forEachIndexed { index, tuo ->
-            val markerText = tuo.pTemplate.markerToString()
-            if (markerText.isNotEmpty()) {
-                val ts = timestamps.getOrNull(index) ?: 0L
-                newMtdList.add(
-                    MidiMarkers(
-                        timestamp = ts,
-                        template = tuo.pTemplate.template,
-                        lastCallerMarker = tuo.pTemplate.lastCalledMarker,
-                        marker = markerText,
-                        noteBefore = tuo.prevTUO!!.pTemplate!!.template,
-                        separat = tuo.sep0,
-                        note = tuo.tuNotes.getOrNull(1).toString()
-                    )
-                )
-                if(markerText.contains("DC")){  // marquer la fin de mesure après un D.C.
-                    var internIn = index +1
-                    while (internIn < tuos.size) {
-                        val currentTuo = tuos[internIn]
-                        val currentNote = currentTuo.tuNotes.getOrNull(1)?.toString() ?: ""
-                        val currentSep = currentTuo.sep0 ?: ""
+        val finalizedList = rawList.map { marker ->
+            var markerText = marker.marker
+            val index = marker.gridIndex ?: 0 // On utilise l'index passé par l'UI
+            val isNearEnd = index >= (tuos.size - 2)
 
-                        // On se position sur la note apres les tiret "-" ou sur /
-                        if ((currentNote != "―" && currentNote.isNotBlank()) || (currentSep == "/")) {
-                            val currentTs = timestamps.getOrNull(internIn) ?: 0L
-                            println("Dernier '-' passé. Nouvelle note '$currentNote' trouvée à l'index $internIn (Position du saut)")
-                            newMtdList.clear()
-                            newMtdList.add(
-                                MidiMarkers(
-                                    timestamp = currentTs,
-                                    template = currentTuo.pTemplate.template,
-                                    lastCallerMarker = currentTuo.pTemplate.lastCalledMarker,
-                                    marker = "DC_GROUP_PART",
-                                    noteBefore = currentTuo.prevTUO!!.pTemplate!!.template,
-                                    separat = currentTuo.sep0,
-                                    note = currentNote
-                                )
+            val isDC = markerText.contains(Regex("""D\.?C\.?"""))
+            val isDS = markerText.contains(Regex("""D\.?S\.?"""))
+
+            var resultMarker: MidiMarkers = marker
+
+            if (isDC) {
+                var forwardIndex = index
+                while (forwardIndex < tuos.size) {
+                    val currentTuo = tuos.getOrNull(forwardIndex)
+                    val currentNote = currentTuo?.tuNotes?.getOrNull(1)?.toString() ?: ""
+                    val currentSep = currentTuo?.sep0 ?: ""
+
+//                    println("Je suis sur $forwardIndex note $currentNote Sep $currentSep \t condition: ${(currentNote == "―")} || ${(currentSep == "/")}")
+                    // Tant que fin de mesure
+                    if (currentSep == "/") {
+                        resultMarker = marker.copy(
+                            gridIndex = forwardIndex-1,
+                            marker = "${markerText.trim()}_GROUP_PART"
+                        )
+                        break
+                    }
+                    forwardIndex++
+                }
+
+            } else if (isDS && isNearEnd) {
+                val currentNote = tuos.getOrNull(index)?.tuNotes?.getOrNull(1)?.toString() ?: ""
+                val nextNote = tuos.getOrNull(index + 1)?.tuNotes?.getOrNull(1)?.toString() ?: ""
+
+                // Cas où le marker et la note suivante sont vides
+                val isEmptySituation = currentNote.trim().isEmpty() && nextNote.trim().isEmpty()
+
+                if (isEmptySituation) {
+                    // vers arrière une note non vide
+                    var backwardIndex = index - 1
+                    while (backwardIndex >= 0) {
+                        val note = tuos.getOrNull(backwardIndex)?.tuNotes?.getOrNull(1)?.toString() ?: ""
+                        if (note.trim().isNotEmpty()) {
+                            val cleanText = if (markerText.trim() == "DSFin") "DS" else markerText.trim()
+
+                            resultMarker = marker.copy(
+                                gridIndex = backwardIndex,
+                                marker = "${cleanText}_GROUP_PART"
                             )
                             break
                         }
-                        internIn++
+                        backwardIndex--
+                    }
+                } else {
+                    // vers avant le séparateur "/"
+                    var forwardIndex = index
+                    while (forwardIndex < tuos.size) {
+                        val sep = tuos.getOrNull(forwardIndex)?.sep0 ?: ""
+                        if (sep == "/") {
+                            val cleanText = if (markerText.trim() == "DSFin") "DS" else markerText.trim()
+
+                            resultMarker = marker.copy(
+                                gridIndex = forwardIndex,
+                                marker = "${cleanText}_GROUP_PART"
+                            )
+                            break
+                        }
+                        forwardIndex++
                     }
                 }
+            } else {
+                marker
             }
+            resultMarker
         }
-        updateMidiData(newMtdList)
-        println("Markers loaded >> ok")
+
+        _midiMarkersList.value = finalizedList
+        println("Markers finalisés et mis à jour : ${finalizedList.size}")
     }
 
     fun loadNewSong(newMidiFile: String) {
@@ -244,7 +281,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             })
 //            synchro
             _mediaPlayer?.requestSync(this)
-            finalizeMarkers()
+            //finalizeMarkers()
             _mediaPlayer?.syncNavigationMonitor(this)
         } catch(e: Exception) {
             println("Erreur d'ouverture de mediaPlayer / ")
@@ -268,7 +305,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
                     player.seekTo(0)
                 }
             }
-            println("128: Status de isPlay ${_isPlay.value} \nisPos ${_isPos.value} \ncurrentPos ${_currentPos.value} \n volume ${_volumeLevel.value}")
+//            println("128: Status de isPlay ${_isPlay.value} \nisPos ${_isPos.value} \ncurrentPos ${_currentPos.value} \n volume ${_volumeLevel.value}")
         }
     }
     fun stopMidi() {
