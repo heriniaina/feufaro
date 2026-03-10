@@ -576,22 +576,9 @@ fun LazyVerticalGridTUO(
 
         val currentStanza = viewModel.stanza
 
-        val currentPos by sharedScreenModel.currentPos.collectAsState()
-        val duration by sharedScreenModel.duration.collectAsState()
-        val isPlay by sharedScreenModel.isPlay.collectAsState()
         val tuoTimestamps by sharedScreenModel.tuoTimestamps.collectAsState()
-        val displayedList = tuoList.drop(1)
-        val nbTotalDesRow = (displayedList.size-1)
-        val activeRowIndex = remember(currentPos, tuoTimestamps) {
-            val currentPosMicros = (currentPos * 1000).toLong()
-            val index = tuoTimestamps.indexOfLast { it <= currentPosMicros }
-            index.coerceIn(-1, nbTotalDesRow)
-        }
-        /*val activeRowIndex = if (duration > 0f) {
-            ((currentPos / duration) * nbTotalDesRow).toInt().coerceIn(0, nbTotalDesRow - 1)
-        } else {
-            -1
-        }*/
+        val activeRowIndex by sharedScreenModel.activeIndex.collectAsState()
+
         val measures = tuoList.drop(1).chunked(gridColumnCount)
         // Avant column affichage:
         val metadataList = remember(tuoList) {
@@ -729,10 +716,8 @@ fun LazyVerticalGridTUO(
                             Box(modifier = Modifier.weight(1f)
                             .combinedClickable(
                                 onClick = {
-                                    val targetMicros = tuoTimestamps.getOrNull(globalIndex) ?: 0L
-                                    sharedScreenModel.seekToTimestamp(targetMicros)
-//                                    sharedScreenModel.updatePositionFromPartition(globalIndex, nbTotalDesRow)
-                                    // println("tempNum ${oneTUO.numBlock} mesasindex ${measureIndex} & indexinM $indexInMeasure gridCount $gridColumnCount")
+//                                    println("je suis sur grille no: $globalIndex")
+                                    sharedScreenModel.seekToGrid(globalIndex)
                                 } ,
                                 onDoubleClick = {
                                     val m = sharedScreenModel.getFullMarkers()

@@ -15,6 +15,7 @@ expect class FMediaPlayer(filename: String, onFinished: () -> Unit) {
     fun changeInstru(noInstru: Int)
     fun getCurrentPosition(): Long
     fun seekTo(position: Long)
+    fun seekToGrid(gridIndex: Int)
     fun setVolume(level: Float)
     fun setPointA()
     fun setPointB()

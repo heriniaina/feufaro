@@ -150,11 +150,11 @@ actual class FMediaPlayer actual constructor(
                     )
                     println("Point d'orgue (\uD834\uDD10) mémorisée au grille n° $gridIndex")
                 }
-                /*// DS
+                // DS
                 dsGPattern.matches(marker.trim())-> {
                     val target = if (lastSegno > 0) lastSegno else 0
                     var indx = if((last_grid - currentIndex) <= 0) {
-                        currentIndex -1
+                        currentIndex - 1
                     } else currentIndex
                     navigationSteps.add(
                         NavigationStep(
@@ -175,7 +175,7 @@ actual class FMediaPlayer actual constructor(
                         targetGrid =  target
                     ))
                     println("Lien DS créé : Saut immédiat à $gridIndex vers Segno $target")
-                }*/
+                }
 
                 // DC
                 dcGPattern.matches(marker.trim()) -> {
@@ -217,8 +217,8 @@ actual class FMediaPlayer actual constructor(
             sharedScreenModel.activeIndex.collect { currentIndex ->
 
                 val availableIndices = navigationSteps.map { it.gridIndex }
-                println("bpm:$targetBpm _ ${sequencer?.tempoInBPM}")
-                println("MONITOR : Reçu Index $currentIndex | Index en mémoire : $availableIndices ")
+//                println("bpm:$targetBpm _ ${sequencer?.tempoInBPM}")
+//                println("MONITOR : Reçu Index $currentIndex | Index en mémoire : $availableIndices ")
 
                 if (sequencer?.isRunning == true) {
                     if (Math.abs(sequencer!!.tempoInBPM - targetBpm) > 0.1) {
@@ -282,22 +282,20 @@ actual class FMediaPlayer actual constructor(
         syncJob = playerScope.launch(Dispatchers.Default) {
             while (isActive) {
                 if (sequencer?.isRunning == true) {
-                    val posMs = (sequencer?.microsecondPosition ?: 0L) / 1000
-                    sharedScreenModel.updateActiveIndex(posMs)
+                    val resolution = sequencer?.sequence?.resolution?.toLong() ?: 480L
+                    val gridIndex = (sequencer!!.tickPosition / resolution).toInt()
+                    sharedScreenModel.updateActiveIndexByIndex(gridIndex)
                 }
                 delay(20)
             }
         }
     }
-    private fun seekToGrid(gridIndex: Int) {
+    actual fun seekToGrid(gridIndex: Int) {
         val resolution = sequencer?.sequence?.resolution?.toDouble() ?: 480.0
-        val tick = gridIndex.toDouble() * resolution
+        val tick = (gridIndex.toDouble() * resolution).toLong()
+        sequencer?.tickPosition = tick
 
-        val bpm = sequencer?.tempoInBPM ?: targetBpm
-        val usPerTick = (60_000_000.0 / bpm) / resolution
-        val targetMicros = (tick * usPerTick).toLong()
-
-        sequencer?.microsecondPosition = targetMicros
+        applyBpm()
     }
 
     actual fun play(){
@@ -337,7 +335,7 @@ actual class FMediaPlayer actual constructor(
         for (tick in 0..totalTicks step step) {
             val microsecond = (tick * usPerTick).toLong()
             timestamps.add(microsecond)
-//            println("Note detectée au Tick: ${tick} -> Temps: ${microsecond / 1000} ms")
+//            println("Note detectée au grille: ${tick/60} -> Temps: ${microsecond / 1000} ms")
         }
 
         // Détection de tous les note y compris les /2 /4 temps
@@ -359,6 +357,7 @@ actual class FMediaPlayer actual constructor(
         }*/
         val sortedList = timestamps.sorted()
         sharedScreenModel.updateTimestamps(sortedList)
+//        println("SUR tempo $targetBpm Synchronization terminer et mis à jour")
     }
 
     actual fun stop(){
@@ -497,6 +496,10 @@ actual class FMediaPlayer actual constructor(
         this.targetBpm = bpm
         sequencer?.tempoInBPM = bpm
         boundModel?.let { modele ->
+            val seq = sequencer?.sequence
+            if (seq != null) {
+                syncTuoWithMidi(seq, modele)
+            }
             prepareNavigation(modele)
         }
         println("Tempo réglé à : $bpm BPM")

@@ -152,6 +152,15 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             _activeIndex.value = index.coerceAtLeast(0)
         }
     }
+    fun updateActiveIndexByIndex(index: Int) {
+        val clamped = index.coerceAtLeast(0)
+        if (_activeIndex.value != clamped) {
+            _activeIndex.value = clamped
+        }
+    }
+    fun seekToGrid(gridIndex: Int) {
+        _mediaPlayer?.seekToGrid(gridIndex)
+    }
 
     fun getFullMarkers(): List<MidiMarkers> {
         return _midiMarkersList.value
