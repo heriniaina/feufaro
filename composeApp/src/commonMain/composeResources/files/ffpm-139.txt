@@ -1,11 +1,11 @@
 M0:|t:FFPM 139 He! vita re ny ady izao|h:Giovanni Pierluigi da Palestrina 1525-1594|c:E|m:3/4|a:Hira latina siekla faha-17, Francis Pott 1832-1909, Anglikana|r:12.8.8.8.4
-U0:z0:444C 444C 444C C/${$}444 84 (44)4 C/444 84 (44)4 C/ 444 84 (44)4 C/ z444 C${DS}C
-N1:zmmfmssl  ssd'td'sssl ssfmsmmmmmmrdrssslssfmssd'td' 
-N2:zddddddd  ddmrmdmdd dt,rdrddddt,dl,l,t,t,dt,dddrdrdmrm 
-N3:zsslsmmf  mssssmsmf msld'tssslssfmssmmfmsld'td'sss 
-N4:d,ddf,dddf,  dmds,ddddf dmrlsdddl,mdrl,s,mddfdmrlsmds,d 
-Y1:_Haleloi_a! Haleloi_a! Haleloi_a! He! vita re ny ady\ izao! Ny ota efa resy re, Ny feo mifaly no atao. Haleloi_a!
-Y2:_Haleloi_a! Haleloi_a! Haleloi_a! Fahafatesana no tao,/Fa Kristy naharesy\ izao/Ny fandreseny no derao,/Halelo_ia!
-Y3:_Haleloi_a! Haleloi_a! Haleloi_a! Ny andro nijali_ana\ e!/Nisolo fifali_am-be,/Ka mihirà izay mandre:/Halelo_ia!
-Y4:_Haleloi_a! Haleloi_a! Haleloi_a! Ny gadra vo_atapany,/Ny efitra\ efa ravany;/Ka miderà ny heriny:/Halelo_ia!
-Y5:_Haleloi_a! Haleloi_a! Haleloi_a! Ry Tompo ô! Ny fiainanao,/Mamelona ny olonao,/Ka hoderaina Hi_anao,/Halelo_ia!/
+U0:z0:444C 444C 444C 8z4/${$}444 84 (44)4 C/444 84 (44)4 C/ 444 84 (44)4 C/ z0 444C C${DS}
+N1:zmmfmssl  ssd'td'sssl ssfmsmmmmmmrdrssslssfms        zsd'td'
+N2:zddddddd  ddmrmdmdd dt,rdrddddt,dl,l,t,t,dt,dddrdr   zdmrm
+N3:zsslsmmf  mssssmsmf msld'tssslssfmssmmfmsld't        zd'sss
+N4:d,ddf,dddf,  dmds,ddddf dmrlsdddl,mdrl,s,mddfdmrls   zmds,d
+Y1:_Haleloi_a! Haleloi_a! Haleloi_a! He! vita re ny ady\ izao! Ny ota efa resy re, Ny feo mifaly no atao. _Haleloi_a!
+Y2:_Haleloi_a! Haleloi_a! Haleloi_a! Fahafatesana no tao,/Fa Kristy naharesy\ izao/Ny fandreseny no derao,/_Halelo_ia!
+Y3:_Haleloi_a! Haleloi_a! Haleloi_a! Ny andro nijali_ana\ e!/Nisolo fifali_am-be,/Ka mihirà izay mandre:/_Halelo_ia!
+Y4:_Haleloi_a! Haleloi_a! Haleloi_a! Ny gadra vo_atapany,/Ny efitra\ efa ravany;/Ka miderà ny heriny:/_Halelo_ia!
+Y5:_Haleloi_a! Haleloi_a! Haleloi_a! Ry Tompo ô! Ny fiainanao,/Mamelona ny olonao,/Ka hoderaina Hi_anao,/_Halelo_ia!/

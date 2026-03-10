@@ -1,10 +1,10 @@
 M0:|t:EWS 97 The strife is o'er, the battle done|a:(Latin, 17th century), tr: Francis Pott 1832-1909|h:VICTORY Giovanni Pierluigi da Palestrina 1525-1594|c:Ab|m:3/4|r:12.8.8.8.4|u:https://hymnary.org/page/fetch/LTH1896/105/high
-U0:z0:444C 444C 444C 8z4/${$}444 84 (44)4 C/444 84 (44)4 C/ 444 84 (44)4 C/ z444 C${DS}C
+U0:z0:444C 444C 444C 8z4/${$}444 84 (44)4 C/444 84 (44)4 C/ 444 84 (44)4 C/ z0 444C C${DS}
 I0:ffpm-139.txt:^(M|N2|U|Y)
-N2:zddddddd  ddmrmdmdd dt,rdrddddt,dl,l,t,t,ddddt,rdrdmrm 
-E1:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/The strife is o'er, the bat_tle done;/The vic_to_ry of life is won;/The song of tri_umph has be_gun: Al_le_lu_ia!
-E2:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/The powers of death have done their worst;/But Christ their le_gions hath dis_persed;/Let shouts of ho_ly joy out_burst: Al_le_lu_ia!
-E3:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/The three sad days are quick_ly sped;/He ris_es glo_rious from the dead;/All glo_ry to our ris_en Head! Al_le_lu_ia!
-E4:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/He closed the yawn_ing gates of hell;/The bars from heaven's high por_tals fell;/Let hymns of praise His tri_umphs tell!/Al_le_lu_ia!
-E5:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/On the third morn He rose a_gain,/glo_rious in ma_jes_ty to reign./O let us swell the joy_ful strain: Al_le_lu_ia!
-E6:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/Lord, by the stripes which wound_ed Thee,/From death's dread sting Thy ser_vants free,/That we may live, and sing to Thee: Al_le_lu_ia!/
+N2:zddddddd  ddmrmdmdd dt,rdrddddt,dl,l,t,t,ddddt,rdrzdmrm
+E1:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/The strife is o'er, the bat_tle done;/The vic_to_ry of life is won;/The song of tri_umph has be_gun: _Al_le_lu_ia!
+E2:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/The powers of death have done their worst;/But Christ their le_gions hath dis_persed;/Let shouts of ho_ly joy out_burst: _Al_le_lu_ia!
+E3:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/The three sad days are quick_ly sped;/He ris_es glo_rious from the dead;/All glo_ry to our ris_en Head! _Al_le_lu_ia!
+E4:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/He closed the yawn_ing gates of hell;/The bars from heaven's high por_tals fell;/Let hymns of praise His tri_umphs tell!/_Al_le_lu_ia!
+E5:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/On the third morn He rose a_gain,/glo_rious in ma_jes_ty to reign./O let us swell the joy_ful strain: _Al_le_lu_ia!
+E6:_Al_le_lu_ia! Al_le_lu_ia! Al_le_lu_ia!/Lord, by the stripes which wound_ed Thee,/From death's dread sting Thy ser_vants free,/That we may live, and sing to Thee: _Al_le_lu_ia!/
