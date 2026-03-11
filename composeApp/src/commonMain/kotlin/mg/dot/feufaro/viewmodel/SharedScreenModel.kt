@@ -96,6 +96,24 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun updateSearchTxt(searchValue: String) {
         _searchTitle.value = searchValue
     }
+    private val _showMidiCtrl = MutableStateFlow<Boolean>(false)
+    val showMidiCtrl: StateFlow<Boolean> = _showMidiCtrl.asStateFlow()
+    fun setMidiCtrl(value: Boolean) {
+        _showMidiCtrl.value = value
+    }
+
+    private val _expandedFAB = MutableStateFlow<Boolean>(false)
+    val expandedFAB: StateFlow<Boolean> = _expandedFAB.asStateFlow()
+
+    fun setExpandedFAB(value: Boolean) {
+        _expandedFAB.value = value
+    }
+
+    private val _showSearchMenu = MutableStateFlow<Boolean>(false)
+    val showSearchMenu: StateFlow<Boolean> = _showSearchMenu.asStateFlow()
+    fun showSearchMenu(value: Boolean) {
+        _showSearchMenu.value = value
+    }
 
     private var _mediaPlayer by mutableStateOf<FMediaPlayer?>(null)
     val mediaPlayer: FMediaPlayer? get() = _mediaPlayer
@@ -369,6 +387,11 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     }
 
     fun reset() {
+        // Close other menus
+        _showMidiCtrl.value = false
+        _expandedFAB.value = false
+        _showSearchMenu.value = false
+        updateSearchTxt("")
         tempTimeUnitObjectList.clear()
     }
 
