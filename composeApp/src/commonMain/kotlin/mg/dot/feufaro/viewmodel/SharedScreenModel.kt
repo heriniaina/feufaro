@@ -311,7 +311,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             //finalizeMarkers()
             _mediaPlayer?.syncNavigationMonitor(this)
         } catch(e: Exception) {
-            println("Erreur d'ouverture de mediaPlayer / ")
+            println("Erreur d'ouverture de mediaPlayer : ${e.message} ")
         }
         println("New media Player crée $newMidiFile")
     }
@@ -459,6 +459,46 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun setHasMarker(theHasMarker: Boolean) {
         _hasMarker.value = theHasMarker
 
+    }
+    data class HairPinData(
+        val symbol: Char,
+        val startGrid: Int,
+        val endGrid: Int,
+    )
+
+    fun getHairPins(): List<HairPinData> {
+        val allMarkers = _midiMarkersList.value
+        val starts = allMarkers
+            .filter {
+                val m = it.marker.trim()
+                m == "<" ||
+                m == ">" ||
+                m.contains("cres", ignoreCase = true) ||
+                m.contains("dim",  ignoreCase = true)
+            }
+            .sortedBy { it.gridIndex }
+        val ends = allMarkers
+            .filter { it.marker.trim().endsWith("=") }
+            .sortedBy { it.gridIndex }
+            .toMutableList()
+
+//        println("HairPins starts: ${starts.size} | ends: ${ends.size}")
+        return starts.mapNotNull { start ->
+            val startGrid = start.gridIndex ?: return@mapNotNull null
+            val symbol    = when {
+                start.marker.trim() == "<" -> '<'
+                start.marker.trim() == ">" -> '>'
+                start.marker.contains("cres", ignoreCase = true) -> '<'
+                start.marker.contains("dim",  ignoreCase = true) -> '>'
+                else -> return@mapNotNull null
+            }
+
+            val matchingEnd = ends.firstOrNull { (it.gridIndex ?: 0) > startGrid }
+            if (matchingEnd != null) ends.remove(matchingEnd)
+            val endGrid = matchingEnd?.gridIndex ?: (startGrid + 4)
+//            println("HairPin '$symbol' : $startGrid → $endGrid")
+            HairPinData(symbol, startGrid, endGrid)
+        }
     }
 
     fun playNext() {

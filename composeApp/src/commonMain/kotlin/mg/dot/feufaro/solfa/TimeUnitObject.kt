@@ -584,14 +584,22 @@ fun LazyVerticalGridTUO(
         val metadataList = remember(tuoList) {
             tuoList.drop(1).mapIndexedNotNull { globalIndex, oneTUO ->
                 val markerText = oneTUO.pTemplate.markerToString()
-                if (markerText.isNotEmpty()) {
+                val hairPin = oneTUO.hasHairPin()
+                val finalMarker = when {
+                    hairPin != null && markerText.isBlank()    -> hairPin.toString()
+                    hairPin != null && markerText.isNotBlank() -> "${markerText.trim()}$hairPin"
+                    markerText.isNotBlank()                    -> markerText
+                    else                                       -> null
+                }
+                if (finalMarker != null) {
                     val myTimestamp = sharedScreenModel.tuoTimestamps.value.getOrElse(globalIndex) { 0L }
+//                    println("MetaData[$globalIndex] marker='$finalMarker' hairpin=$hairPin")
                     MidiMarkers(
                         myTimestamp,
                         globalIndex,
                         oneTUO.pTemplate.template,
                         oneTUO.pTemplate.lastCalledMarker,
-                        markerText,
+                        finalMarker,
                         oneTUO.prevTUO?.pTemplate?.template ?: "",
                         oneTUO.sep0,
                         oneTUO.tuNotes.getOrNull(1).toString()
@@ -651,7 +659,7 @@ fun LazyVerticalGridTUO(
                                         }
                                     }
                                     if ((hairPinSymbol == '=') && (TimeUnitObject.lastHairPinSymbol != null)) {
-                                        println("LastHairpin: ${TimeUnitObject.lastHairPinSymbol} ${TimeUnitObject.lastHairPinStart}")
+//                                        println("LastHairpin: ${TimeUnitObject.lastHairPinSymbol} ${TimeUnitObject.lastHairPinStart}")
                                         val hairPinStart = TimeUnitObject.lastHairPinStart
                                         val lastHairPinSymbol = TimeUnitObject.lastHairPinSymbol
                                         val hairPinStartLine: Int  = (hairPinStart - 1) / gridColumnCount

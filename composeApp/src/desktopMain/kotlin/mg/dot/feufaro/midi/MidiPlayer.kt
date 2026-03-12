@@ -54,6 +54,11 @@ actual class FMediaPlayer actual constructor(
         var alreadyDone: Boolean = false, // done
         var beatInDC: Int = 1,  // temps note sur le marker
         val dynamic: Dynamic?= null, // velocité
+        // hairpin
+        val hairPin: Char? = null,
+        val hairPinEndGrid: Int = -1,
+        val hairPinFromFactor: Float = 1.0f,
+        val hairPinToFactor: Float = 1.0f,
     )
     private val navigationSteps = mutableListOf<NavigationStep>()
 
@@ -152,10 +157,43 @@ actual class FMediaPlayer actual constructor(
         println("applyDynamic → ${dynamic.label} | ${currentDynamicFactor} → $targetFactor")
         applyDynamicSmooth(targetFactor, durationMs = 300L)
     }
+    private fun extractDynamic(marker: String): Dynamic? {
+        val clean = marker.trim().removeSuffix("=").trim()
+        return Dynamic.entries.firstOrNull { it.label == clean }
+    }
+    fun factorToDynamic(factor: Float): Dynamic = Dynamic.entries.minByOrNull { kotlin.math.abs(it.factor - factor) } ?: Dynamic.MF
+    fun nextDynamic(currentFactor: Float, symbol: Char): Float {
+        val current = factorToDynamic(currentFactor)
+        val index   = Dynamic.entries.indexOf(current)
+        return if (symbol == '<') {
+            Dynamic.entries.getOrElse(index + 1) { Dynamic.FFF }.factor
+        } else {
+            Dynamic.entries.getOrElse(index - 1) { Dynamic.PPP }.factor
+        }
+    }
+    private fun applyCrescendo(fromFactor: Float, toFactor: Float, durationMs: Long) {
+        dynamicJob?.cancel()
+        dynamicJob = playerScope.launch {
+            val steps  = 40
+            val stepMs = (durationMs / steps).coerceAtLeast(10L)
+
+            for (i in 1..steps) {
+                val progress = i.toFloat() / steps
+                val smooth   = progress * progress * (3f - 2f * progress) // ease in-out
+                currentDynamicFactor = fromFactor + (toFactor - fromFactor) * smooth
+                applyVoiceStates()
+                delay(stepMs)
+            }
+            currentDynamicFactor = toFactor
+            applyVoiceStates()
+            println("applyCrescendo terminé → factor=$currentDynamicFactor")
+        }
+    }
     private fun prepareNavigation(sharedScreenModel: SharedScreenModel) {
         val metadataList = sharedScreenModel.getFullMarkers()
         navigationSteps.clear()
         var lastSegno = 0
+        var lastFactor = Dynamic.MF.factor
 
         metadataList.forEach { (timestamp, gridIndex, template, lastCallerMarker, marker, noteBefore, separat, note) ->
             val currentIndex = gridIndex ?: 0
@@ -166,6 +204,7 @@ actual class FMediaPlayer actual constructor(
             val dcGPattern = Regex("""D\.?C\.?_GROUP_PART""")
 
             val last_grid = sharedScreenModel.getTotalGridCount()
+            val hairPins = sharedScreenModel.getHairPins()
             when {
                 // segno
                 marker.contains("$") -> {
@@ -240,9 +279,14 @@ actual class FMediaPlayer actual constructor(
                     )
                     println("Lien DC créé : $marker à $indx vers le début")
                 }
+
                 // velocité
-                Dynamic.entries.find { it.label == marker.trim() } != null -> {
-                    val dyn = Dynamic.entries.first { it.label == marker.trim() }
+                extractDynamic(marker) != null && marker.trim() != "=" -> {
+                    val dyn = extractDynamic(marker) ?: return@forEach
+                    lastFactor = when (dyn) {
+                        Dynamic.MF -> 1.0f
+                        else       -> dyn.factor
+                    }
                     navigationSteps.add(
                         NavigationStep(
                             marker = marker,
@@ -251,6 +295,62 @@ actual class FMediaPlayer actual constructor(
                         )
                     )
                     println("Dynamique '${dyn.label}' (vel=${dyn.velocity}) mémorisée à la grille $currentIndex")
+                }
+                // Soufflet
+                marker.trim() == "<" || marker.trim() == ">" ||
+                marker.trim().contains("cres", ignoreCase = true) ||
+                marker.trim().contains("dim",  ignoreCase = true) -> {
+                    val symbol = when {
+                        marker.trim() == "<" -> '<'
+                        marker.trim() == ">" -> '>'
+                        marker.trim().contains("cres", ignoreCase = true) -> '<'
+                        marker.trim().contains("dim",  ignoreCase = true) -> '>'
+                        else -> return@forEach
+                    }
+                    val pair   = hairPins.find { it.startGrid == currentIndex } ?: return@forEach
+
+                    val dynBefore = navigationSteps
+                        .filter { it.dynamic != null && it.gridIndex <= currentIndex }
+                        .maxByOrNull { it.gridIndex }?.dynamic ?: Dynamic.MF
+
+                    val dynAfter = metadataList
+                        .filter { (_, gi, _, _, mk, _, _, _) ->
+                            (gi ?: 0) >= pair.endGrid && Dynamic.entries.any { d -> d.label == mk.trim() }
+                        }
+                        .minByOrNull { it.gridIndex ?: 0 }
+                        ?.let { m -> Dynamic.entries.find { d -> d.label == m.marker.trim() } }
+
+                    val explicitDynAfter = metadataList
+                        .filter { (_, gi, _, _, mk, _, _, _) ->
+                            (gi ?: 0) >= pair.endGrid &&
+                            extractDynamic(mk) != null
+                        }
+                        .minByOrNull { it.gridIndex ?: 0 }
+                        ?.let { m -> extractDynamic(m.marker) }
+
+                    val fromFactor = lastFactor
+                    val toFactor   = when {
+                        explicitDynAfter != null && symbol == '<' && explicitDynAfter.factor > fromFactor -> {
+                            explicitDynAfter.factor
+                        }
+                        explicitDynAfter != null && symbol == '>' && explicitDynAfter.factor < fromFactor -> {
+                            explicitDynAfter.factor
+                        }
+                        else -> nextDynamic(fromFactor, symbol)
+                    }
+                    lastFactor = toFactor
+
+                    navigationSteps.add(
+                        NavigationStep(
+                            marker            = marker.trim(),
+                            gridIndex         = currentIndex,
+                            hairPin           = symbol,
+                            hairPinEndGrid    = pair.endGrid,
+                            hairPinFromFactor = fromFactor,
+                            hairPinToFactor   = toFactor
+                        )
+                    )
+                    println("NavigationStep HairPin '$symbol' : $currentIndex→${pair.endGrid} | ${fromFactor})→${toFactor})")
                 }
             }
         }
@@ -279,8 +379,8 @@ actual class FMediaPlayer actual constructor(
                     }
 
                     if (step != null) {
-                        // Point d'orgue
                         when {
+                            // Point d'orgue
                             step.isHold -> {
                                 val currentBpm = sequencer?.tempoInBPM ?: targetBpm
                                 val beatMs = (60_000 / currentBpm).toLong()
@@ -296,6 +396,22 @@ actual class FMediaPlayer actual constructor(
 
                                 sequencer?.tempoFactor = previousFactor
                                 synthetizer?.channels?.forEach { it?.controlChange(64, 0) }
+                            }
+
+                            //Soufflet
+                            step.hairPin != null -> {
+                                val resolution = sequencer?.sequence?.resolution?.toLong() ?: 480L
+                                val gridDistance = (step.hairPinEndGrid - step.gridIndex).coerceAtLeast(1)
+                                val beatDurationMs = (60_000L / targetBpm).toLong()
+                                val durationMs = (gridDistance * beatDurationMs).coerceIn(200L, 5000L)
+
+                                println("HairPin '${step.hairPin}' grille ${step.gridIndex}→${step.hairPinEndGrid} | ${step.hairPinFromFactor}→${step.hairPinToFactor} | durée=${durationMs}ms")
+
+                                applyCrescendo(
+                                    fromFactor = step.hairPinFromFactor,
+                                    toFactor   = step.hairPinToFactor,
+                                    durationMs = durationMs
+                                )
                             }
 
                             //velocity
@@ -531,7 +647,7 @@ actual class FMediaPlayer actual constructor(
 
                     val finalVol = (127f * userVol * globalVol * currentDynamicFactor).toInt().coerceIn(0, 127)
 
-                    println("Voice[$i] user=${voiceVolumes[i]} global=$currentGlobalVolume dynFactor=$currentDynamicFactor → finalVol=$finalVol")
+//                    println("Voice[$i] user=${voiceVolumes[i]} global=$currentGlobalVolume dynFactor=$currentDynamicFactor → finalVol=$finalVol")
 
                     channels[i].controlChange(7, finalVol)
                     channels[i].controlChange(11, finalVol)
