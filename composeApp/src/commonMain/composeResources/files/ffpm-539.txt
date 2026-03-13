@@ -1,8 +1,8 @@
 M0:|c:E|m:6/4|r:Faingana|t:FFPM 539 - Faly dia faly izahay mpanomponao|n:15|l:11|a:J.A. Houlder 1844-192|h:(Plaistow, 67)
 S0:/|:! 
-T0:{|M:-:M!(F:M):F|(S:-:D)!D:-:-|D:-:D!(R:D):R|(M:F):M!R:-:-/M:-:M!(F:M):F|(S:-:D)!D:-:-|M:-:M!(R:D):R|D:-:-!-:-:/S|S:-:F!(R:M):F|S:-:M!D:-:S|S:-:F!(R:M):F|S:-:M!D:-/S|L:-:F!D:-:L|S:-:M!D:-:S|(S:L):S!(S:F):M|(M:-:-!R):-:-/M:-:M!(F:M):F|(S:-:D)!D:-:-|D:-:D!(R:D):R|(M:F):M!R:-:-|M:-:M!(F:M):F|(S:-:D)!D:-:-|M:-:M!(R:D):R|D:-:-!-
-N1:mmfmfsd'd'ddrdrmfmr/mmfmfsd'd'mmrdrd/ssfrmfsmdssfrmfsmd/slfd'lsmdsslssfmmr/mmfmfsd'd'ddrdrmfmr/mmfmfsd'd'mmrdrd
-N2:ddrdrm-mddt,l,t,drdt,/ddrdrm-mddt,l,t,d/dt,t,t,drmds,dt,t,t,drms,s,/dddl,ddddmmfmr-ddt,/ddrdrm-mddt,l,t,drdt,/ddrdrm-mddt,l,t,d
-N3:sss-sd'ssmms-ss-ss/sss-sd'sssss-fm/mrrfmrdsmmrrfmrdsm/mflffmsmsd'-ss-ss-/sss-sd'ssmms-ss-ss/sss-sd'sssss-fm
-N4:ddd-dd-ddds,-s,-d-ds,/ddd-dd-ds,s,s,-s,d/ds,s,s,-s,dddds,s,s,-s,ddd/dddddddddd-dt,-ds,-/ddd-dd-ddds,-s,-d-ds,/ddd-dd-ds,s,s,-s,d
-L1:Fa_ly _di__a _fa__ly _i_za_hay __mpa_no__mpo _nao,/Izay _mi_hi__ra _e__to _a_na_tre__ha_nao. _/Fa _be _fi_a__ntra _Hi_a_nao, _ry _Je_so _To__mpo _ti_a_nay!/Ka _fe_no _ha_ra_vo_a_na _to_ko__a _i__za_hay;
+T0:{|M:-:M!(F:M):F|(S:-:D)!D:-:-|D:-:D!(R:D):R|(M:F):M!R:-:-/M:-:M!(F:M):F|(S:-:D)!D:-:-|M:-:M!(R:D):R|D:-:-!${Farany}-:-/S|S:-:F!(R:M):F|S:-:M!D:-:S|S:-:F!(R:M):F|S:-:M!D:-/S|L:-:F!D:-:L|S:-:M!D:-:S|(S:L):S!(S:F):M|(M:-:-!${DC}R):-:-/
+N1:mmfmfsd'd'ddrdrmfmr/mmfmfsd'd'mmrdrd/ssfrmfsmdssfrmfsmd/slfd'lsmdsslssfmmr
+N2:ddrdrm-mddt,l,t,drdt,/ddrdrm-mddt,l,t,d/dt,t,t,drmds,dt,t,t,drms,s,/dddl,ddddmmfmr-ddt,
+N3:sss-sd'ssmms-ss-ss/sss-sd'sssss-fm/mrrfmrdsmmrrfmrdsm/mflffmsmsd'-ss-ss-
+N4:ddd-dd-ddds,-s,d-ds,/ddd-dd-ds,s,s,-s,d/ds,s,s,-s,dddds,s,s,-s,ddd/dddddddddd-dt,-ds,-
+L1:Fa_ly _di_a _fa_ly _i_za_hay _mpa_no_mpo _nao,/Izay _mi_hi_ra _e_to _a_na_tre_ha_nao. _Fa/be _fi_a_ntra _Hi_a_nao, _ry _Je_so _To_mpo _ti_a_nay!/Ka_ fe_no _ha_ra_vo_a_na _to_ko_a _i_za_hay;

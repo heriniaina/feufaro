@@ -1,5 +1,5 @@
 M0:|c:Eb|m:4/4|t:FFPM 310 Misy maro ao an-tsaha|a:F.J. Crosby 1820-1915 Nad. Ramboatiana 1850-1945 (dikany malalaka)|h:W.B. Bradbury 1816-1868
-U0:z8:yyyyy8624y44444/yyyyy8624y44C/ yyy4/yyy4/y4444C/ yyy4/ yyy4/ y4444${DC}4
+U0:z8:yyyyy8624y44444/yyyyy8624y44${Farany}C/ yyy4/yyy4/y4444C/ yyy4/ yyy4/ y4444${DC}4
 N1:drm5rdmsl lsmrdmrss/ drm5rdmsl lsdrmrd/ ssl5/ d'ls5/ lsfrmdr/ ssl5/ dls5/ lssrmFs
 N2:#t, drd8mff mdtddttt/drd8mf fmdddtd /d7/ d7/ ddtrddt/ d7/ d7/ ddtrddt
 N3:#r mfs4fmsd4sfmssrs/ mfs4fmsd4mfsfm/ mmf5/ lfm5/ fmrs4/ mmf5/ lfm5/ fmrtlls
