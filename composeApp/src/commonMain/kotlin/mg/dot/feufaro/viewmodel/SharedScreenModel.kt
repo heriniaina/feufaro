@@ -211,10 +211,24 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
             val isDC = markerText.contains(Regex("""D\.?C\.?"""))
             val isDS = markerText.contains(Regex("""D\.?S\.?"""))
+            val isFarany = markerText.trim().equals("Farany", ignoreCase = true)
 
             var resultMarker: MidiMarkers = marker
-
-            if (isDC) {
+            if(isFarany) {
+                var forwardIndex = index
+                while (forwardIndex < tuos.size) {
+                    val sep = tuos.getOrNull(forwardIndex)?.sep0 ?: ""
+                    if (sep == "/") {
+                        resultMarker = marker.copy(
+                            gridIndex = forwardIndex - 1,
+                            marker = "Farany_GROUP_PART"
+                        )
+                        println("Farany finalisé : grille $index → ${forwardIndex - 1}")
+                        break
+                    }
+                    forwardIndex++
+                }
+            } else if (isDC) {
                 var forwardIndex = index
                 while (forwardIndex < tuos.size) {
                     val currentTuo = tuos.getOrNull(forwardIndex)
@@ -299,7 +313,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 //            _isPos.value = true
 //            _isPlay.value = false
                 _currentPos.value = 0f
-                seekTo(0f)
+                seekToGrid(0)
                 _mediaPlayer?.stop()
                 setDcDone(false)
                 setDsDone(false)
