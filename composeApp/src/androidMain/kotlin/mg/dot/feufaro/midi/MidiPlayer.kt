@@ -496,7 +496,7 @@ actual class FMediaPlayer actual constructor(
             while (isActive) {
                 if (isRunning && !isHolding) {
                     val elapsedNano  = System.nanoTime() - lastEventNano
-                    val extraTicks   = (elapsedNano / (usPerTick * 1000)).toLong()
+                    val extraTicks   = (elapsedNano / (usPerTick * 1000)).toLong().coerceAtLeast(0L)
                     val interpolated = (currentTickPos + extraTicks) / resolution
                     val rawGrid      = interpolated.toInt().coerceAtLeast(0)
                     sharedScreenModel.updateActiveIndexByIndex(rawGrid)

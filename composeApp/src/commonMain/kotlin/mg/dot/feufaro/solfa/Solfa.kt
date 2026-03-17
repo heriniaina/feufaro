@@ -161,9 +161,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 initialDirectory = if (initialPath.isNotBlank()) initialPath else homedir,
                 onFileSelected = { path ->
                     if (path != null) {
-                        sharedScreenModel.reset()
-                        parse(path)
-                        screenModelScope.launch {
+                        screenModelScope.launch(Dispatchers.Default) {
+                            sharedScreenModel.reset()
+                            parse(path)
                             stateSettings.saveLastUsedDir(path)
                         }
                         //loadSolfa()
