@@ -213,6 +213,8 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             val isDS = markerText.contains(Regex("""D\.?S\.?"""))
             val isFarany = markerText.trim().equals("Farany", ignoreCase = true)
 
+            val isRit = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
+
             var resultMarker: MidiMarkers = marker
             if(isFarany) {
                 var forwardIndex = index
@@ -286,6 +288,24 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
                         }
                         forwardIndex++
                     }
+                }
+            } else if(isRit.containsMatchIn(markerText)) {
+                var forwardIndex = index
+                var foundSeparator = false
+
+                while (forwardIndex < tuos.size) {
+                    val sep = tuos.getOrNull(forwardIndex)?.sep0 ?: ""
+                    if (sep == "/") {
+                        resultMarker = marker.copy(
+                            gridIndex = index,
+                            lastCallerMarker = forwardIndex - 1,
+                            marker = "Ritenuto"
+                        )
+                        println("Rit finalisé : grille $index → ${forwardIndex - 1}")
+                        foundSeparator = true
+                        break
+                    }
+                    forwardIndex++
                 }
             } else {
                 marker
