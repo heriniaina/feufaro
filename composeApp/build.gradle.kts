@@ -2,6 +2,7 @@ import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -13,13 +14,13 @@ plugins {
 }
 
 kotlin {
-    linuxX64 {
+    /*linuxX64 {
         binaries {
             executable {
 
             }
         }
-    }
+    }*/
     androidTarget {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
@@ -51,10 +52,7 @@ kotlin {
             implementation(libs.koin.android) // Koin Android-specific extensions
             implementation(libs.koin.androidx.compose)
             implementation("com.google.zxing:core:3.5.4")
-            implementation("androidx.camera:camera-view:1.5.2")
-            implementation("androidx.camera:camera-core:1.5.2")
-            implementation("androidx.camera:camera-camera2:1.5.2")
-            implementation("androidx.camera:camera-lifecycle:1.5.2")
+            implementation("com.github.billthefarmer:mididriver:1.25")
         }
         commonMain.dependencies {
 //            implementation(compose.components.resources)
