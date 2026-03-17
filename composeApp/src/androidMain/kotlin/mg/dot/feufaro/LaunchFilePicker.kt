@@ -36,6 +36,8 @@ actual fun launchFilePicker(
         if (mimeTypes.size > 1) {
             putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes)
         }
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
     }
 
     // 3. Lance le sélecteur
@@ -50,6 +52,16 @@ fun setFilePickerActivity(activity: ComponentActivity) {
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
             val uri: Uri? = result.data?.data
+            if (uri != null) {
+                try {
+                    activity.contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    )
+                } catch (e: Exception) {
+                    println("takePersistableUriPermission failed: ${e.message}")
+                }
+            }
             fileSelectionCallback?.invoke(uri?.toString())
         } else {
             fileSelectionCallback?.invoke(null)

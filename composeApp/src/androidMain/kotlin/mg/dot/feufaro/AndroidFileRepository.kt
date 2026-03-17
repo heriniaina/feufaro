@@ -1,6 +1,7 @@
 package mg.dot.feufaro
 
 import android.content.Context
+import android.net.Uri
 import feufaro.composeapp.generated.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -30,6 +31,12 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
     override suspend fun readFileLines(filePath: String): List<String> = withContext(Dispatchers.IO) {
         try {
             when {
+                filePath.startsWith("content://") -> {
+                    val uri = Uri.parse(filePath)
+                    val inputStream = context.contentResolver.openInputStream(uri)
+                        ?: throw IOException("Impossible d'ouvrir : $filePath")
+                    inputStream.bufferedReader(Charsets.UTF_8).readLines()
+                }
                 filePath.startsWith("assets://") -> {
                     readAssetFileLines(filePath)
                 }
