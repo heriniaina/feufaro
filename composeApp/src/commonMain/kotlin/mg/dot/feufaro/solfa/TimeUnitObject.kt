@@ -721,7 +721,7 @@ fun LazyVerticalGridTUO(
 
                             val myTimestamp = sharedScreenModel.tuoTimestamps.value.getOrElse(globalIndex) { 0L }
 
-                            Box(modifier = Modifier.weight(1f)
+                            Box(modifier = Modifier.width(gridWidthDp / gridColumnCount)
                             .combinedClickable(
                                 onClick = {
 //                                    println("je suis sur grille no: $globalIndex")
@@ -754,14 +754,13 @@ fun LazyVerticalGridTUO(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Start
                     ) {
-
+                        val columnWidthDp = gridWidthDp / gridColumnCount
                         allTemps.forEachIndexed { syls_i, syllables ->
                             Column(
                                 modifier = Modifier
-                                    .weight(1f)
-                                    .widthIn(min = gridWidthDp / gridColumnCount)
+                                    .width(columnWidthDp)
                             ) {
-                                val noteWidth = gridWidthDp / gridColumnCount
+                                val noteWidth = columnWidthDp
                                 val density = LocalDensity.current
                                 syllables.joinToString { " " }
                                 syllables.mapIndexed { index, syl ->
@@ -777,7 +776,7 @@ fun LazyVerticalGridTUO(
                                     val containerWidthDp = gridWidthDp / gridColumnCount
                                     val isTooLong = textWidthDp > containerWidthDp
 
-                                    val spacer = makeSpaceBetweenSyllables(textMeasurer, gridWidthDp / gridColumnCount)
+                                    val spacer = makeSpaceBetweenSyllables(textMeasurer, columnWidthDp)
                                     val (dynamicSpaceSyl, alignmentText) = spacer(syl, allTemps, syls_i, index)
                                     Text(
                                         text = dynamicSpaceSyl,
