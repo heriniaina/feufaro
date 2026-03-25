@@ -664,7 +664,7 @@ fun LazyVerticalGridTUO(
                                         val lastHairPinSymbol = TimeUnitObject.lastHairPinSymbol
                                         val hairPinStartLine: Int  = (hairPinStart - 1) / gridColumnCount
                                         val hairPinEndLine: Int = (tuo.numBlock - 1) / gridColumnCount
-                                        if (hairPinStartLine == hairPinEndLine) {
+//                                        if (hairPinStartLine == hairPinEndLine) {
                                             Canvas(
                                                 modifier = Modifier.fillMaxSize()
                                             ) {
@@ -682,7 +682,7 @@ fun LazyVerticalGridTUO(
                                                 )
                                             }
                                             TimeUnitObject.endHairPin()
-                                        }
+//                                        }
 
                                     }
                                     if (hairPinSymbol != null && hairPinSymbol != '=') {
