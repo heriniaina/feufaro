@@ -755,6 +755,12 @@ fun LazyVerticalGridTUO(
                         horizontalArrangement = Arrangement.Start
                     ) {
                         val columnWidthDp = gridWidthDp / gridColumnCount
+                        val REGEX_CLEAN_PREFIX = Regex("(\\d+\\.)+")
+                        val cleanAllTemps = allTemps.map { column ->
+                            column.map { syllable ->
+                                syllable.replace(REGEX_CLEAN_PREFIX, "").trim()
+                            }
+                        }
                         allTemps.forEachIndexed { syls_i, syllables ->
                             Column(
                                 modifier = Modifier
@@ -763,7 +769,9 @@ fun LazyVerticalGridTUO(
                                 val noteWidth = columnWidthDp
                                 val density = LocalDensity.current
                                 syllables.joinToString { " " }
-                                syllables.mapIndexed { index, syl ->
+
+                                val cleanSyllables = cleanAllTemps[syls_i]
+                                cleanSyllables.forEachIndexed { index, syl ->
                                     var textWidth by remember { mutableStateOf(0.dp) }
 
 
@@ -777,7 +785,7 @@ fun LazyVerticalGridTUO(
                                     val isTooLong = textWidthDp > containerWidthDp
 
                                     val spacer = makeSpaceBetweenSyllables(textMeasurer, columnWidthDp)
-                                    val (dynamicSpaceSyl, alignmentText) = spacer(syl, allTemps, syls_i, index)
+                                    val (dynamicSpaceSyl, alignmentText) = spacer(syl, cleanAllTemps, syls_i, index)
                                     Text(
                                         text = dynamicSpaceSyl,
                                         modifier = Modifier

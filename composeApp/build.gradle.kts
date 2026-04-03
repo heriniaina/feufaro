@@ -53,6 +53,7 @@ kotlin {
             implementation(libs.koin.androidx.compose)
             implementation("com.google.zxing:core:3.5.4")
             implementation("com.github.billthefarmer:mididriver:1.25")
+            implementation("com.tom-roush:pdfbox-android:2.0.27.0")
         }
         commonMain.dependencies {
 //            implementation(compose.components.resources)
@@ -86,6 +87,7 @@ kotlin {
             implementation(libs.kotlinx.coroutinesSwing)
             implementation("com.google.zxing:core:3.5.4")
             implementation("com.google.zxing:javase:3.5.4")
+            implementation("org.apache.pdfbox:pdfbox:3.0.7")
         }
     }
     targets.all {

@@ -15,8 +15,10 @@ interface FileRepository {
     suspend fun getOutputStream(filePath: String): OutputStream
     //Lire le dernier dossier d'importation
     suspend fun saveFile(filePath: String, data: ByteArray)
+    suspend fun saveLocalFile(filePath: String, data: ByteArray)
     fun getFileName(shortName: String) : String
     // suspend fun readFileBytes(filePath: String): ByteArray
+    fun pickSavePath(defaultName: String): String?
 }
 
 // This is just a regular class that implements the common 'FileRepository' interface.

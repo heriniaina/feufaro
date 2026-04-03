@@ -1,6 +1,7 @@
 package mg.dot.feufaro
 
 import android.app.Application
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import org.koin.core.context.GlobalContext.startKoin
 import mg.dot.feufaro.di.commonModule // Importez votre module commun
 import org.koin.android.ext.koin.androidContext
@@ -12,6 +13,7 @@ import mg.dot.feufaro.di.platformModule
 class AndroidApp: Application() {
     override fun onCreate() {
         super.onCreate()
+        PDFBoxResourceLoader.init(this)
         startKoin {
             // Log Koin messages (INFO pour le développement, ERROR pour la production)
             androidLogger(Level.INFO)

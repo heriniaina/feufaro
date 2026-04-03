@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.data.DrawerItem
+import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.data.getDrawerItems
 import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.midi.FMediaPlayer
@@ -163,6 +164,12 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     private val _activeIndex = MutableStateFlow(-1)
     val activeIndex: StateFlow<Int> = _activeIndex.asStateFlow()
 
+    val currentGridData: GridTUOData
+        get() = GridTUOData(
+            tuoList = _tuoList.value,
+            measure = _measure.value,
+            stanza = _stanza.value
+        )
     fun updateActiveIndex(currentPosMs: Long) {
         val currentPosMicros = currentPosMs * 1000
         val index = _tuoTimestamps.value.indexOfLast { it <= currentPosMicros }

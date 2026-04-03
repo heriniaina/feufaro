@@ -4,6 +4,8 @@ import feufaro.composeapp.generated.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import mg.dot.feufaro.FileRepository
+import java.awt.FileDialog
+import java.awt.Frame
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -46,9 +48,29 @@ class DesktopFileRepository : FileRepository { // IMPORTS AND IMPLEMENTS THE com
         val file = File("$userHome/$filePath")
         file.writeBytes(data) // Extension Kotlin très efficace
     }
+    override suspend fun saveLocalFile(filePath: String, data: ByteArray) {
+        val file = if (filePath.startsWith("/")) {
+            File(filePath)                          // chemin absolu → utilisé directement
+        } else {
+            File(System.getProperty("user.home"), filePath)  // chemin relatif → préfixé
+        }
+        file.parentFile?.mkdirs()  // crée les dossiers parents si nécessaire
+        file.writeBytes(data) // Extension Kotlin très efficace
+    }
 
     override fun getFileName(shortName: String): String {
         val userHome = System.getProperty("user.home")
         return "$userHome/$shortName"
+    }
+
+    override fun pickSavePath(defaultName: String): String? {
+        val dialog = FileDialog(null as Frame?, "Exporter en PDF", FileDialog.SAVE)
+        dialog.directory = System.getProperty("user.home")
+        dialog.file = defaultName
+        dialog.isVisible = true
+
+        return if (dialog.directory != null && dialog.file != null) {
+            File(dialog.directory, dialog.file).absolutePath
+        } else null
     }
 }

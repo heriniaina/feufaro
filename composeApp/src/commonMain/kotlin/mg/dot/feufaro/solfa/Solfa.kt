@@ -746,6 +746,15 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     val override = O.getOrElse(overrideNumber) { null }
                     override?.forEachIndexed { index, value ->
                         val matchResult = Regex("v(\\d+):(.*)").find(value)
+                        // 1. Extraire le numéro de voix (ex: "2")
+                        val voiceNum = matchResult?.groupValues?.get(1) ?: ""
+                        val prefix = if (voiceNum.isNotEmpty()) {
+                            // .map transforme chaque caractère '3', '4' en "3.", "4."
+                            // .joinToString("") les colle ensemble -> "3.4."
+                            voiceNum.map { "$it." }.joinToString("")
+                        } else {
+                            ""
+                        }
                         val overrideString = when (smartLyricsType) {
                             "E" -> smartELyrics(matchResult?.groupValues[2] ?: value)
                             "Y" -> smartYLyrics(matchResult?.groupValues[2] ?: value)
@@ -753,7 +762,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                         }
                         for (iN in (1..9)) {
                             if (matchResult?.groupValues[1]?.contains(iN.digitToChar()) ?: false) {
-                                val overrideSyllabus = overrideString.split(Regex("[_/]")).iterator()
+                                val overrideSyllabus = overrideString.split(Regex("[_/]"))
+                                    .map { syllable ->
+                                        if (syllable.isNotBlank()) "$prefix$syllable" else syllable
+                                    }
+                                    .iterator()
                                 overrideIterator[iN] = overrideSyllabus
                             }
                         }

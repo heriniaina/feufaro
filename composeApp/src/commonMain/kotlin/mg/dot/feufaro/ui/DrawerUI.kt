@@ -22,9 +22,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import mg.dot.feufaro.data.getDrawerItems
+import mg.dot.feufaro.pdf.rememberPdfExportAction
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
 
@@ -47,6 +49,11 @@ fun MainScreenWithDrawer(
     val filteredSongs by sharedScreenModel.filteredSongs.collectAsState()
     val songKey = sharedScreenModel.songKey.collectAsState().value
     val measure = sharedScreenModel.measure.collectAsState().value
+    val stanza = sharedScreenModel.stanza.collectAsState().value
+    val nbStanzas = sharedScreenModel.nbStanzas.collectAsState().value
+    val songAuthor = sharedScreenModel.songAuthor.collectAsState().value
+    val songComposer = sharedScreenModel.songComposer.collectAsState().value
+    val songRhythm = sharedScreenModel.songRhythm.collectAsState().value
 
     val scrollState = rememberScrollState()
     val currentActivePath = Solfa.currentFile
@@ -103,6 +110,20 @@ LaunchedEffect(isPlay, isPos) {
             }
             )
     }, content = {
+        val scope = rememberCoroutineScope()
+        val pdfExportAction: () -> Unit = rememberPdfExportAction(
+            scope = scope,
+            fileRepository = solfaScreenModel.fileRepository,
+            gridData = sharedScreenModel.currentGridData,
+            songTitle = songTitle,
+            measure = measure,
+            stanza = stanza,
+            nbStanza = nbStanzas,
+            songKey = songKey,
+            songAut = songAuthor,
+            songComp = songComposer,
+            songRythm = songRhythm
+        )
         Scaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0), topBar = {
             TopAppBar(
                 modifier = Modifier.height(55.dp).windowInsetsPadding(WindowInsets.statusBars), title = {
@@ -176,7 +197,9 @@ LaunchedEffect(isPlay, isPos) {
                         exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
                     ) {
                         FloatingActionButton(
-                            onClick = {}, modifier = Modifier.alpha(0.45f)
+                            onClick = {
+                                pdfExportAction()
+                            }, modifier = Modifier.alpha(0.45f)
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.Print,
@@ -243,12 +266,12 @@ LaunchedEffect(isPlay, isPos) {
                                             delay(100)
                                             sharedScreenModel.setDragging(false)
                                         }
-                                        println("DrawerUI:335: mihetsika $newPos")
+                                        //println("DrawerUI:335: mihetsika $newPos")
                                     },
                                     mediaPlayer = player,
                                     onVolumeChange = { newVolume ->
                                         sharedScreenModel.setVolume(newVolume)
-                                        println("Changement volume $newVolume -l $volumelevel")
+//                                        println("Changement volume $newVolume -l $volumelevel")
                                     },
                                     onVoiceVolumeChange = { index, volume ->
                                         player?.updateVoiceVolume(index, volume)

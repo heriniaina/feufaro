@@ -15,7 +15,7 @@ val commonModule = module {
     single { SharedScreenModel(fileRepository = get()) }
 
     single { Solfa(get(), get()) }
-    single { SolfaScreenModel(get()) }
+    single { SolfaScreenModel(get(), get()) }
     single { MusicXML(get()) }
 }
 
