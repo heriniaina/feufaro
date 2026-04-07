@@ -66,11 +66,11 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
         }
     }
 
-    /*override fun getFileName(shortName: String): String {
+    /* Exwternal files */
+    override fun getFileName(shortName: String): String {
         val folder = context.getExternalFilesDir(null)
         return "$folder/$shortName"
-    }*/
-    // Dans androidMain / AndroidFileRepository.kt
+    }
     /*override suspend fun readFileBytes(filePath: String): ByteArray = withContext(Dispatchers.IO) {
         val folder = context.getExternalFilesDir(null)
         val file = File(folder, filePath)
@@ -95,9 +95,10 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
             throw e
         }
     }
-    override fun getFileName(shortName: String): String {
+    // Internal files
+    /*override fun getFileName(shortName: String): String {
         return File(context.filesDir, shortName).absolutePath
-    }
+    }*/
 
     override fun pickSavePath(defaultName: String): String? {
         val downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
