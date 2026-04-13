@@ -69,9 +69,9 @@ private fun measureNoteWidth(font: PDType0Font, fontSize: Float, text: String): 
 
 private fun bestColWidthPt(
     tuoList: List<TimeUnitObject>,
-    font: org.apache.pdfbox.pdmodel.font.PDType0Font,
+    font: PDType0Font,
     noteFontSize: Float,
-    lyricFont: org.apache.pdfbox.pdmodel.font.PDType0Font,
+    lyricFont:PDType0Font,
     lyricFontSize: Float
 ): Float {
     var maxNoteW = 0f
@@ -269,8 +269,12 @@ private fun drawNoteWithSubscript(
 // ── drawHeader ────────────────────────────────────────────────────────────────
 private fun drawHeader(
     cs: PDPageContentStream,
-    noteFont: PDType0Font, lyricFont: PDType0Font?,
-    pageWidth: Float, pageHeight: Float, marginX: Float, usableWidth: Float,
+    noteFont:PDType0Font,
+    lyricFont:PDType0Font?,
+    bolderFont: PDType0Font?,
+    emmentalerfFont: PDType0Font?,
+    pageWidth: Float, pageHeight: Float, marginX: Float, marginY: Float,
+    usableWidth: Float,
     songTitle: String, songAuthor: String, songRhythm: String,
     songComposer: String, songKey: String, measure: String,
     stanza: Int, nbStanza: Int
@@ -278,46 +282,100 @@ private fun drawHeader(
     val titleFont  = lyricFont ?: noteFont
     val normalFont = lyricFont ?: noteFont
     val smallFont  = noteFont
+    val emmentalerFont = emmentalerfFont ?: noteFont
+    val boldFont = bolderFont ?: noteFont
 
     fun tw(f: PDType0Font, sz: Float, t: String) =
         try { f.getStringWidth(t.sanitize()) / 1000f * sz } catch (e: Exception) { 0f }
 
+    // ── Y calculés depuis marginY au lieu de valeurs fixes ────────────────────
+    val titleY = pageHeight - marginY - 5f
+    val line2Y = pageHeight - marginY - 21f
+    val line3Y = pageHeight - marginY - 33f
+    val sepY   = line3Y - 5f
+
     // Ligne 1 — Titre centré
     val titleSize = 15f
-    val titleW    = tw(titleFont, titleSize, songTitle)
+    val titleW = tw(titleFont, titleSize, songTitle)
     cs.beginText(); cs.setFont(titleFont, titleSize)
-    cs.newLineAtOffset(marginX + (usableWidth - titleW) / 2f, pageHeight - 48f)
-    cs.showText(songTitle.sanitize()); cs.endText()
+    cs.newLineAtOffset(marginX + (usableWidth - titleW) / 2f, titleY)
+    cs.showText(songTitle.sanitize())
+    cs.endText()
 
-    // Ligne 2 — Auteur | Compositeur
-    val line2Y = pageHeight - 64f; val sz2 = 9f
+    // Ligne 2 — Author | Composer (droite)
+    val sz2 = 9f
     cs.beginText(); cs.setFont(normalFont, sz2)
     cs.newLineAtOffset(marginX, line2Y); cs.showText(songAuthor.sanitize()); cs.endText()
 
     val composerW = tw(normalFont, sz2, songComposer)
-    cs.beginText(); cs.setFont(normalFont, sz2)
+    cs.beginText();
+    cs.setFont(normalFont, sz2)
     cs.newLineAtOffset(marginX + usableWidth - composerW, line2Y)
-    cs.showText(songComposer.sanitize()); cs.endText()
+    cs.showText(songComposer.sanitize());
+    cs.endText()
 
-    // Ligne 3 — Key | Measure | Rythme
-    val line3Y  = pageHeight - 76f; val sz3 = 8f
-    val keyTxt  = "Dô dia ${songKey.sanitize()}"
-    cs.beginText(); cs.setFont(smallFont, sz3)
-    cs.newLineAtOffset(marginX, line3Y); cs.showText(keyTxt); cs.endText()
+    // Ligne 3 — Key | Measure | Rhythm
+    val sz3 = 10f
+    val keyTxt = "Dô dia "
+    cs.beginText();
+    cs.setFont(smallFont, sz3)
+    cs.newLineAtOffset(marginX, line3Y);
+    cs.showText(keyTxt);
+    cs.endText()
 
-    val keyW = tw(smallFont, sz3, keyTxt)
-    cs.beginText(); cs.setFont(smallFont, sz3)
-    cs.newLineAtOffset(marginX + keyW + 10f, line3Y)
-    cs.showText(measure.sanitize()); cs.endText()
+    val keyW_2 = tw(smallFont, sz3, keyTxt)
+    val keyTxt2 = "${songKey.sanitize()}"
+    cs.beginText(); cs.setFont(boldFont, sz3+2f)
+    cs.newLineAtOffset(marginX + keyW_2 + 3f, line3Y);
+    cs.showText(keyTxt2);
+    cs.endText()
+
+    val keyW = tw(boldFont, sz3, keyTxt+keyTxt2) + 10f
+    val sz32 = 14f
+    val splitMeaRgx = """(\d+/\d+)\s+(.*)""".toRegex()
+    val matchRes = splitMeaRgx.matchEntire(measure)
+    var timeSignature = ""
+    var titleSignature = ""
+    if(matchRes != null) {
+        timeSignature = matchRes.groupValues[1]
+        titleSignature = matchRes.groupValues[2]
+    }
+    val timesig = timeSignature.toCharArray()
+
+    var ksW = keyW
+    timesig.forEach { c ->
+        cs.beginText();
+        if(c == '/') {
+            cs.setFont(normalFont, sz32)
+            cs.newLineAtOffset(marginX + ksW + 10f, line3Y)
+            ksW += tw(normalFont, sz32, c.toString())
+        } else {
+            cs.setFont(emmentalerFont, sz32)
+            cs.newLineAtOffset(marginX + ksW + 10f, line3Y)
+            ksW += tw(emmentalerFont, sz32, c.toString())
+        }
+        cs.showText(c.toString());
+        cs.endText()
+    }
+    cs.beginText();
+    cs.setFont(smallFont, sz3)
+    cs.newLineAtOffset(marginX + ksW + 15f, line3Y)
+    cs.showText("${titleSignature}");
+    cs.endText()
 
     val rhythmW = tw(normalFont, sz3, songRhythm.sanitize())
-    cs.beginText(); cs.setFont(normalFont, sz2)
+    cs.beginText();
+    cs.setFont(normalFont, sz2)
     cs.newLineAtOffset(marginX + (usableWidth - rhythmW) / 2f, line3Y)
-    cs.showText(songRhythm.sanitize()); cs.endText()
+    cs.showText(songRhythm.sanitize());
+    cs.endText()
 
     // Ligne de séparation
-    cs.setStrokingColor(0.6f, 0.6f, 0.6f); cs.setLineWidth(0.4f)
-    cs.moveTo(marginX, line3Y - 5f); cs.lineTo(marginX + usableWidth, line3Y - 5f); cs.stroke()
+    cs.setStrokingColor(0.6f, 0.6f, 0.6f);
+    cs.setLineWidth(0.4f)
+    cs.moveTo(marginX, sepY);
+    cs.lineTo(marginX + usableWidth, sepY);
+    cs.stroke()
 }
 
 // ── actual fun ────────────────────────────────────────────────────────────────
@@ -333,8 +391,8 @@ actual fun rememberPdfExportAction(
     songAut: String,
     songComp: String,
     songRythm: String
-): () -> Unit {
-    return {
+): (PrintSettings) -> Unit {
+    return { settings: PrintSettings ->
         scope.launch(Dispatchers.IO) {
             val (pdfBytes, computedFileName) = generatePdfToBytes(
                 gridData, songTitle, measure, stanza,
@@ -360,7 +418,8 @@ private suspend fun generatePdfToBytes(
     songKey: String,
     songAut: String,
     songComp: String,
-    songRythm: String
+    songRythm: String,
+    settings: PrintSettings = defaultPrintSettings()
 ): Pair<ByteArray, String> {
 
     val tuoList = gridData.tuoList.drop(1)
@@ -370,20 +429,21 @@ private suspend fun generatePdfToBytes(
     fun getVoicesFromPrefix(syl: String): List<Int> =
         REGEX_PREFIX_DIGITS.findAll(syl).map { it.groupValues[1].toInt() }.toList()
 
-    val markerHeight  = 16f
-    val noteFontSize  = 12.5f
-    val lyricFontSize = 13.25f
-    val noteLineH     = 15f
-    val lyricLineH    = 13f
-    val extraSylLineH = 14f
-    val adjustedMargin = 14f
-    val interRowGap   = 16f
-    val marginX       = 40f
-    val marginY       = 50f
-    val headerH       = 55f
-    val pageWidth     = PDRectangle.A4.width
-    val pageHeight    = PDRectangle.A4.height
+    val markerHeight   = settings.markerHeight
+    val noteFontSize   = settings.noteFontSize
+    val lyricFontSize  = settings.lyricFontSize
+    val noteLineH      = settings.noteLineH
+    val lyricLineH     = settings.lyricLineH
+    val extraSylLineH  = settings.extraSylLineH
+    val adjustedMargin = settings.adjustedMargin
+    val interRowGap    = settings.interRowGap
+    val marginX        = settings.marginX
+    val marginY        = settings.marginY
+    val headerH        = settings.headerH
+    val pageWidth      = settings.pageWidth
+    val pageHeight     = settings.pageHeight
     val usableWidth   = pageWidth - 2 * marginX
+    val customNbGrid   = settings.nbGridOnMeasure
 
     // ── Polices ────────────────────────────────────────────────────────────────
     val noteFontBytes            = Res.readBytes("files/PTSerif-Regular.ttf")
@@ -402,8 +462,12 @@ private suspend fun generatePdfToBytes(
 
         // ── Largeur optimale de colonne ────────────────────────────────────────
         val bestColW  = bestColWidthPt(tuoList, customFont, noteFontSize, lyricFont, lyricFontSize)
-        val colCount  = ((usableWidth / bestColW).toInt()).coerceAtLeast(1)
-        val colWidth  = bestColW
+        val colCount = if (customNbGrid == 0) {
+            ((usableWidth / bestColW).toInt()).coerceAtLeast(1)
+        } else {
+            customNbGrid
+        }
+        val colWidth = usableWidth / colCount
 
         val maxSylsSize = tuoList.maxOfOrNull { tuo ->
             (1..nbStanza).maxOfOrNull { sz -> tuo.getSingleSyllable(sz).size } ?: 1
@@ -411,7 +475,7 @@ private suspend fun generatePdfToBytes(
 
         // ── Fonctions de dessin locales ────────────────────────────────────────
         fun newPage(): PDPageContentStream {
-            val page = PDPage(PDRectangle.A4)
+            val page = PDPage(settings.pdRectangle)
             doc.addPage(page)
             return PDPageContentStream(doc, page)
         }
@@ -451,27 +515,78 @@ private suspend fun generatePdfToBytes(
             cs.restoreGraphicsState()
         }
 
-        // ── Fermata (dessin vectoriel — remplace le rendu glyphe Emmentaler) ──
-        fun drawFermata(cs: PDPageContentStream, x: Float, y: Float, width: Float = 10f, height: Float = 12f) {
-            cs.setStrokingColor(0f, 0f, 0f); cs.setNonStrokingColor(0f, 0f, 0f)
-            val circleRadius = width * 0.22f
-            val circleX = x + width / 2
-            val circleY = y + height * 0.25f
-            val k = 0.5522847498f
-            cs.moveTo(circleX + circleRadius, circleY)
-            cs.curveTo(circleX + circleRadius, circleY + circleRadius * k, circleX + circleRadius * k, circleY + circleRadius, circleX, circleY + circleRadius)
-            cs.curveTo(circleX - circleRadius * k, circleY + circleRadius, circleX - circleRadius, circleY + circleRadius * k, circleX - circleRadius, circleY)
-            cs.curveTo(circleX - circleRadius, circleY - circleRadius * k, circleX - circleRadius * k, circleY - circleRadius, circleX, circleY - circleRadius)
-            cs.curveTo(circleX + circleRadius * k, circleY - circleRadius, circleX + circleRadius, circleY - circleRadius * k, circleX + circleRadius, circleY)
+        fun drawFermata(cs: PDPageContentStream, x: Float, y: Float, scale: Float = 1f) {
+            fun px(svgX: Float) = x + svgX * scale
+            fun py(svgY: Float) = y + svgY * scale
+
+            fun curveTo(
+                cp1x: Float, cp1y: Float,
+                cp2x: Float, cp2y: Float,
+                ex: Float, ey: Float
+            ) = cs.curveTo(px(cp1x), py(cp1y), px(cp2x), py(cp2y), px(ex), py(ey))
+
+            fun drawEllipse(cx: Float, cy: Float, rx: Float, ry: Float) {
+                val k = 0.5523f
+                val left   = cx - rx;  val right  = cx + rx
+                val bottom = cy - ry;  val top    = cy + ry
+
+                cs.moveTo(px(right), py(cy))
+                // quart haut-droit
+                cs.curveTo(
+                    px(right),       py(cy + ry * k),
+                    px(cx + rx * k), py(top),
+                    px(cx),          py(top)
+                )
+                // quart haut-gauche
+                cs.curveTo(
+                    px(cx - rx * k), py(top),
+                    px(left),        py(cy + ry * k),
+                    px(left),        py(cy)
+                )
+                // quart bas-gauche
+                cs.curveTo(
+                    px(left),        py(cy - ry * k),
+                    px(cx - rx * k), py(bottom),
+                    px(cx),          py(bottom)
+                )
+                // quart bas-droit
+                cs.curveTo(
+                    px(cx + rx * k), py(bottom),
+                    px(right),       py(cy - ry * k),
+                    px(right),       py(cy)
+                )
+                cs.closePath()
+            }
+
+            cs.setNonStrokingColor(0f, 0f, 0f)   // RGB noir
+            cs.moveTo(px(0.3034f), py(0.6922f))
+
+            // Dôme extérieur — côté gauche
+            curveTo(2.6605f, 16.6051f,  13.8570f, 30.7498f,  28.0000f, 30.7498f)
+            // Dôme extérieur — côté droit
+            curveTo(42.1430f, 30.7498f, 53.3395f, 16.6051f,  55.6966f,  0.6922f)
+
+            // Épaisseur bord droit
+            curveTo(55.8145f,  0.1028f, 52.8680f,  0.1028f,  52.7502f,  0.6922f)
+
+            // Dôme intérieur — côté droit
+            curveTo(49.8037f, 11.8901f, 42.1430f, 22.4987f,  28.0000f, 22.4987f)
+            // Dôme intérieur — côté gauche
+            curveTo(13.8570f, 22.4987f,  6.1963f, 11.8901f,   3.2498f,  0.6922f)
+
+            // Épaisseur bord gauche
+            curveTo(3.1320f,  0.1028f,  0.1855f,  0.1028f,   0.3034f,  0.6922f)
+
+            cs.closePath()
             cs.fill()
-            cs.setLineWidth(1.5f)
-            val arcStartX = x + width * 0.2f; val arcStartY = y + height * 0.55f
-            val arcPeakX  = x + width / 2;    val arcPeakY  = y + height * 0.85f
-            val arcEndX   = x + width * 0.8f; val arcEndY   = y + height * 0.55f
-            cs.moveTo(arcStartX, arcStartY)
-            cs.curveTo(arcStartX + width * 0.15f, arcPeakY, arcPeakX - width * 0.15f, arcPeakY, arcPeakX, arcPeakY)
-            cs.curveTo(arcPeakX + width * 0.15f, arcPeakY, arcEndX - width * 0.15f, arcStartY, arcEndX, arcStartY)
-            cs.stroke()
+
+            drawEllipse(
+                cx = 28.0000f,
+                cy =  5.8492f,
+                rx =  5.5983f,
+                ry =  5.5990f
+            )
+            cs.fill()
         }
 
         // ── drawMarkers ────────────────────────────────────────────────────────
@@ -493,7 +608,7 @@ private suspend fun generatePdfToBytes(
 
             // Point d'orgue → drawFermata (pas de GeneralPath sur Android)
             if (markerText.contains("𝄐") || tuo.pTemplate.template.contains("𝄐")) {
-                drawFermata(cs, colX + colWidth / 2 - 5f, markerY - 2f, 10f, 12f)
+                drawFermata(cs, colX + colWidth / 2 - 5f, markerY - 2f, 0.3f)
             }
 
             // Marqueur texte
@@ -540,8 +655,8 @@ private suspend fun generatePdfToBytes(
         var y  = pageHeight - marginY - headerH
 
         drawHeader(
-            cs, customFont, lyricFont,
-            pageWidth, pageHeight, marginX, usableWidth,
+            cs, customFont, lyricFont, markerBoldFont, markerEmmetFont,
+            pageWidth, pageHeight, marginX, marginY, usableWidth,
             songTitle    = songTitle,
             songAuthor   = songAut,
             songRhythm   = songRythm,
@@ -812,7 +927,7 @@ private suspend fun generatePdfToBytes(
                             val lignePrincipaleEstLibre = !REGEX_HAS_LYRIC.containsMatchIn(cleanSyl0) ||
                                     cleanSyl0.all { it == '―' || it == '-' || it == '—' }
 
-                            val isAllZeroSpacing = customSpacings.all { it == 0 }
+//                            val isAllZeroSpacing = customSpacings.all { it == 0 }
 
                             if (prefixes.contains(1) && isAllZeroSpacing && lignePrincipaleEstLibre) {
                                 // FORCE LE DESSIN SUR LA LIGNE PRINCIPALE (SYL0)

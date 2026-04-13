@@ -16,4 +16,4 @@ expect fun rememberPdfExportAction(
     songAut: String,
     songComp: String,
     songRythm: String
-): () -> Unit
+): (PrintSettings) -> Unit

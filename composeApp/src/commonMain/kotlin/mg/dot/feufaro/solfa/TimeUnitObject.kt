@@ -560,7 +560,9 @@ fun LazyVerticalGridTUO(
         val itemMinBaseWidth = bestTUOWidth(tuoList)
         val gridWidthDp = with(density) { gridWidthPx.toDp() }
 
-        val gridColumnCount: Int = remember(gridWidthDp, itemMinBaseWidth, columnGroup) {
+        val gridCount by sharedScreenModel.gridCount.collectAsState()
+
+        var gridColumnCount: Int = remember(gridWidthDp, itemMinBaseWidth, columnGroup) {
             if (gridWidthDp == 0.dp) return@remember columnGroup
             var calculatedCols =
                 (gridWidthDp / (itemMinBaseWidth + horizontalArrangementSpacing)).toInt()
@@ -572,6 +574,7 @@ fun LazyVerticalGridTUO(
             val actualColumnCount: Int = calculatedCols.coerceAtLeast(columnGroup)
             actualColumnCount
         }
+        gridColumnCount += gridCount
         val flowRowSize: Float = 0.98f / gridColumnCount
 
         val currentStanza = viewModel.stanza

@@ -183,6 +183,20 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             _activeIndex.value = clamped
         }
     }
+    private val _gridCount = MutableStateFlow(0)
+    val gridCount: StateFlow<Int> = _gridCount.asStateFlow()
+
+    fun addGridCount(nbGrid: Int) {
+        _gridCount.value += nbGrid
+    }
+    fun descGridCount(nbGrid: Int) {
+        if(_gridCount.value > 0) {
+            _gridCount.value -= nbGrid
+        }
+    }
+    fun resetGridCount() {
+        _gridCount.value = 0
+    }
     fun seekToGrid(gridIndex: Int) {
         _mediaPlayer?.seekToGrid(gridIndex)
     }
@@ -327,6 +341,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun loadNewSong(newMidiFile: String) {
         _mediaPlayer?.stop()
         _mediaPlayer?.release()
+        _stanza.value = 1
         _mediaPlayer = null
         _isPos.value = true
         _isPlay.value = false
@@ -436,6 +451,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _tuoTimestamps.value   = emptyList()
         updateSearchTxt("")
         tempTimeUnitObjectList.clear()
+        resetGridCount()
     }
 
     fun lastTUO(): TimeUnitObject? {
@@ -464,7 +480,6 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         } catch (e: NumberFormatException) {
             _stanza.value = 0
         }
-        loadNewSong("whawyd3.mid")
     }
 
     fun setSongKey(theSongKey: String) {

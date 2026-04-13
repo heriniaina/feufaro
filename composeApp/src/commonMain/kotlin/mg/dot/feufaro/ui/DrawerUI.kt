@@ -18,14 +18,17 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import mg.dot.feufaro.data.getDrawerItems
+import mg.dot.feufaro.pdf.PrintSettings
+import mg.dot.feufaro.pdf.defaultPrintSettings
+import mg.dot.feufaro.ui.PrintSettingsDialog
 import mg.dot.feufaro.pdf.rememberPdfExportAction
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
@@ -111,7 +114,10 @@ LaunchedEffect(isPlay, isPos) {
             )
     }, content = {
         val scope = rememberCoroutineScope()
-        val pdfExportAction: () -> Unit = rememberPdfExportAction(
+        var showPrintSettings by remember { mutableStateOf(false) }
+        var pendingPrintSettings by remember { mutableStateOf<PrintSettings?>(null) }
+
+        val pdfExportAction: (PrintSettings) -> Unit = rememberPdfExportAction(
             scope = scope,
             fileRepository = solfaScreenModel.fileRepository,
             gridData = sharedScreenModel.currentGridData,
@@ -124,6 +130,17 @@ LaunchedEffect(isPlay, isPos) {
             songComp = songComposer,
             songRythm = songRhythm
         )
+
+        if (showPrintSettings) {
+            PrintSettingsDialog(
+                initialSettings = defaultPrintSettings(),
+                onDismiss = { showPrintSettings = false },
+                onConfirm = { settings ->
+                    showPrintSettings = false
+                    pdfExportAction(settings)
+                }
+            )
+        }
         Scaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0), topBar = {
             TopAppBar(
                 modifier = Modifier.height(55.dp).windowInsetsPadding(WindowInsets.statusBars), title = {
@@ -176,6 +193,42 @@ LaunchedEffect(isPlay, isPos) {
                         enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
                         exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
                     ) {
+                        Row {
+                            Column {
+                                FloatingActionButton(
+                                    onClick = {
+                                        sharedScreenModel.descGridCount(1)
+                                    }, modifier = Modifier.size(30.dp).alpha(0.45f)
+                                ) {
+                                    Icon(
+                                        Icons.Default.Remove,
+                                        contentDescription = null,
+                                        tint = Color.Blue
+                                    )
+                                }
+                            }
+                            Column {
+                                FloatingActionButton(
+                                    onClick = {
+                                        sharedScreenModel.addGridCount(1)
+                                    }, modifier = Modifier.size(30.dp).alpha(0.45f)
+                                ) {
+                                    Icon(
+                                        Icons.Default.Add,
+                                        contentDescription = null,
+                                        tint = Color.Blue
+                                    )
+                                }
+                            }
+                        }
+
+
+                    }
+                    AnimatedVisibility(
+                        visible = isExpanded and !showMidiCtrl,
+                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                    ) {
                         FloatingActionButton(
                             onClick = {
                                 sharedScreenModel.toggleQRCodeVisibility()
@@ -198,7 +251,7 @@ LaunchedEffect(isPlay, isPos) {
                     ) {
                         FloatingActionButton(
                             onClick = {
-                                pdfExportAction()
+                                showPrintSettings = !showPrintSettings
                             }, modifier = Modifier.alpha(0.45f)
                         ) {
                             Icon(
