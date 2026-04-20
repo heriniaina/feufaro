@@ -1,7 +1,13 @@
 package mg.dot.feufaro
 
 import android.Manifest
+import android.app.ComponentCaller
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.util.Base64
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,6 +19,8 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import org.koin.androidx.compose.KoinAndroidContext
+import java.io.File
+import java.util.zip.GZIPInputStream
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,6 +34,7 @@ class MainActivity : ComponentActivity() {
         setFilePickerActivity(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         hideSystemBar()
+        intent?.let { handleDeepLinkIntent(it) }
 
 
         setContent {
@@ -33,6 +42,93 @@ class MainActivity : ComponentActivity() {
                 App()
             }
         }
+    }
+    @Suppress("OVERRIDE_DEPRECATION")
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleDeepLinkIntent(intent)
+    }
+    override fun onNewIntent(intent: Intent, caller: ComponentCaller) {
+        super.onNewIntent(intent, caller)
+        setIntent(intent)
+        handleDeepLinkIntent(intent)
+    }
+
+    private fun decodeAndDecompress(base64Data: String): String {
+        return try {
+            val compressedBytes = Base64.decode(base64Data, Base64.URL_SAFE)
+            java.util.zip.GZIPInputStream(compressedBytes.inputStream()).bufferedReader(Charsets.UTF_8).use {
+                it.readText()
+            }
+        } catch (e: Exception) {
+            println("Decompression Error: ${e.message}")
+            base64Data
+        }
+    }
+    private fun handleDeepLinkIntent(intent: Intent) {
+        println("DeepLink: intent reçu = ${intent.data}")
+
+        val data: Uri = intent.data ?: run {
+            println("DeepLink: data est null")
+            return
+        }
+
+        println("DeepLink: scheme=${data.scheme} host=${data.host}")
+
+        if (data.scheme != "feufaro" || data.host != "song") {
+            println("DeepLink: scheme/host incorrect")
+            return
+        }
+
+        val encodedData = data.getQueryParameter("file") ?: run {
+            println("DeepLink: paramètre 'file' introuvable")
+            return
+        }
+        val rawContent = decodeAndDecompress(encodedData)
+
+        println("DeepLink: rawContent = $rawContent")
+
+        val fileName = rawContent
+            .split("|")
+            .firstOrNull { it.startsWith("t:") }
+            ?.removePrefix("t:")
+            ?.trim()
+
+        println("DeepLink: fileName extrait = $fileName")
+
+        if (fileName.isNullOrBlank()) {
+            println("DeepLink: fileName vide ou null")
+            return
+        }
+
+        val docsDir = Environment.getExternalStoragePublicDirectory(
+            Environment.DIRECTORY_DOCUMENTS
+        )
+        println("DeepLink: docsDir = ${docsDir.absolutePath}, exists=${docsDir.exists()}")
+
+        val appDir = File(docsDir, "Feufaro")
+        appDir.mkdirs()
+//        docsDir.mkdirs()
+
+        val file = File(appDir, "$fileName.txt")
+
+        try {
+            file.writeText(rawContent)
+            println("DeepLink: fichier créé → ${file.absolutePath}")
+            DeepLinkHandler.hasConsumedDeepLink = true
+            DeepLinkHandler.handleSongContent(rawContent, file.absolutePath)
+        } catch (e: Exception) {
+            println("DeepLink: ERREUR écriture fichier → ${e.message}")
+        }
+    }
+
+    private fun extractFileName(content: String): String? {
+        return content
+            .split("|")
+            .firstOrNull { it.startsWith("H:") }
+            ?.removePrefix("H:")
+            ?.trim()
     }
     private fun hideSystemBar() {
         // Pour les versions d'Android plus récentes (API 30+)

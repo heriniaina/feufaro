@@ -43,11 +43,17 @@ fun App() {
 
     LaunchedEffect(currentDisplayConfig) {
         if (currentDisplayConfig.playlist.isNotEmpty()) {
-            try {
+            if (DeepLinkHandler.hasConsumedDeepLink) {
                 sharedScreenModel.setPlaylist(currentDisplayConfig.playlist)
-                solfaScreenModel.reload()
-            } catch (e: Exception) {
-                println("Error loading playlist : ${e.message}")
+            } else {
+                if(sharedScreenModel.activeFilePath.value.isEmpty()) {
+                    try {
+                        sharedScreenModel.setPlaylist(currentDisplayConfig.playlist)
+                        solfaScreenModel.reload()
+                    } catch (e: Exception) {
+                        println("Error loading playlist : ${e.message}")
+                    }
+                }
             }
         }
     }

@@ -46,7 +46,14 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
                 }
 
                 else -> {
-                    File(filePath).readLines()
+                    val file = File(filePath)
+                    println("AndroidRead: Tentative sur ${file.absolutePath}")
+                    println("AndroidRead: Existe=${file.exists()} | Lisible=${file.canRead()}")
+
+                    if (!file.exists()) {
+                        throw IOException("Le fichier n'existe pas : $filePath")
+                    }
+                    file.bufferedReader(Charsets.UTF_8).useLines { it.toList() }
                 }
             }
         } catch (e: IOException) {
@@ -77,32 +84,37 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
         if (!file.exists()) throw IOException("File not found: ${file.absolutePath}")
         file.readBytes()
     }*/
-    override suspend fun saveLocalFile(filePath: String, data: ByteArray) {
-        val cleanPath = if (filePath.contains("/storage/emulated/0/")) {
-            filePath.substring(filePath.indexOf("/storage/emulated/0/"))
+    override suspend fun saveLocalFile(filePath: String, data: ByteArray) = withContext(Dispatchers.IO) {
+        val file = if (filePath.contains("/") ) {
+            File(filePath)
         } else {
-            filePath
+            File(getAppPublicFolder(), filePath)
         }
 
-        val file = File(cleanPath)
         try {
             file.parentFile?.mkdirs()
             file.writeBytes(data)
-            println("Fichier sauvegardé avec succès dans : ${file.absolutePath}")
-            openPdfFile(context = context, filePath = file.absolutePath)
+            println("Fichier sauvegardé dans : ${file.absolutePath}")
+
+            if (file.extension.lowercase() == "pdf") {
+                openPdfFile(context = context, filePath = file.absolutePath)
+            }
         } catch (e: Exception) {
             e.printStackTrace()
             throw e
         }
     }
-    // Internal files
-    /*override fun getFileName(shortName: String): String {
-        return File(context.filesDir, shortName).absolutePath
-    }*/
+    private fun getAppPublicFolder(): File {
+        val publicDocsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
+        val appDir = File(publicDocsDir, "Feufaro")
+        if (!appDir.exists()) {
+            appDir.mkdirs()
+        }
+        return appDir
+    }
 
     override fun pickSavePath(defaultName: String): String? {
-        val downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-        return File(downloadDir, defaultName).absolutePath
+        return File(getAppPublicFolder(), defaultName).absolutePath
     }
     suspend fun openPdfFile(context: Context, filePath: String) {
         val file = File(filePath)
@@ -115,10 +127,9 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
             file
         )
 
-        // uvrir un PDF
         val intent = Intent(Intent.ACTION_VIEW).apply {
             setDataAndType(uri, "application/pdf")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) // Important !
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
 

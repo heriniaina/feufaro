@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
+import mg.dot.feufaro.DeepLinkHandler
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.GridTUOData
@@ -94,6 +95,14 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun toggleQRCodeVisibility() {
         _isQRCodeVisible.value = !_isQRCodeVisible.value
     }
+    val qrCodeContent: State<String?>
+        get() = mutableStateOf(
+            _activeFilePath.value.takeIf { it.isNotBlank() }?.let { path ->
+                val fileName = path.substringAfterLast("/").substringAfterLast("\\")
+                "feufaro://song?file=${fileName}"
+            }
+        )
+
     fun updateSearchTxt(searchValue: String) {
         _searchTitle.value = searchValue
     }
@@ -341,7 +350,6 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun loadNewSong(newMidiFile: String) {
         _mediaPlayer?.stop()
         _mediaPlayer?.release()
-        _stanza.value = 1
         _mediaPlayer = null
         _isPos.value = true
         _isPlay.value = false

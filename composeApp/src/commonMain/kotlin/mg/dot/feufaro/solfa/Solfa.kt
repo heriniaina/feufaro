@@ -175,7 +175,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         }
     }
 
+    fun resetShared() {
+        sharedScreenModel.reset()
+    }
     fun parse(sourceFile: String) {
+        println("37: lFL bien reçu $sourceFile")
         currentFile = sourceFile
         val parseScope = CoroutineScope(Dispatchers.Default)
         parseScope.launch {
@@ -224,7 +228,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             val midiWriter = MidiWriterKotlin(fileRepository)
             midiWriter.process(pitches)
             midiWriter.save("whawyd3.mid")
-
+            sharedScreenModel.setStanza(1)
         }
     }
 

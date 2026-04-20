@@ -93,8 +93,11 @@ LaunchedEffect(isPlay, isPos) {
             focusRequester.requestFocus()
         }
     }
+    val fileContent = sharedScreenModel.fileContent.value ?: ""
     LaunchedEffect(Unit) {
-        sharedScreenModel.loadNewSong("$midiFile")
+        if(fileContent == "") {
+            sharedScreenModel.loadNewSong("$midiFile")
+        }
     }
     ModalNavigationDrawer(drawerState = drawerState, drawerContent = {
         SimpleDrawerContent(
@@ -134,6 +137,7 @@ LaunchedEffect(isPlay, isPos) {
         if (showPrintSettings) {
             PrintSettingsDialog(
                 initialSettings = defaultPrintSettings(),
+//                nbStanza = nbStanzas,
                 onDismiss = { showPrintSettings = false },
                 onConfirm = { settings ->
                     showPrintSettings = false

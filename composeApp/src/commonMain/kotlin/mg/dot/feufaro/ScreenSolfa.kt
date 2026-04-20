@@ -22,6 +22,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +47,7 @@ import mg.dot.feufaro.ui.MainScreenWithDrawer
 import kotlin.math.roundToInt
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.ui.MyVerticalScrollbar
@@ -56,7 +59,6 @@ object ScreenSolfa : Screen {
     override fun Content() {
         val solfaScreenModel = koinScreenModel<SolfaScreenModel>()
         var menuPosition by remember { mutableStateOf(Offset.Zero) }
-        var showContextualMenu by remember { mutableStateOf(false) }
         var gridWidthPx by rememberSaveable { mutableStateOf(0) }
         val sharedScreenModel = koinScreenModel<SharedScreenModel>()
         val tuoList by sharedScreenModel.tuoList.collectAsState()
@@ -69,7 +71,20 @@ object ScreenSolfa : Screen {
 
         var isScanning by remember { mutableStateOf(false) }
         var qrCodeResult by remember { mutableStateOf("Aucun code scanné") }
+        LaunchedEffect(Unit) {
+            DeepLinkHandler.onSongReceived = { content, filePath ->
+                println("2DeepLink: LaunchedEffect reçoit → $filePath")
+                sharedScreenModel.reset()
+                solfaScreenModel.loadFromFile(filePath)
+            }
+//            DeepLinkHandler.consumePending("")
+        }
 
+        DisposableEffect(Unit) {
+            onDispose {
+                DeepLinkHandler.onSongReceived = null
+            }
+        }
 
         MainScreenWithDrawer(
             solfaScreenModel,
