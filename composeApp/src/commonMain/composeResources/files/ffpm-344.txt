@@ -1,0 +1,8 @@
+M0:|t:FFPM 344 Fiadanana be|a:P. Anderssen, 1851 - 1935 P.M.  Rajaobelona, 1868 - 1938|h:W.H. Doane, 1832 - 1915|c:E|m:4/4 Faly
+U0:zC:y 4y4/22 4y4/22 4y422 4y4/y 4y4/22 4y4/22 422422 4y$Q4/y 4y4211 4y4/y 4y4y 4y4/y 444y 444/4 22y(44) C
+N1:mfssssdrmmmmrmffmfmflsFsmfssssdrmmmmmmrssFslttls mfs-3d'm-r-3 rmf-3sfm-3 mfs--d'tl--td'slfmrd
+N2:ddmmmms,s,ddddt,drrDrDrfmRmddmmmms,s,ddddddrrrrrrrrdt, drm---mzdt,---t,dr---t,rd---dt,d--ddrDrrdddrdt,d
+N3:ssssssmfssssssssssssssssssssssmfsssssssttltFssFs z3sssszsssss z3sssssssss sssfmmsfsfssmflsfm
+N4:dddddddddddddds,s,s,s,s,s,ddddddddddddddddddt,s,t,rrrrrrs, z3ddddzds,s,s,s, z3s,s,s,s,s,dddddrmrdddfmrfmdf,f,s,-d
+O1:v34:_3Mi_aingà hody_ ao hody ao/_3Mi_aingà hatrizao, hatrizao, Mba modia izao, Mba modia izao
+Y1:Fi_adanana be,/Hasambarana re,/No mi_andry antsika\ ao an-danitra e,/Ka andeha handao/I\zao tontolo izao,/Ka hitady toko_a i\lay tany vaovao/${O:1}Mi_aingà_4 hody ao._3/Mi_aingà_3 hatrizao._3/Mba modia_2 hi_anao,_2/Ao amin'i Jesosy
