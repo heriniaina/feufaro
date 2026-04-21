@@ -587,6 +587,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 '@' -> {
                     if (lastNoteString == "z") {
                         midiDuration += nextDuration
+                        nextDuration = 0
                     } else {
                         pushMidi()
                     }
