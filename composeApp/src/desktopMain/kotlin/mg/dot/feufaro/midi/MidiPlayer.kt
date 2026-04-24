@@ -101,7 +101,7 @@ actual class FMediaPlayer actual constructor(
 
                     val isDcNearEnd = pendingDc != null && (totalGrids - pendingDc.gridIndex) <= 2
 
-                    if (isDcNearEnd && pendingDc != null) {
+                    if (isDcNearEnd) {
                         println("onFinished : DC pending → saut direct vers ${pendingDc.targetGrid}")
                         pendingDc.alreadyDone = true
                         seekToGrid(pendingDc.targetGrid)

@@ -27,7 +27,7 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
-    
+
     jvm("desktop")
 
     afterEvaluate {
@@ -45,7 +45,7 @@ kotlin {
     }
     sourceSets {
         val desktopMain by getting
-        
+
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
@@ -146,5 +146,57 @@ compose.desktop {
                 isEnabled.set(false)
             }
         }
+    }
+}
+val generateFilesIndex = tasks.register("generateFilesIndex") {
+    val resourcesDir = file("src/commonMain/composeResources/files")
+    val outputFile = file("src/commonMain/composeResources/files/feuList.json")
+
+    inputs.dir(resourcesDir)
+    outputs.file(outputFile)
+
+    doLast {
+        if (resourcesDir.exists()) {
+            val files = resourcesDir.listFiles()
+                ?.filter { it.extension == "txt" && it.name != "feuList.json" }
+                ?.sortedBy { it.name } ?: emptyList()
+
+            val jsonContent = buildString {
+                append("{\n")
+                append("  \"internalFeu\": [\n")
+
+                files.forEachIndexed { index, file ->
+                    var title = "Sans titre"
+                    file.useLines { lines ->
+                        for (l in lines) {
+                            if (l.contains("|t:")) {
+                                title = l.substringAfter("|t:").substringBefore("|").trim()
+                                title = title.replace("\"", "\\\"")
+                                break
+                            }
+                        }
+                    }
+
+                    append("    {\n")
+                    append("      \"id\": ${index + 1},\n")
+                    append("      \"fileName\": \"${file.name}\",\n")
+                    append("      \"title\": \"$title\",\n")
+                    append("      \"path\": \"assets://${file.name}\"\n")
+                    append("    }${if (index < files.size - 1) "," else ""}\n")
+                }
+
+                append("  ]\n")
+                append("}")
+            }
+
+            outputFile.writeText(jsonContent)
+            println("Index JSON généré : ${files.size} fichiers.")
+        }
+    }
+}
+tasks.configureEach {
+    if (name.startsWith("copyNonXmlValueResources") ||
+        name.startsWith("generateComposeResClass")) {
+        dependsOn(generateFilesIndex)
     }
 }

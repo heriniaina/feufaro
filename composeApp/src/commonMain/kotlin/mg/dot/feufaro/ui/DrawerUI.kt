@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import mg.dot.feufaro.data.getDrawerItems
 import mg.dot.feufaro.pdf.PrintSettings
 import mg.dot.feufaro.pdf.defaultPrintSettings
 import mg.dot.feufaro.ui.PrintSettingsDialog
@@ -46,7 +45,7 @@ fun MainScreenWithDrawer(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
-    val items = getDrawerItems()
+    val items by sharedScreenModel.drawerItems.collectAsState()
 
     val songTitle = sharedScreenModel.songTitle.collectAsState().value
     val filteredSongs by sharedScreenModel.filteredSongs.collectAsState()

@@ -3,6 +3,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import cafe.adriel.voyager.core.model.ScreenModel
+import cafe.adriel.voyager.core.model.screenModelScope
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -12,11 +13,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import mg.dot.feufaro.DeepLinkHandler
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.GridTUOData
-import mg.dot.feufaro.data.getDrawerItems
+import mg.dot.feufaro.data.getDynamicDrawerItems
 import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.midi.FMediaPlayer
 import mg.dot.feufaro.viewmodel.MidiMarkers
@@ -63,6 +65,19 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     private val _searchTitle = MutableStateFlow<String>("")
     val searchTitle: StateFlow<String> = _searchTitle.asStateFlow()
 
+    private val _drawerItems = MutableStateFlow<List<DrawerItem>>(emptyList())
+    val drawerItems: StateFlow<List<DrawerItem>> = _drawerItems.asStateFlow()
+
+    init {
+        loadItems()
+    }
+
+    private fun loadItems() {
+        screenModelScope.launch {
+            _drawerItems.value = getDynamicDrawerItems()
+        }
+    }
+
     @OptIn(ExperimentalCoroutinesApi::class)
     val filteredSongs: StateFlow<List<DrawerItem>> = searchTitle
         .mapLatest { currentTitle ->
@@ -70,7 +85,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             return@mapLatest if(searchTxt.isEmpty()) {
                 emptyList()
             } else {
-                getDrawerItems().filter { item ->
+                drawerItems.value.filter { item ->
                     item.contentTitle.contains(searchTxt, ignoreCase = true)
                 }
             }
