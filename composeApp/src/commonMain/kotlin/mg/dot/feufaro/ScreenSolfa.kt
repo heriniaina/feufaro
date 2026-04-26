@@ -67,6 +67,7 @@ object ScreenSolfa : Screen {
         val gridTUOData = GridTUOData(measure, tuoList, stanza)
         val coroutineScope = rememberCoroutineScope()
         val scrollState = rememberScrollState()
+        var showContextualMenu = false
         var  viewportHeight by remember { mutableStateOf(0) }
 
         var isScanning by remember { mutableStateOf(false) }
@@ -154,7 +155,7 @@ object ScreenSolfa : Screen {
                             )
                             Text(text = measureString)
                             Text(text = "Stanza: $stanza")
-                            ScreenTranspose.Content()
+                            //ScreenTranspose.Content()
                         }
                         LazyVerticalGridTUO(
                             gridTUOData,
