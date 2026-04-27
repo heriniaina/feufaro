@@ -168,7 +168,9 @@ fun SimpleDrawerContent(
                                         selected = isSelected,
                                         onClick = {
                                             scope.launch { drawerState.close() }
+                                            sharedScreenModel.reset()
                                             solfaScreenModel.loadFromFile(item.path)
+                                            onSongSelected(midi)
                                         },
                                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp),
                                         colors = NavigationDrawerItemDefaults.colors(
