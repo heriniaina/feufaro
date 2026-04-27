@@ -88,7 +88,7 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
         val file = if (filePath.contains("/") ) {
             File(filePath)
         } else {
-            File(getAppPublicFolder(), filePath)
+            File(getPAppPublicFolder(), filePath)
         }
 
         try {
@@ -104,7 +104,15 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
             throw e
         }
     }
-    private fun getAppPublicFolder(): File {
+    override suspend fun getAppPublicFolder(): File {
+        val publicDocsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
+        val appDir = File(publicDocsDir, "Feufaro")
+        if (!appDir.exists()) {
+            appDir.mkdirs()
+        }
+        return appDir
+    }
+    private fun getPAppPublicFolder(): File {
         val publicDocsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
         val appDir = File(publicDocsDir, "Feufaro")
         if (!appDir.exists()) {
@@ -114,7 +122,7 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
     }
 
     override fun pickSavePath(defaultName: String): String? {
-        return File(getAppPublicFolder(), defaultName).absolutePath
+        return File(getPAppPublicFolder(), defaultName).absolutePath
     }
     suspend fun openPdfFile(context: Context, filePath: String) {
         val file = File(filePath)

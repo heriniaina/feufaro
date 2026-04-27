@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -18,10 +20,11 @@ import mg.dot.feufaro.DeepLinkHandler
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.GridTUOData
-import mg.dot.feufaro.data.getDynamicDrawerItems
+import mg.dot.feufaro.data.getCombinedList
 import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.midi.FMediaPlayer
 import mg.dot.feufaro.viewmodel.MidiMarkers
+import java.io.File
 
 class SharedScreenModel(private val fileRepository: FileRepository) : ScreenModel {
     private val _nextLabel = MutableStateFlow<String>("Next ...")
@@ -68,13 +71,127 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     private val _drawerItems = MutableStateFlow<List<DrawerItem>>(emptyList())
     val drawerItems: StateFlow<List<DrawerItem>> = _drawerItems.asStateFlow()
 
+    val internalItems: StateFlow<List<DrawerItem>> = _drawerItems
+        .map { list -> list.filter { it.path.startsWith("assets://") } }
+        .stateIn(screenModelScope, SharingStarted.Lazily, emptyList())
+
+    val externalItems: StateFlow<List<DrawerItem>> = _drawerItems
+        .map { list ->
+            list.filter { !it.path.startsWith("assets://") }
+                .sortedByDescending { item: DrawerItem ->
+                try {
+                    File(item.path).lastModified()
+                } catch (e: Exception) {
+                    0L
+                }
+            }
+        }
+        .stateIn(screenModelScope, SharingStarted.Lazily, emptyList())
+
+    private val playlistFilename = "playlist.json"
+    private val _playlistPaths = MutableStateFlow<List<String>>(emptyList())
+    val playlistItems: StateFlow<List<DrawerItem>> = combine(_playlistPaths, _drawerItems) { paths, allItems ->
+        paths.mapNotNull { path -> allItems.find { it.path == path } }
+    }.stateIn(screenModelScope, SharingStarted.Lazily, emptyList())
+
+    fun savePlaylistToDisk(playlist: List<String>) {
+        screenModelScope.launch {
+            try {
+                val itemsJson = playlist.joinToString(
+                    separator = "\",\"",
+                    prefix = "[\"",
+                    postfix = "\"]"
+                ).replace("[\"\"]", "[]")
+
+                val finalJson = "{\"playlist\": $itemsJson}"
+
+                val data = finalJson.encodeToByteArray()
+
+                fileRepository.saveLocalFile(playlistFilename, data)
+
+                println("Playlist sauvegardée avec succès !")
+            } catch (e: Exception) {
+                println("Erreur lors de la sauvegarde : ${e.message}")
+            }
+        }
+    }
+    fun toggleFavorite(path: String) {
+        val current = _playlistPaths.value.toMutableList()
+        if (current.contains(path)) {
+            current.remove(path)
+        } else {
+            current.add(path)
+        }
+        _playlistPaths.value = current
+        savePlaylistToDisk(current)
+    }
+
+    fun moveUp(index: Int) {
+        if (index > 0) {
+            val current = _playlistPaths.value.toMutableList()
+            val item = current.removeAt(index)
+            current.add(index - 1, item)
+            _playlistPaths.value = current
+            savePlaylistToDisk(current)
+        }
+    }
+    fun moveToTop(index: Int) {
+        val current = _playlistPaths.value.toMutableList()
+        val item = current.removeAt(index)
+        current.add(0, item)
+        _playlistPaths.value = current
+        savePlaylistToDisk(current)
+    }
+
+    fun moveDown(index: Int) {
+        val current = _playlistPaths.value.toMutableList()
+        if (index < current.size - 1) {
+            val item = current.removeAt(index)
+            current.add(index + 1, item)
+            _playlistPaths.value = current
+            savePlaylistToDisk(current)
+        }
+    }
+
+    fun isInPlaylist(path: String): Boolean {
+        return _playlistPaths.value.contains(path)
+    }
     init {
         loadItems()
     }
 
-    private fun loadItems() {
+    fun loadItems() {
         screenModelScope.launch {
-            _drawerItems.value = getDynamicDrawerItems()
+            _drawerItems.value = getCombinedList(fileRepository)
+        }
+        loadPlaylistFromDisk()
+    }
+
+    private fun loadPlaylistFromDisk() {
+        screenModelScope.launch {
+            try {
+                val publicFolder = fileRepository.getAppPublicFolder()
+                val playlistFilePath = "$publicFolder/$playlistFilename"
+
+                val jsonString = fileRepository.readFileContent(playlistFilePath)
+
+                if (jsonString.isNotBlank()) {
+                    val paths = jsonString
+                        .replace("{\"playlist\":", "")
+                        .replace("}", "")
+                        .replace("[", "")
+                        .replace("]", "")
+                        .replace("\"", "")
+                        .split(",")
+                        .map { it.trim() }
+                        .filter { it.isNotBlank() }
+
+                    _playlistPaths.value = paths
+                    println("Playlist chargée : ${paths.size} chants")
+                }
+            } catch (e: Exception) {
+                println("Erreur lors du chargement de la playlist : ${e.message}")
+            }
         }
     }
 

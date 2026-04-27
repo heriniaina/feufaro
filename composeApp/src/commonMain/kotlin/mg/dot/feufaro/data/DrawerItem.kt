@@ -4,6 +4,8 @@ import feufaro.composeapp.generated.resources.Res
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import mg.dot.feufaro.FileRepository
+import java.io.File
 
 data class DrawerItem(
     val id: Int,
@@ -14,9 +16,7 @@ data class DrawerItem(
 
 @Serializable
 data class FeuIndex(
-    val internalFeu: List<FeuItem>,
-    val externalFeu: List<FeuItem> = emptyList(),
-    val playlist: List<FeuItem> = emptyList()
+    val internalFeu: List<FeuItem>
 )
 
 @Serializable
@@ -28,29 +28,58 @@ data class FeuItem(
 )
 
 @OptIn(ExperimentalResourceApi::class)
-suspend fun getDynamicDrawerItems(): List<DrawerItem> {
-    return try {
+suspend fun getCombinedList(fileRepository: FileRepository): List<DrawerItem> {
+    val finalList = mutableListOf<DrawerItem>()
+
+    try {
         val bytes = Res.readBytes("files/feuList.json")
-        val jsonString = bytes.decodeToString()
+        val index = Json.decodeFromString<FeuIndex>(bytes.decodeToString())
+        finalList.addAll(index.internalFeu.map {
+            DrawerItem(it.id, it.fileName.removeSuffix(".txt"), it.title, it.path)
+        })
+    } catch (e: Exception) {
+        e.printStackTrace()
+    }
 
-        val format = Json { ignoreUnknownKeys = true }
-        val index = format.decodeFromString<FeuIndex>(jsonString)
+    try {
+        val folderPath = fileRepository.getAppPublicFolder()
+        val directory = File(folderPath.absolutePath)
 
-        index.internalFeu.map { item ->
-            DrawerItem(
-                id = item.id,
-                title = item.fileName.removeSuffix(".txt"),
-                contentTitle = item.title,
-                path = item.path
-            )
+        if (directory.exists() && directory.isDirectory) {
+            directory.listFiles { f -> f.extension == "txt" }?.forEachIndexed { i, file ->
+                finalList.add(DrawerItem(
+                    id = 50000 + i,
+                    title = file.name.removeSuffix(".txt"),
+                    contentTitle = extractTitle(file),
+                    path = file.absolutePath
+                ))
+            }
         }
     } catch (e: Exception) {
-        println("Erreur JSON : ${e.message}")
-        emptyList()
+        e.printStackTrace()
     }
+
+    return finalList
 }
 
 private fun extractTitle(content: String): String? {
     val regex = Regex("""\|t:([^|]+)""")
     return regex.find(content)?.groupValues?.get(1)?.trim()
+}
+private fun extractTitle(file: File): String {
+    return try {
+        file.useLines { lines ->
+            val titleLine = lines.find { it.contains("|t:") }
+
+            if (titleLine != null) {
+                titleLine.substringAfter("|t:")
+                    .substringBefore("|")
+                    .trim()
+            } else {
+                file.nameWithoutExtension
+            }
+        }
+    } catch (e: Exception) {
+        file.nameWithoutExtension
+    }
 }

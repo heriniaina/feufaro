@@ -46,16 +46,25 @@ class DesktopFileRepository : FileRepository { // IMPORTS AND IMPLEMENTS THE com
     override suspend fun saveFile(filePath: String, data: ByteArray) {
         val userHome = System.getProperty("user.home")
         val file = File("$userHome/$filePath")
-        file.writeBytes(data) // Extension Kotlin très efficace
+        file.writeBytes(data)
     }
     override suspend fun saveLocalFile(filePath: String, data: ByteArray) {
         val file = if (filePath.startsWith("/")) {
-            File(filePath)                          // chemin absolu → utilisé directement
+            File(filePath)
         } else {
-            File(System.getProperty("user.home"), filePath)  // chemin relatif → préfixé
+            File(getAppPublicFolder(), filePath)
         }
-        file.parentFile?.mkdirs()  // crée les dossiers parents si nécessaire
-        file.writeBytes(data) // Extension Kotlin très efficace
+        file.parentFile?.mkdirs()
+        file.writeBytes(data)
+    }
+
+    override suspend fun getAppPublicFolder(): File {
+        val userHome = System.getProperty("user.home")
+        val appDir = File(userHome, "Documents/Feufaro/")
+        if (!appDir.exists()) {
+            appDir.mkdirs()
+        }
+        return appDir
     }
 
     override fun getFileName(shortName: String): String {

@@ -144,6 +144,7 @@ LaunchedEffect(isPlay, isPos) {
                 }
             )
         }
+        val favoritePaths by sharedScreenModel.playlistItems.collectAsState()
         Scaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0), topBar = {
             TopAppBar(
                 modifier = Modifier.height(55.dp).windowInsetsPadding(WindowInsets.statusBars), title = {
@@ -352,7 +353,7 @@ LaunchedEffect(isPlay, isPos) {
                 } else {
                     if (filteredSongs.isNotEmpty()) {
                         Column(
-                            modifier = Modifier.fillMaxWidth().fillMaxHeight().align(Alignment.TopCenter)
+                            modifier = Modifier.fillMaxWidth(0.75f).align(Alignment.TopCenter)
                                 .background(MaterialTheme.colorScheme.surface).border(
                                     1.dp,
                                     MaterialTheme.colorScheme.outlineVariant,
@@ -361,10 +362,23 @@ LaunchedEffect(isPlay, isPos) {
                         ) {
                             if (filteredSongs.isNotEmpty()) {
                                 LazyColumn(Modifier.fillMaxSize()) {
-                                    itemsIndexed(filteredSongs) { index, item ->
+                                    itemsIndexed(filteredSongs, key = {_, item -> item.path}) { index, item ->
+                                        val isFavorite = favoritePaths.contains(item)
                                         ListItem(
                                             headlineContent = { Text(item.title) },
                                             supportingContent = { Text(item.contentTitle, maxLines = 1) },
+                                            trailingContent = {
+                                                IconButton(
+                                                    onClick = { sharedScreenModel.toggleFavorite(item.path) },
+                                                    modifier = Modifier.size(30.dp)
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.Star,
+                                                        contentDescription = null,
+                                                        tint = if (!isFavorite) Color.LightGray else Color(0xFFFFD700)
+                                                    )
+                                                }
+                                            },
                                             modifier = Modifier.clickable {
                                                 sharedScreenModel.updateSearchTxt("")
                                                 sharedScreenModel.reset()

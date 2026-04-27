@@ -3,6 +3,7 @@ package mg.dot.feufaro
 import feufaro.composeapp.generated.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.OutputStream
 // Définissez une expect interface. Elle spécifie le contrat de votre repository.
 // Utilisez 'expect interface' car l'implémentation (actual) variera selon la plateforme.
@@ -16,6 +17,7 @@ interface FileRepository {
     //Lire le dernier dossier d'importation
     suspend fun saveFile(filePath: String, data: ByteArray)
     suspend fun saveLocalFile(filePath: String, data: ByteArray)
+    suspend fun getAppPublicFolder() : File
     fun getFileName(shortName: String) : String
     // suspend fun readFileBytes(filePath: String): ByteArray
     fun pickSavePath(defaultName: String): String?

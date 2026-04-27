@@ -13,6 +13,7 @@ import mg.dot.feufaro.getConfigDirectoryPath
 import mg.dot.feufaro.launchFilePicker
 import mg.dot.feufaro.midi.MidiPitch
 import mg.dot.feufaro.midi.MidiWriterKotlin
+import java.io.File
 
 //@todo: split voices (ffpm19/ews22) ${S:mfs} in N4:, idem ffpm-212
 //@todo: ffpm-172-2 ${O:1} non fonctionnel
@@ -163,10 +164,22 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     if (path != null) {
                         screenModelScope.launch(Dispatchers.Default) {
                             sharedScreenModel.reset()
-                            parse(path)
                             stateSettings.saveLastUsedDir(path)
+
+                            try {
+                                val fileName = path.substringAfterLast(File.separatorChar)
+
+                                val content = fileRepository.readFileContent(path)
+
+                                fileRepository.saveLocalFile(fileName, content.encodeToByteArray())
+                                sharedScreenModel.loadItems()
+                                parse("${fileRepository.getAppPublicFolder()}/$fileName")
+
+                                println("Fichier copié avec succès vers : Documents/Feufaro")
+                            } catch (e: Exception) {
+                                println("Erreur lors de la copie du fichier : ${e.message}")
+                            }
                         }
-                        //loadSolfa()
                     } else {
                         println("Pas de dichier")
                     }
