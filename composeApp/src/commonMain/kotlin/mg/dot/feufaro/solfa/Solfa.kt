@@ -167,17 +167,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                             stateSettings.saveLastUsedDir(path)
 
                             try {
-                                val fileName = path.substringAfterLast(File.separatorChar)
-
-                                val content = fileRepository.readFileContent(path)
-
-                                fileRepository.saveLocalFile(fileName, content.encodeToByteArray())
-                                sharedScreenModel.loadItems()
-                                parse("${fileRepository.getAppPublicFolder()}/$fileName")
-
-                                println("Fichier copié avec succès vers : Documents/Feufaro")
+                                parse(path)
                             } catch (e: Exception) {
-                                println("Erreur lors de la copie du fichier : ${e.message}")
+                                println("Erreur lors de l'ouverture du fichier : ${e.message}")
                             }
                         }
                     } else {
@@ -755,8 +747,12 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val overrideIterator: MutableMap<Int, Iterator<String>> = mutableMapOf()
         try {
             val lyrics = getLyricsComments(lyrics)
+            val positionDS = ArrayDeque<Int>()
             val arrayLyrics = lyrics.split(Regex("[/_]"))
             arrayLyrics.forEachIndexed { i, lyricsItem ->
+                if (lyricsItem.contains($$"${x:}")) {
+                    positionDS.add(i)
+                }
                 val originalLyrics = REGEX_STRIP_DC.replace(lyricsItem, "")
                 val REGEX_OVERRIDE = Regex(".*\\$\\{O:(\\d+)\\}.*")
                 if (REGEX_OVERRIDE.matches(lyricsItem)) {
@@ -807,24 +803,26 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 val lyricsIterator = lyricsComment.iterator()
                 while (lyricsIterator.hasNext()) {
                     var item = lyricsIterator.next()
-                    var positionDS = 0
                     // @todo: if item == ${O:...}
                     // ${D:xxx} lyrics of DC and DSs
-                    val isDS = Regex("^\\$\\{D([^:]*):").find(item)
+                    val isDS = Regex("\\$\\{D([^:]*):").find(item)
                     if (isDS != null) {
                         item = item.replace(REGEX_LYRICS_COMMENT, "$2")
                         val signDS = isDS.groupValues[1]
-                        //todo: calculate positionDS
                         val item = when (smartLyricsType) {
                             "E" -> smartELyrics(item.replace(" _", " "))
                             "Y" -> smartYLyrics(item)
                             else -> item
                         }
+                        var pDS = positionDS.removeFirstOrNull() ?: 0
+                        if (signDS != "S") {
+                            pDS = 0
+                        }
                         item
                             .addHyphens()
                             .split(Regex("[_/]"))
                             .forEachIndexed { i, xval ->
-                                appendLyricsItem(stanzaNumber, i + positionDS, xval)
+                                appendLyricsItem(stanzaNumber, i + pDS, xval)
                             }
                         lyricsIterator.remove()
                     }
@@ -892,7 +890,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         if (matchResult.isNotEmpty()) {
             lyricsComment.addAll(matchResult)
         }
-        return REGEX_STRIP_DC.replace(lyrics, "")
+        return REGEX_STRIP_DC.replace(lyrics, $$"\\${x:}")
     }
 
     private fun defineRefrainFrom(tuoNumber: Int) {
