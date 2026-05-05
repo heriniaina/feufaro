@@ -89,12 +89,10 @@ class MainActivity : ComponentActivity() {
 
         println("DeepLink: rawContent = $rawContent")
 
-        val fileName = rawContent
-            .split("|")
-            .firstOrNull { it.startsWith("t:") }
-            ?.removePrefix("t:")
-            ?.trim()
-
+        val fileName = data.getQueryParameter("name") ?: run {
+            println("DeepLink: paramètre 'name' introuvable")
+            return
+        }
         println("DeepLink: fileName extrait = $fileName")
 
         if (fileName.isNullOrBlank()) {
@@ -111,7 +109,7 @@ class MainActivity : ComponentActivity() {
         appDir.mkdirs()
 //        docsDir.mkdirs()
 
-        val file = File(appDir, "$fileName.txt")
+        val file = File(appDir, fileName)
 
         try {
             file.writeText(rawContent)

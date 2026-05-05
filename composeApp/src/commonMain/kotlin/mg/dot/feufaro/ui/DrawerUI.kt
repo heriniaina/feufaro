@@ -145,9 +145,10 @@ LaunchedEffect(isPlay, isPos) {
             )
         }
         val favoritePaths by sharedScreenModel.playlistItems.collectAsState()
-        Scaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0), topBar = {
+        Scaffold(contentWindowInsets = WindowInsets.safeDrawing, topBar = {
             TopAppBar(
-                modifier = Modifier.height(55.dp).windowInsetsPadding(WindowInsets.statusBars), title = {
+                modifier = Modifier.height(55.dp).windowInsetsPadding(WindowInsets.safeDrawing),
+            title = {
                 Column(
                     modifier = Modifier.fillMaxSize().verticalScroll(scrollState),
                     verticalArrangement = Arrangement.Center
@@ -169,13 +170,17 @@ LaunchedEffect(isPlay, isPos) {
                     Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu")
                 }
             }, actions = {
-                Text(
-                    text = songKey,
-                    fontSize = 25.sp,
-                    fontWeight = FontWeight.Black,
-                )
-                Spacer(Modifier.width(8.dp))
-
+                Box(
+                    modifier = Modifier.fillMaxHeight(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = songKey,
+                        fontSize = 25.sp,
+                        fontWeight = FontWeight.Black,
+                        modifier = Modifier.padding(end = 16.dp)
+                    )
+                }
             }, colors = TopAppBarColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 titleContentColor = MaterialTheme.colorScheme.onPrimary,
@@ -228,6 +233,24 @@ LaunchedEffect(isPlay, isPos) {
 
 
                     }
+                    /*AnimatedVisibility(
+                        visible = isExpanded and !showMidiCtrl,
+                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                    ) {
+                        FloatingActionButton(
+                            onClick = {
+                                sharedScreenModel.toggleEditMode()
+                                sharedScreenModel.setExpandedFAB(false)
+                            }, modifier = Modifier.alpha(0.45f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Edit,
+                                contentDescription = "null",
+                                tint = Color.Blue
+                            )
+                        }
+                    }*/
                     AnimatedVisibility(
                         visible = isExpanded and !showMidiCtrl,
                         enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
@@ -345,11 +368,14 @@ LaunchedEffect(isPlay, isPos) {
         }) { paddingValues ->
 
             Box(
-                modifier = Modifier.fillMaxSize().padding(paddingValues).windowInsetsPadding(WindowInsets.ime)
+                modifier = Modifier.fillMaxSize().padding(paddingValues).consumeWindowInsets(paddingValues).windowInsetsPadding(WindowInsets.ime)
             ) {
                 content(PaddingValues(0.dp))
                 if (sharedScreenModel.isQRCodeVisible.value) {
-                    QRDisplay(sharedScreenModel = sharedScreenModel)
+                    QRDisplay(
+                        sharedScreenModel = sharedScreenModel,
+                        fileRepository = solfaScreenModel.fileRepository
+                    )
                 } else {
                     if (filteredSongs.isNotEmpty()) {
                         Column(
