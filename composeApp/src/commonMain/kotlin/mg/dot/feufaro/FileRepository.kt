@@ -20,7 +20,7 @@ interface FileRepository {
     suspend fun getAppPublicFolder() : File
     fun getFileName(shortName: String) : String
     // suspend fun readFileBytes(filePath: String): ByteArray
-    fun pickSavePath(defaultName: String): String?
+    fun pickSavePath(defaultName: String, title: String): String?
 }
 
 // This is just a regular class that implements the common 'FileRepository' interface.

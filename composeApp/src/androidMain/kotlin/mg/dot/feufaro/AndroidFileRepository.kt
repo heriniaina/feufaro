@@ -85,22 +85,39 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
         file.readBytes()
     }*/
     override suspend fun saveLocalFile(filePath: String, data: ByteArray) = withContext(Dispatchers.IO) {
-        val file = if (filePath.contains("/") ) {
-            File(filePath)
-        } else {
-            File(getPAppPublicFolder(), filePath)
-        }
-
         try {
-            file.parentFile?.mkdirs()
-            file.writeBytes(data)
-            println("Fichier sauvegardé dans : ${file.absolutePath}")
+            if (filePath.startsWith("content://") || filePath.startsWith("file://")) {
+                val uri = Uri.parse(filePath)
+                context.contentResolver.openOutputStream(uri)?.use { outputStream ->
+                    outputStream.write(data)
+                    outputStream.flush()
+                } ?: throw Exception("Impossible d'ouvrir l'Uri pour écriture")
+            } else {
+                val file = if (filePath.contains("/")) {
+                    File(filePath)
+                } else {
+                    File(getPAppPublicFolder(), filePath)
+                }
+                file.parentFile?.mkdirs()
+                file.writeBytes(data)
+            }
 
-            if (file.extension.lowercase() == "pdf") {
-                openPdfFile(context = context, filePath = file.absolutePath)
+            withContext(Dispatchers.Main) {
+                if (filePath.endsWith(".pdf", ignoreCase = true)) {
+                    openPdfFile(context = context, filePath = filePath)
+                } else {
+                    Toast.makeText(
+                        context.applicationContext,
+                        "Sauvegarde réussie",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
         } catch (e: Exception) {
             e.printStackTrace()
+            withContext(Dispatchers.Main) {
+                Toast.makeText(context, "Erreur de sauvegarde : ${e.message}", Toast.LENGTH_SHORT).show()
+            }
             throw e
         }
     }
@@ -121,8 +138,9 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
         return appDir
     }
 
-    override fun pickSavePath(defaultName: String): String? {
-        return File(getPAppPublicFolder(), defaultName).absolutePath
+    override fun pickSavePath(defaultName: String, title: String): String? {
+        val file = File(context.filesDir, defaultName)
+        return file?.absolutePath
     }
     suspend fun openPdfFile(context: Context, filePath: String) {
         val file = File(filePath)

@@ -72,8 +72,8 @@ class DesktopFileRepository : FileRepository { // IMPORTS AND IMPLEMENTS THE com
         return "$userHome/$shortName"
     }
 
-    override fun pickSavePath(defaultName: String): String? {
-        val dialog = FileDialog(null as Frame?, "Exporter en PDF", FileDialog.SAVE)
+    override fun pickSavePath(defaultName: String, title: String): String? {
+        val dialog = FileDialog(null as Frame?, title, FileDialog.SAVE)
         dialog.directory = System.getProperty("user.home")
         dialog.file = defaultName
         dialog.isVisible = true
