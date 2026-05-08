@@ -9,10 +9,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.SaveSettings
-import mg.dot.feufaro.getConfigDirectoryPath
+import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.launchFilePicker
 import mg.dot.feufaro.midi.MidiPitch
 import mg.dot.feufaro.midi.MidiWriterKotlin
+import java.io.File
 import kotlin.math.min
 
 //@todo: split voices (ffpm19/ews22) ${S:mfs} in N4:, idem ffpm-212
@@ -71,16 +72,23 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
     private val meta: MutableMap<String, String> = mutableMapOf()
     private val lyricsComment: MutableList<String> = mutableListOf()
-    suspend fun nextTimeUnitObject() {
-        val lastTUO = sharedScreenModel.lastTUO()
+    suspend fun nextTimeUnitObject(accumulator: MutableList<TimeUnitObject>) {
+        val lastTUO = accumulator.lastOrNull()
         nextTIndex++
-        if (nextTIndex == 5) {
+        if (T.getOrNull(nextTIndex) == null) {
+            withContext(Dispatchers.Main) {
+                sharedScreenModel.updateFullTUOList(accumulator)
+                //sharedScreenModel.doneTUOList()
+            }
+            return
+        }
+        /*if (nextTIndex == 5) {
             sharedScreenModel.doneTUOList()
         }
         if (T.getOrNull(nextTIndex) == null) {
             sharedScreenModel.doneTUOList()
             return
-        }
+        }*/
         val pTemplate = T[nextTIndex]
         val unitObject = TimeUnitObject(pTemplate, lastTUO, N.size)
         if (lastTUO == null) {
@@ -132,9 +140,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             }
         }
         withContext(Dispatchers.Main) {
-            sharedScreenModel.addTUO(unitObject)
+            //sharedScreenModel.addTUO(unitObject)
+            accumulator.add(unitObject)
         }
-        nextTimeUnitObject()
+        nextTimeUnitObject(accumulator)
     }
 
     fun loadSolfa() {
@@ -157,7 +166,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
         screenModelScope.launch {
             val initialPath = stateSettings.loadLastUsedDir()
-            val homedir = getConfigDirectoryPath();
+            val homedir = fileRepository.getAppPublicFolder().absolutePath
 
             launchFilePicker(
                 mimeTypes = arrayOf("text/plain"),
@@ -186,7 +195,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         sharedScreenModel.reset()
     }
     fun parse(sourceFile: String) {
-        println("37: lFL bien reçu $sourceFile")
+        //println("37: lFL bien reçu $sourceFile")
         currentFile = sourceFile
         val parseScope = CoroutineScope(Dispatchers.Default)
         parseScope.launch {
@@ -229,7 +238,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 preloadN(it)
             }
             try {
-                nextTimeUnitObject()
+                val localAccumulator = mutableListOf<TimeUnitObject>()
+                withContext(Dispatchers.Main) {
+                    sharedScreenModel.updateFullTUOList(emptyList())
+                }
+                nextTimeUnitObject(localAccumulator)
             } catch (e: Exception) {
                 println("Erreur parseScope Solfa:150 : ${e.message} iter: ${TimeUnitObject.nbBlock}")
             }
@@ -238,6 +251,707 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             midiWriter.process(pitches)
             midiWriter.save("whawyd3.mid")
             sharedScreenModel.setStanza(1)
+        }
+    }
+    fun justeBuild(sourceFile: String)  {
+        currentFile = sourceFile
+        val parseScope = CoroutineScope(Dispatchers.Default)
+        parseScope.launch {
+            val lines = try {
+                fileRepository.readFileLines(sourceFile)
+            } catch (e: Exception) {
+                println("Opening $sourceFile raised exception {${e.message}")
+                emptyList()
+            }
+            val contentString = fileRepository.readFileLines(sourceFile).joinToString("\n")
+            sharedScreenModel.setFileContent(contentString, sourceFile)
+            O.clear()
+            T.clear()
+            N.clear()
+            L.clear()
+            if (pitches.isNotEmpty()) {
+                pitches[0].reset()
+            }
+            pitches.clear()
+            refrainBeginsAt = -1
+            unparsedNote.clear()
+            templateString = ""
+            nextTIndex = -1
+            nextNIndex = -1
+            nextLIndex = -1
+            lyricsComment.clear()
+            TimeUnitObject.hasMarker(false)
+            lines.forEach { line ->
+                run {
+                    parseOneLine(line)
+                }
+            }
+            unparsedNote.forEach {
+                preloadN(it)
+            }
+            try {
+                val localAccumulator = mutableListOf<TimeUnitObject>()
+                withContext(Dispatchers.Main) {
+                    sharedScreenModel.updateFullTUOList(emptyList())
+                }
+                nextTimeUnitObject(localAccumulator)
+            } catch (e: Exception) {
+                println("Erreur parseScope Solfa:150 : ${e.message} iter: ${TimeUnitObject.nbBlock}")
+            }
+            val pitches = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
+            val midiWriter = MidiWriterKotlin(fileRepository)
+            midiWriter.process(pitches)
+            midiWriter.save("whawyd3.mid")
+        }
+    }
+
+    suspend fun saveTUOEdit(editState: TUOEditState) {
+        println(editState)
+        /* N.mapIndexed { index, note ->
+             note.oneVoiceNote.mapIndexed { index, notes ->
+                 println(notes.note)
+             }
+         }*/
+        val filePath = currentFile
+        if (filePath.isBlank()) return
+
+
+        // inclusion -----
+        val includedContent = expandInclusions(filePath)
+
+        val lines = includedContent.split("\n").toMutableList()
+
+        val targetIdx = editState.tuoIndex
+
+        val t0Idx = lines.indexOfFirst { it.startsWith("T0:") }
+        val u0Idx = lines.indexOfFirst { it.startsWith("U0:") }
+
+        val noteS = lines[lines.indexOfFirst { it.startsWith("N1") }]
+        val noteA = lines[lines.indexOfFirst { it.startsWith("N2") }]
+        val noteT = lines[lines.indexOfFirst { it.startsWith("N3") }]
+        val noteB = lines[lines.indexOfFirst { it.startsWith("N4") }]
+
+        val currentStanza = sharedScreenModel.stanza.value
+
+        val lyrIdx = lines.indexOfFirst { line ->
+            line.contains(Regex("^[EY]$currentStanza:"))
+        }
+
+        val lyrics = lines[lyrIdx]
+        println("Parole sur $currentStanza: $lyrics")
+
+        val content = smartYLyrics(lyrics).substringAfter(":")
+
+        val indexedLyrics = content.split('_', ' ', '/')
+            .filter { it.isNotBlank() }
+            .toMutableList()
+
+
+        /*indexedLyrics.forEachIndexed { index, syllable ->
+            println("Index $index : [$syllable]")
+        }*/
+
+
+
+        val measureString = sharedScreenModel.measure.value
+
+        val templateString = when {
+            t0Idx != -1 -> {
+                lines[t0Idx]
+            }
+            u0Idx != -1 -> {
+                lines[u0Idx]
+            }
+            else -> ""
+        }
+
+        val templateIndices = when {
+            t0Idx != -1 -> {
+                t0Idx
+            }
+            u0Idx != -1 -> {
+                u0Idx
+            }
+            else -> 0
+        }
+
+        when {
+            t0Idx != -1 -> {
+                val line = lines[t0Idx]
+                val prefix = line.substringBefore('{') + "{"
+                val suffix = "}"
+                val body = line.substringAfter('{').substringBeforeLast('}')
+
+                val regex = Regex("([^:|/!]*[:|/!])|([^:|/!]+)")
+                val fragments = regex.findAll(body).map { it.value }.toMutableList()
+//                println("Nombre de blocs détectés : ${fragments.size}")
+
+                val markerRegex = Regex("""\$\{.*?\}|\$.""")
+
+                if (targetIdx in fragments.indices) {
+                    val oldFrag = fragments[targetIdx]
+
+                    val delimiter = if (oldFrag.isNotEmpty() && oldFrag.last() in ":|/!") {
+                        oldFrag.last().toString()
+                    } else ""
+
+                    val cleanBody = fragments.joinToString("") { it.replace(markerRegex, "") }
+                    lines[t0Idx] = prefix + cleanBody + suffix
+
+                    println("AVANT: $line")
+                    println("APRÈS: ${lines[t0Idx]}")
+                } else {
+                    println("Index $targetIdx hors limites pour T0 (taille=${fragments.size})")
+                    return
+                }
+            }
+
+            u0Idx != -1 -> {
+                val fullLine = lines[u0Idx]
+//                println("=== DEBUG U0 ===")
+//                println("fullLine = '$fullLine'")
+
+                val afterU0 = fullLine.substringAfter("U0:")
+                val blankPrefixRegex = Regex("^(z[048CEKO]:)")
+                val match = blankPrefixRegex.find(afterU0)
+                val blankPrefix = match?.value ?: ""
+                val body = if (match != null) {
+                    afterU0.substring(blankPrefix.length)
+                } else {
+                    afterU0
+                }
+
+                val measure = measureString.split("/")[0].toIntOrNull() ?: 4
+
+                val parser = ParseULine(body, measure)
+                val symboles = parser.parsed()
+
+                val newLigneT = "U0:"+blankPrefix+symboles
+                println("Ligne de U0 ==> $newLigneT")
+                lines[u0Idx] = newLigneT
+
+            }
+
+            else -> {
+                println("Aucune ligne T0 ou U0 trouvée dans le fichier")
+                return
+            }
+        }
+
+        val templatArray = templateToArray(if(u0Idx != -1) lines[u0Idx] else lines[t0Idx])
+       /* println("index | contenuTUO")
+        templatArray.forEachIndexed { index, block ->
+            println("$index       $block")
+        }*/
+
+
+
+
+        /*
+        MODIF NOTES N1 N2 N3 N4
+         */
+//        println("taille tA: ${templatArray.size} et le trgt $targetIdx")
+        val originalBlock = templatArray[targetIdx]
+        val markerRegex = Regex("""\$\{.*?\}|\$\w+""")
+        val deleteCount = originalBlock.replace(markerRegex, "").count { it.isLetter() }
+
+        val updatedNotes = updateSourceLines(lines, templatArray, targetIdx, deleteCount, editState)
+
+        //  RESTAURATION DES TEMPLATES
+        if (templateString != "") {
+            updatedNotes[templateIndices] = templateString
+        }
+
+        val finalString = updatedNotes.joinToString("\n")
+
+        val tempDir = System.getProperty("java.io.tmpdir")
+        val fileName = filePath.substringAfterLast('/')
+        val currentTempFile = File(tempDir, fileName)
+        currentTempFile?.deleteOnExit()
+
+
+        val normalizedTempDir = File(tempDir).absolutePath
+        val originalFilePath = if (filePath.startsWith(normalizedTempDir)) {
+            filePath
+        } else {
+            ""
+        }
+
+//        println("Fichier Modifier:\n" +
+//                "$finalString")
+        //fileRepository.saveFile(filePath, finalString.toByteArray())
+
+        currentTempFile?.writeBytes(finalString.toByteArray())
+
+        withContext(Dispatchers.Main) {
+            justeBuild(currentTempFile.absolutePath)
+        }
+    }
+
+    private suspend fun expandInclusions(filePath: String):String {
+        val result = StringBuilder()
+        val lastSlash = filePath.lastIndexOf('/')
+        val directory = if (lastSlash != -1) filePath.substring(0, lastSlash + 1) else ""
+        val myLines = fileRepository.readFileLines(filePath)
+        myLines.forEach { line ->
+            if (line.startsWith("I0:")) {
+                try {
+                    val parts = line.substring(3).split(":")
+                    val fileName = parts[0]
+                    val ignorePattern = if (parts.size > 1) parts[1] else ""
+
+                    val fullPath = directory + fileName
+                    val includedLines = fileRepository.readFileLines(fullPath)
+
+                    val regexIgnore = if (ignorePattern.isNotEmpty()) Regex(ignorePattern) else null
+
+                    includedLines.forEach { incLine ->
+                        if (regexIgnore == null || !regexIgnore.containsMatchIn(incLine)) {
+                            result.append(incLine).append("\n")
+                        }
+                    }
+                } catch (e: Exception) {
+                    result.append("// Erreur inclusion: ${e.message}\n")
+                }
+            } else {
+                result.append(line).append("\n")
+            }
+        }
+        return result.toString().trimEnd()
+    }
+
+    private fun updateSourceLines(
+        lines: MutableList<String>,
+        fragments: List<String>,
+        targetIdx: Int,
+        deleteCount: Int,
+        editState: TUOEditState
+    ): MutableList<String> {
+        /* Notes N1 N2 N3 N4 */
+        updateNotesInLines(lines, fragments, targetIdx, deleteCount, editState)
+        /* MODIF LYRICS */
+        //updateLyricsInLines(lines, fragments, targetIdx, deleteCount, editState)
+        return lines
+    }
+
+    private fun updateLyricsInLines(
+        lines: MutableList<String>,
+        fragments: List<String>,
+        targetIdx: Int,
+        deleteCount: Int,
+        editState: TUOEditState
+    ) {
+        editState.lyricsByStanza.forEach { (stanzaNum, newSyllable) ->
+            val lineYIdx = lines.indexOfFirst { it.matches(Regex("^[Y]$stanzaNum:.*")) }
+            val lineEIdx = lines.indexOfFirst { it.matches(Regex("^[E]$stanzaNum:.*")) }
+
+            val lineIdx = if(lineYIdx != -1) lineYIdx else lineEIdx
+
+            if (lineIdx != -1) {
+                val currentLine = lines[lineIdx]
+                val prefix = currentLine.substringBefore(":") + ":"
+                val lyricsBody = currentLine.substringAfter(":")
+
+                // On traite les paroles pour avoir la liste brute
+                val lyricsContent = if(lineYIdx != -1) smartYLyrics(lyricsBody) else smartELyrics(lyricsBody)
+
+                // Découpage strict pour correspondre au template
+                println("Lyrics BODY $lyricsBody")
+                println("LyricsC $lyricsContent")
+
+                val lyricsInLines = sharedScreenModel.synchronizedSyllables.value
+                lyricsInLines.mapIndexed { index, string ->
+                    //println("SYNRO $index => {$string}")
+                }
+
+                val allTokens = lyricsInLines.toMutableList()
+
+//                println("--- TABLEAU DE CORRESPONDANCE (Strophe $stanzaNum) ---")
+//                println(String.format("%-5s | %-10s | %-15s", "Idx", "Template", "Syllabe"))
+//                println("-------------------------------------------")
+
+                var actualTokenPointer = 0
+                for (i in fragments.indices) {
+                    val fragment = fragments[i]
+                    val isProlongation = fragment.trim() == "-"
+
+                    val associatedSyllable = allTokens.getOrNull(actualTokenPointer) ?: ""
+                    actualTokenPointer++
+
+                    val marker = if (i == targetIdx) " <== [CIBLE]" else ""
+
+//                    println(String.format("%-5d | %-10s | %-15s %s",
+//                        i,
+//                        "[$fragment]",
+//                        "[$associatedSyllable]",
+//                        marker))
+                }
+
+                println("\nAction finale : Remplacer l'index $targetIdx (valeur: ${allTokens.getOrNull(targetIdx)})")
+
+                if (targetIdx < allTokens.size) {
+                    allTokens[targetIdx] = newSyllable
+
+                    if(deleteCount > 1){
+                        var deleted = 0
+                        var j = targetIdx + 1
+                        while (deleted < deleteCount - 1 && j < allTokens.size) {
+                            if (allTokens[j].isNotEmpty()) {
+                                allTokens[j] = ""
+                                deleted++
+                            }
+                            j++
+                        }
+                    }
+                }
+
+                val rawResult = allTokens.filter { it.isNotEmpty() }.joinToString(" ")
+                println("allToken ${allTokens.joinToString("")}")
+//                println("RAWRes ${rawResult}")
+                val formattedResult = rawResult
+                    .replace(Regex("-\\s+"), "")
+                    .replace(Regex("-"), "")
+
+                println("FORMATTER $formattedResult")
+
+                val lyrIdx = lines.indexOfFirst { line ->
+                    line.contains(Regex("^[EY]$stanzaNum:"))
+                }
+                val lyrics = lines[lyrIdx]
+                println("Originl $lyrics")
+
+
+                lines[lineIdx] = prefix + formattedResult
+                //lines[lineIdx] = prefix + reconstructLyrics(finalTokens)
+            }
+        }
+//        println("--- FIN DEBUG ---")
+    }
+
+
+    private fun updateNotesInLines(
+        lines: MutableList<String>,
+        fragments: List<String>,
+        targetIdx: Int,
+        deleteCount: Int,
+        editState: TUOEditState
+    ) {
+        val notesByVoice = editState.notesByVoice
+        val originalNotes = editState.originalNotes
+
+        for (voiceNum in 0..3) {
+            val linePrefix = "N${voiceNum + 1}:"
+            val lineIdx = lines.indexOfFirst { it.startsWith(linePrefix) }
+
+            if (lineIdx != -1) {
+                val currentLine = lines[lineIdx]
+                val prefix = currentLine.substringBefore(":") + ":"
+                val noteBody = currentLine.substringAfter(":")
+                val hasAnchor = noteBody.contains("#")
+                val noteExpanded = expandNotes(noteBody)
+
+//                println("Notes===>$noteExpanded")
+                val newNot = notesByVoice[voiceNum] ?: ""
+                val oldNot = originalNotes[voiceNum] ?: ""
+
+                val isNoteModified = newNot != oldNot
+//                println("est-ce? $isNoteModified = $newNot != $oldNot")
+
+                if (!isNoteModified) {
+//                    println("Voix $linePrefix : Aucune modification détectée (Note: $oldNot ).")
+                    continue
+                }
+
+                val newNote = notesByVoice[voiceNum] ?: ""
+                if (newNote.isEmpty()) continue
+                val cleanNewNote = revertMusicalInput(newNote)
+
+
+                val regex = Regex("#\\S[',]*|\\s#\\S[',]*|/|\\(|\\)|[drmfsltDRFSTzw][0-9'¹²³⁴⁵₁₂₃₄₅,]*|[-.]")
+
+
+                val allTokens = regex.findAll(noteExpanded).map { it.value }.toList()
+
+                val targetPointer = getNotePointer(fragments, targetIdx, currentLine)
+
+                val resultTokens = mutableListOf<String>()
+                var currentLogicalIdx = 0
+                var i = 0
+
+//                println("\nSuivi pour la voix $linePrefix (Pointeur cible: $targetPointer)")
+//                println(
+//                    String.format(
+//                        "%-5s | %-10s | %-8s | %-12s | %-10s",
+//                        "Idx P",
+//                        "Token",
+//                        "Type",
+//                        "LogiqueIdx",
+//                        "Action"
+//                    )
+//                )
+                while (i < allTokens.size) {
+                    val token = allTokens[i]
+                    val isStructural = token.contains("#") || token == "/" || token == "(" || token == ")"
+
+                    if (isStructural) {
+//                        println(String.format("%-5d | %-10s | %-8s | %-12s | %-10s", i, token, "STRUCT", "-", "Keep"))
+                        resultTokens.add(token)
+                        i++
+                        continue
+                    }
+
+                    if (currentLogicalIdx == targetPointer) {
+                        val originalToken = allTokens[i]
+                        var replacement = if (!hasAnchor) {
+                            val (newBase, newLevel) = parseNoteAndOctave(revertMusicalInput(newNot))
+                            val (oldBase, oldLevel) = parseNoteAndOctave(revertMusicalInput(oldNot))
+                            val octaveDiff = newLevel - oldLevel
+
+                            val (tokenBase, tokenLevel) = parseNoteAndOctave(originalToken)
+                            newBase + formatOctave(tokenLevel + octaveDiff)
+                        } else {
+                            // SI y a '#'
+                            val anchorMatch = Regex("#([drmfsltDRFST])[',]*").find(noteBody)
+                            val anchorLevel = if (anchorMatch != null) {
+                                val anchorStr = anchorMatch.value
+                                anchorStr.count { it == '\'' } - anchorStr.count { it == ',' }
+                            } else 0
+
+                            val newNotCleaned = revertMusicalInput(newNot)
+                            val oldNotCleaned = revertMusicalInput(oldNot)
+
+                            val (newBase, newLevel) = parseNoteAndOctave(newNotCleaned)
+                            val (oldBase, oldLevel) = parseNoteAndOctave(oldNotCleaned)
+
+                            val sourceLevel = newLevel - anchorLevel
+                            val formattedOctave = formatOctave(sourceLevel)
+                            val finalPureNew = newBase + formattedOctave
+
+                            val pureOldBase = oldBase + formatOctave(oldLevel - anchorLevel)
+
+//                            println("Ancre niveau: $anchorLevel | UI Level: $newLevel -> Source Level: $sourceLevel")
+//
+                            if (finalPureNew.startsWith(pureOldBase) && pureOldBase.isNotEmpty()) {
+                                val addedPart = finalPureNew.substring(pureOldBase.length)
+                                originalToken + addedPart
+                            } else {
+                                finalPureNew
+                            }
+                        }
+
+//                        println(
+//                            String.format(
+//                                "%-5s | %-10s | %-8s | %-12s | %-10s",
+//                                "NEW", replacement, "INSERT", currentLogicalIdx, "REPLACE ($originalToken)"
+//                            )
+//                        )
+                        resultTokens.add(replacement)
+
+                        var notesSkipped = 0
+                        while (notesSkipped < deleteCount && i < allTokens.size) {
+                            val nextToken = allTokens[i]
+                            val isNextStructural =
+                                nextToken.contains("#") || nextToken == "/" || nextToken == "(" || nextToken == ")"
+
+                            if (!isNextStructural) {
+                                notesSkipped++
+                            } else if (hasAnchor) {
+                                resultTokens.add(nextToken)
+                            }
+                            i++
+                        }
+                        currentLogicalIdx += deleteCount
+                    } else {
+                        // AFFICHAGE NOTE NORMALE
+//                        println(
+//                            String.format(
+//                                "%-5d | %-10s | %-8s | %-12d | %-10s",
+//                                i,
+//                                token,
+//                                "NOTE",
+//                                currentLogicalIdx,
+//                                "Keep"
+//                            )
+//                        )
+                        resultTokens.add(token)
+                        currentLogicalIdx++
+                        i++
+                    }
+                }
+
+                lines[lineIdx] = prefix + resultTokens.joinToString("")
+
+//                println("-".repeat(55))
+//                println("RÉSULTAT : ${lines[lineIdx]}")
+            }
+        }
+    }
+
+
+    private fun parseNoteAndOctave(s: String): Pair<String, Int> {
+        val base = s.replace(Regex("[^drmfsltDRFSTzw]"), "")
+        var level = 0
+
+        level += s.count { it == '\'' || it == '¹' || it == '²' || it == '³' }
+        level -= s.count { it == ',' || it == '₁' || it == '₂' || it == '₃' }
+        return Pair(base, level)
+    }
+
+    private fun formatOctave(level: Int): String {
+        if (level == 0) return ""
+        return if (level > 0) "'".repeat(level) else ",".repeat(Math.abs(level))
+    }
+
+    private fun revertMusicalInput(input: String): String {
+        return input
+            .replace("• ,", "")
+            .replace("―•", "")
+            .replace("―", "-")
+            .replace("•", "")
+            .replace("³", "'''")
+            .replace("₃", ",,,")
+            .replace("²", "''")
+            .replace("₂", ",,")
+            .replace("¹", "'")
+            .replace("₁", ",")
+
+            .replace("di", "D")
+            .replace("ri", "R")
+            .replace("fi", "F")
+            .replace("si", "S")
+            .replace("ta", "T")
+
+            .replace("(","")
+            .replace(")","")
+    }
+
+    private fun parseNoteLineToArray(noteLine: String): List<String> {
+        val content = noteLine.substringAfter(":").replace(" ", "")
+
+        val result = mutableListOf<String>()
+        var i = 0
+
+        while (i < content.length) {
+            val char = content[i]
+
+            if (char == '/' || char == ' '/* || char == 'z'*/) {
+                i++
+                continue
+            }
+            if (char == '#') {
+                i += 2
+                continue
+            }
+
+            if (char.isLetter() || char == '-') {
+                val noteBuilder = StringBuilder(char.toString())
+                var nextIdx = i + 1
+
+                while (nextIdx < content.length && (content[nextIdx] == ',' || content[nextIdx] == '\'')) {
+                    noteBuilder.append(content[nextIdx])
+                    nextIdx++
+                }
+
+                val fullNote = noteBuilder.toString()
+
+                if (nextIdx < content.length && content[nextIdx].isDigit()) {
+                    val repeatCount = content[nextIdx].toString().toInt()
+                    repeat(repeatCount) {
+                        result.add(fullNote)
+                    }
+                    nextIdx++
+                } else {
+                    result.add(fullNote)
+                }
+
+                i = nextIdx
+                continue
+            }
+
+            i++
+        }
+
+        return result
+    }
+
+    private fun templateToArray(templateLine: String): List<String> {
+        var templateArray: List<String> = emptyList()
+
+        val templateType = if(templateLine.startsWith("T0")) "T" else "U"
+        if(templateType == "T") {
+            var content = templateLine.substringAfter("{").substringBeforeLast("}")
+//            println("AVANT T: $content")
+
+            content = content.replace(Regex("\\\$\\{.*?\\}"), "")
+
+            val rawBlocks = content.split(Regex("[:|/!]"))
+
+            templateArray = rawBlocks.filter { it.isNotBlank() }
+//            println("\n\nLine = $templateLine \n," +
+//                    "Array = ${templateArray.joinToString("|")}")
+//            println("APRèS T: ${templateArray.joinToString("|")}")
+        } else {
+            val body = templateLine.replaceFirst(Regex("^U0:z.:"), "")
+
+            //println("Mon contenu est: $body.")
+            val result = mutableListOf<String>()
+            var currentBlock = StringBuilder()
+
+            var i = 0
+            while (i < body.length) {
+                val char = body[i]
+
+                // 1. GESTION DES MARQUEURS ${...} -> ON IGNORE TOUT LE BLOC
+                if (char == '$' && i + 1 < body.length && body[i + 1] == '{') {
+                    val closingBrace = body.indexOf('}', i)
+                    if (closingBrace != -1) {
+                        i = closingBrace + 1 // On saute jusqu'après le '}'
+                        continue
+                    }
+                }
+                if (char == '$') {
+                    i += 2 // On saute le '$' et la lettre qui suit
+                    continue
+                }
+
+                // 3. SÉPARATEURS -> ON COUPE LE BLOC
+                if (char in listOf(':', '|', '!', '/')) {
+                    if (currentBlock.isNotEmpty()) {
+                        result.add(currentBlock.toString())
+                        currentBlock.clear()
+                    }
+                }
+                // 4. IGNORER LES ESPACES
+                else if (char == ' ') {
+                    // ne rien faire
+                }
+                // 5. TOUT LE RESTE (D, z, -, ., ,, (, ) )
+                else {
+                    currentBlock.append(char)
+                }
+
+                i++
+            }
+
+            // Ajouter le dernier morceau s'il n'y a pas de séparateur à la fin
+            if (currentBlock.isNotEmpty()) result.add(currentBlock.toString())
+
+            templateArray = result
+        }
+
+//            println("\n\nLine = $templateLine \n," +
+//                    "Array = ${templateArray.joinToString("|")}")
+        return templateArray
+    }
+
+    private fun expandNotes(text: String): String {
+        val regex = Regex("([drmfsltDRFSTzw])([,']*)(\\d+)")
+        return regex.replace(text) { matchResult ->
+            val note = matchResult.groupValues[1]
+            val octaves = matchResult.groupValues[2]
+            val count = matchResult.groupValues[3].toInt()
+
+            (note + octaves).repeat(count)
         }
     }
 
@@ -967,5 +1681,97 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             // ce qui est maintenant l'index cible.
             this.add(element)
         }
+    }
+
+    fun getNotePointerWithDebug(templatArray: List<String>, targetIdx: Int, sourceLine: String): Int {
+        println("\n=== DÉBOGAGE ALIGNEMENT RYTHME / NOTES (CORRIGÉ) ===")
+
+        val bodyOnly = sourceLine.substringAfter(":")
+        val expandedBody = expandNotes(bodyOnly)
+        // On suppose que parseNoteLineToArray découpe chaque "événement" (note ou prolongement)
+        val notesList = parseNoteLineToArray("N:$expandedBody")
+
+        println("\n=== ALIGNEMENT STRICT : TEMPLATE -> SOURCE ===")
+        println("Ligne Source : ${sourceLine.substringBefore(":")}")
+        println("----------------------------------------------------------------------")
+        println("%-5s | %-12s | %-15s | %-10s".format("IDX", "BLOC TEMP.", "NOTES SRC", "POINTEUR"))
+        println("----------------------------------------------------------------------")
+
+        var currentPointer = 0
+        var notesInTargetBlock = mutableListOf<String>()
+        var countInTarget = 0
+
+        for (i in templatArray.indices) {
+            val block = templatArray[i]
+
+            // NETTOYAGE : On ignore les marqueurs $Q, ${DC} pour le comptage
+            val markerRegex = Regex("""\$\{.*?\}|\$\w+""")
+            val cleanBlock = block.replace(markerRegex, "")
+
+            // RÈGLE : On compte uniquement les LETTRES (S, F, D, R, M, L, T, d, r...)
+            val nbLettres = cleanBlock.count { it.isLetter() && it.lowercaseChar() != 'z' }
+
+            // On récupère les notes correspondantes dans le fichier source
+            val blocNotes = (0 until nbLettres).map { offset ->
+                notesList.getOrNull(currentPointer + offset) ?: "[VIDE]"
+            }
+
+            if (i == targetIdx) {
+                countInTarget = nbLettres
+                notesInTargetBlock.addAll(blocNotes)
+            }
+
+            val marker = if (i == targetIdx) " [ CIBLE ]" else ""
+            println("[%3d] | %-12s | %-15s | Index: %d %s"
+                .format(i, block, blocNotes.joinToString(","), currentPointer, marker))
+
+            // On incrémente le pointeur pour le prochain bloc
+            // SEULEMENT si nous n'avons pas encore dépassé la cible
+//            if (i < targetIdx) {
+            currentPointer += nbLettres
+//            }
+        }
+
+        println("----------------------------------------------------------------------")
+        println("RÉSULTAT : Le bloc $targetIdx contient $countInTarget lettre(s).")
+        println("Notes pointées dans le fichier source : ${notesInTargetBlock.joinToString(" ET ")}")
+        println("Pointeur de départ (offset) : $currentPointer")
+        println("======================================================================\n")
+
+        return currentPointer
+    }
+
+    fun getNotePointer(templatArray: List<String>, targetIdx: Int, sourceLine: String): Int {
+        val bodyOnly = sourceLine.substringAfter(":")
+        val expandedBody = expandNotes(bodyOnly)
+        val notesList = parseNoteLineToArray("N:$expandedBody")
+        var currentPointer = 0
+        var notesInTargetBlock = mutableListOf<String>()
+        var countInTarget = 0
+
+        for (i in templatArray.indices) {
+            val block = templatArray[i]
+
+            val markerRegex = Regex("""\$\{.*?\}|\$\w+""")
+            val cleanBlock = block.replace(markerRegex, "")
+
+            val nbLettres = cleanBlock.count { it.isLetter() && it.lowercaseChar() != 'z' }
+
+            val blocNotes = (0 until nbLettres).map { offset ->
+                notesList.getOrNull(currentPointer + offset) ?: "[VIDE]"
+            }
+
+            if (i == targetIdx) {
+                countInTarget = nbLettres
+                notesInTargetBlock.addAll(blocNotes)
+            }
+
+            val marker = if (i == targetIdx) " [ CIBLE ]" else ""
+
+            if (i < targetIdx) {
+                currentPointer += nbLettres
+            }
+        }
+        return currentPointer
     }
 }

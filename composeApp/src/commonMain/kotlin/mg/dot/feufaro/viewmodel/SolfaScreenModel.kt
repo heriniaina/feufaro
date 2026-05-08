@@ -2,9 +2,13 @@ package mg.dot.feufaro.viewmodel
 
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import mg.dot.feufaro.DeepLinkHandler
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.solfa.Solfa
+import mg.dot.feufaro.solfa.TUOEditState
+import java.io.File
 
 class SolfaScreenModel(
     val fileRepository: FileRepository,
@@ -37,5 +41,14 @@ class SolfaScreenModel(
     }
     fun loadFromFile(path: String) {
         solfa.parse(path)
+    }
+
+    fun justeCompile(path:String) {
+        solfa.justeBuild(path)
+    }
+    fun saveTUOEdit(editState: TUOEditState) {
+        screenModelScope.launch(Dispatchers.IO) {
+            solfa.saveTUOEdit(editState)
+        }
     }
 }

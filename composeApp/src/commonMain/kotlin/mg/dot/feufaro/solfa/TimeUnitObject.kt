@@ -1,55 +1,66 @@
 package mg.dot.feufaro.solfa
 
-import androidx.compose.foundation.background
-import androidx.compose.runtime.Composable
-import androidx.compose.foundation.layout.*
-import androidx.compose.ui.Modifier
-import androidx.compose.material3.Text
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.border
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.sp
-import mg.dot.feufaro.data.GridTUOData
-import kotlin.math.min
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.BaselineShift
-import androidx.compose.ui.text.withStyle
 import SharedScreenModel
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.runtime.collectAsState
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Save
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.TextMeasurer
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.*
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.BaselineShift
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.window.Popup
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import mg.dot.feufaro.ContextualMenu
+import mg.dot.feufaro.FileRepository
+import mg.dot.feufaro.TUODetailDialog
+import mg.dot.feufaro.data.GridTUOData
+import mg.dot.feufaro.ui.rememberFileSaveLauncher
 import mg.dot.feufaro.viewmodel.MidiMarkers
+import mg.dot.feufaro.viewmodel.SolfaScreenModel
+import java.io.File
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 val FEUFAROO_TRIOLET_COLOR = Color.DarkGray
 val FEUFAROO_KEY_CHANGE_COLOR = Color.Blue
+@Stable
 class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, countOfN: Int) {
     var mutableNoteVersion: Int by mutableStateOf(0)
     private var lyrics: MutableList<POneStanzaLyrics> = mutableListOf()
@@ -60,6 +71,7 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
     private var annotated : Boolean
     var transposeNewKey: String = ""
     var transposeOldKey: String = ""
+    var firstTuoIndex: Int = -1
     companion object {
         var nbBlock: Int = 0
         var sep1: String = ""
@@ -543,8 +555,29 @@ fun LazyVerticalGridTUO(
     onGridWidthMeasured: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val regexMeasure = Regex("(\\d)/\\d").find(viewModel.measure)
     val tuoList  = viewModel.tuoList
+    key(tuoList) {
+
+    var menuPosition by remember { mutableStateOf(Offset.Zero) }
+    var showAddDialog by remember { mutableStateOf(false) }
+    var showDetailDialog by remember { mutableStateOf(false) }
+    var showEditDialog by remember { mutableStateOf(false) }
+    var showContextualMenu by remember { mutableStateOf(false) }
+    var selectedTUO by remember { mutableStateOf<TimeUnitObject?>(null) }
+    var selectedIndex by remember { mutableStateOf(-1) }
+    val regexMeasure = Regex("(\\d)/\\d").find(viewModel.measure)
+
+    LaunchedEffect(tuoList) {
+        showContextualMenu = false
+        showEditDialog = false
+        showDetailDialog = false
+        showAddDialog = false
+        selectedIndex = -1
+        selectedTUO = null
+    }
+
+    var showFullChord by remember { mutableStateOf(false) }
+    val editMode by sharedScreenModel.modeEditor.collectAsState()
 
     Column(
         modifier = Modifier
@@ -619,10 +652,20 @@ fun LazyVerticalGridTUO(
             sharedScreenModel.updateAndFinalizeMidiData(metadataList)
         }
     }
+    LaunchedEffect(measures, sharedScreenModel.stanza.value) {
+        sharedScreenModel.updateSyllablesFromList(
+            measures = measures,
+            stanzaNumber = sharedScreenModel.stanza.value
+        )
+
+        val totalSyllables = sharedScreenModel.synchronizedSyllables.value.size
+        //println("Sync complète effectuée SUR stz: ${sharedScreenModel.stanza.value}! Total colonnes : $totalSyllables")
+    }
         Column(
             modifier = Modifier.fillMaxWidth()
         ){
             measures.forEachIndexed { measureIndex, measureTUOs ->
+                key(measureIndex) {
                 Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
 
                     Row(
@@ -717,33 +760,204 @@ fun LazyVerticalGridTUO(
                             }
                         }
                     }
+
+                    /*Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Start,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        measureTUOs.forEachIndexed { indexInMeasure, tuo ->
+                            val chordMap = (1..4).mapNotNull { voice ->
+                                val noteStr = tuo.tuNotes.getOrNull(voice)?.toString()
+                                if (noteStr != null) voice to noteStr else null
+                            }.toMap()
+
+                            val degreeName = remember(chordMap) {
+                                if (chordMap.isNotEmpty()) HarmonicAnalyzer.analyzeDegree(chordMap) else null
+                            }
+                            val chordName = remember(chordMap) {
+                                if (chordMap.isNotEmpty()) HarmonicAnalyzer.analyzeChordName(chordMap, sharedScreenModel.songKey.value) else null
+                            }
+
+                            Column(
+                                modifier = Modifier
+                                    .width(gridWidthDp / gridColumnCount)
+                            ) {
+                                // 1. Définir une plage de tailles de police
+                                val maxFontSize = 13.sp
+                                val minFontSize = 8.sp
+                                var currentFontSize by remember { mutableStateOf(maxFontSize) }
+
+                                TextButton(
+                                    onClick = { showFullChord = !showFullChord },
+                                    contentPadding = PaddingValues(0.dp),
+                                    modifier = Modifier.height(24.dp).fillMaxWidth() // fillMaxWidth pour occuper toute la colonne
+                                ) {
+                                    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                                        val textToDisplay = if (showFullChord) (chordName ?: "") else (degreeName ?: "")
+
+                                        Text(
+                                            text = textToDisplay,
+                                            onTextLayout = { textLayoutResult ->
+                                                if (textLayoutResult.hasVisualOverflow && currentFontSize > minFontSize) {
+                                                    currentFontSize = (currentFontSize.value * 0.9f).sp
+                                                }
+                                            },
+                                            softWrap = false, // Empêche le retour à la ligne
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Visible,
+                                            style = TextStyle(
+                                                color = if (showFullChord) Color(0xFF1B5E20) else Color(0xFF0D47A1),
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = currentFontSize // Utilisation de la taille dynamique[cite: 1]
+                                            )
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }*/
                     Row(modifier = Modifier.fillMaxWidth()) {
                         measureTUOs.forEachIndexed { indexInMeasure, oneTUO ->
                             val globalIndex = (measureIndex * gridColumnCount) + indexInMeasure
                             val isActive = (globalIndex == activeRowIndex)
 
                             val myTimestamp = sharedScreenModel.tuoTimestamps.value.getOrElse(globalIndex) { 0L }
+                            var menuOffset by remember { mutableStateOf(Offset.Zero) }
+                            val interactionSource = remember { MutableInteractionSource() }
+                            val isHovered by interactionSource.collectIsHoveredAsState()
 
-                            Box(modifier = Modifier.width(gridWidthDp / gridColumnCount)
-                            .combinedClickable(
-                                onClick = {
-//                                    println("je suis sur grille no: $globalIndex")
-                                    sharedScreenModel.seekToGrid(globalIndex)
-                                } ,
-                                onDoubleClick = {
-                                    val m = sharedScreenModel.getFullMarkers()
-                                    m.forEach { (timestamp, gridIndex, template, lastCallerMarker, marker, noteBefore, separat, note) ->
-                                        println("Allmarker $marker in $gridIndex on $timestamp ms")
-                                        // & note= $note & nBefore =$noteBefore & separateur = $separat
+                            key(oneTUO.numBlock) {
+                                Box(modifier = Modifier
+                                    .width(gridWidthDp / gridColumnCount)
+                                    .background(
+                                        if (isHovered) Color.Black.copy(alpha = 0.05f) else Color.Transparent,
+                                        RoundedCornerShape(4.dp)
+                                    )
+                                    .combinedClickable(
+                                        interactionSource = interactionSource,
+                                        indication = LocalIndication.current,
+                                        onClick = {
+                                            if(!editMode) {
+                                                sharedScreenModel.seekToGrid(globalIndex)
+                                            }
+                                        }
+                                    )
+                                    .pointerInput(globalIndex) {
+                                        detectTapGestures(
+                                            onTap = { offset ->
+                                                if(editMode) {
+                                                    menuOffset = offset
+                                                    selectedTUO = oneTUO
+                                                    selectedIndex = globalIndex
+                                                    showContextualMenu = true
+                                                }
+                                            }
+                                        )
+                                    }
+                                ) {
+                                    TimeUnitComposable(
+                                        tuo = oneTUO,
+                                        stanzaNumber = currentStanza,
+                                        gridColumnCount = gridColumnCount,
+                                        gridActive = isActive
+                                    )
+
+                                    if (showContextualMenu && selectedIndex == globalIndex) {
+                                        Popup(
+                                            alignment = Alignment.TopStart,
+                                            offset = IntOffset(
+                                                menuOffset.x.roundToInt(),
+                                                menuOffset.y.roundToInt()
+                                            ),
+                                            onDismissRequest = { showContextualMenu = false }
+                                        ) {
+                                            ContextualMenu(onMenuItemClick = { item ->
+                                                println("Clicked in TUO $globalIndex: $item")
+                                                showContextualMenu = false
+                                                when(item) {
+                                                    "Modifier" -> {
+                                                        showEditDialog = true
+                                                    }
+                                                    "Ajouter" -> {
+                                                        showAddDialog = true
+                                                    }
+                                                    "Liste" -> {
+                                                        showDetailDialog = true
+                                                    }
+                                                    else -> {
+                                                        showDetailDialog = false
+                                                    }
+                                                }
+                                            })
+                                        }
+                                    }
+
+                                    val currentSelected = selectedTUO
+                                    if ((showEditDialog || showAddDialog || showDetailDialog) && currentSelected != null && selectedIndex == globalIndex) {
+                                        val canAdd = showAddDialog
+                                        val canEdit = showEditDialog || canAdd
+
+                                        val template = oneTUO.pTemplate.template
+                                        val expectedTemplate = template.count { it.isLetter() } == 2 && template.contains(".")
+
+                                        val editState = TUOEditState(
+                                            tuoIndex         = oneTUO.firstTuoIndex,
+                                            /*notesByVoice     = (0..3).associate { i ->
+                                                i to (oneTUO.tuNotes.getOrNull(i + 1)?.toString() ?: "")
+                                            },*/
+                                            notesByVoice = (0..3).associate { i ->
+                                                val rawNote = oneTUO.tuNotes.getOrNull(i + 1)?.toString() ?: ""
+                                                val fixedNote =
+                                                    if (!expectedTemplate) {
+                                                        rawNote
+                                                    } else {
+                                                        val count = rawNote.count()
+
+                                                        if (/*count < 2 && */!rawNote.contains("•")) {
+                                                            rawNote + "•―"
+                                                        } else {
+                                                            rawNote
+                                                        }
+                                                    }
+                                                i to fixedNote
+                                            },
+                                            lyricsByStanza   = (1..currentStanza).associate { s ->
+                                                s to oneTUO.getSingleSyllable(s).firstOrNull().orEmpty()
+                                            }.toMutableMap(),
+                                                templateFragment = oneTUO.pTemplate.template,
+                                            marker    = oneTUO.pTemplate.markerToString(),
+                                            hairPin          = oneTUO.hasHairPin()?.toString() ?: ""
+                                        )
+//                                        oneTUO.tuNotes.mapIndexed { index, note ->
+//
+//                                            println("i$index => ${note.toString()}")
+//                                        }
+
+                                        TUODetailDialog(
+                                            editState = editState,
+                                            tuo = currentSelected,
+                                            currentStanza = currentStanza,
+                                            menuPosition = IntOffset(
+                                                menuOffset.x.roundToInt(),
+                                                menuOffset.y.roundToInt()
+                                            ),
+                                            globalIndex = globalIndex,
+                                            isEditable = canEdit,
+                                            canAdd = canAdd,
+                                            onDismiss = {
+                                                showAddDialog = false
+                                                showDetailDialog = false
+                                                showEditDialog = false
+                                            },
+                                            onSave       = { newState ->
+                                                sharedScreenModel.openTUOEditor(newState)
+                                                showAddDialog    = false
+                                                showEditDialog   = false
+                                            }
+                                        )
                                     }
                                 }
-                            )) {
-                                TimeUnitComposable(
-                                    tuo = oneTUO,
-                                    stanzaNumber = currentStanza,
-                                    gridColumnCount = gridColumnCount,
-                                    gridActive = isActive
-                                )
                             }
                         }
                     }
@@ -765,6 +979,8 @@ fun LazyVerticalGridTUO(
                             }
                         }
                         allTemps.forEachIndexed { syls_i, syllables ->
+                            /*val fragmentU0 = measureTUOs[syls_i].pTemplate.template
+                            println("Fragment=[$fragmentU0] -> Syllabes=$syllables")*/
                             Column(
                                 modifier = Modifier
                                     .width(columnWidthDp)
@@ -818,7 +1034,9 @@ fun LazyVerticalGridTUO(
                     }
                 }
             }
+            }
         }
+    }
     }
 }
 
@@ -880,5 +1098,205 @@ fun makeSpaceBetweenSyllables(
             }
             resultText to textAlign
         }
+    }
+}
+private suspend fun expandInclusions(
+    content: String,
+    currentFilePath: String,
+    fileRepository: FileRepository
+): String {
+    val lines = content.split("\n")
+    val result = StringBuilder()
+    val lastSlash = currentFilePath.lastIndexOf('/')
+    val directory = if (lastSlash != -1) currentFilePath.substring(0, lastSlash + 1) else ""
+
+    lines.forEach { line ->
+        if (line.startsWith("I0:")) {
+            try {
+                val parts = line.substring(3).split(":")
+                val fileName = parts[0]
+                val ignorePattern = if (parts.size > 1) parts[1] else ""
+
+                val fullPath = directory + fileName
+                val includedLines = fileRepository.readFileLines(fullPath)
+
+                val regexIgnore = if (ignorePattern.isNotEmpty()) Regex(ignorePattern) else null
+
+                includedLines.forEach { incLine ->
+                    if (regexIgnore == null || !regexIgnore.containsMatchIn(incLine)) {
+                        result.append(incLine).append("\n")
+                    }
+                }
+            } catch (e: Exception) {
+                result.append("// Erreur inclusion: ${e.message}\n")
+            }
+        } else {
+            result.append(line).append("\n")
+        }
+    }
+    return result.toString().trimEnd()
+}
+
+@Composable
+fun EditSourceCompose(
+    sharedScreenModel: SharedScreenModel,
+    solfaScreenModel: SolfaScreenModel
+) {
+    var isEditorVisible = sharedScreenModel.editModeState.value
+    var sourcePath = sharedScreenModel.activeFilePath.value
+    var sourceContent = sharedScreenModel.fileContent.value ?: ""
+    var sourceTitle = sharedScreenModel.songTitle.value
+
+//    println("path $sourcePath\n" +
+//            "contenu $sourceContent")
+    val originalPath = remember(sourceTitle) {
+        if (!sourcePath.contains("_tmp") && !sourcePath.contains("/tmp/")) {
+            sourcePath
+        } else {
+            sourcePath
+        }
+    }
+
+    val fileName = originalPath.substringAfterLast('/').substringAfterLast(':')
+    val scope = rememberCoroutineScope()
+
+    var currentTempFile by remember { mutableStateOf<File?>(null) }
+
+    var codeContent by remember { mutableStateOf(sourceContent?: "") }
+    LaunchedEffect(sourceContent) {
+        codeContent = sourceContent
+    }
+    var textLayoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
+
+
+    val saveLauncher = rememberFileSaveLauncher { chosenPath ->
+        if (chosenPath != null) {
+            val contentToSave = codeContent
+            scope.launch(Dispatchers.IO) {
+                try {
+                    val data = codeContent.toByteArray(Charsets.UTF_8)
+                    solfaScreenModel.fileRepository.saveLocalFile(chosenPath, data)
+                    withContext(Dispatchers.Main) {
+                        println("Fichier sauvegardé avec succès")
+                        solfaScreenModel.loadExternalFile(chosenPath)
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        } else {
+            println("Sauvegarde annulée par l'utilisateur")
+        }
+    }
+
+    if(sourcePath.isNotEmpty() && sourceContent.isNotEmpty()) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            if (isEditorVisible) {
+                Card(
+                    modifier = Modifier.fillMaxSize().padding(4.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                ) {
+                    Column {
+                        Row(
+                            Modifier.fillMaxWidth().background(Color(0xFFF5F5F5)).padding(2.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.Description, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Text(
+                                text = sourceTitle.ifEmpty { "nouveau_feufaro.txt" },
+                                modifier = Modifier.padding(start = 8.dp).widthIn(max = 160.dp),
+                                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                            )
+                            Spacer(modifier = Modifier.weight(1f))
+
+                            EditorActionButtons(
+                                onUndo = {
+                                    scope.launch {
+                                        codeContent = sourceContent
+
+                                        withContext(Dispatchers.Main) {
+                                            solfaScreenModel.loadExternalFile(originalPath)
+                                        }
+                                        currentTempFile?.delete()
+                                        currentTempFile = null
+                                    }
+                                },
+                                onBuild = {
+                                    scope.launch {
+                                        try {
+                                            val expandedContent = expandInclusions(
+                                                codeContent,
+                                                sourcePath,
+                                                solfaScreenModel.fileRepository
+                                            )
+
+                                            if (currentTempFile == null || !currentTempFile!!.exists()) {
+                                                val tempDir = System.getProperty("java.io.tmpdir")
+                                                currentTempFile = File(tempDir, fileName)
+                                                currentTempFile?.deleteOnExit()
+                                            }
+
+                                            currentTempFile?.writeText(expandedContent)
+
+                                            currentTempFile?.let { file ->
+                                                withContext(Dispatchers.Main) {
+                                                    solfaScreenModel.justeCompile(file.absolutePath)
+                                                }
+                                            }
+
+                                            println("Compilation sur le fichier : ${currentTempFile?.absolutePath}")
+
+                                        } catch (e: Exception) {
+                                            e.printStackTrace()
+                                        }
+                                    }
+                                },
+                                onSave = {
+                                    scope.launch {
+                                        try {
+                                            saveLauncher.launch(fileName)
+
+                                        } catch (e: Exception) {
+                                            e.printStackTrace()
+                                        }
+                                    }
+                                 },
+                                onClose = { sharedScreenModel.toggleEditMode() }
+                            )
+                        }
+
+                        Row(modifier = Modifier.fillMaxSize().background(Color.White)) {
+                            BasicTextField(
+                                value = codeContent,
+                                onValueChange = { codeContent = it },
+                                keyboardOptions = KeyboardOptions(
+                                    autoCorrectEnabled = false,
+                                    keyboardType = KeyboardType.Password
+                                ),
+                                modifier = Modifier.fillMaxSize().padding(start = 8.dp, top = 8.dp),
+                                textStyle = TextStyle(
+                                    fontFamily = FontFamily.Monospace,
+                                    fontSize = 13.sp,
+                                    lineHeight = 20.sp
+                                ),
+                                visualTransformation = SolfaVisualTransformation(),
+                                cursorBrush = SolidColor(Color.Black)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun EditorActionButtons(onUndo: () -> Unit, onBuild: () -> Unit, onSave: () -> Unit, onClose: () -> Unit) {
+    Row(horizontalArrangement = Arrangement.SpaceBetween) {
+        IconButton(onClick = onUndo) { Icon(Icons.AutoMirrored.Filled.Undo, null, tint = Color.Gray) }
+        IconButton(onClick = onBuild) { Icon(Icons.Default.Build, null, tint = Color(0xFF2196F3)) }
+        IconButton(onClick = onSave) { Icon(Icons.Default.Save, null, tint = Color(0xFF4CAF50)) }
+        IconButton(onClick = onClose) { Icon(Icons.Default.Close, null, tint = Color.Red) }
     }
 }

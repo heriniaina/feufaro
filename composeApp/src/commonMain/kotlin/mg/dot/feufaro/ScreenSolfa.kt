@@ -13,13 +13,21 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -50,6 +58,8 @@ import cafe.adriel.voyager.koin.koinScreenModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import mg.dot.feufaro.data.GridTUOData
+import mg.dot.feufaro.solfa.ColorPrefixB
+import mg.dot.feufaro.solfa.EditSourceCompose
 import mg.dot.feufaro.ui.MyVerticalScrollbar
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
 import java.io.ObjectStreamException
@@ -64,7 +74,7 @@ object ScreenSolfa : Screen {
         val tuoList by sharedScreenModel.tuoList.collectAsState()
         val measure by sharedScreenModel.measure.collectAsState()
         val stanza by sharedScreenModel.stanza.collectAsState()
-        val gridTUOData = GridTUOData(measure, tuoList, stanza)
+        val gridTUOData = remember(tuoList, measure, stanza) { GridTUOData(measure, tuoList, stanza) }
         val coroutineScope = rememberCoroutineScope()
         val scrollState = rememberScrollState()
         var showContextualMenu = false
@@ -81,6 +91,16 @@ object ScreenSolfa : Screen {
 //            DeepLinkHandler.consumePending("")
         }
 
+        val tuoEditState by sharedScreenModel.tuoEditState.collectAsState()
+
+        LaunchedEffect(tuoEditState) {
+            tuoEditState?.let { state ->
+                coroutineScope.launch(Dispatchers.IO) {
+                    solfaScreenModel.saveTUOEdit(state)
+                }
+                sharedScreenModel.closeTUOEditor()
+            }
+        }
         DisposableEffect(Unit) {
             onDispose {
                 DeepLinkHandler.onSongReceived = null
@@ -97,7 +117,10 @@ object ScreenSolfa : Screen {
             solfaScrollState = scrollState
         ) { paddingValues ->
             Box(
-                Modifier.fillMaxSize().padding(paddingValues)
+                Modifier.fillMaxSize()
+                    .padding(paddingValues)
+                    .windowInsetsPadding(WindowInsets.safeDrawing)
+                    .windowInsetsPadding(WindowInsets.ime)
                     .padding(horizontal = 16.dp)
             ) {
                 Column(
@@ -139,7 +162,7 @@ object ScreenSolfa : Screen {
                     ) {
                         FlowRow(
                             modifier = Modifier.fillMaxWidth()
-                                .windowInsetsPadding(WindowInsets.safeDrawing)
+                                //.windowInsetsPadding(WindowInsets.safeDrawing)
                                 .padding(start = 8.dp, end = 8.dp, top = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -163,10 +186,23 @@ object ScreenSolfa : Screen {
                             sharedScreenModel = sharedScreenModel,
                             onGridWidthMeasured = { width -> gridWidthPx = width }
                         )
+                        EditSourceCompose(sharedScreenModel, solfaScreenModel)
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
+                            val isEditMode = sharedScreenModel.editModeState.value
+                            IconToggleButton(
+                                checked = isEditMode,
+                                onCheckedChange = { sharedScreenModel.toggleEditMode() },
+                                modifier = Modifier.size(40.dp)
+                            ) {
+                                Icon(
+                                    imageVector = if (isEditMode) Icons.Filled.Check else Icons.Filled.Edit,
+                                    contentDescription = "Mode édition",
+                                    tint = if (isEditMode) ColorPrefixB else Color.Gray
+                                )
+                            }
                             MGButton(onClick = {
                                 //showContent = !showContent
 
@@ -184,7 +220,7 @@ object ScreenSolfa : Screen {
                         }
                         FlowRow(
                             modifier = Modifier.fillMaxWidth()
-                                .windowInsetsPadding(WindowInsets.safeDrawing)
+                                //.windowInsetsPadding(WindowInsets.safeDrawing)
                                 .padding(start = 8.dp, end = 8.dp, top = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)

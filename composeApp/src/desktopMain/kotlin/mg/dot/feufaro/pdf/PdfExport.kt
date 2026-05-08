@@ -598,7 +598,7 @@ actual fun rememberPdfExportAction(
                 settings
             )
             val chosenPath = withContext(Dispatchers.Main) {
-                fileRepository.pickSavePath(computedFileName)
+                fileRepository.pickSavePath(computedFileName, "Exporter en PDF")
             }
             if (chosenPath != null) {
                 fileRepository.saveLocalFile(chosenPath, pdfBytes)

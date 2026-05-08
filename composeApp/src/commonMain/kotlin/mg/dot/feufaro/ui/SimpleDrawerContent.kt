@@ -21,6 +21,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -60,11 +61,49 @@ fun SimpleDrawerContent(
     var externalExpanded by remember { mutableStateOf(false) }
     var playListExpanded by remember { mutableStateOf(false) }
 
+    val editMode by sharedScreenModel.modeEditor.collectAsState()
+    var state1 by remember { mutableStateOf(false) }
+    var state2 by remember { mutableStateOf(false) }
     ModalDrawerSheet(
         modifier = Modifier.width(300.dp)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            Box(modifier = Modifier.weight(1f).padding(0.dp, 20.dp)) {
+            // SWITCHES
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    CustomSwitchItem(
+                        checked = editMode,
+                        onCheckedChange = { newState ->
+                            sharedScreenModel.toggleEditorMode(newState)
+                          },
+                        label = "Mode Edit",
+                        color = MaterialTheme.colorScheme.primary
+                    )
+
+                    CustomSwitchItem(
+                        checked = state1,
+                        onCheckedChange = { state1 = it },
+                        label = "Analyse chords",
+                        color = Color(0xFFE57373)
+                    )
+
+                    CustomSwitchItem(
+                        checked = state2,
+                        onCheckedChange = { state2 = it },
+                        label = "Titre 3",
+                        color = Color(0xFFBFBF11)
+                    )
+                }
+            }
+
+            Box(modifier = Modifier.weight(1f).padding(0.dp, 10.dp)) {
 
                 MyVerticalScrollbar(
                     lazyListState = listState,
@@ -80,7 +119,7 @@ fun SimpleDrawerContent(
                         stickyHeader {
                             DrawerHeaderSticky(
                                 title = "Solfa disponibles",
-                                icon = Icons.AutoMirrored.Filled.Note,
+                                  icon = Icons.AutoMirrored.Filled.Note,
                                 color = MaterialTheme.colorScheme.primary,
                                 isExpanded = internalExpanded,
                                 onToggle = { internalExpanded = !internalExpanded },
@@ -470,5 +509,32 @@ fun DrawerFavorisItemLabel(item: DrawerItem, index: Int, isSelected: Boolean, sh
                 tint = if (isSelected) Color.White else Color(0xFFFFD700)
             )
         }
+    }
+}
+@Composable
+fun CustomSwitchItem(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    label: String,
+    color: Color
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = Color.White,
+                checkedTrackColor = color,
+                uncheckedTrackColor = color.copy(alpha = 0.3f)
+            ),
+            modifier = Modifier.scale(0.7f)
+        )
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }

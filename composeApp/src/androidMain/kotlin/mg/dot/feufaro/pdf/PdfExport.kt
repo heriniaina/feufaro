@@ -399,7 +399,7 @@ actual fun rememberPdfExportAction(
                 nbStanza, songKey, songAut, songComp, songRythm
             )
             val chosenPath = withContext(Dispatchers.Main) {
-                fileRepository.pickSavePath(computedFileName)
+                fileRepository.pickSavePath(computedFileName, "Exporter en PDF")
             }
             if (chosenPath != null) {
                 fileRepository.saveLocalFile(chosenPath, pdfBytes)

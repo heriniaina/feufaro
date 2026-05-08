@@ -23,6 +23,7 @@ import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.data.getCombinedList
 import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.midi.FMediaPlayer
+import mg.dot.feufaro.solfa.TUOEditState
 import mg.dot.feufaro.viewmodel.MidiMarkers
 import java.io.File
 
@@ -217,6 +218,41 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     private val _isQRCodeVisible = mutableStateOf(false)
     val isQRCodeVisible: State<Boolean> = _isQRCodeVisible
 
+    private val _editModeState = mutableStateOf(false)
+    val editModeState: State<Boolean> = _editModeState
+
+    private val _modeEditor = MutableStateFlow(false)
+    val modeEditor: StateFlow<Boolean> = _modeEditor
+
+    fun toggleEditorMode(enabled: Boolean) {
+        _modeEditor.value = enabled
+    }
+
+    private val _synchronizedSYllables = MutableStateFlow<List<String>>(emptyList())
+    val synchronizedSyllables: StateFlow<List<String>> = _synchronizedSYllables.asStateFlow()
+
+    fun updateSyllablesFromList(measures: List<List<TimeUnitObject>>, stanzaNumber: Int) {
+        val REGEX_CLEAN_PREFIX = Regex("(\\d+\\.)+")
+
+//        println("\n--- DEBUG updateSyllablesFromList (Strophe $stanzaNumber) ---")
+
+        var absoluteIndex = 0
+        _synchronizedSYllables.value = measures.flatten().map { tuo ->
+            val rawSyllablesList = tuo.getSingleSyllable(stanzaNumber)
+
+            val processedSyllable = rawSyllablesList.joinToString(" ") { syllable ->
+                val cleaned = syllable.replace(REGEX_CLEAN_PREFIX, "").trim()
+                cleaned
+            }
+
+//            println("TUO #$absoluteIndex | Template: ${tuo.pTemplate.template} | Raw: $rawSyllablesList | Final: [$processedSyllable]")
+
+            absoluteIndex++
+            processedSyllable
+        }
+
+//        println("--- FIN DEBUG (Total TUOs: $absoluteIndex) ---\n")
+    }
     private val _activeFilePath = mutableStateOf("")
     val activeFilePath: State<String> = _activeFilePath
 
@@ -226,6 +262,9 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     }
     fun toggleQRCodeVisibility() {
         _isQRCodeVisible.value = !_isQRCodeVisible.value
+    }
+    fun toggleEditMode() {
+        _editModeState.value = !_editModeState.value
     }
     val qrCodeContent: State<String?>
         get() = mutableStateOf(
@@ -479,6 +518,25 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         println("Markers finalisés et mis à jour : ${finalizedList.size}")
     }
 
+    private val _tuoEditState = MutableStateFlow<TUOEditState?>(null)
+    val tuoEditState: StateFlow<TUOEditState?> = _tuoEditState.asStateFlow()
+
+    fun openTUOEditor(editState: TUOEditState) {
+        _tuoEditState.value = editState
+        println("nMrk = [${editState.marker}] template [${editState.templateFragment}] hp [${editState.hairPin}]")
+    }
+
+    fun closeTUOEditor() {
+        _tuoEditState.value = null
+    }
+
+    fun updateTUOEdit(new: TUOEditState) {
+        _tuoEditState.value = new
+    }
+
+    fun updateFullTUOList(newList: List<TimeUnitObject>) {
+        _tuoList.value = newList
+    }
     fun loadNewSong(newMidiFile: String) {
         _mediaPlayer?.stop()
         _mediaPlayer?.release()
@@ -488,6 +546,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _currentPos.value = 0f
         _dcDone.value = false
         _dsDone.value = false
+        _editModeState.value = false
         try {
             val midiFileName = fileRepository.getFileName(newMidiFile)
             println("Opening xx129 $midiFileName")
@@ -587,6 +646,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _showMidiCtrl.value = false
         _expandedFAB.value = false
         _showSearchMenu.value = false
+        _editModeState.value = false
         _midiMarkersList.value = emptyList()
         _tuoTimestamps.value   = emptyList()
         updateSearchTxt("")

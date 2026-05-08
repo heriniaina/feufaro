@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -23,14 +24,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import mg.dot.feufaro.pdf.PrintSettings
 import mg.dot.feufaro.pdf.defaultPrintSettings
 import mg.dot.feufaro.ui.PrintSettingsDialog
 import mg.dot.feufaro.pdf.rememberPdfExportAction
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
+import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,25 +71,25 @@ fun MainScreenWithDrawer(
     val isExpanded by sharedScreenModel.expandedFAB.collectAsState()
     val showMidiCtrl by sharedScreenModel.showMidiCtrl.collectAsState()
 
-val isPlay by sharedScreenModel.isPlay.collectAsState()
-val isPos by sharedScreenModel.isPos.collectAsState()
-var isDragging = sharedScreenModel.isDragging
-val currentPos by sharedScreenModel.currentPos.collectAsState()
-val duration by sharedScreenModel.duration.collectAsState()
-val midiFile = "whawyd3.mid" //What do we gain by all our hard work?
-var refreshTrigeer by remember { mutableStateOf(0)}
+    val isPlay by sharedScreenModel.isPlay.collectAsState()
+    val isPos by sharedScreenModel.isPos.collectAsState()
+    var isDragging = sharedScreenModel.isDragging
+    val currentPos by sharedScreenModel.currentPos.collectAsState()
+    val duration by sharedScreenModel.duration.collectAsState()
+    val midiFile = "whawyd3.mid" //What do we gain by all our hard work?
+    var refreshTrigeer by remember { mutableStateOf(0)}
 
-val volumelevel by sharedScreenModel.volumeLevel.collectAsState()
+    val volumelevel by sharedScreenModel.volumeLevel.collectAsState()
 
-val player = sharedScreenModel.mediaPlayer
-LaunchedEffect(isPlay, isPos) {
-    if (isPlay && !isPos) {
-        while (true) {
-            sharedScreenModel.updateProgress()
-            delay(100)
+    val player = sharedScreenModel.mediaPlayer
+    LaunchedEffect(isPlay, isPos) {
+        if (isPlay && !isPos) {
+            while (true) {
+                sharedScreenModel.updateProgress()
+                delay(100)
+            }
         }
     }
-}
 
     LaunchedEffect(isSearchActive) {
         if (isSearchActive) {
@@ -98,6 +102,43 @@ LaunchedEffect(isPlay, isPos) {
             sharedScreenModel.loadNewSong("$midiFile")
         }
     }
+    val isEditMode by sharedScreenModel.modeEditor.collectAsState()
+    val currentActiveFilePath = sharedScreenModel.activeFilePath.value
+    val fileName = currentActiveFilePath.substringAfterLast('/')
+
+    val saveLauncher = rememberFileSaveLauncher { chosenPath ->
+        if (chosenPath != null) {
+            scope.launch(Dispatchers.IO) {
+                try {
+                    delay(500)
+                    val tempDir = System.getProperty("java.io.tmpdir")
+
+                    val sourceFileName = File(currentActiveFilePath).name
+                    val sourceFile = File(tempDir, sourceFileName)
+
+                    if (sourceFile.exists() && sourceFile.isFile) {
+                        val data = sourceFile.readBytes()
+
+                        if (data.isNotEmpty()) {
+                            solfaScreenModel.fileRepository.saveLocalFile(chosenPath, data)
+
+                            withContext(Dispatchers.Main) {
+                                println("Succès : ${data.size} octets copiés vers $chosenPath")
+                                solfaScreenModel.loadExternalFile(chosenPath)
+                            }
+                        } else {
+                            println("Erreur : Le fichier source dans /tmp est vide.")
+                        }
+                    } else {
+                        println("Erreur : Fichier source introuvable à l'adresse ${sourceFile.path} ${sourceFile.absolutePath}")
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        }
+    }
+
     ModalNavigationDrawer(drawerState = drawerState, drawerContent = {
         SimpleDrawerContent(
             items,
@@ -113,7 +154,7 @@ LaunchedEffect(isPlay, isPos) {
             onSongSelected = { newSong ->
                 sharedScreenModel.loadNewSong("$midiFile")
             }
-            )
+        )
     }, content = {
         val scope = rememberCoroutineScope()
         var showPrintSettings by remember { mutableStateOf(false) }
@@ -148,46 +189,46 @@ LaunchedEffect(isPlay, isPos) {
         Scaffold(contentWindowInsets = WindowInsets.safeDrawing, topBar = {
             TopAppBar(
                 modifier = Modifier.height(55.dp).windowInsetsPadding(WindowInsets.safeDrawing),
-            title = {
-                Column(
-                    modifier = Modifier.fillMaxSize().verticalScroll(scrollState),
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Row {
+                title = {
+                    Column(
+                        modifier = Modifier.fillMaxSize().verticalScroll(scrollState),
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Row {
+                            Text(
+                                songTitle,
+                                modifier = Modifier.weight(1f, fill = true),
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }, navigationIcon = {
+                    IconButton(onClick = {
+                        scope.launch { drawerState.open() }
+                    }) {
+                        Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu")
+                    }
+                }, actions = {
+                    Box(
+                        modifier = Modifier.fillMaxHeight(),
+                        contentAlignment = Alignment.Center
+                    ) {
                         Text(
-                            songTitle,
-                            modifier = Modifier.weight(1f, fill = true),
-                            maxLines = 1,
-                            softWrap = false,
-                            overflow = TextOverflow.Ellipsis,
+                            text = songKey,
+                            fontSize = 25.sp,
+                            fontWeight = FontWeight.Black,
+                            modifier = Modifier.padding(end = 16.dp)
                         )
                     }
-                }
-            }, navigationIcon = {
-                IconButton(onClick = {
-                    scope.launch { drawerState.open() }
-                }) {
-                    Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu")
-                }
-            }, actions = {
-                Box(
-                    modifier = Modifier.fillMaxHeight(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = songKey,
-                        fontSize = 25.sp,
-                        fontWeight = FontWeight.Black,
-                        modifier = Modifier.padding(end = 16.dp)
-                    )
-                }
-            }, colors = TopAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                actionIconContentColor = MaterialTheme.colorScheme.onPrimary,
-                navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
-                scrolledContainerColor = MaterialTheme.colorScheme.onPrimary,
-            )
+                }, colors = TopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    actionIconContentColor = MaterialTheme.colorScheme.onPrimary,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
+                    scrolledContainerColor = MaterialTheme.colorScheme.onPrimary,
+                )
             )
         }, floatingActionButton = {
             Row(
@@ -197,178 +238,213 @@ LaunchedEffect(isPlay, isPos) {
                     modifier = Modifier.fillMaxWidth().padding(5.dp), horizontalAlignment = Alignment.End,
                     verticalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
-                    AnimatedVisibility(
-                        visible = isExpanded and !showMidiCtrl,
-                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
-                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
-                    ) {
-                        Row {
-                            Column {
-                                FloatingActionButton(
-                                    onClick = {
-                                        sharedScreenModel.descGridCount(1)
-                                    }, modifier = Modifier.size(30.dp).alpha(0.45f)
-                                ) {
-                                    Icon(
-                                        Icons.Default.Remove,
-                                        contentDescription = null,
-                                        tint = Color.Blue
-                                    )
-                                }
-                            }
-                            Column {
-                                FloatingActionButton(
-                                    onClick = {
-                                        sharedScreenModel.addGridCount(1)
-                                    }, modifier = Modifier.size(30.dp).alpha(0.45f)
-                                ) {
-                                    Icon(
-                                        Icons.Default.Add,
-                                        contentDescription = null,
-                                        tint = Color.Blue
-                                    )
-                                }
-                            }
-                        }
-
-
-                    }
-                    /*AnimatedVisibility(
-                        visible = isExpanded and !showMidiCtrl,
-                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
-                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
-                    ) {
-                        FloatingActionButton(
-                            onClick = {
-                                sharedScreenModel.toggleEditMode()
-                                sharedScreenModel.setExpandedFAB(false)
-                            }, modifier = Modifier.alpha(0.45f)
+                    if (isEditMode) {
+                        AnimatedVisibility(
+                            visible = true,
+                            enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                            exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
                         ) {
-                            Icon(
-                                imageVector = Icons.Filled.Edit,
-                                contentDescription = "null",
-                                tint = Color.Blue
-                            )
-                        }
-                    }*/
-                    AnimatedVisibility(
-                        visible = isExpanded and !showMidiCtrl,
-                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
-                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
-                    ) {
-                        FloatingActionButton(
-                            onClick = {
-                                sharedScreenModel.toggleQRCodeVisibility()
-                                sharedScreenModel.setExpandedFAB(false)
-                            }, modifier = Modifier.alpha(0.45f)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.QrCode,
-                                contentDescription = "share qr",
-                                tint = Color.Blue
-                            )
-                        }
-                    }
-
-
-                    AnimatedVisibility(
-                        visible = isExpanded and !showMidiCtrl,
-                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
-                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
-                    ) {
-                        FloatingActionButton(
-                            onClick = {
-                                showPrintSettings = !showPrintSettings
-                            }, modifier = Modifier.alpha(0.45f)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.Print,
-                                contentDescription = "Imprimer",
-                                tint = Color.Blue
-                            )
-                        }
-                    }
-
-                    AnimatedVisibility(
-                        visible = isExpanded,
-                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
-                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
-                    ) {
-                        FloatingActionButton(
-                            onClick = {
-                                sharedScreenModel.setMidiCtrl(!showMidiCtrl)
-                            }, modifier = Modifier.alpha(0.45f)
-                        ) {
-                            Icon(
-                                imageVector = if(showMidiCtrl) Icons.Filled.StopCircle else Icons.Filled.PlayCircle,
-                                contentDescription = "Jouer",
-                                tint = Color.Blue
-                            )
-                        }
-                    }
-                    if (!showMidiCtrl) {
-                        FloatingActionButton(
-                            onClick = {
-                                sharedScreenModel.setExpandedFAB(!isExpanded)
-                                refreshTrigeer++
-                                sharedScreenModel.loadNewSong("$midiFile")
-                            }, modifier = Modifier.alpha(0.45f)
-                        ) {
-                            Icon(
-                                imageVector = if (isExpanded) Icons.Filled.Close else Icons.Filled.Menu,
-                                contentDescription = "MenuFermer",
-                                tint = Color.Blue
-                            )
-                        }
-                    }
-                    AnimatedVisibility(
-                        visible = showMidiCtrl,
-                        enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
-                        exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
-                    ) {
-                        Box(
-                            modifier = Modifier.fillMaxWidth(0.9f)
-                        ) {
-                            if(player != null) {
-                                MidiControlPanel(
-                                    isPause = isPos,
-                                    currentPos = currentPos,
-                                    volume = volumelevel,
-                                    duration = duration,
-                                    solfaScrollState,
-                                    onPlayPauseClick = {
-                                        sharedScreenModel.togglePlayPause()
-                                    },
-                                    onSeek = { newPos ->
-                                        sharedScreenModel.setDragging(true)
-                                        sharedScreenModel.seekTo(newPos)
-                                        scope.launch {
-                                            delay(100)
-                                            sharedScreenModel.setDragging(false)
-                                        }
-                                        //println("DrawerUI:335: mihetsika $newPos")
-                                    },
-                                    mediaPlayer = player,
-                                    onVolumeChange = { newVolume ->
-                                        sharedScreenModel.setVolume(newVolume)
-//                                        println("Changement volume $newVolume -l $volumelevel")
-                                    },
-                                    onVoiceVolumeChange = { index, volume ->
-                                        player?.updateVoiceVolume(index, volume)
-                                    }
+                            FloatingActionButton(
+                                onClick = {
+                                    //sharedScreenModel.
+                                }, modifier = Modifier.alpha(0.45f)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Default.Undo,
+                                    contentDescription = null,
+                                    tint = Color.Blue
                                 )
-                            } else {
-                                Text("Sélectionner un morceau")
+                            }
+                        }
+
+                        AnimatedVisibility(
+                            visible = true,
+                            enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                            exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                        ) {
+                            FloatingActionButton(
+                                onClick = {
+                                    saveLauncher.launch(fileName)
+                                }, modifier = Modifier.alpha(0.45f)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.SaveAs,
+                                    contentDescription = null,
+                                    tint = Color.Blue
+                                )
+                            }
+                        }
+
+                        AnimatedVisibility(
+                            visible = true,
+                            enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                            exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                        ) {
+                            FloatingActionButton(
+                                onClick = {
+                                    sharedScreenModel.toggleEditorMode(false)
+                                }, modifier = Modifier.alpha(0.45f)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = null,
+                                    tint = Color.Blue
+                                )
+                            }
+                        }
+                    } else {
+                        AnimatedVisibility(
+                            visible = isExpanded and !showMidiCtrl,
+                            enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                            exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                        ) {
+                            Row {
+                                Column {
+                                    FloatingActionButton(
+                                        onClick = {
+                                            sharedScreenModel.descGridCount(1)
+                                        }, modifier = Modifier.size(30.dp).alpha(0.45f)
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Remove,
+                                            contentDescription = null,
+                                            tint = Color.Blue
+                                        )
+                                    }
+                                }
+                                Column {
+                                    FloatingActionButton(
+                                        onClick = {
+                                            sharedScreenModel.addGridCount(1)
+                                        }, modifier = Modifier.size(30.dp).alpha(0.45f)
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Add,
+                                            contentDescription = null,
+                                            tint = Color.Blue
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        AnimatedVisibility(
+                            visible = isExpanded and !showMidiCtrl,
+                            enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                            exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                        ) {
+                            FloatingActionButton(
+                                onClick = {
+                                    sharedScreenModel.toggleQRCodeVisibility()
+                                    sharedScreenModel.setExpandedFAB(false)
+                                }, modifier = Modifier.alpha(0.45f)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.QrCode,
+                                    contentDescription = "share qr",
+                                    tint = Color.Blue
+                                )
+                            }
+                        }
+
+
+                        AnimatedVisibility(
+                            visible = isExpanded and !showMidiCtrl,
+                            enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                            exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                        ) {
+                            FloatingActionButton(
+                                onClick = {
+                                    showPrintSettings = !showPrintSettings
+                                }, modifier = Modifier.alpha(0.45f)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Print,
+                                    contentDescription = "Imprimer",
+                                    tint = Color.Blue
+                                )
+                            }
+                        }
+
+                        AnimatedVisibility(
+                            visible = isExpanded,
+                            enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                            exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                        ) {
+                            FloatingActionButton(
+                                onClick = {
+                                    sharedScreenModel.setMidiCtrl(!showMidiCtrl)
+                                }, modifier = Modifier.alpha(0.45f)
+                            ) {
+                                Icon(
+                                    imageVector = if(showMidiCtrl) Icons.Filled.StopCircle else Icons.Filled.PlayCircle,
+                                    contentDescription = "Jouer",
+                                    tint = Color.Blue
+                                )
+                            }
+                        }
+                        if (!showMidiCtrl) {
+                            FloatingActionButton(
+                                onClick = {
+                                    sharedScreenModel.setExpandedFAB(!isExpanded)
+                                    refreshTrigeer++
+                                    sharedScreenModel.loadNewSong("$midiFile")
+                                }, modifier = Modifier.alpha(0.45f)
+                            ) {
+                                Icon(
+                                    imageVector = if (isExpanded) Icons.Filled.Close else Icons.Filled.Menu,
+                                    contentDescription = "MenuFermer",
+                                    tint = Color.Blue
+                                )
+                            }
+                        }
+                        AnimatedVisibility(
+                            visible = showMidiCtrl,
+                            enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
+                            exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
+                        ) {
+                            Box(
+                                modifier = Modifier.fillMaxWidth(0.9f)
+                            ) {
+                                if(player != null) {
+                                    MidiControlPanel(
+                                        isPause = isPos,
+                                        currentPos = currentPos,
+                                        volume = volumelevel,
+                                        duration = duration,
+                                        solfaScrollState,
+                                        onPlayPauseClick = {
+                                            sharedScreenModel.togglePlayPause()
+                                        },
+                                        onSeek = { newPos ->
+                                            sharedScreenModel.setDragging(true)
+                                            sharedScreenModel.seekTo(newPos)
+                                            scope.launch {
+                                                delay(100)
+                                                sharedScreenModel.setDragging(false)
+                                            }
+                                            //println("DrawerUI:335: mihetsika $newPos")
+                                        },
+                                        mediaPlayer = player,
+                                        onVolumeChange = { newVolume ->
+                                            sharedScreenModel.setVolume(newVolume)
+//                                        println("Changement volume $newVolume -l $volumelevel")
+                                        },
+                                        onVoiceVolumeChange = { index, volume ->
+                                            player?.updateVoiceVolume(index, volume)
+                                        }
+                                    )
+                                } else {
+                                    Text("Sélectionner un morceau")
+                                }
                             }
                         }
                     }
                 }
             }
-
         }) { paddingValues ->
 
             Box(
-                modifier = Modifier.fillMaxSize().padding(paddingValues).consumeWindowInsets(paddingValues).windowInsetsPadding(WindowInsets.ime)
+                modifier = Modifier.fillMaxSize().padding(paddingValues).consumeWindowInsets(paddingValues).windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime))
             ) {
                 content(PaddingValues(0.dp))
                 if (sharedScreenModel.isQRCodeVisible.value) {
@@ -424,7 +500,7 @@ LaunchedEffect(isPlay, isPos) {
 
                     Box(
                         modifier = Modifier.fillMaxSize().fillMaxWidth(0.75f).align(Alignment.Center)
-                            .padding(paddingValues)
+                            .padding(paddingValues).windowInsetsPadding(WindowInsets.safeDrawing)
                     ) {
                         Row(
                             modifier = Modifier.align(Alignment.TopEnd).padding(16.dp),
@@ -464,26 +540,25 @@ LaunchedEffect(isPlay, isPos) {
                                     }
                                 }
                             }
-                            Column(
-
-                            ) {
-                                IconButton(
-                                    onClick = {
-                                        sharedScreenModel.showSearchMenu(!isSearchActive)
-                                        sharedScreenModel.updateSearchTxt("")
-                                        textInput = ""
-                                    }, modifier = Modifier.size(56.dp).alpha(0.45f).background(
+                            if(!isEditMode) {
+                                Column {
+                                    IconButton(
+                                        onClick = {
+                                            sharedScreenModel.showSearchMenu(!isSearchActive)
+                                            sharedScreenModel.updateSearchTxt("")
+                                            textInput = ""
+                                        }, modifier = Modifier.size(56.dp).alpha(0.45f).background(
                                             color = Color.Blue, shape = CircleShape
                                         )
-                                ) {
-                                    Icon(
-                                        if(isSearchActive) Icons.Default.Close else Icons.Default.Search,
-                                        contentDescription = "la recherche",
-                                        tint = Color.White
-                                    )
+                                    ) {
+                                        Icon(
+                                            if(isSearchActive) Icons.Default.Close else Icons.Default.Search,
+                                            contentDescription = "la recherche",
+                                            tint = Color.White
+                                        )
+                                    }
                                 }
                             }
-
                         }
                     }
 

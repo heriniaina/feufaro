@@ -1,0 +1,12 @@
+package mg.dot.feufaro.solfa
+
+data class TUOEditState(
+    val tuoIndex: Int,
+    val notesByVoice: Map<Int, String>         = emptyMap(),
+    val originalNotes: Map<Int, String>         = emptyMap(),
+    val lyricsByStanza: MutableMap<Int, String> = mutableMapOf(),
+    val originalLyricsByStanza: MutableMap<Int, String> = mutableMapOf(),
+    val templateFragment: String               = "",
+    val marker:        String                  = "",
+    val hairPin: String                        = ""
+)

@@ -1,0 +1,334 @@
+package mg.dot.feufaro
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.Savings
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.toUpperCase
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupProperties
+import mg.dot.feufaro.data.GridTUOData
+import mg.dot.feufaro.solfa.TUOEditState
+import mg.dot.feufaro.solfa.TimeUnitObject
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TUODetailDialog(
+    editState: TUOEditState,
+    tuo: TimeUnitObject,
+    currentStanza: Int,
+    menuPosition: IntOffset,
+    globalIndex: Int,
+    isEditable: Boolean,
+    canAdd: Boolean,
+    onDismiss: () -> Unit,
+    onSave: (TUOEditState) -> Unit
+) {
+    val notes = remember {
+        mutableStateMapOf<Int, String>().apply {
+            putAll(editState.notesByVoice)
+        }
+    }
+    val originalNotes = mutableStateMapOf<Int, String>().apply {
+        putAll(editState.notesByVoice)
+    }
+    val originalLyricsByStz = mutableStateMapOf<Int, String>().apply {
+        putAll(editState.lyricsByStanza)
+    }
+
+    var templateFragment by remember { mutableStateOf(editState.templateFragment) }
+
+    var marker by remember { mutableStateOf(editState.marker) }
+    var hairPin by remember { mutableStateOf(editState.hairPin) }
+
+    val lyricsLines = remember {
+        mutableStateListOf<String>().apply {
+            val existing = editState.lyricsByStanza[currentStanza] ?: ""
+            if (existing.isEmpty() && canAdd) add("_") else add(existing)
+        }
+    }
+
+    Popup(
+        offset = menuPosition,
+        onDismissRequest = onDismiss,
+        properties = PopupProperties(
+            focusable = true,
+            dismissOnBackPress = true,
+            dismissOnClickOutside = true
+        ),
+    ) {
+        Surface(
+            modifier = Modifier
+                .widthIn(max=125.dp)
+                .heightIn(max = 400.dp),
+            shape = MaterialTheme.shapes.small,
+            color = Color(0xFF2D2D2D).copy(0.75f),
+        ) {
+            Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp).fillMaxWidth()) {
+                Text(
+                    text = "N°$globalIndex",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+
+                Spacer(modifier = Modifier.height(2.dp))
+
+                Column(
+                    modifier = Modifier
+                        .verticalScroll(rememberScrollState())
+                ) {
+
+                    // --- SECTION TEMPLATE ---
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            MyTextEditField(
+                                value = templateFragment,
+                                customFontSize = 14.sp,
+                                color = Color.Yellow,
+                                customPadding = 8.dp,
+                                customBrush = SolidColor(Color.White),
+                                isEditable = isEditable,
+                                isAddable = canAdd,
+                                onValueChng = { templateFragment = it }
+                            )
+
+                        }
+                        if(!editState.marker.isNullOrEmpty()) {
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                MyTextEditField(
+                                    value = marker,
+                                    customFontSize = 14.sp,
+                                    color = Color.Yellow,
+                                    customPadding = 8.dp,
+                                    customBrush = SolidColor(Color.White),
+                                    isEditable = isEditable,
+                                    isAddable = canAdd,
+                                    funTransform = ::transformMarkerInput,
+                                    onValueChng = { marker = it }
+                                )
+                            }
+                        }
+                        if(!editState.hairPin.isNullOrEmpty()) {
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                MyTextEditField(
+                                    value = hairPin,
+                                    customFontSize = 14.sp,
+                                    color = Color.Yellow,
+                                    customPadding = 8.dp,
+                                    customBrush = SolidColor(Color.White),
+                                    isEditable = isEditable,
+                                    isAddable = canAdd,
+                                    onValueChng = { hairPin = it }
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    // --- SECTION NOTES ---
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        (0..3).forEach { voice ->
+                            Row(
+
+                            ) {
+                                MyTextEditField(
+                                    value = notes[voice] ?: "",
+                                    customFontSize = 14.sp,
+                                    color = Color.White,
+                                    customPadding = 8.dp,
+                                    customBrush = SolidColor(Color.White),
+                                    isEditable = isEditable,
+                                    isAddable = canAdd,
+                                    funTransform = ::transformMusicalInput,
+                                    onValueChng = { newValue ->
+                                        notes[voice] = newValue
+                                    }
+                                )
+
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    // --- SECTION LYRICS ---
+                    lyricsLines.forEachIndexed { index, line ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(vertical = 2.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier.fillMaxWidth(0.8f)
+                            ) {
+                                MyTextEditField(
+                                    value = line,
+                                    customFontSize = 13.sp,
+                                    color = Color.White,
+                                    customPadding = 8.dp,
+                                    customBrush = SolidColor(Color.White),
+                                    isEditable = isEditable,
+                                    isAddable = canAdd,
+                                    onValueChng = { newValue ->
+                                        lyricsLines[index] = newValue
+                                    }
+                                )
+                            }
+                            if (isEditable || canAdd) {
+                                IconButton(
+                                    onClick = {
+                                    if (index == 0) lyricsLines.add("_") else lyricsLines.removeAt(index)
+                                }) {
+                                    Icon(
+                                        imageVector = if (index == 0) Icons.Default.Add else Icons.Default.Clear,
+                                        tint = if (index == 0) Color.Green else Color.Red,
+                                        contentDescription = null
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    IconButton(onClick = onDismiss, modifier = Modifier.size(20.dp)) {
+                        Icon(
+                            Icons.Default.Clear,
+                            contentDescription = null,
+                            tint = Color.LightGray
+                        )
+                    }
+                    if (isEditable || canAdd) {
+                        IconButton(
+                            onClick = {
+                                val state = TUOEditState(
+                                    tuoIndex = globalIndex,
+                                    notesByVoice = notes.toMap(),
+                                    originalNotes = originalNotes.toMap(),
+                                    originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
+                                    lyricsByStanza = mutableMapOf(currentStanza to lyricsLines.joinToString(" ")),
+                                    templateFragment = templateFragment
+                                )
+                                onSave(state)
+                            },
+                            modifier = Modifier.size(22.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.Build,
+                                contentDescription = null,
+                                tint = Color.Green
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+fun transformMusicalInput(input: String): String {
+    return input.lowercase()
+        .replace(";", "• ,")
+        .replace(".", "•")
+        .replace("-", "―")
+        .replace("(?<=[a-z])[']".toRegex(), "¹")
+        .replace("(?<=[a-z])[,]".toRegex(), "₁")
+        .replace("¹¹", "²")
+        .replace("¹'", "²")
+        .replace("²¹", "³")
+        .replace("²'", "³")
+        .replace("₁,", "₂")
+        .replace("₁₁", "₂")
+        .replace("₂,", "₃")
+        .replace("₂₁", "₃")
+        .replace("'", "¹")
+}
+fun transformMarkerInput(input: String): String {
+    return input
+        .replace("dc", "DC")
+        .replace("ds", "DS")
+        .replace(".)", "\uD834\uDD10")
+}
+
+@Composable
+fun MyTextEditField(
+    value: String,
+    customFontSize: TextUnit,
+    font: FontFamily? = FontFamily.SansSerif,
+    color: Color,
+    customPadding: Dp,
+    customBrush: Brush,
+    isEditable: Boolean,
+    isAddable: Boolean,
+    funTransform: ((String) -> String)? = null,
+    onValueChng: (String) -> Unit
+) {
+    val textToShow = if (isAddable && value == "_") "" else value
+
+    BasicTextField(
+        value = textToShow,
+        onValueChange = { newValue ->
+            if (isEditable || isAddable) {
+                val processedVal = funTransform?.invoke(newValue) ?: newValue
+                onValueChng(processedVal)
+            }
+        },
+        keyboardOptions = KeyboardOptions(
+            autoCorrectEnabled = false,
+            keyboardType = KeyboardType.Password
+        ),
+        textStyle = TextStyle(
+            color = color,
+            fontSize = customFontSize,
+            fontFamily = font
+        ),
+        readOnly = !(isEditable || isAddable),
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
+            .padding(customPadding),
+        cursorBrush = customBrush
+    )
+}
