@@ -1,9 +1,9 @@
 M0:|c:G|m:6/4|t:FFPM 357 Efa tonga atỳ izao|a:Philip Paul Bliss 1838-1876 Nad. J.A. Houlder 1844-1932|h:Philip Paul Bliss 1838-1876|r:8.6.8.6.6.6.4.4.6
-U0:z0:84444 84C/ 44484 (CC) /84444 84C/ 44484 O/ 84(44)4 88/ 84(44)4 88/ 444C 444C/  44484 (84C)/ O
+U0:z0:84444 84C/ 44484 (CC) /84444 84C/ 44484 O/ 84(44)4 CC/ 84(44)4 CC/ ${$}444C 444C/  44484 ${[1}(84${DS}C)/ ${[2}O
 N1:#s, mmmfmmrr/ srrmrds/ mmmfmmrr/ srrmrd/ #t, mmmfsls/ mmmfsls/ sfff/ fmmm/ mrdrtdms/ d
-N2:#m, ssslssff/ fffsfm/ ssslssff/ fffsfm/ #s, dddrmfm/ dddrmfm/ mrrr/ rddd/ s6wd/ s
-N3:#t, d6tt/ t5dw/ d6tt/ t5d/ d3wd3/ d3wd3/ s8/ sfmfrlwwm
-N4:#s, d5s3/ s5dw/ d5s3/ s5d/ d3wd3/ d3wd3/ s4/ d4/ s5dwwd
-Y1:Efa tonga atỳ izao/Teny fi_ainana:/Raiso mba ho fi_ainanao,/Teny fi_ainana./He! ny teny tsara,/Teny manan-kery:/${R=}Tenin'ny Ray,/Tsara tokoa,/Teny fi_ainana.
+N2:#m, ssslssff/ fffsfm-/ ssslssff/ fffsfm/ #s, dddrmfm/ dddrmfm/ mrrr/ rddd/ s6wd/ s
+N3:#t, d6tt/ t5dw/ d6tt/ t5d/ d3wd3/ d3wd3/ s8/ sfmfrmwwm
+N4:#s, d5s3/ s5dw/ d5s3/ s5d,/ d3wd3/ d3wd3/ s4/ d4/ s5dwwd
+Y1:Efa tonga atỳ izao/Teny fi_ainana:/Raiso mba ho fi_ainanao,/Teny fi_ainana./He! ny teny tsara,/Teny manan-kery:/${R=}Tenin'ny Ray,/Tsara tokoa,/Teny fi_ainana./na.
 Y2:Io no Filazantsara soa,/Teny fi_ainana:/Teny mamy indrindra koa,/Teny fi_ainana./Raisonao ny teny,/Teny soa nomeny:
 Y3:Ry mpanota! Henoy izao,/Teny fi_ainana;/Fa fi_ainana ho anao,/Teny fi_ainana./Kristy no nomena/Mba ho famonjena:

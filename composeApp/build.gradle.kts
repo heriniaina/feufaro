@@ -200,3 +200,22 @@ tasks.configureEach {
         dependsOn(generateFilesIndex)
     }
 }
+tasks.register<Copy>("exportLibs") {
+    group = "distribution"
+    description = "Copie les bibliothèques partagées pour le Thin JAR"
+
+    // On utilise named("...") pour éviter l'erreur de compilation du script
+    // Dans un projet KMP, la configuration s'appelle généralement "desktopRuntimeClasspath" 
+    // ou "jvmRuntimeClasspath" selon le nom de votre cible.
+    
+    val configName = if (configurations.findByName("desktopRuntimeClasspath") != null) {
+        "desktopRuntimeClasspath"
+    } else {
+        "jvmRuntimeClasspath"
+    }
+
+    from(configurations.named(configName))
+    into(layout.buildDirectory.dir("libs/shared"))
+    
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
