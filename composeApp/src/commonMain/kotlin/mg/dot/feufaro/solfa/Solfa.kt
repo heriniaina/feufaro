@@ -1182,6 +1182,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         var lastNoteString = ""
         val midiPitch = MidiPitch(voiceNumber)
         var nextComment: MutableList<String> = mutableListOf()
+        var trioletCount = -1
+        var nextTrioletDuration = 0
         fun pushMidi(typeBlock: String = "note") {
             if (typeBlock == "measure") {
                 val z = midiPitch.copy()
@@ -1279,6 +1281,18 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 'D', 'R', 'F', 'S', 'T',
                 '-', 'Z', 'z'
                     -> {
+                    if (trioletCount == 2) {
+                        trioletCount = 1
+                        midiDuration = nextTrioletDuration / 2
+                        nextTrioletDuration = nextTrioletDuration - midiDuration
+                        pushMidi()
+                        nextDuration = nextTrioletDuration
+                    } else if (trioletCount == 1) {
+                        midiDuration = nextDuration
+                        pushMidi()
+                        trioletCount = 0
+                        nextTrioletDuration = 0
+                    }
                     var noteString = it.toString().lowercase()
                     if (it == 'D' || it == 'R' || it == 'F' || it == 'S') {
                         noteString += "i"
@@ -1328,6 +1342,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 '&' -> {
                     commentNumber++
                     nextComment.add(templateComments[commentNumber])
+                    if (templateComments[commentNumber] == "\$T") {
+                        nextTrioletDuration = 2 * nextDuration / 3
+                        trioletCount = 2
+                        nextDuration = nextDuration - nextTrioletDuration                    }
                 }
             }
             lastIt = it
