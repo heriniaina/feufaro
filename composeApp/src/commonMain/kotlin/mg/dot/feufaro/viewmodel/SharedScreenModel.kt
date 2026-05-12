@@ -649,7 +649,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _editModeState.value = false
         _midiMarkersList.value = emptyList()
         _tuoTimestamps.value   = emptyList()
-        updateSearchTxt("")
+        _searchTitle.value = ""
         tempTimeUnitObjectList.clear()
         resetGridCount()
     }

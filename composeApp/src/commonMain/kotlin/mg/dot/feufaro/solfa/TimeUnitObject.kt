@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Close
@@ -576,7 +575,6 @@ fun LazyVerticalGridTUO(
         selectedTUO = null
     }
 
-    var showFullChord by remember { mutableStateOf(false) }
     val editMode by sharedScreenModel.modeEditor.collectAsState()
 
     Column(
@@ -760,63 +758,6 @@ fun LazyVerticalGridTUO(
                             }
                         }
                     }
-
-                    /*Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Start,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        measureTUOs.forEachIndexed { indexInMeasure, tuo ->
-                            val chordMap = (1..4).mapNotNull { voice ->
-                                val noteStr = tuo.tuNotes.getOrNull(voice)?.toString()
-                                if (noteStr != null) voice to noteStr else null
-                            }.toMap()
-
-                            val degreeName = remember(chordMap) {
-                                if (chordMap.isNotEmpty()) HarmonicAnalyzer.analyzeDegree(chordMap) else null
-                            }
-                            val chordName = remember(chordMap) {
-                                if (chordMap.isNotEmpty()) HarmonicAnalyzer.analyzeChordName(chordMap, sharedScreenModel.songKey.value) else null
-                            }
-
-                            Column(
-                                modifier = Modifier
-                                    .width(gridWidthDp / gridColumnCount)
-                            ) {
-                                // 1. Définir une plage de tailles de police
-                                val maxFontSize = 13.sp
-                                val minFontSize = 8.sp
-                                var currentFontSize by remember { mutableStateOf(maxFontSize) }
-
-                                TextButton(
-                                    onClick = { showFullChord = !showFullChord },
-                                    contentPadding = PaddingValues(0.dp),
-                                    modifier = Modifier.height(24.dp).fillMaxWidth() // fillMaxWidth pour occuper toute la colonne
-                                ) {
-                                    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                                        val textToDisplay = if (showFullChord) (chordName ?: "") else (degreeName ?: "")
-
-                                        Text(
-                                            text = textToDisplay,
-                                            onTextLayout = { textLayoutResult ->
-                                                if (textLayoutResult.hasVisualOverflow && currentFontSize > minFontSize) {
-                                                    currentFontSize = (currentFontSize.value * 0.9f).sp
-                                                }
-                                            },
-                                            softWrap = false, // Empêche le retour à la ligne
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Visible,
-                                            style = TextStyle(
-                                                color = if (showFullChord) Color(0xFF1B5E20) else Color(0xFF0D47A1),
-                                                fontWeight = FontWeight.Bold,
-                                                fontSize = currentFontSize // Utilisation de la taille dynamique[cite: 1]
-                                            )
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }*/
                     Row(modifier = Modifier.fillMaxWidth()) {
                         measureTUOs.forEachIndexed { indexInMeasure, oneTUO ->
                             val globalIndex = (measureIndex * gridColumnCount) + indexInMeasure
@@ -837,11 +778,7 @@ fun LazyVerticalGridTUO(
                                     .combinedClickable(
                                         interactionSource = interactionSource,
                                         indication = LocalIndication.current,
-                                        onClick = {
-                                            if(!editMode) {
-                                                sharedScreenModel.seekToGrid(globalIndex)
-                                            }
-                                        }
+                                        onClick = { }
                                     )
                                     .pointerInput(globalIndex) {
                                         detectTapGestures(
@@ -851,6 +788,8 @@ fun LazyVerticalGridTUO(
                                                     selectedTUO = oneTUO
                                                     selectedIndex = globalIndex
                                                     showContextualMenu = true
+                                                } else {
+                                                    sharedScreenModel.seekToGrid(globalIndex)
                                                 }
                                             }
                                         )
@@ -908,18 +847,7 @@ fun LazyVerticalGridTUO(
                                             },*/
                                             notesByVoice = (0..3).associate { i ->
                                                 val rawNote = oneTUO.tuNotes.getOrNull(i + 1)?.toString() ?: ""
-                                                val fixedNote =
-                                                    if (!expectedTemplate) {
-                                                        rawNote
-                                                    } else {
-                                                        val count = rawNote.count()
-
-                                                        if (/*count < 2 && */!rawNote.contains("•")) {
-                                                            rawNote + "•―"
-                                                        } else {
-                                                            rawNote
-                                                        }
-                                                    }
+                                                val fixedNote = autoFixNote(rawNote, template)
                                                 i to fixedNote
                                             },
                                             lyricsByStanza   = (1..currentStanza).associate { s ->
@@ -1299,4 +1227,50 @@ fun EditorActionButtons(onUndo: () -> Unit, onBuild: () -> Unit, onSave: () -> U
         IconButton(onClick = onSave) { Icon(Icons.Default.Save, null, tint = Color(0xFF4CAF50)) }
         IconButton(onClick = onClose) { Icon(Icons.Default.Close, null, tint = Color.Red) }
     }
+}
+
+fun autoFixNote(rawNote: String, template: String): String {
+    if (rawNote.isEmpty() || rawNote == "_") return rawNote
+
+    val noteRegex = Regex("([drmfsltDRFSTw][ia]?|―)[0-9'¹²³⁴₁₂₃₄,]*")
+    val actualNotes = noteRegex.findAll(rawNote).map { it.value }.toList()
+
+    if (rawNote.contains("•") || rawNote.contains("―") || rawNote.contains(",")) {
+        val templateNotesCount = template.count { it in 'A'..'Y' }
+        if (actualNotes.size >= templateNotesCount) return rawNote
+    }
+
+    val result = StringBuilder()
+    var noteIdx = 0
+
+    for (i in template.indices) {
+        val char = template[i]
+        when {
+            char in 'A'..'Y' -> {
+                if (noteIdx < actualNotes.size) {
+                    result.append(actualNotes[noteIdx])
+                    noteIdx++
+                } else {
+                    result.append("―")
+                }
+            }
+            char == '-' -> {
+                val prev = if (i > 0) template[i - 1] else null
+                val next = if (i < template.lastIndex) template[i + 1] else null
+                if (prev == '.' && next == ',') result.append(" ") else result.append("―")
+            }
+            char == 'z' -> result.append(" ")
+            char == '.' -> {
+                val currentText = result.toString()
+                if (!currentText.endsWith("•")) result.append("•")
+            }
+            char == ',' -> {
+                val currentText = result.toString()
+                if (!currentText.endsWith(",")) result.append(",")
+            }
+            char == '(' -> result.append("(")
+            char == ')' -> result.append(")")
+        }
+    }
+    return result.toString()
 }

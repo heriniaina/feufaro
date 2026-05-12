@@ -1,6 +1,7 @@
 package mg.dot.feufaro
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -11,14 +12,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Savings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -26,17 +23,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.toUpperCase
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.solfa.TUOEditState
 import mg.dot.feufaro.solfa.TimeUnitObject
 
@@ -168,23 +157,47 @@ fun TUODetailDialog(
                         verticalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
                         (0..3).forEach { voice ->
+                            val currentNote = notes[voice] ?: ""
+                            val isValid = validateMusicalInput(currentNote, templateFragment)
+                            val tooltipState = rememberTooltipState(isPersistent = false)
                             Row(
-
                             ) {
-                                MyTextEditField(
-                                    value = notes[voice] ?: "",
-                                    customFontSize = 14.sp,
-                                    color = Color.White,
-                                    customPadding = 8.dp,
-                                    customBrush = SolidColor(Color.White),
-                                    isEditable = isEditable,
-                                    isAddable = canAdd,
-                                    funTransform = ::transformMusicalInput,
-                                    onValueChng = { newValue ->
-                                        notes[voice] = newValue
-                                    }
-                                )
-
+                                TooltipBox(
+                                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                    tooltip = {
+                                        if (!isValid) {
+                                            PlainTooltip(
+                                                containerColor = Color(0xFFF59E0B),
+                                                contentColor = Color.Black
+                                            ) {
+                                                Text("Veuillez suivre ce format: $templateFragment")
+                                            }
+                                        }
+                                    },
+                                    state = tooltipState
+                                ) {
+                                    MyTextEditField(
+                                        value = currentNote ?: "",
+                                        customFontSize = 14.sp,
+                                        color = Color.White,
+                                        customPadding = 8.dp,
+                                        customBrush = SolidColor(Color.White),
+                                        isEditable = isEditable,
+                                        isAddable = canAdd,
+                                        isWarn = !isValid,
+                                        funTransform = ::transformMusicalInput,
+                                        onValueChng = { newValue ->
+                                            notes[voice] = newValue
+                                        }
+                                    )
+                                }
+                            }
+                            LaunchedEffect(isValid, currentNote) {
+                                if (!isValid && currentNote.isNotEmpty()) {
+                                    tooltipState.show()
+                                } else {
+                                    tooltipState.dismiss()
+                                }
                             }
                         }
                     }
@@ -302,6 +315,7 @@ fun MyTextEditField(
     customBrush: Brush,
     isEditable: Boolean,
     isAddable: Boolean,
+    isWarn: Boolean? = false,
     funTransform: ((String) -> String)? = null,
     onValueChng: (String) -> Unit
 ) {
@@ -328,7 +342,62 @@ fun MyTextEditField(
         modifier = Modifier
             .fillMaxWidth()
             .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
+            .border(
+                if (isWarn!!) 1.dp else 0.dp,
+                if (isWarn!!) Color(0xFFF59E0B) else Color.Transparent,
+                shape = RoundedCornerShape(4.dp)
+            )
             .padding(customPadding),
         cursorBrush = customBrush
     )
+}
+
+fun validateMusicalInput(input: String, template: String): Boolean {
+    if (template.isEmpty()) return true
+
+    val cleanInput = input.replace("(", "").replace(")", "").replace(" ", "")
+    val cleanTemplate = template.replace("(", "").replace(")", "")
+
+    val regexPattern = buildString {
+        cleanTemplate.forEachIndexed { index, char ->
+            when (char) {
+                in 'A'..'Y' -> {
+                    append("(?:―|di|ri|fi|si|ta|[drmfslt])[¹²³₁₂₃]*")
+                }
+                'z' -> {
+                    append(" ?")
+                }
+
+                '.' -> append("•")
+                ',' -> append(",")
+                '-' -> {
+                    val prev = if (index > 0) cleanTemplate[index - 1] else null
+                    val next = if (index < cleanTemplate.lastIndex) cleanTemplate[index + 1] else null
+
+                    if (prev == '.' && next == ',') {
+                        append("?[\\s]*")
+                    } else {
+                        append("―")
+                    }
+                }
+                else -> append(Regex.escape(char.toString()))
+            }
+        }
+    }
+
+    val regex = Regex("^$regexPattern$")
+    val isMatched = regex.matches(cleanInput)
+
+    /*println("""
+        ┌──────────────────────────────────────────────────────────
+        │  DÉBOGAGE VALIDATION
+        ├──────────────────────────────────────────────────────────
+        │  Template Origine : $template
+        │ ️ Regex Générée   : ^$regexPattern$
+        │  Input Reçu      : "$input"
+        │ Résultat        : ${if (isMatched) "VALIDE (OUI)" else "INVALIDE (NON)"}
+        └──────────────────────────────────────────────────────────
+    """.trimIndent())*/
+
+    return isMatched
 }
