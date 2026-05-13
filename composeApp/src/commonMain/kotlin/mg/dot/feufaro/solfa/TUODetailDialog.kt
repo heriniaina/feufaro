@@ -361,7 +361,7 @@ fun validateMusicalInput(input: String, template: String): Boolean {
     val regexPattern = buildString {
         cleanTemplate.forEachIndexed { index, char ->
             when (char) {
-                in 'A'..'Y' -> {
+                in 'A'..'Y', in 'a'..'y' -> {
                     append("(?:―|di|ri|fi|si|ta|[drmfslt])[¹²³₁₂₃]*")
                 }
                 'z' -> {
