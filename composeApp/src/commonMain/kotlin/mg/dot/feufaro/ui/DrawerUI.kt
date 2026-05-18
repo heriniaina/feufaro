@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -284,7 +285,14 @@ fun MainScreenWithDrawer(
                         ) {
                             FloatingActionButton(
                                 onClick = {
-                                    saveLauncher.launch(fileName)
+                                    scope.launch {
+                                        try {
+                                            val initialDir = solfaScreenModel.fileRepository.getAppPublicFolder().absolutePath
+                                            saveLauncher.launch(fileName, initialDir)
+                                        } catch (e: Exception) {
+                                            e.printStackTrace()
+                                        }
+                                    }
                                 }, modifier = Modifier.alpha(0.45f)
                             ) {
                                 Icon(
@@ -483,16 +491,28 @@ fun MainScreenWithDrawer(
                                 )
                         ) {
                             if (filteredSongs.isNotEmpty()) {
+                                val sortedSongs = remember(filteredSongs) {
+                                    filteredSongs.sortedBy { item ->
+                                        item.path.startsWith("assets://")
+                                    }
+                                }
                                 LazyColumn(Modifier.fillMaxSize()) {
-                                    itemsIndexed(filteredSongs, key = {_, item -> item.path}) { index, item ->
+                                    itemsIndexed(sortedSongs, key = {_, item -> item.path}) { index, item ->
                                         val isFavorite = favoritePaths.contains(item)
                                         ListItem(
+                                            leadingContent = {
+                                                Icon(
+                                                    imageVector = if(item.path.startsWith("assets://")) Icons.Default.ArrowDropDownCircle else Icons.Default.Folder,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(30.dp)
+                                                )
+                                            },
                                             headlineContent = { Text(item.title) },
                                             supportingContent = { Text(item.contentTitle, maxLines = 1) },
                                             trailingContent = {
                                                 IconButton(
                                                     onClick = { sharedScreenModel.toggleFavorite(item.path) },
-                                                    modifier = Modifier.size(30.dp)
+                                                    modifier = Modifier.size(25.dp)
                                                 ) {
                                                     Icon(
                                                         imageVector = Icons.Default.Star,

@@ -3,7 +3,7 @@ package mg.dot.feufaro.ui
 import androidx.compose.runtime.Composable
 
 interface FileSaveLauncher {
-    fun launch(defaultName: String)
+    fun launch(defaultName: String, initialDir: String?)
 }
 
 @Composable

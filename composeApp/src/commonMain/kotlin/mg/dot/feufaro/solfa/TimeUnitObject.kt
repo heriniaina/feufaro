@@ -1184,8 +1184,8 @@ fun EditSourceCompose(
                                 onSave = {
                                     scope.launch {
                                         try {
-                                            saveLauncher.launch(fileName)
-
+                                            val initialDir = solfaScreenModel.fileRepository.getAppPublicFolder().absolutePath
+                                            saveLauncher.launch(fileName, initialDir)
                                         } catch (e: Exception) {
                                             e.printStackTrace()
                                         }

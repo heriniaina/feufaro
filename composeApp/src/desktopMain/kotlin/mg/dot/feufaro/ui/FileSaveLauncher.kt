@@ -2,6 +2,7 @@ package mg.dot.feufaro.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -16,10 +17,10 @@ actual fun rememberFileSaveLauncher(
 ): FileSaveLauncher {
     return remember {
         object : FileSaveLauncher {
-            override fun launch(defaultName: String) {
+            override fun launch(defaultName: String, initialDir: String?) {
                 CoroutineScope(Dispatchers.IO).launch {
                     val dialog = FileDialog(null as Frame?, "Sauvegarder la source", FileDialog.SAVE)
-                    dialog.directory = System.getProperty("user.home")
+                    dialog.directory = initialDir
                     dialog.file = defaultName
                     dialog.isVisible = true
 
