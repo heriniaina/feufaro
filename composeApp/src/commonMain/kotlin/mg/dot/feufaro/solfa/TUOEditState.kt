@@ -7,6 +7,5 @@ data class TUOEditState(
     val lyricsByStanza: MutableMap<Int, String> = mutableMapOf(),
     val originalLyricsByStanza: MutableMap<Int, String> = mutableMapOf(),
     val templateFragment: String               = "",
-    val marker:        String                  = "",
-    val hairPin: String                        = ""
+    val marker:        String                  = ""
 )

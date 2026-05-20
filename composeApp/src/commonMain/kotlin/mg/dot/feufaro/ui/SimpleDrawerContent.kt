@@ -82,7 +82,7 @@ fun SimpleDrawerContent(
                         checked = editMode,
                         onCheckedChange = { newState ->
                             sharedScreenModel.toggleEditorMode(newState)
-                          },
+                        },
                         label = "Mode Edit",
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -119,7 +119,7 @@ fun SimpleDrawerContent(
                         stickyHeader {
                             DrawerHeaderSticky(
                                 title = "Solfa disponibles",
-                                  icon = Icons.AutoMirrored.Filled.Note,
+                                icon = Icons.AutoMirrored.Filled.Note,
                                 color = MaterialTheme.colorScheme.primary,
                                 isExpanded = internalExpanded,
                                 onToggle = { internalExpanded = !internalExpanded },

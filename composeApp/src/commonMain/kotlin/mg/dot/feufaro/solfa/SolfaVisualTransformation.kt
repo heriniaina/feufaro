@@ -25,8 +25,7 @@ class SolfaVisualTransformation : VisualTransformation {
 
                 when {
                     line.startsWith("M0:") -> parseMetadataLine(line)
-                    line.startsWith("U0:") && hasU0 -> parseControlLine(line)
-                    line.startsWith("T0:") && !hasU0 && hasT0 -> parseControlLine(line)
+                    line.startsWith("U0:") || line.startsWith("T0:") -> parseControlLine(line)
                     line.startsWith("N") && line.getOrNull(2) == ':' -> parseNoteLine(line)
                     (line.startsWith("Y") || line.startsWith("E")) && (line.getOrNull(2) == ':' || line.getOrNull(3) == ':') -> parseLyricLine(line)
                     else -> append(line)
@@ -129,16 +128,21 @@ private fun AnnotatedString.Builder.appendWithMarkers(text: String) {
 }
 
 private fun AnnotatedString.Builder.parseControlLine(line: String) {
-    val regex = Regex("^(U0:)(z[0-9A-Z]:)?(.*)$")
+    val regex = Regex("^([UT]0:)(z[0-9A-Z]:)?(.*)$")
     val match = regex.find(line)
-    match?.let {
-        pushStyle(SpanStyle(color = ColorPrefixA))
-        append(it.groupValues[1])
+    if (match != null) {
+        pushStyle(SpanStyle(color = ColorPrefixA, fontWeight = FontWeight.Bold))
+        append(match.groupValues[1])
         pop()
-        pushStyle(SpanStyle(color = ColorPrefixB))
-        append(it.groupValues[2])
-        pop()
-        parseGenericContent(it.groupValues[3])
+
+        if (match.groupValues[2].isNotEmpty()) {
+            pushStyle(SpanStyle(color = ColorPrefixB))
+            append(match.groupValues[2])
+            pop()
+        }
+        parseGenericContent(match.groupValues[3])
+    } else {
+        append(line)
     }
 }
 

@@ -843,9 +843,6 @@ fun LazyVerticalGridTUO(
 
                                         val editState = TUOEditState(
                                             tuoIndex         = oneTUO.firstTuoIndex,
-                                            /*notesByVoice     = (0..3).associate { i ->
-                                                i to (oneTUO.tuNotes.getOrNull(i + 1)?.toString() ?: "")
-                                            },*/
                                             notesByVoice = (0..3).associate { i ->
                                                 val rawNote = oneTUO.tuNotes.getOrNull(i + 1)?.toString() ?: ""
                                                 val fixedNote = autoFixNote(rawNote, template)
@@ -855,14 +852,11 @@ fun LazyVerticalGridTUO(
                                                 s to oneTUO.getSingleSyllable(s).firstOrNull().orEmpty()
                                             }.toMutableMap(),
                                                 templateFragment = oneTUO.pTemplate.template,
-                                            marker    = oneTUO.pTemplate.markerToString(),
-                                            hairPin          = oneTUO.hasHairPin()?.toString() ?: ""
+                                            marker = listOfNotNull(
+                                                oneTUO.pTemplate.markerToString().takeIf { it.isNotBlank() },
+                                                oneTUO.hasHairPin()?.toString()?.takeIf { it.isNotBlank() }
+                                            ).joinToString(" ")
                                         )
-//                                        oneTUO.tuNotes.mapIndexed { index, note ->
-//
-//                                            println("i$index => ${note.toString()}")
-//                                        }
-
                                         TUODetailDialog(
                                             editState = editState,
                                             tuo = currentSelected,

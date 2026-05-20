@@ -523,7 +523,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
     fun openTUOEditor(editState: TUOEditState) {
         _tuoEditState.value = editState
-        println("nMrk = [${editState.marker}] template [${editState.templateFragment}] hp [${editState.hairPin}]")
+        println("nMrk = [${editState.marker}] template [${editState.templateFragment}]")
     }
 
     fun closeTUOEditor() {
@@ -601,7 +601,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _currentPos.value = pos
         _mediaPlayer?.let { player ->
             player.seekTo(pos.toLong())
-            }
+        }
     }
 
     fun setDragging(dragState: Boolean) {

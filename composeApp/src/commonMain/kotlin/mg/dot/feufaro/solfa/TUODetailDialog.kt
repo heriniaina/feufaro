@@ -19,10 +19,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
@@ -57,7 +59,6 @@ fun TUODetailDialog(
     var templateFragment by remember { mutableStateOf(editState.templateFragment) }
 
     var marker by remember { mutableStateOf(editState.marker) }
-    var hairPin by remember { mutableStateOf(editState.hairPin) }
 
     val lyricsLines = remember {
         mutableStateListOf<String>().apply {
@@ -66,6 +67,7 @@ fun TUODetailDialog(
         }
     }
 
+    var canAddMark = mutableStateOf(false)
     Popup(
         offset = menuPosition,
         onDismissRequest = onDismiss,
@@ -96,7 +98,6 @@ fun TUODetailDialog(
                     modifier = Modifier
                         .verticalScroll(rememberScrollState())
                 ) {
-
                     // --- SECTION TEMPLATE ---
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Column(
@@ -114,7 +115,7 @@ fun TUODetailDialog(
                             )
 
                         }
-                        if(!editState.marker.isNullOrEmpty()) {
+                        if(!editState.marker.isNullOrEmpty() || canAddMark.value) {
                             Column(
                                 modifier = Modifier.weight(1f)
                             ) {
@@ -130,20 +131,16 @@ fun TUODetailDialog(
                                     onValueChng = { marker = it }
                                 )
                             }
-                        }
-                        if(!editState.hairPin.isNullOrEmpty()) {
-                            Column(
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                MyTextEditField(
-                                    value = hairPin,
-                                    customFontSize = 14.sp,
-                                    color = Color.Yellow,
-                                    customPadding = 8.dp,
-                                    customBrush = SolidColor(Color.White),
-                                    isEditable = isEditable,
-                                    isAddable = canAdd,
-                                    onValueChng = { hairPin = it }
+                        } else {
+                            IconButton(
+                                modifier = Modifier.size(30.dp),
+                                onClick = {
+                                    canAddMark.value = true
+                                }) {
+                                Icon(
+                                    imageVector = Icons.Default.Add,
+                                    tint = Color.Green,
+                                    contentDescription = null
                                 )
                             }
                         }
@@ -263,7 +260,8 @@ fun TUODetailDialog(
                                     originalNotes = originalNotes.toMap(),
                                     originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
                                     lyricsByStanza = mutableMapOf(currentStanza to lyricsLines.joinToString(" ")),
-                                    templateFragment = templateFragment
+                                    templateFragment = templateFragment,
+                                    marker = marker
                                 )
                                 onSave(state)
                             },
