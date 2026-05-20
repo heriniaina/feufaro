@@ -131,19 +131,19 @@ fun TUODetailDialog(
                                     onValueChng = { marker = it }
                                 )
                             }
-                        } else {
-                            IconButton(
-                                modifier = Modifier.size(30.dp),
-                                onClick = {
-                                    canAddMark.value = true
-                                }) {
-                                Icon(
-                                    imageVector = Icons.Default.Add,
-                                    tint = Color.Green,
-                                    contentDescription = null
-                                )
+                            } else {
+                                IconButton(
+                                    modifier = Modifier.size(30.dp),
+                                    onClick = {
+                                        canAddMark.value = true
+                                    }) {
+                                    Icon(
+                                        imageVector = Icons.Default.Add,
+                                        tint = Color.Green,
+                                        contentDescription = null
+                                    )
+                                }
                             }
-                        }
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))
