@@ -4,6 +4,7 @@ import SharedScreenModel
 import kotlinx.coroutines.*
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.SaveSettings
+import mg.dot.feufaro.getGlobalTemplate
 import mg.dot.feufaro.launchFilePicker
 import mg.dot.feufaro.midi.MidiPitch
 import mg.dot.feufaro.midi.MidiWriterKotlin
@@ -431,11 +432,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 }
             }
         }
-        /* MODIF TEMPLATE */
-        val markerUpdated = updateMarkerSource(if(u0Idx != -1) lines[u0Idx] else lines[t0Idx], targetIdx, newMarker)
-
         /* MODIF SOURCE  Note&Lyrics   */
         val updatedSource = updateSourceLines(lines, templatArray, targetIdx, editState)
+
+        /* MODIF TEMPLATE */
+        val markerUpdated = updateMarkerSource(if(u0Idx != -1) lines[u0Idx] else lines[t0Idx], targetIdx, newMarker, editState)
 
 
 
@@ -557,94 +558,49 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         lines: MutableList<String>,
         fragments: List<String>,
         targetIdx: Int,
-        deleteCount: Int,
         editState: TUOEditState
     ) {
         editState.lyricsByStanza.forEach { (stanzaNum, newSyllable) ->
-            val lineYIdx = lines.indexOfFirst { it.matches(Regex("^[Y]$stanzaNum:.*")) }
-            val lineEIdx = lines.indexOfFirst { it.matches(Regex("^[E]$stanzaNum:.*")) }
+            val lineIdx = lines.indexOfFirst { it.matches(Regex("^[YE]$stanzaNum:.*")) }
+            if (lineIdx == -1) return@forEach
 
-            val lineIdx = if(lineYIdx != -1) lineYIdx else lineEIdx
+            val currentLine = lines[lineIdx]
+            val prefix = currentLine.substringBefore(":") + ":"
+            val body = currentLine.substringAfter(":")
 
-            if (lineIdx != -1) {
-                val currentLine = lines[lineIdx]
-                val prefix = currentLine.substringBefore(":") + ":"
-                val lyricsBody = currentLine.substringAfter(":")
+            val tokens = tokenizeLyricsPreserving(body)
 
-                // On traite les paroles pour avoir la liste brute
-                val lyricsContent = if(lineYIdx != -1) smartYLyrics(lyricsBody) else smartELyrics(lyricsBody)
-
-                // Découpage strict pour correspondre au template
-//                println("Lyrics BODY $lyricsBody")
-//                println("LyricsC $lyricsContent")
-
-                val lyricsInLines = sharedScreenModel.synchronizedSyllables.value
-                lyricsInLines.mapIndexed { index, string ->
-                    //println("SYNRO $index => {$string}")
-                }
-
-                val allTokens = lyricsInLines.toMutableList()
-
-//                println("--- TABLEAU DE CORRESPONDANCE (Strophe $stanzaNum) ---")
-//                println(String.format("%-5s | %-10s | %-15s", "Idx", "Template", "Syllabe"))
-//                println("-------------------------------------------")
-
-                var actualTokenPointer = 0
-                for (i in fragments.indices) {
-                    val fragment = fragments[i]
-                    val isProlongation = fragment.trim() == "-"
-
-                    val associatedSyllable = allTokens.getOrNull(actualTokenPointer) ?: ""
-                    actualTokenPointer++
-
-                    val marker = if (i == targetIdx) " <== [CIBLE]" else ""
-
-//                    println(String.format("%-5d | %-10s | %-15s %s",
-//                        i,
-//                        "[$fragment]",
-//                        "[$associatedSyllable]",
-//                        marker))
-                }
-
-//                println("\nAction finale : Remplacer l'index $targetIdx (valeur: ${allTokens.getOrNull(targetIdx)})")
-
-                if (targetIdx < allTokens.size) {
-                    allTokens[targetIdx] = newSyllable
-
-                    if(deleteCount > 1){
-                        var deleted = 0
-                        var j = targetIdx + 1
-                        while (deleted < deleteCount - 1 && j < allTokens.size) {
-                            if (allTokens[j].isNotEmpty()) {
-                                allTokens[j] = ""
-                                deleted++
-                            }
-                            j++
-                        }
-                    }
-                }
-
-                val rawResult = allTokens.filter { it.isNotEmpty() }.joinToString(" ")
-                println("allToken ${allTokens.joinToString("")}")
-//                println("RAWRes ${rawResult}")
-                val formattedResult = rawResult
-                    .replace(Regex("-\\s+"), "")
-                    .replace(Regex("-"), "")
-
-                println("FORMATTER $formattedResult")
-
-                val lyrIdx = lines.indexOfFirst { line ->
-                    line.contains(Regex("^[EY]$stanzaNum:"))
-                }
-                val lyrics = lines[lyrIdx]
-                println("Originl $lyrics")
-
-
-                lines[lineIdx] = prefix + formattedResult
-                //lines[lineIdx] = prefix + reconstructLyrics(finalTokens)
+            val textTokenIndices = tokens.indices.filter {
+                !tokens[it].startsWith("\${") && tokens[it] != "/"
             }
+
+//            println("--- TABLEAU DE DEBUG SYLLABES (Strophe $stanzaNum) ---")
+//            println(String.format("%-5s | %-15s | %-10s", "Idx", "Token (Original)", "IsTarget"))
+            tokens.forEachIndexed { i, token ->
+                val isTarget = if (textTokenIndices.contains(i)) " (Syllabe)" else " (Structure)"
+//                println(String.format("%-5d | %-15s | %-10s", i, token, isTarget))
+            }
+
+            if (targetIdx < textTokenIndices.size) {
+                val idxToReplace = textTokenIndices[targetIdx]
+//                println(">>> Remplacement index $idxToReplace (Cible $targetIdx) : '${tokens[idxToReplace]}' -> '$newSyllable'")
+                tokens[idxToReplace] = newSyllable
+            }
+
+            val reconstructed = tokens.joinToString("")
+            lines[lineIdx] = prefix + reconstructed
+//            println("Résultat final : ${lines[lineIdx]}")
         }
-//        println("--- FIN DEBUG ---")
+    }
+
+    private fun tokenizeLyricsPreserving(input: String): MutableList<String> {
+        val result = mutableListOf<String>()
+        val regex = Regex("""(\$\{.*?\})|(/)|([^\s/]+(?:\s+|))""")
+
+        regex.findAll(input).forEach { match ->
+            result.add(match.value)
+        }
+        return result
     }
 
 
@@ -806,7 +762,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private fun updateMarkerSource(
         templateLine: String,
         targetPointer: Int,
-        newMarkerValue: String
+        newMarkerValue: String,
+        editState: TUOEditState
     ): String {
         val isT0 = templateLine.startsWith("T0")
 
@@ -872,9 +829,12 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
                 var blockToProcess = if (currentLogicalIdx == targetPointer) {
                     actionTaken = if (newMarkerValue.isEmpty()) "DELETE" else "UPDATE"
-                    val note = rawBlockText.replace(Regex("""\$\{.*?\}|\$."""), "").trim()
 
-                    newMarkerValue + note
+                    val markerMatch = Regex("""\$\{.*?\}|\$.""").find(rawBlockText)
+                    val existingMarker = markerMatch?.value ?: ""
+
+                    val newTemplate = getGlobalTemplate(editState)
+                    newMarkerValue + existingMarker + newTemplate
                 } else {
                     rawBlockText
                 }
@@ -1212,10 +1172,21 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
             fun encodeDuration(duration: Int): String {
                 return when (duration) {
-                    1 -> "1"; 2 -> "2"; 3 -> "3"; 4 -> "4"
-                    6 -> "6"; 8 -> "8"; 10 -> "A"; 11 -> "B";
-                    12 -> "C"; 14 -> "E"; 16 -> "G"; 20 -> "K";
-                    24 -> "O"; 28 -> "S"; 32 -> "W"
+                    1 -> "1";
+                    2 -> "2";
+                    3 -> "3";
+                    4 -> "4"
+                    6 -> "6";
+                    8 -> "8";
+                    10 -> "A";
+                    11 -> "B";
+                    12 -> "C";
+                    14 -> "E";
+                    16 -> "G";
+                    20 -> "K";
+                    24 -> "O";
+                    28 -> "S";
+                    32 -> "W"
                     else -> duration.toString()
                 }
             }
@@ -1377,6 +1348,17 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
                 if (prefixBuffer.isNotEmpty()) sb.insert(0, prefixBuffer.toString())
                 var resultBlock = sb.toString()
+
+                // TRIOLET ---
+                val trioletRegex = Regex("""(?:\u0024T)?4(?:\u0024T)?4(?:\u0024T)?4(?:\u0024T)?""")
+
+//                println("Mon actuel resBlk $resultBlock et ça contient? ${trioletRegex.containsMatchIn(resultBlock)} mon regex ${trioletRegex}")
+                if (trioletRegex.containsMatchIn(resultBlock)) {
+                    resultBlock = resultBlock.replace(trioletRegex) { _ ->
+                        "t"
+                    }
+//                    println("      -> [RÈGLE TRIOLET] Motif absorbé et converti en 't'")
+                }
 
                 if (resultBlock.contains("31")) {
                     resultBlock = resultBlock.replace("31", "y")

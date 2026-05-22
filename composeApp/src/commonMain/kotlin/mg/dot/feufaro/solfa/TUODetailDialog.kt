@@ -60,12 +60,34 @@ fun TUODetailDialog(
 
     var marker by remember { mutableStateOf(editState.marker) }
 
-    val lyricsLines = remember {
+    LaunchedEffect(notes.values.toList()) {
+        val tempState = TUOEditState(
+            tuoIndex = editState.tuoIndex,
+            notesByVoice = notes,
+            originalNotes = editState.originalNotes,
+            lyricsByStanza = editState.lyricsByStanza,
+            originalLyricsByStanza = editState.originalLyricsByStanza,
+            templateFragment = templateFragment,
+            marker = editState.marker
+        )
+
+        // Màj auto template
+        val newTemplate = getGlobalTemplate(tempState)
+        if (newTemplate != templateFragment) {
+            templateFragment = newTemplate
+        }
+    }
+
+    val result = remember {
         mutableStateListOf<String>().apply {
             val existing = editState.lyricsByStanza[currentStanza] ?: ""
             if (existing.isEmpty() && canAdd) add("_") else add(existing)
         }
     }
+    val lyricsLines = result
+        .flatMap { it.split("\n") }
+        .map { it.trim() }
+        .toMutableList()
 
     var canAddMark = mutableStateOf(false)
     Popup(
@@ -109,8 +131,8 @@ fun TUODetailDialog(
                                 color = Color.Yellow,
                                 customPadding = 8.dp,
                                 customBrush = SolidColor(Color.White),
-                                isEditable = isEditable,
-                                isAddable = canAdd,
+                                isEditable = false,
+                                isAddable = false,
                                 onValueChng = { templateFragment = it }
                             )
 
@@ -329,7 +351,7 @@ fun MyTextEditField(
         },
         keyboardOptions = KeyboardOptions(
             autoCorrectEnabled = false,
-            keyboardType = KeyboardType.Password
+            keyboardType = KeyboardType.Ascii
         ),
         textStyle = TextStyle(
             color = color,
@@ -398,4 +420,73 @@ fun validateMusicalInput(input: String, template: String): Boolean {
     """.trimIndent())*/
 
     return isMatched
+}
+public fun getGlobalTemplate(editState: TUOEditState): String {
+//    println("\n--- DÉBOGAGE getGlobalTemplate ---")
+
+    val voiceTemplates = (0..3).map { voiceIdx ->
+        val notes = editState.notesByVoice[voiceIdx] ?: ""
+        val tpl = notesToTemplate(notes)
+//        println("Voix $voiceIdx | Notes: '$notes' -> Template: '$tpl'")
+        tpl
+    }
+
+    val maxLen = voiceTemplates.maxOfOrNull { it.length } ?: 1
+//    println("Longueur max détectée: $maxLen")
+
+    val result = StringBuilder()
+
+    for (i in 0 until maxLen) {
+        val chars = voiceTemplates.mapNotNull { it.getOrNull(i) }.toSet()
+
+        val lastChar = if (result.isNotEmpty()) result.last() else null
+
+        if (lastChar == '.' && chars.contains(',')) {
+            result.append('z')
+        }
+
+//        println("  Indice $i | Caractères collectés: $chars")
+
+        val combinedChar = when {
+            chars.contains('D') || chars.contains('-') -> 'D'
+            chars.contains('.') -> '.'
+            chars.contains(',') -> ','
+            chars.contains('(') -> '('
+            chars.contains(')') -> ')'
+            else -> 'z'
+        }
+        result.append(combinedChar)
+    }
+
+//    println("Template Global Final: '${result.toString()}'")
+//    println("----------------------------------\n")
+    return result.toString()
+}
+
+private fun notesToTemplate(notes: String): String {
+    if (notes.isEmpty()) return "z"
+
+    val cleaned = notes
+        .replace("―", "-")
+        .replace("•", ".")
+        .replace(Regex("[³₃²₂¹₁]"), "")
+        .replace("di", "D")
+        .replace("ri", "R")
+        .replace("fi", "F")
+        .replace("si", "S")
+        .replace("ta", "T")
+
+    val noteRegex = Regex("([drmfsltDRFSTz]+|[.,()-])")
+    val template = StringBuilder()
+    val matches = noteRegex.findAll(cleaned)
+
+    for (match in matches) {
+        val value = match.value
+        when {
+            value.matches(Regex("[.,()-]")) -> template.append(value)
+            else -> template.append("D")
+        }
+    }
+
+    return template.toString()
 }

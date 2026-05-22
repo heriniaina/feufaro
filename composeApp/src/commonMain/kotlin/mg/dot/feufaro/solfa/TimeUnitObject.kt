@@ -849,7 +849,7 @@ fun LazyVerticalGridTUO(
                                                 i to fixedNote
                                             },
                                             lyricsByStanza   = (1..currentStanza).associate { s ->
-                                                s to oneTUO.getSingleSyllable(s).firstOrNull().orEmpty()
+                                                s to oneTUO.lyricsAsMultiString(currentStanza)
                                             }.toMutableMap(),
                                                 templateFragment = oneTUO.pTemplate.template,
                                             marker = listOfNotNull(
@@ -1229,7 +1229,7 @@ fun EditSourceCompose(
                                 onValueChange = { codeContent = it },
                                 keyboardOptions = KeyboardOptions(
                                     autoCorrectEnabled = false,
-                                    keyboardType = KeyboardType.Password
+                                    keyboardType = KeyboardType.Ascii
                                 ),
                                 modifier = Modifier.fillMaxSize().padding(start = 8.dp, top = 8.dp),
                                 textStyle = TextStyle(
@@ -1261,6 +1261,7 @@ fun EditorActionButtons(isUndoVisible: Boolean, onUndo: () -> Unit, onBuild: () 
 }
 
 fun autoFixNote(rawNote: String, template: String): String {
+    println("ça on a t $template => $rawNote")
     if (rawNote.isEmpty() || rawNote == "_") return rawNote
 
     val noteRegex = Regex("([drmfsltDRFSTw][ia]?|―)[0-9'¹²³⁴₁₂₃₄,]*")
@@ -1281,7 +1282,12 @@ fun autoFixNote(rawNote: String, template: String): String {
         when {
             (char in 'A'..'Y' || char in 'a'..'y') -> {
                 if (noteIdx < actualNotes.size) {
-                    result.append(actualNotes[noteIdx])
+                    val noteToAdd = actualNotes[noteIdx]
+                    if (noteIdx > 0) {
+                        result.append(" ")
+                    }
+
+                    result.append(noteToAdd)
                     noteIdx++
                 } else {
                     result.append("―")
