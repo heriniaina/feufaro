@@ -1262,10 +1262,10 @@ fun EditorActionButtons(isUndoVisible: Boolean, onUndo: () -> Unit, onBuild: () 
 
 fun autoFixNote(rawNote: String, template: String): String {
     println("ça on a t $template => $rawNote")
-    if (rawNote.isEmpty() || rawNote == "_") return rawNote
+    if (rawNote == "_") return rawNote
 
     val noteRegex = Regex("([drmfsltDRFSTw][ia]?|―)[0-9'¹²³⁴₁₂₃₄,]*")
-    val actualNotes = noteRegex.findAll(rawNote).map { it.value }.toList()
+    val actualNotes = if (rawNote.isEmpty()) emptyList() else noteRegex.findAll(rawNote).map { it.value }.toList()
 
     if (rawNote.contains("•") || rawNote.contains("―") || rawNote.contains(",")) {
         val templateNotesCount = template.count { c ->
@@ -1273,6 +1273,9 @@ fun autoFixNote(rawNote: String, template: String): String {
         }
         if (actualNotes.size >= templateNotesCount) return rawNote
     }
+    val requiredNotesCount = template.count { it in 'A'..'Y' || it in 'a'..'y' }
+
+    val shouldIncludeParentheses = actualNotes.size >= requiredNotesCount
 
     val result = StringBuilder()
     var noteIdx = 0
@@ -1290,7 +1293,11 @@ fun autoFixNote(rawNote: String, template: String): String {
                     result.append(noteToAdd)
                     noteIdx++
                 } else {
-                    result.append("―")
+                    if (rawNote.isEmpty()) {
+                        result.append("z")
+                    } else {
+                        result.append("―")
+                    }
                 }
             }
             char == '-' -> {
@@ -1307,8 +1314,12 @@ fun autoFixNote(rawNote: String, template: String): String {
                 val currentText = result.toString()
                 if (!currentText.endsWith(",")) result.append(",")
             }
-            char == '(' -> result.append("(")
-            char == ')' -> result.append(")")
+            char == '(' -> {
+                if (shouldIncludeParentheses) result.append("(")
+            }
+            char == ')' -> {
+                if (shouldIncludeParentheses) result.append(")")
+            }
         }
     }
     return result.toString()

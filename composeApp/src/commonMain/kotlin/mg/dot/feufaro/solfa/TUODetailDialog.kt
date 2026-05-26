@@ -60,10 +60,10 @@ fun TUODetailDialog(
 
     var marker by remember { mutableStateOf(editState.marker) }
 
-    LaunchedEffect(notes.values.toList()) {
+    LaunchedEffect(notes.toMap()) {
         val tempState = TUOEditState(
             tuoIndex = editState.tuoIndex,
-            notesByVoice = notes,
+            notesByVoice = notes.toMap(),
             originalNotes = editState.originalNotes,
             lyricsByStanza = editState.lyricsByStanza,
             originalLyricsByStanza = editState.originalLyricsByStanza,
@@ -382,7 +382,7 @@ fun validateMusicalInput(input: String, template: String): Boolean {
         cleanTemplate.forEachIndexed { index, char ->
             when (char) {
                 in 'A'..'Y', in 'a'..'y' -> {
-                    append("(?:―|di|ri|fi|si|ta|[drmfslt])[¹²³₁₂₃]*")
+                    append("(?:―|di|ri|fi|si|ta|[drmfsltz])[¹²³₁₂₃]*")
                 }
                 'z' -> {
                     append(" ?")
@@ -431,32 +431,83 @@ public fun getGlobalTemplate(editState: TUOEditState): String {
         tpl
     }
 
-    val maxLen = voiceTemplates.maxOfOrNull { it.length } ?: 1
-//    println("Longueur max détectée: $maxLen")
+    val rythmicTemplates = voiceTemplates.map { tpl -> tpl.replace(Regex("[()]"), "") }
+    val maxLen = rythmicTemplates.maxOfOrNull { it.length } ?: 1
+    // println("Longueur rythmique max détectée: $maxLen")
+
+    val openBefore = BooleanArray(maxLen)
+    val closeBefore = BooleanArray(maxLen)
+    val openAfter = BooleanArray(maxLen)
+    val closeAfter = BooleanArray(maxLen)
+
+    var openAtTheEnd = false
+    var closeAtTheEnd = false
+
+    voiceTemplates.forEach { tpl ->
+        var rythmicIdx = 0
+        for (i in tpl.indices) {
+            val char = tpl[i]
+            if (char == '(' || char == ')') {
+                val textAfter = tpl.substring(i + 1)
+                val hasRythmicAfter = textAfter.any { it != '(' && it != ')' }
+
+                if (hasRythmicAfter) {
+                    if (rythmicIdx < maxLen) {
+                        if (char == '(') openBefore[rythmicIdx] = true
+                        if (char == ')') closeBefore[rythmicIdx] = true
+                    }
+                } else {
+                    if (rythmicIdx > 0) {
+                        if (char == '(') openAfter[rythmicIdx - 1] = true
+                        if (char == ')') closeAfter[rythmicIdx - 1] = true
+                    } else {
+                        if (char == '(') openAtTheEnd = true
+                        if (char == ')') closeAtTheEnd = true
+                    }
+                }
+            } else {
+                rythmicIdx++
+            }
+        }
+    }
 
     val result = StringBuilder()
 
     for (i in 0 until maxLen) {
-        val chars = voiceTemplates.mapNotNull { it.getOrNull(i) }.toSet()
+        if (openBefore[i]) result.append('(')
+        if (closeBefore[i]) result.append(')')
 
-        val lastChar = if (result.isNotEmpty()) result.last() else null
-
-        if (lastChar == '.' && chars.contains(',')) {
-            result.append('z')
-        }
-
-//        println("  Indice $i | Caractères collectés: $chars")
+        val chars = rythmicTemplates.mapNotNull { it.getOrNull(i) }.toSet()
+        val previousChars = if(i>0) rythmicTemplates.mapNotNull { it.getOrNull(i-1) }.toSet() else "".toSet()
+        val activeChars = rythmicTemplates.mapNotNull { it.getOrNull(i) }
+        val isAllHyphen = activeChars.isNotEmpty() && activeChars.all { it == '-' }
 
         val combinedChar = when {
-            chars.contains('D') || chars.contains('-') -> 'D'
+            chars.contains('D') -> 'D'
+            isAllHyphen         -> '-'
             chars.contains('.') -> '.'
             chars.contains(',') -> ','
-            chars.contains('(') -> '('
-            chars.contains(')') -> ')'
-            else -> 'z'
+            previousChars.contains('.') && chars.contains(' ') -> 'z'
+            else                -> ' '
         }
-        result.append(combinedChar)
+        // Supprimer espace avant une virgule
+        if (combinedChar == ',' && result.isNotEmpty() && result.last() == ' ') {
+            result.deleteCharAt(result.length - 1)
+        }
+        println("Pour $i = ${chars.toString()} on a > ${combinedChar.toString()}")
+
+        val lastChar = if (result.isNotEmpty()) result.last() else null
+        if (!((combinedChar == '.' && lastChar == '.') || (combinedChar == ',' && lastChar == ','))) {
+            result.append(combinedChar)
+        }
+        println("all = ${result.toString()}")
+
+        if (openAfter[i]) result.append('(')
+        if (closeAfter[i]) result.append(')')
     }
+
+    if (openAtTheEnd) result.append('(')
+    if (closeAtTheEnd) result.append(')')
 
 //    println("Template Global Final: '${result.toString()}'")
 //    println("----------------------------------\n")
@@ -476,7 +527,7 @@ private fun notesToTemplate(notes: String): String {
         .replace("si", "S")
         .replace("ta", "T")
 
-    val noteRegex = Regex("([drmfsltDRFSTz]+|[.,()-])")
+    val noteRegex = Regex("""([drmfsltDRFSTz]+|[.,()\s-])""")
     val template = StringBuilder()
     val matches = noteRegex.findAll(cleaned)
 
@@ -484,6 +535,7 @@ private fun notesToTemplate(notes: String): String {
         val value = match.value
         when {
             value.matches(Regex("[.,()-]")) -> template.append(value)
+            value.trim().isEmpty() -> template.append(" ")
             else -> template.append("D")
         }
     }

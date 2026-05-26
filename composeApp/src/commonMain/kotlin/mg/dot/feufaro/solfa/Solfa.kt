@@ -612,6 +612,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     ) {
         val notesByVoice = editState.notesByVoice
         val originalNotes = editState.originalNotes
+        val templateFragment = editState.templateFragment
+        val pureTemplate = templateFragment.replace(Regex("[()]"), "")
 
         for (voiceNum in 0..3) {
             val linePrefix = "N${voiceNum + 1}:"
@@ -631,10 +633,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 val isNoteModified = newNot != oldNot
 //                println("est-ce? $isNoteModified = $newNot != $oldNot")
 
-                if (!isNoteModified) {
-//                    println("Voix $linePrefix : Aucune modification détectée (Note: $oldNot ).")
+                /*if (!isNoteModified) {
+                    println("Voix $linePrefix : Aucune modification détectée (Note: $oldNot ).")
                     continue
-                }
+                }*/
 
                 val newNote = notesByVoice[voiceNum] ?: ""
                 if (newNote.isEmpty()) continue
@@ -733,6 +735,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                             }
                             i++
                         }
+                        currentLogicalIdx++
                     } else {
                         // AFFICHAGE NOTE NORMALE
 //                        println(
@@ -797,6 +800,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         var i = 0
         var currentBlock = StringBuilder()
         val separators = listOf(':', '|', '!', '/')
+        var dropNextCloseParenthesis = false
 
         while (i <= body.length) {
             if (i < body.length && body[i] == '$' && i + 1 < body.length && body[i + 1] == '{') {
@@ -833,12 +837,48 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     val markerMatch = Regex("""\$\{.*?\}|\$.""").find(rawBlockText)
                     val existingMarker = markerMatch?.value ?: ""
 
+                    val leadingCloseParentheses = rawBlockText.takeWhile { it == ')' }
+                    val oldCleaned = rawBlockText.substring(leadingCloseParentheses.length)
+
                     val newTemplate = getGlobalTemplate(editState)
-                    newMarkerValue + existingMarker + newTemplate
+                    val oldHadOpen = oldCleaned.contains("(")
+                    val newHasOpen = newTemplate.contains("(")
+
+
+                    if (oldHadOpen && !newHasOpen) {
+                        dropNextCloseParenthesis = true
+                    }
+                    var adjustedTemplate = newTemplate
+                    if (newTemplate.endsWith(")")) {
+                        val remainingText = body.substring(i).trimStart { it in separators }
+                        if (remainingText.startsWith(")")) {
+                            adjustedTemplate = newTemplate.dropLast(1)
+                        }
+                    }
+
+                    val rawProcessed = leadingCloseParentheses + newMarkerValue + existingMarker + adjustedTemplate
+
+                    var cleanedProcessed = rawProcessed
+                    while (cleanedProcessed.contains("((") || cleanedProcessed.contains("))")) {
+                        cleanedProcessed = cleanedProcessed.replace("((", "(").replace("))", ")")
+                    }
+
+                    cleanedProcessed
                 } else {
-                    rawBlockText
+                    if (dropNextCloseParenthesis && rawBlockText.startsWith(")")) {
+                        actionTaken = "FIX_ORPHEL_)"
+                        dropNextCloseParenthesis = false
+                        rawBlockText.substring(1)
+                    } else {
+                        rawBlockText
+                    }
                 }
 
+                if (blockToProcess.contains("((") || blockToProcess.contains("))")) {
+                    while (blockToProcess.contains("((") || blockToProcess.contains("))")) {
+                        blockToProcess = blockToProcess.replace("((", "(").replace("))", ")")
+                    }
+                }
                 val compactedBlock = StringBuilder()
                 if (blockToProcess.isNotEmpty()) {
                     var k = 0
@@ -896,8 +936,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     compactedBlock.append("")
                 }
 
-//                println(String.format("%-4d | %-25s | %-15s | %-25s",
-//                    currentLogicalIdx, rawBlockText, actionTaken, compactedBlock.toString()))
+                println(String.format("%-4d | %-25s | %-15s | %-25s",
+                    currentLogicalIdx, rawBlockText, actionTaken, compactedBlock.toString()))
 
                 resultBody.append(compactedBlock)
                 if (i < body.length) resultBody.append(body[i])
@@ -911,9 +951,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         }
 
         val finalResult = "$prefix$resultBody$suffix"
-//        println("-".repeat(100))
-//        println("RÉSULTAT FINAL COMPACTÉ : $finalResult")
-//        println("=".repeat(100))
+        println("-".repeat(100))
+        println("RÉSULTAT FINAL COMPACTÉ : $finalResult")
+        println("=".repeat(100))
 
         return finalResult
     }
