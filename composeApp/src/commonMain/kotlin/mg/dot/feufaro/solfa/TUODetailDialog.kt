@@ -9,6 +9,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Clear
@@ -41,9 +43,11 @@ fun TUODetailDialog(
     globalIndex: Int,
     isEditable: Boolean,
     canAdd: Boolean,
+    onIndexChanged: (Int) -> Unit,
     onDismiss: () -> Unit,
     onSave: (TUOEditState) -> Unit
 ) {
+    var currentIndex by remember(globalIndex) { mutableStateOf(globalIndex) }
     val notes = remember {
         mutableStateMapOf<Int, String>().apply {
             putAll(editState.notesByVoice)
@@ -107,12 +111,48 @@ fun TUODetailDialog(
             color = Color(0xFF2D2D2D).copy(0.75f),
         ) {
             Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp).fillMaxWidth()) {
-                Text(
-                    text = "N°$globalIndex",
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
+                Row (
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (currentIndex > 0) {
+                        IconButton(
+                            onClick = {
+                                currentIndex--
+                                onIndexChanged(currentIndex)
+                            },
+                            modifier = Modifier.size(32.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Précédent",
+                                tint = Color.White
+                            )
+                        }
+                    }
+
+                    Text(
+                        text = "N°$currentIndex",
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+
+                    IconButton(
+                        onClick = {
+                            currentIndex++
+                            onIndexChanged(currentIndex)
+                        },
+                        modifier = Modifier.size(32.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = "Suivant",
+                            tint = Color.White
+                        )
+                    }
+                }
 
                 Spacer(modifier = Modifier.height(2.dp))
 
@@ -494,13 +534,13 @@ public fun getGlobalTemplate(editState: TUOEditState): String {
         if (combinedChar == ',' && result.isNotEmpty() && result.last() == ' ') {
             result.deleteCharAt(result.length - 1)
         }
-        println("Pour $i = ${chars.toString()} on a > ${combinedChar.toString()}")
+//        println("Pour $i = ${chars.toString()} on a > ${combinedChar.toString()}")
 
         val lastChar = if (result.isNotEmpty()) result.last() else null
         if (!((combinedChar == '.' && lastChar == '.') || (combinedChar == ',' && lastChar == ','))) {
             result.append(combinedChar)
         }
-        println("all = ${result.toString()}")
+//        println("all = ${result.toString()}")
 
         if (openAfter[i]) result.append('(')
         if (closeAfter[i]) result.append(')')

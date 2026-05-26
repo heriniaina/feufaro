@@ -877,6 +877,19 @@ fun LazyVerticalGridTUO(
                                                 sharedScreenModel.openTUOEditor(newState)
                                                 showAddDialog    = false
                                                 showEditDialog   = false
+                                            },
+                                            onIndexChanged = { newIndex ->
+                                                selectedIndex = newIndex
+                                                val globalList = sharedScreenModel.tuoList.value
+                                                val nextTUO = globalList.getOrNull(newIndex)
+
+                                                if (nextTUO != null) {
+                                                    selectedTUO = nextTUO
+                                                }else {
+                                                    showAddDialog = false
+                                                    showDetailDialog = false
+                                                    showEditDialog = false
+                                                }
                                             }
                                         )
                                     }
@@ -1267,12 +1280,12 @@ fun autoFixNote(rawNote: String, template: String): String {
     val noteRegex = Regex("([drmfsltDRFSTw][ia]?|―)[0-9'¹²³⁴₁₂₃₄,]*")
     val actualNotes = if (rawNote.isEmpty()) emptyList() else noteRegex.findAll(rawNote).map { it.value }.toList()
 
-    if (rawNote.contains("•") || rawNote.contains("―") || rawNote.contains(",")) {
+    /*if (rawNote.contains("•") || rawNote.contains("―") || rawNote.contains(",")) {
         val templateNotesCount = template.count { c ->
             c in 'A'..'Y' || c in 'a'..'y'
         }
         if (actualNotes.size >= templateNotesCount) return rawNote
-    }
+    }*/
     val requiredNotesCount = template.count { it in 'A'..'Y' || it in 'a'..'y' }
 
     val shouldIncludeParentheses = actualNotes.size >= requiredNotesCount
@@ -1286,24 +1299,32 @@ fun autoFixNote(rawNote: String, template: String): String {
             (char in 'A'..'Y' || char in 'a'..'y') -> {
                 if (noteIdx < actualNotes.size) {
                     val noteToAdd = actualNotes[noteIdx]
-                    if (noteIdx > 0) {
-                        result.append(" ")
+                    if (noteIdx > 0 && result.isNotEmpty()) {
+                        val lastChar = result.last()
+                        if (lastChar != '•' && lastChar != ',' && lastChar != '(' && lastChar != ' ') {
+                            result.append(" ")
+                        }
                     }
 
                     result.append(noteToAdd)
                     noteIdx++
                 } else {
-                    if (rawNote.isEmpty()) {
-                        result.append("z")
-                    } else {
+                    /*if (rawNote.isEmpty()) {*/
+                    result.append("z")
+                    /*} else {
                         result.append("―")
-                    }
+                    }*/
                 }
             }
             char == '-' -> {
-                val prev = if (i > 0) template[i - 1] else null
-                val next = if (i < template.lastIndex) template[i + 1] else null
-                if (prev == '.' && next == ',') result.append(" ") else result.append("―")
+                if (noteIdx < actualNotes.size && actualNotes[noteIdx] == "―") {
+                    result.append("―")
+                    noteIdx++
+                } else {
+                    val prev = if (i > 0) template[i - 1] else null
+                    val next = if (i < template.lastIndex) template[i + 1] else null
+                    if (prev == '.' && next == ',') result.append(" ") else result.append("―")
+                }
             }
             char == 'z' -> result.append(" ")
             char == '.' -> {
@@ -1322,5 +1343,6 @@ fun autoFixNote(rawNote: String, template: String): String {
             }
         }
     }
+//    println("on a RES ${result.toString()}")
     return result.toString()
 }

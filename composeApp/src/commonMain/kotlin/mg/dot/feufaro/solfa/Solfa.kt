@@ -633,10 +633,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 val isNoteModified = newNot != oldNot
 //                println("est-ce? $isNoteModified = $newNot != $oldNot")
 
-                /*if (!isNoteModified) {
-                    println("Voix $linePrefix : Aucune modification détectée (Note: $oldNot ).")
+                if (!isNoteModified) {
+//                    println("Voix $linePrefix : Aucune modification détectée (Note: $oldNot ).")
                     continue
-                }*/
+                }
 
                 val newNote = notesByVoice[voiceNum] ?: ""
                 if (newNote.isEmpty()) continue
@@ -936,8 +936,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     compactedBlock.append("")
                 }
 
-                println(String.format("%-4d | %-25s | %-15s | %-25s",
-                    currentLogicalIdx, rawBlockText, actionTaken, compactedBlock.toString()))
+//                println(String.format("%-4d | %-25s | %-15s | %-25s",
+//                    currentLogicalIdx, rawBlockText, actionTaken, compactedBlock.toString()))
 
                 resultBody.append(compactedBlock)
                 if (i < body.length) resultBody.append(body[i])
@@ -951,9 +951,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         }
 
         val finalResult = "$prefix$resultBody$suffix"
-        println("-".repeat(100))
-        println("RÉSULTAT FINAL COMPACTÉ : $finalResult")
-        println("=".repeat(100))
+//        println("-".repeat(100))
+//        println("RÉSULTAT FINAL COMPACTÉ : $finalResult")
+//        println("=".repeat(100))
 
         return finalResult
     }
