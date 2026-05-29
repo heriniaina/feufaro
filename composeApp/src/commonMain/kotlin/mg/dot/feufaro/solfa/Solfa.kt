@@ -384,13 +384,27 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 //                println("fullLine = '$fullLine'")
 
                 val afterU0 = fullLine.substringAfter("U0:")
-                val blankPrefixRegex = Regex("^(.*?z[0-9A-Z]:)")
+                val blankPrefixRegex = Regex("^(.*?z)([0-9A-Z_+\\-]+)(:)")
                 val match = blankPrefixRegex.find(afterU0)
-                val blankPrefix = match?.value ?: ""
-                val body = if (match != null) {
-                    afterU0.substring(blankPrefix.length)
+                var blankPrefix: String = ""
+                var body: String = ""
+                if (match != null) {
+                    body = afterU0.substring(blankPrefix.length)
+
+                    if (editState.silentDuration == "-1") {
+                        blankPrefix = match.value
+                    }
+                    else {
+                        println("voici ${match.groupValues.joinToString(",")}")
+                        val beforeDuration = match.groups[1]?.value ?: ""
+                        val restOfSilenceBlock = match.groups[3]?.value ?: ":"
+
+                        blankPrefix = "$beforeDuration${editState.silentDuration}$restOfSilenceBlock"
+                    }
+                    body = afterU0.substring(match.value.length)
                 } else {
-                    afterU0
+                    blankPrefix = afterU0.substringBefore(":") + ":"
+                    body = afterU0.substringAfter(":")
                 }
 
                 val measure = measureString.split("/")[0].toIntOrNull() ?: 4
@@ -506,29 +520,26 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                             val fullPath = directory + fileName
                             val rawIncludedContent = fileRepository.readFileLines(fullPath)
 
-                            if (parts.size > 2 && parts[2].startsWith("^")) {
-                                val patternInside = parts[2]
-                                    .substringAfter("(", "")
-                                    .substringBefore(")", "")
+                            if (parts.size > 2 && parts[2].isNotEmpty()) {
+                                val regexIgnoreString = parts[2]
 
-                                val prefixesToIgnore = if (patternInside.isNotEmpty()) {
-                                    patternInside.split("|")
-                                } else {
-                                    listOf(parts[2].substring(1))
+                                val ignoredLinesRegex = try {
+                                    Regex(regexIgnoreString)
+                                } catch (e: Exception) {
+                                    Regex("^:")
                                 }
 
                                 val filteredLines = rawIncludedContent.filter { incLine ->
-                                    prefixesToIgnore.none { prefix ->
-                                        incLine.trim().startsWith(prefix)
-                                    }
+                                    ignoredLinesRegex.find(incLine) == null
                                 }
+
                                 lineBuilder.append(filteredLines.joinToString("\n"))
                             } else {
                                 lineBuilder.append(rawIncludedContent.joinToString("\n"))
                             }
                         }
                     } catch (e: Exception) {
-                        lineBuilder.append("// Erreur: ${e.message}")
+                        lineBuilder.append("// Erreur inclusion: ${e.message}")
                     }
                     lastIndex = match.range.last + 1
                 }
@@ -768,6 +779,12 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         newMarkerValue: String,
         editState: TUOEditState
     ): String {
+        /* On ne modifie pas le template tant que les notes ne sont pas modifiées
+        * Et tant qu'une marker est ajouter */
+        if (newMarkerValue.isEmpty()) {
+            println("Aucune modification détectée (marqueur vide), on retourne le template original.")
+            return templateLine
+        }
         val isT0 = templateLine.startsWith("T0")
 
         val prefix: String
@@ -1291,6 +1308,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                             var lookK = k
                             var lookC = charIdx + 1
                             var searching = true
+                            var crossedParenthesis = false
 
                             while (searching) {
                                 if (lookC >= buff[lookK].length) {
@@ -1317,20 +1335,28 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                                         lookC++
                                     }
 
+                                    next == '(' || next == ')' -> {
+                                        crossedParenthesis = true
+                                        lookC++
+                                    }
                                     next == 'z' && lookK == k && char == 'D' -> {
-                                        var hasFutureResonance = false
-                                        if (k + 1 < buff.size) {
-                                            if (buff[k + 1].replace(Regex("\\$\\{.*?\\}|\\$."), "")
-                                                    .startsWith("-")
-                                            ) hasFutureResonance = true
-                                        }
-                                        if (!hasFutureResonance && currentStr.contains(".") && currentStr.contains(",")) {
-                                            val resDur = getDurationAt(currentStr, lookC, k)
-                                            totalDuration += resDur
-                                            consumedGlobally.add(lookK to lookC)
-                                            lookC++
-                                        } else {
+                                        if (crossedParenthesis) {
                                             searching = false
+                                        } else {
+                                            var hasFutureResonance = false
+                                            if (k + 1 < buff.size) {
+                                                if (buff[k + 1].replace(Regex("\\$\\{.*?\\}|\\$."), "")
+                                                        .startsWith("-")
+                                                ) hasFutureResonance = true
+                                            }
+                                            if (!hasFutureResonance && currentStr.contains(".") && currentStr.contains(",")) {
+                                                val resDur = getDurationAt(currentStr, lookC, k)
+                                                totalDuration += resDur
+                                                consumedGlobally.add(lookK to lookC)
+                                                lookC++
+                                            } else {
+                                                searching = false
+                                            }
                                         }
                                     }
 
@@ -1411,6 +1437,15 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             }
 
             val cleanedBlocks = buff2.map { it.replace(" ", "") }
+            /*val durationModifierRegex = Regex("^(.*?z)[0-9A-Z_+\\-](:|/)")
+            val match = durationModifierRegex.find(prefix)
+
+            val newPrefix = if (match != null) {
+                val beforeDuration = match.groups[1]?.value ?: ""
+                val separator = match.groups[2]?.value ?: ":"
+                "$beforeDuration${editState.silentDuration}$separator"
+            } else prefix*/
+
             val finalLines = (prefix + cleanedBlocks.joinToString(""))
                 .replace("2z11", "y")
                 .replace("/", "/ ")

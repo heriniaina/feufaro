@@ -16,9 +16,11 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.KeyboardDoubleArrowLeft
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -274,7 +276,7 @@ fun TimeUnitComposable(
     )
     Column(
         modifier = Modifier
-            .background(/*if(gridActive) Color.Cyan.copy(alpha = 0.5f) else col*/animatedColor)
+            .background(animatedColor)
     ) {
         if (TimeUnitObject._hasMarker) {
             val lineHeight = 20.sp
@@ -841,6 +843,25 @@ fun LazyVerticalGridTUO(
                                         val template = oneTUO.pTemplate.template
                                         val expectedTemplate = template.count { it.isLetter() } == 2 && template.contains(".")
 
+                                        val fileC = sharedScreenModel.fileContent.value ?: ""
+                                        val lines = fileC.split("\n").toMutableList()
+                                        val u0Idx = lines.indexOfFirst { it.startsWith("U0:") }
+                                        val t0Idx = lines.indexOfFirst { it.startsWith("T0:") }
+
+                                        val fullLine =  when {
+                                            t0Idx != -1 -> {
+                                                lines[t0Idx]
+                                            }
+                                            u0Idx != -1 -> {
+                                                lines[u0Idx]
+                                            }
+                                            else -> ""
+                                        }
+                                        val afterU0T0 = fullLine.substringAfter("0:")
+                                        val blankPrefixRegex =Regex("""z([0-9A-Z])[:]""")
+                                        val match = blankPrefixRegex.find(afterU0T0)
+                                        val blankPrefix = match?.groups?.get(1)?.value ?: ""
+
                                         val editState = TUOEditState(
                                             tuoIndex         = oneTUO.firstTuoIndex,
                                             notesByVoice = (0..3).associate { i ->
@@ -855,7 +876,8 @@ fun LazyVerticalGridTUO(
                                             marker = listOfNotNull(
                                                 oneTUO.pTemplate.markerToString().takeIf { it.isNotBlank() },
                                                 oneTUO.hasHairPin()?.toString()?.takeIf { it.isNotBlank() }
-                                            ).joinToString(" ")
+                                            ).joinToString(" "),
+                                            silentDuration = blankPrefix
                                         )
                                         TUODetailDialog(
                                             editState = editState,
@@ -1274,12 +1296,16 @@ fun EditorActionButtons(isUndoVisible: Boolean, onUndo: () -> Unit, onBuild: () 
 }
 
 fun autoFixNote(rawNote: String, template: String): String {
-    println("ça on a t $template => $rawNote")
+//    println("\n==================================================")
+//    println(" ENTRÉE autoFixNote")
+//    println("  • Template : \"$template\"")
+//    println("  • RawNote  : \"$rawNote\"")
+//    println("==================================================")
     if (rawNote == "_") return rawNote
 
     val noteRegex = Regex("([drmfsltDRFSTw][ia]?|―)[0-9'¹²³⁴₁₂₃₄,]*")
     val actualNotes = if (rawNote.isEmpty()) emptyList() else noteRegex.findAll(rawNote).map { it.value }.toList()
-
+//    println("  • Notes détectées dans RawNote : $actualNotes (Taille: ${actualNotes.size})")
     /*if (rawNote.contains("•") || rawNote.contains("―") || rawNote.contains(",")) {
         val templateNotesCount = template.count { c ->
             c in 'A'..'Y' || c in 'a'..'y'
@@ -1289,24 +1315,32 @@ fun autoFixNote(rawNote: String, template: String): String {
     val requiredNotesCount = template.count { it in 'A'..'Y' || it in 'a'..'y' }
 
     val shouldIncludeParentheses = actualNotes.size >= requiredNotesCount
-
+//    println("  • Notes requises par le template : $requiredNotesCount")
+//    println("  • Inclusion des parenthèses autorisée ? : $shouldIncludeParentheses")
+//    println("--------------------------------------------------")
     val result = StringBuilder()
     var noteIdx = 0
 
     for (i in template.indices) {
         val char = template[i]
+//        print("[Étape $i] Caractère template = '$char' | Index note actuel = $noteIdx -> ")
         when {
             (char in 'A'..'Y' || char in 'a'..'y') -> {
                 if (noteIdx < actualNotes.size) {
                     val noteToAdd = actualNotes[noteIdx]
                     if (noteIdx > 0 && result.isNotEmpty()) {
                         val lastChar = result.last()
-                        if (lastChar != '•' && lastChar != ',' && lastChar != '(' && lastChar != ' ') {
+//                        println()
+//                        println("    [INFO ESPACE] lastC '$lastChar' avant d'ajouter la note \"$noteToAdd\"")
+                        /* if (lastChar != '•' && lastChar != ',' && lastChar != '(' && lastChar != ')') {
                             result.append(" ")
-                        }
+                        } */
+//                        println("    [INFO ESPACE] Maintenant res est \"${result.toString()}\"")
+//                        print("    -> Continuité Étape $i : ")
                     }
 
                     result.append(noteToAdd)
+//                    println("Action : Ajout de la note utilisateur \"$noteToAdd\"")
                     noteIdx++
                 } else {
                     /*if (rawNote.isEmpty()) {*/
@@ -1314,35 +1348,78 @@ fun autoFixNote(rawNote: String, template: String): String {
                     /*} else {
                         result.append("―")
                     }*/
+//                    println("Action : Plus de notes utilisateur ! Ajout du silence par défaut \"z\"")
                 }
             }
             char == '-' -> {
                 if (noteIdx < actualNotes.size && actualNotes[noteIdx] == "―") {
                     result.append("―")
+//                    println("Action : Consommation et ajout du tiret utilisateur \"―\"")
                     noteIdx++
                 } else {
                     val prev = if (i > 0) template[i - 1] else null
                     val next = if (i < template.lastIndex) template[i + 1] else null
-                    if (prev == '.' && next == ',') result.append(" ") else result.append("―")
+                    if (prev == '.' && next == ',') {
+                        result.append(" ")
+//                        println("Action : Structure .-, détectée -> Ajout d'un espace \" \"")
+                    } else {
+                        result.append("―")
+//                        println("Action : Ajout du tiret automatique \"―\"")
+                    }
                 }
             }
-            char == 'z' -> result.append(" ")
+            char == 'z' -> {
+                result.append(" ")
+//                println("Action : Caractère 'z' du template -> Ajout d'un espace \" \"")
+            }
             char == '.' -> {
                 val currentText = result.toString()
-                if (!currentText.endsWith("•")) result.append("•")
+                if (!currentText.endsWith("•")) {
+                    result.append("•")
+//                    println("Action : Ajout du point musical \"•\"")
+                } else {
+//                    println("Action : Ignoré (se termine déjà par un point)")
+                }
             }
             char == ',' -> {
                 val currentText = result.toString()
-                if (!currentText.endsWith(",")) result.append(",")
+                if (!currentText.endsWith(",")) {
+                    result.append(",")
+//                    println("Action : Ajout de la virgule \",\"")
+                } else {
+//                    println("Action : Ignoré (se termine déjà par une virgule)")
+                }
             }
             char == '(' -> {
-                if (shouldIncludeParentheses) result.append("(")
+                if (shouldIncludeParentheses) {
+                    result.append("(")
+//                    println("Action : Ajout parenthèse ouvrante \"(\"")
+                } else {
+//                    println("Action : Ignoré (pas assez de notes)")
+                }
             }
             char == ')' -> {
-                if (shouldIncludeParentheses) result.append(")")
+                if (shouldIncludeParentheses) {
+                    result.append(")")
+//                    println("Action : Ajout parenthèse fermante \")\"")
+                } else {
+//                    println("Action : Ignoré (pas assez de notes)")
+                }
+            }
+            else -> {
+//                println("Action : Aucun comportement défini pour '$char'")
             }
         }
+//        println("    ↳ État actuel du buffer : \"${result.toString()}\"")
     }
-//    println("on a RES ${result.toString()}")
-    return result.toString()
+    var finalResult = result.toString()
+//    println("  • Avant formatage final : \"$finalResult\"")
+
+    finalResult = finalResult
+        .replace("( ", "(")
+        .replace(" )", ")")
+        .replace("•,", "• ,")
+
+//    println("on a RES ${finalResult}")
+    return finalResult
 }

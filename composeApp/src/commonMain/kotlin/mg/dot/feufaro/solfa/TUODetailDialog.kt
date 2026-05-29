@@ -14,6 +14,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.KeyboardDoubleArrowLeft
+import androidx.compose.material.icons.filled.KeyboardDoubleArrowRight
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -63,6 +65,7 @@ fun TUODetailDialog(
     var templateFragment by remember { mutableStateOf(editState.templateFragment) }
 
     var marker by remember { mutableStateOf(editState.marker) }
+    val initialMarker = remember { editState.marker }
 
     LaunchedEffect(notes.toMap()) {
         val tempState = TUOEditState(
@@ -116,6 +119,79 @@ fun TUODetailDialog(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    // Modif silence duration
+                    if (currentIndex == 0) {
+                        val silentDurationOrder = listOf(
+                            "0", "4", "8", "A", "C", "E", "G", "K", "O", "S", "W"
+                        )
+                        Row(
+                            modifier = Modifier.width(125.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            IconButton(
+                                onClick = {
+                                    val currentIdx = silentDurationOrder.indexOf(editState.silentDuration)
+                                    val newIdx = if (currentIdx > 0) currentIdx - 1 else 0
+                                    val newDuration = silentDurationOrder[newIdx]
+
+                                    val state = TUOEditState(
+                                        tuoIndex = globalIndex,
+                                        notesByVoice = notes.toMap(),
+                                        originalNotes = originalNotes.toMap(),
+                                        originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
+                                        lyricsByStanza = mutableMapOf(currentStanza to lyricsLines.joinToString(" ")),
+                                        templateFragment = templateFragment,
+                                        marker = if(marker != initialMarker) marker else "",
+                                        silentDuration = newDuration
+                                    )
+                                    onSave(state)
+                                },
+                                enabled = silentDurationOrder.indexOf(editState.silentDuration) >= 0,
+                                modifier = Modifier.size(20.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.KeyboardDoubleArrowLeft,
+                                    contentDescription = "Diminuer",
+                                    tint = if (silentDurationOrder.indexOf(editState.silentDuration) > 0) Color.LightGray else Color.DarkGray
+                                )
+                            }
+
+                            Text(
+                                text = editState.silentDuration,
+                                color = Color.White,
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+
+                            IconButton(
+                                onClick = {
+                                    val currentIdx = silentDurationOrder.indexOf(editState.silentDuration)
+                                    val newIdx = if (currentIdx != -1 && currentIdx < silentDurationOrder.lastIndex) currentIdx + 1 else currentIdx
+                                    val newDuration = silentDurationOrder[newIdx]
+
+                                    val state = TUOEditState(
+                                        tuoIndex = globalIndex,
+                                        notesByVoice = notes.toMap(),
+                                        originalNotes = originalNotes.toMap(),
+                                        originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
+                                        lyricsByStanza = mutableMapOf(currentStanza to lyricsLines.joinToString(" ")),
+                                        templateFragment = templateFragment,
+                                        marker = if(marker != initialMarker) marker else "",
+                                        silentDuration = newDuration
+                                    )
+                                    onSave(state)
+                                },
+                                enabled = silentDurationOrder.indexOf(editState.silentDuration) < silentDurationOrder.lastIndex,
+                                modifier = Modifier.size(20.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.KeyboardDoubleArrowRight,
+                                    contentDescription = "Augmenter",
+                                    tint = if (silentDurationOrder.indexOf(editState.silentDuration) < silentDurationOrder.lastIndex) Color.LightGray else Color.DarkGray
+                                )
+                            }
+                        }
+                    }
                     if (currentIndex > 0) {
                         IconButton(
                             onClick = {
@@ -130,14 +206,14 @@ fun TUODetailDialog(
                                 tint = Color.White
                             )
                         }
-                    }
 
-                    Text(
-                        text = "N°$currentIndex",
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
+                        Text(
+                            text = "N°$currentIndex",
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                    }
 
                     IconButton(
                         onClick = {
@@ -288,7 +364,9 @@ fun TUODetailDialog(
                             if (isEditable || canAdd) {
                                 IconButton(
                                     onClick = {
-                                    if (index == 0) lyricsLines.add("_") else lyricsLines.removeAt(index)
+                                        if (index >= 0) {
+                                            if (index == 0) lyricsLines.add("_") else lyricsLines.removeAt(index)
+                                        }
                                 }) {
                                     Icon(
                                         imageVector = if (index == 0) Icons.Default.Add else Icons.Default.Clear,
@@ -323,7 +401,8 @@ fun TUODetailDialog(
                                     originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
                                     lyricsByStanza = mutableMapOf(currentStanza to lyricsLines.joinToString(" ")),
                                     templateFragment = templateFragment,
-                                    marker = marker
+                                    /* On ne ré-insere pas la même marker*/
+                                    marker = if(marker != initialMarker) marker else "",
                                 )
                                 onSave(state)
                             },
@@ -567,7 +646,7 @@ private fun notesToTemplate(notes: String): String {
         .replace("si", "S")
         .replace("ta", "T")
 
-    val noteRegex = Regex("""([drmfsltDRFSTz]+|[.,()\s-])""")
+    val noteRegex = Regex("""([drmfsltDRFSTz][ia]?|[.,()\s-])""")
     val template = StringBuilder()
     val matches = noteRegex.findAll(cleaned)
 
