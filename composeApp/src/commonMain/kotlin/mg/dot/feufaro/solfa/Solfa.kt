@@ -780,9 +780,12 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         editState: TUOEditState
     ): String {
         /* On ne modifie pas le template tant que les notes ne sont pas modifiées
-        * Et tant qu'une marker est ajouter */
+        * Et tant qu'un marker est ajouter
+        * Ou une séparateur de mesure est ajouter */
         val notesByVoice = editState.notesByVoice
         val originalNotes = editState.originalNotes
+        val separat = editState.sep
+        val originalSeparat = editState.originalSep
         var anyNoteModified = false
         for (voiceNum in 0..3) {
             val newNot = notesByVoice[voiceNum] ?: ""
@@ -792,6 +795,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 anyNoteModified = true
                 break
             }
+        }
+        if((originalSeparat != separat)) {
+            anyNoteModified = true
         }
         if (!anyNoteModified && newMarkerValue.isEmpty()) {
             println("Aucune modification détectée, on retourne le template original.")
@@ -885,7 +891,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                         }
                     }
 
-                    val rawProcessed = leadingCloseParentheses + newMarkerValue + existingMarker + adjustedTemplate
+                    val rawProcessed = separat + leadingCloseParentheses + newMarkerValue + existingMarker + adjustedTemplate
 
                     var cleanedProcessed = rawProcessed
                     while (cleanedProcessed.contains("((") || cleanedProcessed.contains("))")) {
@@ -969,7 +975,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 //                    currentLogicalIdx, rawBlockText, actionTaken, compactedBlock.toString()))
 
                 resultBody.append(compactedBlock)
-                if (i < body.length) resultBody.append(body[i])
+                if (i < body.length) {
+//                    println("$currentLogicalIdx == ${targetPointer - 1} && ($separat) && ${body[i]} in separators")
+                    if (currentLogicalIdx == (targetPointer-1) && separat.isEmpty() && body[i] in separators) {
+                        resultBody.append('|')
+                    } else {
+                        resultBody.append(body[i])
+                    }
+                }
 
                 currentBlock.clear()
                 currentLogicalIdx++

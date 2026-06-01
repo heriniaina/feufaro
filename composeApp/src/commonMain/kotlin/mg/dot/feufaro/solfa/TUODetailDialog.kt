@@ -11,11 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.KeyboardDoubleArrowLeft
-import androidx.compose.material.icons.filled.KeyboardDoubleArrowRight
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,12 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
@@ -63,9 +58,13 @@ fun TUODetailDialog(
     }
 
     var templateFragment by remember { mutableStateOf(editState.templateFragment) }
+    var newSep by remember { mutableStateOf(editState.sep) }
 
     var marker by remember { mutableStateOf(editState.marker) }
+    val initialSep = remember { editState.sep }
     val initialMarker = remember { editState.marker }
+
+    var canAddSep = mutableStateOf(false)
 
     LaunchedEffect(notes.toMap()) {
         val tempState = TUOEditState(
@@ -237,7 +236,62 @@ fun TUODetailDialog(
                         .verticalScroll(rememberScrollState())
                 ) {
                     // --- SECTION TEMPLATE ---
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+                        if(globalIndex != 0) {
+                            Column(
+                                modifier = Modifier.width(20.dp)
+                            ) {
+                                val isSeparator = (newSep.isNotEmpty() || canAddSep.value) && newSep == "/"
+                                val tooltipText = if (isSeparator) {
+                                    "Enlever la barre de mesure"
+                                } else {
+                                    "Ajouter une barre de mesure"
+                                }
+
+                                TooltipBox(
+                                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                    tooltip = {
+                                        PlainTooltip(
+                                            containerColor = Color.DarkGray,
+                                            contentColor = Color.White
+                                        ) {
+                                            Text(text = tooltipText, fontSize = 12.sp)
+                                        }
+                                    },
+                                    state = rememberTooltipState()
+                                ) {
+                                    if(isSeparator) {
+                                        IconButton(
+                                            modifier = Modifier.size(20.dp),
+                                            onClick = {
+                                                canAddSep.value = false
+                                                newSep = ""
+                                            }) {
+                                            Text(
+                                                text = "/",
+                                                color = Color.Cyan,
+                                                fontSize = 18.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                textAlign = TextAlign.Center
+                                            )
+                                        }
+                                    } else {
+                                        IconButton(
+                                            modifier = Modifier.size(20.dp),
+                                            onClick = {
+                                                canAddSep.value = true
+                                                newSep = "/"
+                                            }) {
+                                            Icon(
+                                                imageVector = Icons.Default.Add,
+                                                tint = Color.Cyan,
+                                                contentDescription = null
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
                         Column(
                             modifier = Modifier.weight(1f)
                         ) {
@@ -269,19 +323,19 @@ fun TUODetailDialog(
                                     onValueChng = { marker = it }
                                 )
                             }
-                            } else {
-                                IconButton(
-                                    modifier = Modifier.size(30.dp),
-                                    onClick = {
-                                        canAddMark.value = true
-                                    }) {
-                                    Icon(
-                                        imageVector = Icons.Default.Add,
-                                        tint = Color.Green,
-                                        contentDescription = null
-                                    )
-                                }
+                        } else {
+                            IconButton(
+                                modifier = Modifier.size(30.dp),
+                                onClick = {
+                                    canAddMark.value = true
+                                }) {
+                                Icon(
+                                    imageVector = Icons.Default.Add,
+                                    tint = Color.Green,
+                                    contentDescription = null
+                                )
                             }
+                        }
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -403,6 +457,8 @@ fun TUODetailDialog(
                                     templateFragment = templateFragment,
                                     /* On ne ré-insere pas la même marker*/
                                     marker = if(marker != initialMarker) marker else "",
+                                    originalSep = initialSep,
+                                    sep = if(newSep != initialSep) newSep else ""
                                 )
                                 onSave(state)
                             },
@@ -420,7 +476,7 @@ fun TUODetailDialog(
         }
     }
 }
-fun transformMusicalInput(input: String): String {
+private fun transformMusicalInput(input: String): String {
     return input.lowercase()
         .replace(";", "• ,")
         .replace(".", "•")
