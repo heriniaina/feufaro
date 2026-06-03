@@ -64,8 +64,6 @@ fun TUODetailDialog(
     val initialSep = remember { editState.sep }
     val initialMarker = remember { editState.marker }
 
-    var canAddSep = mutableStateOf(false)
-
     LaunchedEffect(notes.toMap()) {
         val tempState = TUOEditState(
             tuoIndex = editState.tuoIndex,
@@ -141,7 +139,7 @@ fun TUODetailDialog(
                                         originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
                                         lyricsByStanza = mutableMapOf(currentStanza to lyricsLines.joinToString(" ")),
                                         templateFragment = templateFragment,
-                                        marker = if(marker != initialMarker) marker else "",
+                                        marker = if(marker.isEmpty()) "_" else marker,
                                         silentDuration = newDuration
                                     )
                                     onSave(state)
@@ -175,7 +173,7 @@ fun TUODetailDialog(
                                         originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
                                         lyricsByStanza = mutableMapOf(currentStanza to lyricsLines.joinToString(" ")),
                                         templateFragment = templateFragment,
-                                        marker = if(marker != initialMarker) marker else "",
+                                        marker = if(marker.isEmpty()) "_" else marker,
                                         silentDuration = newDuration
                                     )
                                     onSave(state)
@@ -237,11 +235,11 @@ fun TUODetailDialog(
                 ) {
                     // --- SECTION TEMPLATE ---
                     Row(horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                        if(globalIndex != 0) {
+                        if(globalIndex != 0 && templateFragment != "-") {
                             Column(
                                 modifier = Modifier.width(20.dp)
                             ) {
-                                val isSeparator = (newSep.isNotEmpty() || canAddSep.value) && newSep == "/"
+                                val isSeparator = newSep == "/"
                                 val tooltipText = if (isSeparator) {
                                     "Enlever la barre de mesure"
                                 } else {
@@ -264,7 +262,6 @@ fun TUODetailDialog(
                                         IconButton(
                                             modifier = Modifier.size(20.dp),
                                             onClick = {
-                                                canAddSep.value = false
                                                 newSep = ""
                                             }) {
                                             Text(
@@ -279,7 +276,6 @@ fun TUODetailDialog(
                                         IconButton(
                                             modifier = Modifier.size(20.dp),
                                             onClick = {
-                                                canAddSep.value = true
                                                 newSep = "/"
                                             }) {
                                             Icon(
@@ -324,16 +320,29 @@ fun TUODetailDialog(
                                 )
                             }
                         } else {
-                            IconButton(
-                                modifier = Modifier.size(30.dp),
-                                onClick = {
-                                    canAddMark.value = true
-                                }) {
-                                Icon(
-                                    imageVector = Icons.Default.Add,
-                                    tint = Color.Green,
-                                    contentDescription = null
-                                )
+                            TooltipBox(
+                                positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                tooltip = {
+                                    PlainTooltip(
+                                        containerColor = Color.DarkGray,
+                                        contentColor = Color.White
+                                    ) {
+                                        Text(text = "Ajouter une marqueur", fontSize = 12.sp)
+                                    }
+                                },
+                                state = rememberTooltipState()
+                            ) {
+                                IconButton(
+                                    modifier = Modifier.size(30.dp),
+                                    onClick = {
+                                        canAddMark.value = true
+                                    }) {
+                                    Icon(
+                                        imageVector = Icons.Default.Add,
+                                        tint = Color.Green,
+                                        contentDescription = null
+                                    )
+                                }
                             }
                         }
                     }
@@ -455,10 +464,9 @@ fun TUODetailDialog(
                                     originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
                                     lyricsByStanza = mutableMapOf(currentStanza to lyricsLines.joinToString(" ")),
                                     templateFragment = templateFragment,
-                                    /* On ne ré-insere pas la même marker*/
-                                    marker = if(marker != initialMarker) marker else "",
+                                    marker = if(marker.isEmpty()) "_" else marker,
                                     originalSep = initialSep,
-                                    sep = if(newSep != initialSep) newSep else ""
+                                    sep = newSep
                                 )
                                 onSave(state)
                             },

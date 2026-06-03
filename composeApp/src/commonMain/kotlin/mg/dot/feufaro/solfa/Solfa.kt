@@ -776,7 +776,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private fun updateMarkerSource(
         templateLine: String,
         targetPointer: Int,
-        newMarkerValue: String,
+        initMarkerValue: String,
         editState: TUOEditState
     ): String {
         /* On ne modifie pas le template tant que les notes ne sont pas modifiées
@@ -796,11 +796,16 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 break
             }
         }
-        if((originalSeparat != separat)) {
+        val isExplicitDeletion = (initMarkerValue == "\${_}")
+
+        if((originalSeparat != separat) || isExplicitDeletion) {
             anyNoteModified = true
         }
-        if (!anyNoteModified && newMarkerValue.isEmpty()) {
-            println("Aucune modification détectée, on retourne le template original.")
+
+        var newMarkerValue = if(isExplicitDeletion) "" else initMarkerValue
+
+        if(!anyNoteModified && newMarkerValue.isEmpty() && (originalSeparat == separat)) {
+//            println("Aucune modification détectée")
             return templateLine
         }
         val isT0 = templateLine.startsWith("T0")
@@ -869,11 +874,13 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 var blockToProcess = if (currentLogicalIdx == targetPointer) {
                     actionTaken = if (newMarkerValue.isEmpty()) "DELETE" else "UPDATE"
 
-                    val markerMatch = Regex("""\$\{.*?\}|\$.""").find(rawBlockText)
-                    val existingMarker = markerMatch?.value ?: ""
 
-                    val leadingCloseParentheses = rawBlockText.takeWhile { it == ')' }
-                    val oldCleaned = rawBlockText.substring(leadingCloseParentheses.length)
+                    /* On ne ré-insere pas la même marker*/
+                    val markerRegex = Regex("""\$\{.*?\}|\$.""")
+                    val blockWithoutOldMarkers = rawBlockText.replace(markerRegex, "")
+
+                    val leadingCloseParentheses = blockWithoutOldMarkers.takeWhile { it == ')' }
+                    val oldCleaned = blockWithoutOldMarkers.substring(leadingCloseParentheses.length)
 
                     val newTemplate = getGlobalTemplate(editState)
                     val oldHadOpen = oldCleaned.contains("(")
@@ -891,7 +898,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                         }
                     }
 
-                    val rawProcessed = separat + leadingCloseParentheses + newMarkerValue + existingMarker + adjustedTemplate
+                    val rawProcessed = separat + leadingCloseParentheses + newMarkerValue + adjustedTemplate
 
                     var cleanedProcessed = rawProcessed
                     while (cleanedProcessed.contains("((") || cleanedProcessed.contains("))")) {
@@ -992,7 +999,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             i++
         }
 
-        val finalResult = "$prefix$resultBody$suffix"
+        val cleannedBody = resultBody.toString().replace("//", "/")
+        val finalResult = "$prefix$cleannedBody$suffix"
 //        println("-".repeat(100))
 //        println("RÉSULTAT FINAL COMPACTÉ : $finalResult")
 //        println("=".repeat(100))
