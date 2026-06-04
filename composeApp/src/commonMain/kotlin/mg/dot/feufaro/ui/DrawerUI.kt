@@ -2,14 +2,17 @@ package mg.dot.feufaro.ui
 
 import SharedScreenModel
 import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -20,8 +23,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -31,9 +34,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mg.dot.feufaro.pdf.PrintSettings
 import mg.dot.feufaro.pdf.defaultPrintSettings
-import mg.dot.feufaro.ui.PrintSettingsDialog
 import mg.dot.feufaro.pdf.rememberPdfExportAction
 import mg.dot.feufaro.solfa.Solfa
+import mg.dot.feufaro.solfa.Transpose
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
 import java.io.File
 
@@ -226,15 +229,121 @@ fun MainScreenWithDrawer(
                         Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu")
                     }
                 }, actions = {
-                    Box(
+                    var tempInterval by remember(fileContent) { mutableStateOf(0) }
+                    var isEyeVisible by remember { mutableStateOf(false) }
+                    val keysOrder = Transpose.keyToNumber
+                    val songKeyIndex = keysOrder.indexOf(songKey).takeIf { it != -1 } ?: 0
+                    val tempUiKey = keysOrder[(songKeyIndex + tempInterval + 24) % 12]
+                    val appliedInterval by sharedScreenModel.transpositionInterval.collectAsState()
+                    val isPendingChange = tempInterval != appliedInterval
+                    val isCurrentlyTransposed = appliedInterval != 0
+
+                    Row(
                         modifier = Modifier.fillMaxHeight(),
-                        contentAlignment = Alignment.Center
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
+                        AnimatedVisibility(
+                            visible = isEyeVisible,
+                            enter = expandHorizontally(expandFrom = Alignment.End) + fadeIn(tween(300)),
+                            exit = shrinkHorizontally(shrinkTowards = Alignment.End) + fadeOut(tween(300))
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                                modifier = Modifier
+                                    .padding(end = 8.dp)
+                                    .background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(50))
+                                    .padding(horizontal = 4.dp)
+                            ) {
+                                /* <*/
+                                val currentIndex = keysOrder.indexOf(tempUiKey).takeIf { it != -1 } ?: 0
+                                val targetKeyLeft = keysOrder[(currentIndex - 1 + 12) % 12]
+
+                                TooltipBox(
+                                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                    tooltip = { PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) { Text(targetKeyLeft, fontSize = 12.sp) } },
+                                    state = rememberTooltipState()
+                                ) {
+                                    IconButton(
+                                        modifier = Modifier.size(36.dp),
+                                        onClick = { tempInterval-- }
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                                            contentDescription = null,
+                                            tint = Color.White
+                                        )
+                                    }
+                                }
+
+                                val centralIcon = if (isPendingChange) Icons.Filled.Check else Icons.Filled.SwapHoriz
+                                val centralTint = if (isPendingChange) Color(0xFFFFD700) else Color.White
+                                val tooltipText = if (isPendingChange) "Transposer en $tempUiKey" else if (isCurrentlyTransposed) "Revenir au ($songKey)" else "Transposer"
+
+                                TooltipBox(
+                                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                    tooltip = {
+                                        PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) { Text(text = tooltipText, fontSize = 12.sp) }
+                                    },
+                                    state = rememberTooltipState()
+                                ) {
+                                    IconButton(
+                                        modifier = Modifier.size(36.dp),
+                                        onClick = {
+                                            if (!isPendingChange && isCurrentlyTransposed) {
+                                                tempInterval = 0
+                                                sharedScreenModel.setTranspositionInterval(0)
+                                            } else {
+                                                sharedScreenModel.setTranspositionInterval(tempInterval)
+                                            }
+                                            solfaScreenModel.loadFromFile(sharedScreenModel.activeFilePath.value)
+                                            isEyeVisible = false
+                                        }
+                                    ) {
+                                        Icon(
+                                            imageVector = centralIcon,
+                                            contentDescription = null,
+                                            tint = centralTint
+                                        )
+                                    }
+                                }
+
+                                /* > */
+                                val targetKeyRight = keysOrder[(currentIndex + 1) % 12]
+                                TooltipBox(
+                                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                    tooltip = { PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) { Text(targetKeyRight, fontSize = 12.sp) } },
+                                    state = rememberTooltipState()
+                                ) {
+                                    IconButton(
+                                        modifier = Modifier.size(36.dp),
+                                        onClick = { tempInterval++ }
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                            contentDescription = null,
+                                            tint = Color.White
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
                         Text(
-                            text = songKey,
+                            text = tempUiKey,
                             fontSize = 25.sp,
                             fontWeight = FontWeight.Black,
-                            modifier = Modifier.padding(end = 16.dp)
+                            textAlign = TextAlign.Center,
+                            color = if (isCurrentlyTransposed && !isPendingChange) Color(0xFFFFD700) else Color.White,
+                            modifier = Modifier
+                                .clickable(
+                                    interactionSource = remember { MutableInteractionSource() },
+                                    indication = null
+                                ) {
+                                    isEyeVisible = !isEyeVisible
+                                }
+                                .padding(end = 16.dp)
+                                .width(45.dp)
                         )
                     }
                 }, colors = TopAppBarColors(
@@ -527,6 +636,7 @@ fun MainScreenWithDrawer(
                                                 solfaScreenModel.loadFromFile(item.path)
                                                 sharedScreenModel.stopMidi()
                                                 sharedScreenModel.seekTo(0f)
+                                                sharedScreenModel.setTranspositionInterval(0)
                                             })
                                         HorizontalDivider()
                                     }

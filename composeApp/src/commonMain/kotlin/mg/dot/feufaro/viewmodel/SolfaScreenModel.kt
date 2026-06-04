@@ -8,7 +8,6 @@ import mg.dot.feufaro.DeepLinkHandler
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.solfa.TUOEditState
-import java.io.File
 
 class SolfaScreenModel(
     val fileRepository: FileRepository,
@@ -43,8 +42,8 @@ class SolfaScreenModel(
         solfa.parse(path)
     }
 
-    fun justeCompile(path:String) {
-        solfa.justeBuild(path)
+    fun justCompile(path: String, content: String) {
+        solfa.justBuild(path, content)
     }
     fun saveTUOEdit(editState: TUOEditState) {
         screenModelScope.launch(Dispatchers.IO) {

@@ -247,7 +247,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             sharedScreenModel.setStanza(1)
         }
     }
-    fun justeBuild(sourceFile: String)  {
+    fun justBuild(sourceFile: String, sourceContent: String)  {
         currentFile = sourceFile
         val parseScope = CoroutineScope(Dispatchers.Default)
         parseScope.launch {
@@ -485,7 +485,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         currentTempFile?.writeBytes(finalString.toByteArray())
 
         withContext(Dispatchers.Main) {
-            justeBuild(currentTempFile.absolutePath)
+            justBuild(currentTempFile.absolutePath, finalString)
         }
     }
 

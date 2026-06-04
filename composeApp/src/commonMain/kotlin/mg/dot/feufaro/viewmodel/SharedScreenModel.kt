@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import mg.dot.feufaro.DeepLinkHandler
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.GridTUOData
@@ -226,6 +225,11 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
     fun toggleEditorMode(enabled: Boolean) {
         _modeEditor.value = enabled
+    }
+    val transpositionInterval = MutableStateFlow(0)
+
+    fun setTranspositionInterval(interval: Int) {
+        transpositionInterval.value = interval
     }
 
     private val _synchronizedSYllables = MutableStateFlow<List<String>>(emptyList())
@@ -547,6 +551,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _dcDone.value = false
         _dsDone.value = false
         _editModeState.value = false
+        setTranspositionInterval(0)
         try {
             val midiFileName = fileRepository.getFileName(newMidiFile)
             println("Opening xx129 $midiFileName")
@@ -647,6 +652,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _expandedFAB.value = false
         _showSearchMenu.value = false
         _editModeState.value = false
+        setTranspositionInterval(0)
         _midiMarkersList.value = emptyList()
         _tuoTimestamps.value   = emptyList()
         _searchTitle.value = ""

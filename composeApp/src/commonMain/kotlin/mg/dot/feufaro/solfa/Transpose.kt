@@ -25,6 +25,59 @@ class Transpose {
         val noteToNumber = listOf("d", "di", "r", "ri", "m", "f", "fi", "s", "si", "l", "ta", "t")
         val keyToNumber = listOf("C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B" )
         val keyToArmature = listOf(0,   -7,   2,  -3,   4,   -1,  -6,   1,    -4,  3,   -2,   5  )
+        fun transposeText(text: String, interval: Int): String {
+            if (text.isEmpty()) return text
+
+            var currentModulationInterval = 0
+            val MODULATION_REGEX = Regex(">([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)>([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)")
+            val NOTE_UNIT_REGEX = Regex("([drmfslt][ia]?)([₄₃₂₁¹²³⁴]*)")
+            val tokens = text.split(Regex("(?<=[:|•\\s])|(?=[:|•\\s])"))
+
+            val finalResult = tokens.joinToString("") { token ->
+                val trimmed = token.trim()
+
+                if (trimmed.isEmpty() || trimmed.matches(Regex("[:|•\\s]+"))) {
+                    token
+                } else {
+                    val modMatch = MODULATION_REGEX.matchEntire(trimmed)
+                    if (modMatch != null) {
+                        val oldNoteCore = modMatch.groupValues[1]
+                        val oldOctave = modMatch.groupValues[2]
+                        val newNoteCore = modMatch.groupValues[3]
+                        val newOctave = modMatch.groupValues[4]
+
+                        val oldIdx = noteToNumber.indexOf(oldNoteCore)
+                        val newIdx = noteToNumber.indexOf(newNoteCore)
+
+                        currentModulationInterval = newIdx - oldIdx
+
+                        val transposedOld = transpose(note = oldNoteCore + oldOctave, fromKey = "C", toKey = "C", alter = interval)
+                        val transposedNew = transpose(note = newNoteCore + newOctave, fromKey = "C", toKey = "C", alter = interval)
+
+                        val modResult = ">$transposedOld>$transposedNew"
+                        modResult
+                    } else {
+                        val separators = token.takeWhile { it == ',' || it == '.' }
+                        val remaining = token.drop(separators.length)
+
+                        val totalAlter = interval + currentModulationInterval
+
+                        val transposedBody = NOTE_UNIT_REGEX.replace(remaining) { matchResult ->
+                            val noteCore = matchResult.groupValues[1]
+                            val octave = matchResult.groupValues[2]
+
+                            val transposedCore = transpose(note = noteCore, fromKey = "C", toKey = "C", alter = totalAlter)
+                            transposedCore + octave
+                        }
+
+                        val result = separators + transposedBody
+                        result
+                    }
+                }
+            }
+            return finalResult
+        }
+
         fun compareNotes(note1: String, note2: String): Int {
             val found1 = REGEX_ONE_NOTE.find(note1)
             val found2 = REGEX_ONE_NOTE.find(note2)
@@ -112,13 +165,13 @@ class Transpose {
             var newNoteNum = noteNum - newKey + oldKey + alter
             var suffix = ""
             val noteSize = noteToNumber.size
-            if (newNoteNum < 0) {
+            while (newNoteNum < 0) {
                newNoteNum += noteSize
-               suffix = ","
+               suffix += ","
             }
-            if (newNoteNum >= noteSize) {
+            while (newNoteNum >= noteSize) {
                 newNoteNum -= noteSize
-                suffix = "'"
+                suffix += "'"
             }
             val newNote = noteToNumber[newNoteNum] + regexFound.groupValues[2] + suffix
             return  simplifyNote(newNote) + regexFound.groupValues[3]

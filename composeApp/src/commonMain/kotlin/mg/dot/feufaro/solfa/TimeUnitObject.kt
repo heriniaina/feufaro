@@ -3,12 +3,7 @@ package mg.dot.feufaro.solfa
 import SharedScreenModel
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.focusable
+import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -270,7 +265,8 @@ fun TimeUnitComposable(
     gridColumnCount: Int,
     gridActive: Boolean,
     isCurrentBlock: Boolean = false,
-    parentFocusRequester: FocusRequester? = null
+    parentFocusRequester: FocusRequester? = null,
+    transpositionInterval: Int
 ) {
     val col = if (tuo.getNum() % 2 == 0) Color(0xff, 0xfa, 0xf7) else  Color(0xfb, 0xf3, 0xff)
     val currentDensity = LocalDensity.current
@@ -389,7 +385,8 @@ fun TimeUnitComposable(
             tuo.annotate()
             // Utile pour que Compose recalcule la cellule. La valeur sera toutefois toujours égale à ""
             val mutableNoteVersionX = if (tuo.mutableNoteVersion == -1) "7" else ""
-            val multiLineText = tuo.noteAsMultiString()
+            val multiLineNotes = tuo.noteAsMultiString()
+            val multiLineText = Transpose.transposeText(text = multiLineNotes, interval = transpositionInterval)
             var textLayoutResult: TextLayoutResult? by remember { mutableStateOf(null) }
             Box (modifier = Modifier.fillMaxWidth()
                 .drawBehind {
@@ -823,13 +820,15 @@ fun LazyVerticalGridTUO(
                                         )
                                     }
                                 ) {
+                                    val currentInterval by sharedScreenModel.transpositionInterval.collectAsState()
                                     TimeUnitComposable(
                                         tuo = oneTUO,
                                         stanzaNumber = currentStanza,
                                         gridColumnCount = gridColumnCount,
                                         gridActive = isActive,
                                         isCurrentBlock = isSelectedByKeyboard && editMode,
-                                        parentFocusRequester = focusRequester
+                                        parentFocusRequester = focusRequester,
+                                        transpositionInterval = currentInterval
                                     )
 
                                     if (showContextualMenu && selectedIndex == globalIndex) {
@@ -1246,7 +1245,7 @@ fun EditSourceCompose(
                                             }
 
                                             withContext(Dispatchers.Main) {
-                                                solfaScreenModel.justeCompile(currentTempFile!!.absolutePath)
+                                                solfaScreenModel.justCompile(currentTempFile!!.absolutePath, expandedContent)
 
                                                 println("Compilation  : ${currentTempFile?.absolutePath}")
                                                 currentTempFile?.deleteOnExit()
