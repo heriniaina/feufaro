@@ -63,11 +63,8 @@ class Transpose {
                         val totalAlter = interval + currentModulationInterval
 
                         val transposedBody = NOTE_UNIT_REGEX.replace(remaining) { matchResult ->
-                            val noteCore = matchResult.groupValues[1]
-                            val octave = matchResult.groupValues[2]
-
-                            val transposedCore = transpose(note = noteCore, fromKey = "C", toKey = "C", alter = totalAlter)
-                            transposedCore + octave
+                            val fullNote = matchResult.value
+                            transpose(note = fullNote, fromKey = "C", toKey = "C", alter = totalAlter)
                         }
 
                         val result = separators + transposedBody

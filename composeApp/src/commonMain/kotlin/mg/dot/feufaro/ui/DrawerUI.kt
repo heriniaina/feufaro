@@ -2,7 +2,6 @@ package mg.dot.feufaro.ui
 
 import SharedScreenModel
 import androidx.compose.animation.*
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -107,6 +106,11 @@ fun MainScreenWithDrawer(
         }
     }
     val isEditMode by sharedScreenModel.modeEditor.collectAsState()
+    LaunchedEffect(isEditMode) {
+        if(isEditMode) {
+            drawerState.close()
+        }
+    }
     val currentActiveFilePath = sharedScreenModel.activeFilePath.value
     val fileName = currentActiveFilePath.substringAfterLast('/')
 
@@ -238,113 +242,152 @@ fun MainScreenWithDrawer(
                     val isPendingChange = tempInterval != appliedInterval
                     val isCurrentlyTransposed = appliedInterval != 0
 
-                    Row(
-                        modifier = Modifier.fillMaxHeight(),
-                        verticalAlignment = Alignment.CenterVertically
+                    Box(
+                        modifier = Modifier.padding(end = 16.dp),
+                        contentAlignment = Alignment.TopEnd
                     ) {
-                        AnimatedVisibility(
-                            visible = isEyeVisible,
-                            enter = expandHorizontally(expandFrom = Alignment.End) + fadeIn(tween(300)),
-                            exit = shrinkHorizontally(shrinkTowards = Alignment.End) + fadeOut(tween(300))
+                        Row(
+                            modifier = Modifier.fillMaxHeight(),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceEvenly,
+                            Text(
+                                text = tempUiKey,
+                                fontSize = 25.sp,
+                                fontWeight = FontWeight.Black,
+                                textAlign = TextAlign.Center,
+                                color = if (isCurrentlyTransposed && !isPendingChange) Color(0xFFFFD700) else Color.White,
                                 modifier = Modifier
-                                    .padding(end = 8.dp)
-                                    .background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(50))
-                                    .padding(horizontal = 4.dp)
-                            ) {
-                                /* <*/
-                                val currentIndex = keysOrder.indexOf(tempUiKey).takeIf { it != -1 } ?: 0
-                                val targetKeyLeft = keysOrder[(currentIndex - 1 + 12) % 12]
-
-                                TooltipBox(
-                                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-                                    tooltip = { PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) { Text(targetKeyLeft, fontSize = 12.sp) } },
-                                    state = rememberTooltipState()
-                                ) {
-                                    IconButton(
-                                        modifier = Modifier.size(36.dp),
-                                        onClick = { tempInterval-- }
+                                    .clickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = null
                                     ) {
-                                        Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                                            contentDescription = null,
-                                            tint = Color.White
-                                        )
+                                        isEyeVisible = !isEyeVisible
+                                    }
+                                    .width(45.dp)
+                            )
+                        }
+
+                        DropdownMenu(
+                            expanded = isEyeVisible,
+                            onDismissRequest = { isEyeVisible = false },
+                            containerColor = Color(0xFF2C3135).copy(alpha = 0.75f),
+                            shape = RoundedCornerShape(16.dp),
+                            modifier = Modifier.padding(12.dp)
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                /* < = > */
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceEvenly,
+                                    modifier = Modifier.padding(horizontal = 4.dp)
+                                ) {
+                                    /* < */
+                                    val currentIndex = keysOrder.indexOf(tempUiKey).takeIf { it != -1 } ?: 0
+                                    val targetKeyLeft = keysOrder[(currentIndex - 1 + 12) % 12]
+
+                                    TooltipBox(
+                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                        tooltip = { PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) { Text(targetKeyLeft, fontSize = 12.sp) } },
+                                        state = rememberTooltipState()
+                                    ) {
+                                        IconButton(
+                                            modifier = Modifier.size(36.dp),
+                                            onClick = { tempInterval-- }
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                                                contentDescription = null,
+                                                tint = Color.White
+                                            )
+                                        }
+                                    }
+
+                                    val centralIcon = if (isPendingChange) Icons.Filled.Check else Icons.Filled.SwapHoriz
+                                    val centralTint = if (isPendingChange) Color(0xFFFFD700) else Color.White
+                                    val tooltipText = if (isPendingChange) "Transposer en $tempUiKey" else if (isCurrentlyTransposed) "Revenir en $songKey" else "Transposer"
+
+                                    TooltipBox(
+                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                        tooltip = {
+                                            PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) { Text(text = tooltipText, fontSize = 12.sp) }
+                                        },
+                                        state = rememberTooltipState()
+                                    ) {
+                                        IconButton(
+                                            modifier = Modifier.size(36.dp),
+                                            onClick = {
+                                                if (!isPendingChange && isCurrentlyTransposed) {
+                                                    tempInterval = 0
+                                                    sharedScreenModel.setTranspositionInterval(0)
+                                                } else {
+                                                    sharedScreenModel.setTranspositionInterval(tempInterval)
+                                                }
+                                                solfaScreenModel.loadFromFile(sharedScreenModel.activeFilePath.value)
+                                                isEyeVisible = false
+                                            }
+                                        ) {
+                                            Icon(
+                                                imageVector = centralIcon,
+                                                contentDescription = null,
+                                                tint = centralTint
+                                            )
+                                        }
+                                    }
+
+                                    /* > */
+                                    val targetKeyRight = keysOrder[(currentIndex + 1) % 12]
+                                    TooltipBox(
+                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                        tooltip = { PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) { Text(targetKeyRight, fontSize = 12.sp) } },
+                                        state = rememberTooltipState()
+                                    ) {
+                                        IconButton(
+                                            modifier = Modifier.size(36.dp),
+                                            onClick = { tempInterval++ }
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                                contentDescription = null,
+                                                tint = Color.White
+                                            )
+                                        }
                                     }
                                 }
 
-                                val centralIcon = if (isPendingChange) Icons.Filled.Check else Icons.Filled.SwapHoriz
-                                val centralTint = if (isPendingChange) Color(0xFFFFD700) else Color.White
-                                val tooltipText = if (isPendingChange) "Transposer en $tempUiKey" else if (isCurrentlyTransposed) "Revenir au ($songKey)" else "Transposer"
+                                val cIndex = keysOrder.indexOf("C")
+                                val intervalToC = if (cIndex != -1) cIndex - songKeyIndex else 0
 
                                 TooltipBox(
                                     positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
                                     tooltip = {
-                                        PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) { Text(text = tooltipText, fontSize = 12.sp) }
+                                        PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) { Text(text = "Transposer en Do (C)", fontSize = 12.sp) }
                                     },
                                     state = rememberTooltipState()
                                 ) {
-                                    IconButton(
-                                        modifier = Modifier.size(36.dp),
+                                    OutlinedButton(
                                         onClick = {
-                                            if (!isPendingChange && isCurrentlyTransposed) {
-                                                tempInterval = 0
-                                                sharedScreenModel.setTranspositionInterval(0)
-                                            } else {
-                                                sharedScreenModel.setTranspositionInterval(tempInterval)
-                                            }
+                                            tempInterval = intervalToC
+                                            sharedScreenModel.setTranspositionInterval(intervalToC)
                                             solfaScreenModel.loadFromFile(sharedScreenModel.activeFilePath.value)
                                             isEyeVisible = false
-                                        }
+                                        },
+                                        modifier = Modifier.fillMaxWidth().height(36.dp),
+                                        shape = RoundedCornerShape(8.dp),
+                                        border = BorderStroke(1.dp, Color(0xFFFFD700).copy(alpha = 0.5f)),
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFFFD700))
                                     ) {
-                                        Icon(
-                                            imageVector = centralIcon,
-                                            contentDescription = null,
-                                            tint = centralTint
-                                        )
-                                    }
-                                }
-
-                                /* > */
-                                val targetKeyRight = keysOrder[(currentIndex + 1) % 12]
-                                TooltipBox(
-                                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-                                    tooltip = { PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) { Text(targetKeyRight, fontSize = 12.sp) } },
-                                    state = rememberTooltipState()
-                                ) {
-                                    IconButton(
-                                        modifier = Modifier.size(36.dp),
-                                        onClick = { tempInterval++ }
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                            contentDescription = null,
-                                            tint = Color.White
+                                        Text(
+                                            text = "Transposer en C",
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Bold
                                         )
                                     }
                                 }
                             }
                         }
-
-                        Text(
-                            text = tempUiKey,
-                            fontSize = 25.sp,
-                            fontWeight = FontWeight.Black,
-                            textAlign = TextAlign.Center,
-                            color = if (isCurrentlyTransposed && !isPendingChange) Color(0xFFFFD700) else Color.White,
-                            modifier = Modifier
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = null
-                                ) {
-                                    isEyeVisible = !isEyeVisible
-                                }
-                                .padding(end = 16.dp)
-                                .width(45.dp)
-                        )
                     }
                 }, colors = TopAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
