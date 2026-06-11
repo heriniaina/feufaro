@@ -1,15 +1,16 @@
 package mg.dot.feufaro.ui
 
 import SharedScreenModel
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.EventNote
@@ -26,7 +27,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import mg.dot.feufaro.data.DrawerItem
@@ -34,7 +34,7 @@ import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SimpleDrawerContent(
     items: List<DrawerItem>,
@@ -45,6 +45,7 @@ fun SimpleDrawerContent(
     scope: CoroutineScope,
     onScannerButtonClick: () -> Unit,
     onSongSelected: (String) -> Unit,
+    onSettingsCheck: () -> Unit
 ) {
     var searchTxt by remember { mutableStateOf("") }
 
@@ -76,7 +77,8 @@ fun SimpleDrawerContent(
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     CustomSwitchItem(
                         checked = editMode,
@@ -228,152 +230,57 @@ fun SimpleDrawerContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
+                    .padding(vertical = 8.dp, horizontal =  16.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Button(onClick = {
-                    scope.launch { drawerState.close() }
-                }) {
-                    Text("Scanner")
-                }
-                Button(onClick = {
-                    solfaScreenModel.loadCustomFile()
-                    scope.launch { drawerState.close() }
-                }) {
-                    Text("Importer")
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun DrawerAccordionSection(
-    title: String,
-    items: List<DrawerItem>,
-    icon: ImageVector,
-    iconColor: Color,
-    activePath: String,
-    scope: CoroutineScope,
-    solfaScreenModel: SolfaScreenModel,
-    onItemClick: (DrawerItem) -> Unit
-) {
-    var expanded by remember { mutableStateOf(true) }
-
-    val rotationState by animateFloatAsState(targetValue = if (expanded) 180f else 0f)
-
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { expanded = !expanded }
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = iconColor,
-                modifier = Modifier.size(20.dp)
-            )
-            Spacer(Modifier.width(12.dp))
-            Text(
-                text = title.uppercase(),
-                style = MaterialTheme.typography.labelLarge.copy(
-                    letterSpacing = 1.sp,
-                    fontWeight = FontWeight.Bold
-                ),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f)
-            )
-            Surface(
-                color = iconColor.copy(alpha = 0.1f),
-                shape = MaterialTheme.shapes.extraSmall
-            ) {
-                Text(
-                    text = "${items.size}",
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = iconColor
-                )
-            }
-            Spacer(Modifier.width(8.dp))
-            Icon(
-                imageVector = Icons.Default.KeyboardArrowDown,
-                contentDescription = null,
-                modifier = Modifier.rotate(rotationState).size(20.dp)
-            )
-        }
-
-        AnimatedVisibility(visible = expanded) {
-            Column {
-                items.forEach { item ->
-                    val isSelected = item.path == activePath
-                    NavigationDrawerItem(
-                        label = {
-                            Column {
-                                Text(
-                                    text = item.title,
-                                    fontWeight = FontWeight.SemiBold,
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
-                                Text(
-                                    text = item.contentTitle,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1
-                                )
-                            }
-                        },
-                        selected = isSelected,
-                        onClick = { onItemClick(item) },
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp),
-                        shape = MaterialTheme.shapes.medium,
-                        colors = NavigationDrawerItemDefaults.colors(
-                            unselectedContainerColor = Color.Transparent
-                        )
-                    )
-                }
-            }
-        }
-
-        HorizontalDivider(
-            modifier = Modifier.padding(top = 8.dp),
-            thickness = 0.5.dp,
-            color = MaterialTheme.colorScheme.outlineVariant
-        )
-
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.CenterHorizontally)
-                .padding(16.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Row (
-
+                TooltipBox(
+                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                    tooltip = { PlainTooltip { Text("") } },
+                    state = rememberTooltipState()
                 ) {
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Button(
-                        onClick = {
-
-                        }
-                    ) {
-                        Text("Scanner")
+                    IconButton(onClick = {
+                        scope.launch { drawerState.close() }
+                    }) {
+                        Icon(Icons.Default.GraphicEq, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     }
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Button(
-                        onClick = {
-                            scope.launch {
-                                //drawerState.close()
-                            }
-                            solfaScreenModel.loadCustomFile()
-                        }
-                    ) {
-                        Text("Importer")
+                }
+
+                TooltipBox(
+                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                    tooltip = { PlainTooltip { Text("Importer un fichier") } },
+                    state = rememberTooltipState()
+                ) {
+                    IconButton(onClick = {
+                        solfaScreenModel.loadCustomFile()
+                        scope.launch { drawerState.close() }
+                    }) {
+                        Icon(Icons.Default.FolderOpen, contentDescription = null)
+                    }
+                }
+
+                TooltipBox(
+                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                    tooltip = { PlainTooltip { Text("Paramètres") } },
+                    state = rememberTooltipState()
+                ) {
+                    IconButton(onClick = {
+                        onSettingsCheck()
+                        scope.launch { drawerState.close() }
+                    }) {
+                        Icon(Icons.Default.Settings, contentDescription = null)
+                    }
+                }
+
+                TooltipBox(
+                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                    tooltip = { PlainTooltip { Text("À propos") } },
+                    state = rememberTooltipState()
+                ) {
+                    IconButton(onClick = {
+                        scope.launch { drawerState.close() }
+                    }) {
+                        Icon(Icons.Default.Info, contentDescription = null)
                     }
                 }
             }

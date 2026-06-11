@@ -50,6 +50,7 @@ fun MainScreenWithDrawer(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    var showSettingsDialog by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     val items by sharedScreenModel.drawerItems.collectAsState()
@@ -175,6 +176,9 @@ fun MainScreenWithDrawer(
             },
             onSongSelected = { newSong ->
                 sharedScreenModel.loadNewSong("$midiFile")
+            },
+            onSettingsCheck = {
+                showSettingsDialog = true
             }
         )
     }, content = {
@@ -204,6 +208,13 @@ fun MainScreenWithDrawer(
                 onConfirm = { settings ->
                     showPrintSettings = false
                     pdfExportAction(settings)
+                }
+            )
+        }
+        if (showSettingsDialog) {
+            Settings(
+                onDismissRequest = {
+                    showSettingsDialog = false
                 }
             )
         }
