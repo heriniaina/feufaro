@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 M0:|c:A|m:4/4|r:C.M.|t:FFPM 440 (1) Ry Kristy ô, Mpanjakako|n:19|l:15|a:Ralaikera|h:
+=======
+M0:|c:A|m:4/4|r:C.M.|t:FFPM 440 (1) Ry Kristy ô, Mpanjakako|n:19|l:15|a:J. Ralaikera|h:
+>>>>>>> Stashed changes
 S0:/:|!
 T0:{|s:d.,r!m:-.m|(r.r):(r.t)!d:-.s|l:s!s:(f.d)|s:-!-:-/s:d.,r!m:-.m|(f.r):(r.t)!d:-.s|(s.f):-.(m,r)!d:(t.f)|d:-!-:-}
 N1:s,drmmfrrt,ds,l,s,s,F,-s,/s,drmmfrrt,ds,l,fmrdt,-d
