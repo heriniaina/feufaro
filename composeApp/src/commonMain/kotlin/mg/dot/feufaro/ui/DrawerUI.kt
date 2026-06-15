@@ -248,7 +248,8 @@ fun MainScreenWithDrawer(
                     var isEyeVisible by remember { mutableStateOf(false) }
                     val keysOrder = Transpose.keyToNumber
                     val songKeyIndex = keysOrder.indexOf(songKey).takeIf { it != -1 } ?: 0
-                    val tempUiKey = keysOrder[(songKeyIndex + tempInterval + 24) % 12]
+                    val rawKeyIndex = (songKeyIndex + tempInterval) % 12
+                    val tempUiKey = keysOrder[if (rawKeyIndex < 0) rawKeyIndex + 12 else rawKeyIndex]
                     val appliedInterval by sharedScreenModel.transpositionInterval.collectAsState()
                     val isPendingChange = tempInterval != appliedInterval
                     val isCurrentlyTransposed = appliedInterval != 0

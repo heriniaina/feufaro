@@ -61,10 +61,12 @@ class Transpose {
                         val remaining = token.drop(separators.length)
 
                         val totalAlter = interval + currentModulationInterval
-
+                        val rawIndex = (0 + totalAlter) % 12
+                        val targetKeyIndex = if (rawIndex < 0) rawIndex + 12 else rawIndex
+                        val calculatedToKey = keyToNumber[targetKeyIndex]
                         val transposedBody = NOTE_UNIT_REGEX.replace(remaining) { matchResult ->
                             val fullNote = matchResult.value
-                            transpose(note = fullNote, fromKey = "C", toKey = "C", alter = totalAlter)
+                            transpose(note = fullNote, fromKey = "C", toKey = calculatedToKey)
                         }
 
                         val result = separators + transposedBody
