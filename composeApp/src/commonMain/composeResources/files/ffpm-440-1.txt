@@ -1,11 +1,15 @@
-M0:|c:A|m:4/4|r:C.M.|t:FFPM 440. Ry Kristy ô, Mpanjakako|n:19|l:15|a:Ralaikera|h:
+<<<<<<< Updated upstream
+M0:|c:A|m:4/4|r:C.M.|t:FFPM 440 (1) Ry Kristy ô, Mpanjakako|n:19|l:15|a:Ralaikera|h:
+=======
+M0:|c:A|m:4/4|r:C.M.|t:FFPM 440 (1) Ry Kristy ô, Mpanjakako|n:19|l:15|a:J. Ralaikera|h:
+>>>>>>> Stashed changes
 S0:/:|!
 T0:{|s:d.,r!m:-.m|(r.r):(r.t)!d:-.s|l:s!s:(f.d)|s:-!-:-/s:d.,r!m:-.m|(f.r):(r.t)!d:-.s|(s.f):-.(m,r)!d:(t.f)|d:-!-:-}
 N1:s,drmmfrrt,ds,l,s,s,F,-s,/s,drmmfrrt,ds,l,fmrdt,-d
 N2:m,m,f,s,s,s,-s,-s,s,f,s,s,r,-r,/s,s,s,s,s,s,-s,-s,s,f,l,dl,s,-f,m,
-N3:dddddrt,t,fmdddt,l,dr,/mdt,ddrt,frmddrs,fmr-d
+N3:dddddrt,t,fmdddt,l,dt,/mdt,ddrt,frmddrsfmr-d
 N4:d,d,d,d,d,s,-s,-d,m,f,m,r,r,-s,/d,m,r,d,d,s,-s,-d,m,f,r,m,f,s,s,-d,
 Y1:Ry Kristy ô, Mpanjakako! Ny foko ho Anao/Ny fe_oko hasandratro Hihira ho Anao;
 Y2:Mba raiso ny fanahiko Hanao ny sitrakao;/Ny tenako, ny heriko, Dia ento ho Anao.
-Y3:Ny tongotro, ny tanako, Hiasa ho Anao;/Ny androko, ny volako, Omeko ho Anao
+Y3:Ny tongotro, ny tanako, Hi_asa ho Anao;/Ny androko, ny volako, Omeko ho Anao
 Y4:Izaho dia tsy mendrika Anao, ry Tompo ô!/Kanefa re, mba raisonao Ny foko ho Anao
