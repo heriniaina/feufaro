@@ -3,42 +3,17 @@ package mg.dot.feufaro
 import SharedScreenModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -50,9 +25,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
-import mg.dot.feufaro.solfa.LazyVerticalGridTUO
-import mg.dot.feufaro.ui.MainScreenWithDrawer
-import kotlin.math.roundToInt
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
 import kotlinx.coroutines.Dispatchers
@@ -60,9 +32,12 @@ import kotlinx.coroutines.launch
 import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.solfa.ColorPrefixB
 import mg.dot.feufaro.solfa.EditSourceCompose
+import mg.dot.feufaro.solfa.LazyVerticalGridTUO
+import mg.dot.feufaro.ui.MainScreenWithDrawer
 import mg.dot.feufaro.ui.MyVerticalScrollbar
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
 import java.io.ObjectStreamException
+import kotlin.math.roundToInt
 
 object ScreenSolfa : Screen {
     @Composable
@@ -92,6 +67,7 @@ object ScreenSolfa : Screen {
         }
 
         val tuoEditState by sharedScreenModel.tuoEditState.collectAsState()
+        val isFullScreenEnabled by sharedScreenModel.isFullScreen.collectAsState()
 
         LaunchedEffect(tuoEditState) {
             tuoEditState?.let { state ->
@@ -116,11 +92,16 @@ object ScreenSolfa : Screen {
             },
             solfaScrollState = scrollState
         ) { paddingValues ->
+            val partitionInsets = if (isFullScreenEnabled) {
+                WindowInsets(0, 0, 0, 0)
+            } else {
+                WindowInsets.ime
+            }
             Box(
                 Modifier.fillMaxSize()
                     .padding(paddingValues)
-                    .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .windowInsetsPadding(WindowInsets.ime)
+                    .consumeWindowInsets(paddingValues)
+                    .windowInsetsPadding(partitionInsets)
                     .padding(horizontal = 16.dp)
             ) {
                 Column(

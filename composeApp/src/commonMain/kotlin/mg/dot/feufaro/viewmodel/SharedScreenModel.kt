@@ -226,6 +226,12 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun toggleEditorMode(enabled: Boolean) {
         _modeEditor.value = enabled
     }
+    private val _isFullScreen = MutableStateFlow(false)
+    val isFullScreen = _isFullScreen.asStateFlow()
+
+    fun toggleFullScreen(enabled: Boolean) {
+        _isFullScreen.value = enabled
+    }
     val transpositionInterval = MutableStateFlow(0)
 
     fun setTranspositionInterval(interval: Int) {

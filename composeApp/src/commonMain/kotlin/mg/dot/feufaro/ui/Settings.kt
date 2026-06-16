@@ -20,19 +20,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import SharedScreenModel
+import androidx.compose.material.icons.automirrored.filled.Undo
+import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.midi.Dynamic
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Settings(
+    sharedScreenModel: SharedScreenModel,
     onDismissRequest: () -> Unit
 ) {
     var isDynamicEnabled by remember { mutableStateOf(Dynamic.isGloballyEnabled) }
     var refreshTrigger by remember { mutableStateOf(0) }
-    var expandedGeneral by remember { mutableStateOf(false) }
+    var expandedGeneral by remember { mutableStateOf(true) }
     var expandedPrint by remember { mutableStateOf(false) }
-    var expandedAudio by remember { mutableStateOf(true) }
-
+    var expandedAudio by remember { mutableStateOf(false) }
+    val isFullScreenEnabled by sharedScreenModel.isFullScreen.collectAsState()
+    val platform = getPlatform()
+    val isAndroid = platform.name.startsWith("Android")
     AlertDialog(
         onDismissRequest = onDismissRequest,
         title = {
@@ -60,12 +66,20 @@ fun Settings(
                         modifier = Modifier.padding(8.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-
+                        if(isAndroid) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text("Mode Plein Écran")
+                                Switch(
+                                    checked = isFullScreenEnabled,
+                                    onCheckedChange = { isChecked ->
+                                        sharedScreenModel.toggleFullScreen(isChecked)
+                                    }
+                                )
+                            }
                         }
                     }
                 }
@@ -128,7 +142,11 @@ fun Settings(
                                     ),
                                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
                                 ) {
-                                    Text("Réinitialiser", fontSize = 14.sp)
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Default.Undo,
+                                        contentDescription = null,
+                                        tint = Color.Red
+                                    )
                                 }
                             }
                         }

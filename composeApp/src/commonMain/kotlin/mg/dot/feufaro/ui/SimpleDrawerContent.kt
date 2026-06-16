@@ -58,7 +58,7 @@ fun SimpleDrawerContent(
     val playList by sharedScreenModel.playlistItems.collectAsState()
     val listState = rememberLazyListState()
 
-    var internalExpanded by remember { mutableStateOf(true) }
+    var internalExpanded by remember { mutableStateOf(false) }
     var externalExpanded by remember { mutableStateOf(false) }
     var playListExpanded by remember { mutableStateOf(false) }
 

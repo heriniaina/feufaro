@@ -13,11 +13,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.app.ActivityCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import mg.dot.feufaro.ui.LocalFullscreenController
 import org.koin.androidx.compose.KoinAndroidContext
 import java.io.File
 import java.util.zip.GZIPInputStream
@@ -37,14 +39,35 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setFilePickerActivity(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        hideSystemBar()
         intent?.let { handleDeepLinkIntent(it) }
 
 
         setContent {
             KoinAndroidContext {
-                App()
+                CompositionLocalProvider(
+                    LocalFullscreenController provides  { isFullScreen ->
+                        updateSystemBarsVisibility(isFullScreen)
+                    }
+                ) {
+                    App()
+                }
             }
+        }
+    }
+    fun updateSystemBarsVisibility(isFullScreen: Boolean) {
+        val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
+
+        if (isFullScreen) {
+            windowInsetsController.hide(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars())
+            windowInsetsController.systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                window.attributes.layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        } else {
+            windowInsetsController.show(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars())
         }
     }
     @Suppress("OVERRIDE_DEPRECATION")
