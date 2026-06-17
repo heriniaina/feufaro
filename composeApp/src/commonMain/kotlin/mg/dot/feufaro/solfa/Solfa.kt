@@ -8,6 +8,8 @@ import mg.dot.feufaro.getGlobalTemplate
 import mg.dot.feufaro.launchFilePicker
 import mg.dot.feufaro.midi.MidiPitch
 import mg.dot.feufaro.midi.MidiWriterKotlin
+import mg.dot.feufaro.transformLyricsInput
+import mg.dot.feufaro.viewmodel.PartitionMetadata
 import java.io.File
 import kotlin.math.min
 
@@ -56,6 +58,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_PAREN_RECURSIVE = Regex("(\\([^\\(\\)]*)\\(([^\\)]*)\\)")
         val REGEX_COMMENT = Regex("\\$\\{[^\\}]*\\}")
         val REGEX_STRIP_DC = Regex("\\$\\{D[^:]*:[^\\}]*\\}")
+        val REGEX_NOTE_TOADD = Regex("([drmfsltz][ia]?|[―])([₄₃₂₁¹²³⁴',]*)>([drmfsltz][ia]?|[―])([₄₃₂₁¹²³⁴',]*)")
+        val REGEX_NOTE_TODROP = Regex("([drmfsltz][ia]?|[―])([₄₃₂₁¹²³⁴',]*)<")
     }
 
     var nextTIndex: Int = -1
@@ -465,7 +469,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
         val finalString = updatedSource.joinToString("\n")
 
-        val tempDir = System.getProperty("java.io.tmpdir")
+        val tempDir = System.getProperty("java.io.tmpdir")?: ""
         val fileName = filePath.substringAfterLast('/')
         val currentTempFile = File(tempDir, fileName)
         currentTempFile?.deleteOnExit()
@@ -665,6 +669,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 val resultTokens = mutableListOf<String>()
                 var currentLogicalIdx = 0
                 var i = 0
+                val consumedTokenIndices = mutableSetOf<Int>()
 
 //                println("\nSuivi pour la voix $linePrefix (Pointeur cible: $targetPointer)")
 //                println(
@@ -678,6 +683,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 //                    )
 //                )
                 while (i < allTokens.size) {
+                    if (consumedTokenIndices.contains(i)) {
+                        val token = allTokens[i]
+                        if (token.matches(Regex("[drmfsltDRFSTzw].*|[-―]"))) {
+                            currentLogicalIdx++
+                        }
+                        i++
+                        continue
+                    }
                     val token = allTokens[i]
                     val isStructural = token.contains("#") || token == "/" || token == "(" || token == ")"
 
@@ -691,7 +704,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     if (currentLogicalIdx == targetPointer) {
                         val originalToken = allTokens[i]
 
-                        //println("Insertition Multiples : $newNot")
+//                        println("Insertition Multiples : $newNot")
                         val rawUserTokens = regex.findAll(revertMusicalInput(newNot)).map { it.value }.toList()
                         /** Si y a '-' dans template inutile d' ajouter au notes */
                         val hasDashInTemplate = editState.templateFragment.contains("-")
@@ -700,7 +713,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                         } else {
                             rawUserTokens
                         }
-                        //val newUserTokens = regex.findAll(revertMusicalInput(newNot)).map { it.value }.toList()
+//                        val newUserTokens = regex.findAll(revertMusicalInput(newNot)).map { it.value }.toList()
                         val oldUserTokens = regex.findAll(revertMusicalInput(oldNot)).map { it.value }.toList()
 
                         val firstNewNote = newUserTokens.firstOrNull { it.matches(Regex("[drmfsltDRFSTzw].*")) } ?: ""
@@ -713,36 +726,71 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
                         val oldTokensForThisFragment = regex.findAll(revertMusicalInput(oldNot))
                             .map { it.value }
-                            .filter { it.matches(Regex("[drmfsltDRFSTzw].*|[-―]")) }
+                            .filter { it.matches(Regex("[drmfsltDRFSTzw].*")) }
                             .toList()
                         val dynamicDeleteCount = oldTokensForThisFragment.size
 
 
                         newUserTokens.forEach { ut ->
-                            val processedToken = if (ut.matches(Regex("[drmfsltDRFSTzw].*"))) {
-                                val (fileBase, fileLvl) = parseNoteAndOctave(allTokens[i])
-                                val (uBase, _) = parseNoteAndOctave(ut)
-                                uBase + formatOctave(fileLvl + octaveDiff)
+                            val dropRegex = Regex("${Regex.escape(ut)}<")
+                            val isThisNoteDropped = dropRegex.containsMatchIn(revertMusicalInput(newNot))
+
+                            if (isThisNoteDropped) {
+                                if (ut == "z" || ut == "-" || ut == "―") {
+//                                    println("Suppression de résonance/silence ($ut)...")
+                                    var lookAheadIdx = i
+                                    var foundDashIdx = -1
+
+                                    while (lookAheadIdx < allTokens.size) {
+                                        val lat = allTokens[lookAheadIdx]
+                                        if ((lat.matches(Regex("[-―]")) || lat.startsWith("z")) && !consumedTokenIndices.contains(lookAheadIdx)) {
+                                            foundDashIdx = lookAheadIdx
+                                            break
+                                        }
+                                        lookAheadIdx++
+                                    }
+                                    if (foundDashIdx != -1) {
+                                        consumedTokenIndices.add(foundDashIdx)
+                                    }
+                                } else {
+//                                    println("Suppression de la note $ut (gérée par le saut du fragment d'origine)")
+                                }
                             } else {
-                                ut
-                            }
-//                            println("j'aoute $processedToken")
+                                val processedToken = if (ut.matches(Regex("[drmfsltDRFSTzw].*"))) {
+                                    val (fileBase, fileLvl) = parseNoteAndOctave(allTokens[i])
+                                    val (uBase, _) = parseNoteAndOctave(ut)
+                                    uBase + formatOctave(fileLvl + octaveDiff)
+                                } else {
+                                    ut
+                                }
+//                                println("j'aoute $processedToken")
 
-                            resultTokens.add(processedToken)
+                                resultTokens.add(processedToken)
 
-                            if (processedToken.matches(Regex("[drmfsltDRFSTzw].*|[-―]"))) {
-//                                println(String.format("NEW   | %-10s | INSERT | %-12d | REPLACE", processedToken, currentLogicalIdx))
-                                currentLogicalIdx++
+                                if (processedToken.matches(Regex("[drmfsltDRFSTzw].*|[-―]"))) {
+//                                    println(
+//                                        String.format(
+//                                            "NEW   | %-10s | INSERT | %-12d | REPLACE",
+//                                            processedToken,
+//                                            currentLogicalIdx
+//                                        )
+//                                    )
+                                    currentLogicalIdx++
+                                }
                             }
                         }
 
                         var skipped = 0
                         while (skipped < dynamicDeleteCount && i < allTokens.size) {
+                            if (consumedTokenIndices.contains(i)) {
+                                i++
+                                continue
+                            }
                             val nextT = allTokens[i]
                             if (!nextT.contains("#") && nextT != "/" && nextT != "(" && nextT != ")") {
                                 skipped++
                             } else if (hasAnchor) {
-                                resultTokens.add(nextT) // Garder les ancres si on est en mode ancre
+                                resultTokens.add(nextT)
                             }
                             i++
                         }
@@ -779,9 +827,6 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         initMarkerValue: String,
         editState: TUOEditState
     ): String {
-        /* On ne modifie pas le template tant que les notes ne sont pas modifiées
-        * Et tant qu'un marker est ajouter
-        * Ou une séparateur de mesure est ajouter */
         val notesByVoice = editState.notesByVoice
         val originalNotes = editState.originalNotes
         val separat = editState.sep
