@@ -10,6 +10,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.Composable
@@ -34,7 +35,7 @@ fun ModernVolumeSlider(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .height(42.dp)
-                .background(Color.White.copy(alpha = 0.1f), CircleShape)
+                .background(MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.1f), CircleShape)
                 .padding(horizontal = 12.dp, vertical = 4.dp)
         ) {
             Icon(
@@ -44,7 +45,7 @@ fun ModernVolumeSlider(
                     else -> Icons.AutoMirrored.Filled.VolumeUp
                 },
                 contentDescription = null,
-                tint = if (volume > 0) Color.Black else Color.Gray,
+                tint = if (volume > 0) MaterialTheme.colorScheme.onSecondary else Color.Gray,
                 modifier = Modifier.size(20.dp)
             )
 
@@ -55,8 +56,8 @@ fun ModernVolumeSlider(
                 onValueChange = onVolumeChange,
                 modifier = Modifier.fillMaxWidth(0.30f),
                 colors = SliderDefaults.colors(
-                    activeTrackColor = Color(0xFFF59E0B),
-                    inactiveTrackColor = Color.White.copy(alpha = 0.2f),
+                    activeTrackColor = MaterialTheme.colorScheme.primary,
+                    inactiveTrackColor = MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.6f),
                     thumbColor = Color.Transparent
                 ),
                 track = { sliderState ->

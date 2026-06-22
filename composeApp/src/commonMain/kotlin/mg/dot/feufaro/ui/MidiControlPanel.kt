@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.paint
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.TransformOrigin
@@ -121,8 +122,25 @@ fun MidiControlPanel(
         ) {
             Column(
                 modifier = modifier
+                    .padding(24.dp)
                     .fillMaxWidth(if (platform.startsWith("Android")) 1f else 0.6f)
-                    .background(color = Color.Gray.copy(alpha = 0.5f), shape = RoundedCornerShape(size = 5.dp)),
+                    .background(
+                        color = MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.12f),
+                        shape = RoundedCornerShape(24.dp)
+                    )
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.8f),
+                        shape = RoundedCornerShape(24.dp)
+                    )
+                    .shadow(
+                        elevation = 40.dp,
+                        shape = RoundedCornerShape(24.dp),
+                        clip = false,
+                        ambientColor = Color.Black.copy(alpha = 0.1f),
+                        spotColor = Color.Black.copy(alpha = 0.3f)
+                    ),
+                    /*.background(color = Color.Gray.copy(alpha = 0.5f), shape = RoundedCornerShape(size = 5.dp)),*/
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 AnimatedVisibility(
@@ -130,40 +148,43 @@ fun MidiControlPanel(
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text("${currentPos.toInt() / 1000}s", color = Color.White)
+                        Text("${currentPos.toInt() / 1000}s", color = MaterialTheme.colorScheme.onSecondary, fontSize = MaterialTheme.typography.titleSmall.fontSize)
                         Slider(
                             value = currentPos,
                             onValueChange = onSeek,
                             valueRange = 0f..(if (duration > 0) duration else 1f),
                             modifier = Modifier.weight(1f),
                             colors = SliderDefaults.colors(
-                                thumbColor = Color.Red,
-                                activeTrackColor = Color.Green,
-                                inactiveTrackColor = Color.Gray,
-                                inactiveTickColor = Color(0xffb0BEC5),
-                                disabledThumbColor = Color(0xff78909C),
-                                disabledActiveTickColor = Color(0xff757575),
-                                disabledActiveTrackColor = Color(0xffBDBDBD),
-                                disabledInactiveTickColor = Color(0xff616161),
-                                disabledInactiveTrackColor = Color(0xffBCAAA4),
+                                activeTrackColor = MaterialTheme.colorScheme.primary,
+                                inactiveTrackColor = Color.White.copy(alpha = 0.2f),
+                                thumbColor = MaterialTheme.colorScheme.secondary,
+                                disabledThumbColor = Color.Gray,
+                                disabledActiveTrackColor = Color.Gray.copy(alpha = 0.5f)
                             ),
                             thumb = {
                                 Box(
                                     modifier = Modifier
-                                        .size(15.dp)
-                                        .background(Color.Gray, CircleShape)
+                                        .size(12.dp)
+                                        .background(MaterialTheme.colorScheme.secondary, CircleShape)
+                                        .shadow(4.dp, CircleShape)
                                 )
                             },
                             track = { sliderState ->
                                 SliderDefaults.Track(
                                     sliderState = sliderState,
-                                    modifier = Modifier.height(5.dp)
+                                    modifier = Modifier.height(6.dp).clip(CircleShape),
+                                    colors = SliderDefaults.colors(
+                                        activeTrackColor = MaterialTheme.colorScheme.primary,
+                                        inactiveTrackColor = MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.6f)
+                                    ),
+                                    drawStopIndicator = null,
+                                    thumbTrackGapSize = 2.dp,
                                 )
                             }
                         )
-                        Text("${momo / 1000}s", color = Color.White)
+                        Text("${momo / 1000}s", color = MaterialTheme.colorScheme.onSecondary, fontSize = MaterialTheme.typography.titleSmall.fontSize)
                     }
                 }
 
@@ -279,11 +300,16 @@ fun MidiControlPanel(
                                             modifier = Modifier.padding(horizontal = 2.dp)
                                         ) { displayedBpm ->
                                             val isCenter = displayedBpm == currentBpmInt
+                                            // 1. On prépare le style de manière propre en dehors du Text
+                                            val bpmTextStyle = if (isCenter) {
+                                                MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+                                            } else {
+                                                MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Normal)
+                                            }
                                             Text(
-                                                text = "$displayedBpm",
+                                                text = displayedBpm.toString(),
                                                 color = if (isCenter) Color.White else Color.Gray.copy(alpha = 0.4f),
-                                                fontSize = if (isCenter) 22.sp else 14.sp,
-                                                fontWeight = if (isCenter) FontWeight.Bold else FontWeight.Normal,
+                                                style = bpmTextStyle,
                                                 modifier = Modifier
                                                     .clip(CircleShape)
                                                     .clickable(enabled = !isCenter) { updateTempoToBpm(displayedBpm) }
@@ -308,7 +334,7 @@ fun MidiControlPanel(
                                 Text(
                                     text = "bpm",
                                     color = Color.White.copy(0.6f),
-                                    fontSize = 12.sp,
+                                    fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                                     modifier = Modifier.padding(end = 8.dp)
                                 )
                             }
@@ -340,8 +366,8 @@ fun MidiControlPanel(
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = when {
-                                    (isWaitingForB || isLooping) -> Color.Red
-                                    else -> Color.LightGray
+                                    (isWaitingForB || isLooping) -> MaterialTheme.colorScheme.error
+                                    else -> MaterialTheme.colorScheme.onError
                                 }
                             ),
                             contentPadding = PaddingValues(horizontal = 2.dp, vertical = 0.dp),
@@ -356,7 +382,7 @@ fun MidiControlPanel(
                                 Text(
                                     text = "A",
                                     color = if (isWaitingForB || isLooping) Color.White else Color.Black,
-                                    fontSize = 16.sp
+                                    fontSize = MaterialTheme.typography.titleLarge.fontSize
                                 )
 
                                 Icon(
@@ -369,7 +395,7 @@ fun MidiControlPanel(
                                 Text(
                                     text = "B",
                                     color = if (isLooping) Color.White else Color.Black,
-                                    fontSize = 16.sp
+                                    fontSize = MaterialTheme.typography.titleLarge.fontSize
                                 )
                             }
                         }
@@ -388,107 +414,61 @@ fun MidiControlPanel(
                             Icon(
                                 painter = painterResource(Res.drawable.ic_mixer_satb),
                                 contentDescription = "SATB",
-                                tint = if (showSATBTools) Color.White else Color.Black,
+                                tint = if (showSATBTools) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSecondary,
                                 modifier = Modifier.size(35.dp)
                             )
                         }
                     }
                     Spacer(modifier = Modifier.weight(1f))
 
-                    if(platform.startsWith("Android")) {
-                        Column(
-                        modifier = Modifier.wrapContentWidth(),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                            IconButton(
-                                onClick = onPlayPauseClick,
-                                modifier = Modifier.size(48.dp).background(MaterialTheme.colorScheme.primary, CircleShape)
-                            ) {
-                                Icon(
-                                    imageVector = if (isPause) Icons.Filled.PlayArrow else Icons.Filled.Pause,
-                                    contentDescription = "Pla",
-                                    tint = Color.White
-                                )
-                            }
+                    val playPauseButton = @Composable {
+                        IconButton(
+                            onClick = onPlayPauseClick,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .background(MaterialTheme.colorScheme.primary, CircleShape)
+                        ) {
+                            Icon(
+                                imageVector = if (isPause) Icons.Filled.PlayArrow else Icons.Filled.Pause,
+                                contentDescription = "Play/Pause",
+                                tint = Color.White
+                            )
                         }
+                    }
 
-                        Spacer(modifier = Modifier.weight(1f))
-
-                        Column {
+                    val instrumentButton = @Composable {
                         IconButton(
                             onClick = {
                                 isPianoSelected = !isPianoSelected
-                                if (isPianoSelected) {
-                                    mediaPlayer?.changeInstru(1)
-                                } else {
-                                    mediaPlayer?.changeInstru(20)
-                                }
-
+                                mediaPlayer?.changeInstru(if (isPianoSelected) 1 else 20)
                             }
                         ) {
                             if (isPianoSelected) {
                                 Icon(
-                                    Icons.Default.Piano,
+                                    imageVector = Icons.Default.Piano,
                                     contentDescription = "Piano",
-                                    tint = Color.Black
+                                    tint = MaterialTheme.colorScheme.onSecondary
                                 )
                             } else {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_organ),
                                     contentDescription = "Orgue",
-                                    tint = Color.Black,
+                                    tint = MaterialTheme.colorScheme.onSecondary,
                                     modifier = Modifier.size(25.dp)
                                 )
                             }
                         }
                     }
-                    } else {
-                        Column {
-                            IconButton(
-                                onClick = {
-                                    isPianoSelected = !isPianoSelected
-                                    if (isPianoSelected) {
-                                        mediaPlayer?.changeInstru(1)
-                                    } else {
-                                        mediaPlayer?.changeInstru(20)
-                                    }
 
-                                }
-                            ) {
-                                if (isPianoSelected) {
-                                    Icon(
-                                        Icons.Default.Piano,
-                                        contentDescription = "Piano",
-                                        tint = Color.Black
-                                    )
-                                } else {
-                                    Icon(
-                                        painter = painterResource(Res.drawable.ic_organ),
-                                        contentDescription = "Orgue",
-                                        tint = Color.Black,
-                                        modifier = Modifier.size(25.dp)
-                                    )
-                                }
-                            }
-                        }
-
+                    if (platform.startsWith("Android")) {
+                        playPauseButton()
                         Spacer(modifier = Modifier.weight(1f))
-                        Column(
-                            modifier = Modifier.wrapContentWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            IconButton(
-                                onClick = onPlayPauseClick,
-                                modifier = Modifier.size(48.dp).background(MaterialTheme.colorScheme.primary, CircleShape)
-                            ) {
-                                Icon(
-                                    imageVector = if (isPause) Icons.Filled.PlayArrow else Icons.Filled.Pause,
-                                    contentDescription = "Pla",
-                                    tint = Color.White
-                                )
-                            }
-                        }
-                }
+                        instrumentButton()
+                    } else {
+                        instrumentButton()
+                        Spacer(modifier = Modifier.weight(1f))
+                        playPauseButton()
+                    }
 
 
                     Spacer(modifier = Modifier.weight(1f))
@@ -512,7 +492,7 @@ fun MidiControlPanel(
                             Icon(
                                 imageVector = if (expandedCtl) Icons.Default.MoreHoriz else Icons.Default.MoreVert,
                                 contentDescription = "More",
-                                tint = Color.White
+                                tint = MaterialTheme.colorScheme.onSecondary
                             )
                         }
                     }

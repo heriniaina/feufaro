@@ -2,6 +2,8 @@ package mg.dot.feufaro.ui
 
 import SharedScreenModel
 import androidx.compose.animation.*
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -24,7 +26,10 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
@@ -168,6 +173,8 @@ fun MainScreenWithDrawer(
             }
         }
     }
+
+    val isQrVisible = sharedScreenModel.isQRCodeVisible.value
 
     ModalNavigationDrawer(drawerState = drawerState, drawerContent = {
         SimpleDrawerContent(
@@ -350,16 +357,19 @@ fun MainScreenWithDrawer(
                                                 maxLines = 1,
                                                 softWrap = false,
                                                 overflow = TextOverflow.Ellipsis,
+                                                style = MaterialTheme.typography.headlineLarge
                                             )
                                         }
                                     }
                                 }
                             }
                         }, navigationIcon = {
-                            IconButton(onClick = {
-                                scope.launch { drawerState.open() }
-                            }) {
-                                Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu")
+                            if(!isQrVisible) {
+                                IconButton(onClick = {
+                                    scope.launch { drawerState.open() }
+                                }) {
+                                    Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu")
+                                }
                             }
                         }, actions = {
                             var tempInterval by remember(fileContent) { mutableStateOf(0) }
@@ -382,7 +392,7 @@ fun MainScreenWithDrawer(
                                 ) {
                                     Text(
                                         text = tempUiKey,
-                                        fontSize = 25.sp,
+                                        style = MaterialTheme.typography.displaySmall,
                                         fontWeight = FontWeight.Black,
                                         textAlign = TextAlign.Center,
                                         color = if (isCurrentlyTransposed && !isPendingChange) Color(0xFFFFD700) else Color.White,
@@ -441,7 +451,7 @@ fun MainScreenWithDrawer(
                                             }
 
                                             val centralIcon = if (isPendingChange) Icons.Filled.Check else Icons.Filled.SwapHoriz
-                                            val centralTint = if (isPendingChange) Color(0xFFFFD700) else Color.White
+                                            val centralTint = if (isPendingChange) MaterialTheme.colorScheme.tertiary else Color.White
                                             val tooltipText = if (isPendingChange) "Transposer en $tempUiKey" else if (isCurrentlyTransposed) "Revenir en $songKey" else "Transposer"
 
                                             TooltipBox(
@@ -522,11 +532,9 @@ fun MainScreenWithDrawer(
                                                 },
                                                 modifier = Modifier.fillMaxWidth().height(36.dp),
                                                 shape = RoundedCornerShape(8.dp),
-                                                border = BorderStroke(1.dp, Color(0xFFFFD700).copy(alpha = 0.5f)),
+                                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f)),
                                                 colors = ButtonDefaults.outlinedButtonColors(
-                                                    contentColor = Color(
-                                                        0xFFFFD700
-                                                    )
+                                                    contentColor = MaterialTheme.colorScheme.tertiary
                                                 )
                                             ) {
                                                 Text(
@@ -571,7 +579,6 @@ fun MainScreenWithDrawer(
                                                 }
                                             }
                                         },
-                                        containerColor = Color(0x20000000),
                                         icon = Icons.AutoMirrored.Default.Undo
                                     )
                                 }
@@ -593,7 +600,6 @@ fun MainScreenWithDrawer(
                                                 }
                                             }
                                         },
-                                        containerColor = Color(0x20000000),
                                         icon = Icons.Filled.SaveAs
                                     )
                                 }
@@ -607,11 +613,10 @@ fun MainScreenWithDrawer(
                                         onClick = {
                                             sharedScreenModel.toggleEditorMode(false)
                                         },
-                                        containerColor = Color(0x20000000),
                                         icon = Icons.Default.Close
                                     )
                                 }
-                            } else {
+                            } else if(!isQrVisible) {
                                 AnimatedVisibility(
                                     visible = isExpanded and !showMidiCtrl,
                                     enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
@@ -623,7 +628,6 @@ fun MainScreenWithDrawer(
                                                 onClick = {
                                                     sharedScreenModel.descGridCount(1)
                                                 },
-                                                containerColor = Color(0x15000000),
                                                 size = 30.dp,
                                                 icon = Icons.Default.Remove
                                             )
@@ -633,7 +637,6 @@ fun MainScreenWithDrawer(
                                                 onClick = {
                                                     sharedScreenModel.addGridCount(1)
                                                 },
-                                                containerColor = Color(0x15000000),
                                                 size = 30.dp,
                                                 icon = Icons.Default.Add
                                             )
@@ -650,7 +653,6 @@ fun MainScreenWithDrawer(
                                             sharedScreenModel.toggleQRCodeVisibility()
                                             sharedScreenModel.setExpandedFAB(false)
                                         },
-                                        containerColor = Color(0x15000000),
                                         icon = Icons.Filled.QrCode
                                     )
                                 }
@@ -665,7 +667,6 @@ fun MainScreenWithDrawer(
                                         onClick = {
                                             showPrintSettings = !showPrintSettings
                                         },
-                                        containerColor = Color(0x15000000),
                                         icon = Icons.Filled.Print
                                     )
                                 }
@@ -679,7 +680,6 @@ fun MainScreenWithDrawer(
                                         onClick = {
                                             sharedScreenModel.setMidiCtrl(!showMidiCtrl)
                                         },
-                                        containerColor = Color(0x15000000),
                                         icon = if (showMidiCtrl) Icons.Filled.StopCircle else Icons.Filled.PlayCircle
                                     )
                                 }
@@ -690,7 +690,6 @@ fun MainScreenWithDrawer(
                                             refreshTrigeer++
                                             sharedScreenModel.loadNewSong("$midiFile")
                                         },
-                                        containerColor = if (isExpanded) Color(0x25000000) else Color.Transparent,
                                         icon = if (isExpanded) Icons.Filled.Close else Icons.Filled.Menu
                                     )
                                 }
@@ -748,17 +747,42 @@ fun MainScreenWithDrawer(
                     /*.windowInsetsPadding(currentInsets.union(WindowInsets.ime))*/
                 ) {
                     content(PaddingValues(0.dp))
-                    if (sharedScreenModel.isQRCodeVisible.value) {
+
+                    AnimatedVisibility(
+                        visible = isQrVisible,
+                        enter = slideInVertically(
+                            initialOffsetY = { fullHeight -> fullHeight }
+                        ) + fadeIn(),
+                        exit = slideOutVertically(
+                            targetOffsetY = { fullHeight -> fullHeight }
+                        ) + fadeOut()
+                    ) {
                         QRDisplay(
                             sharedScreenModel = sharedScreenModel,
                             fileRepository = solfaScreenModel.fileRepository
                         )
                     }
+
+                    var isHovered by remember { mutableStateOf(false) }
+                    val offsetX by animateDpAsState(targetValue = if (isHovered || isSearchActive) 0.dp else 15.dp)
+
                     AnimatedVisibility(
-                        visible = !isEditMode,
+                        visible = !isEditMode && !isQrVisible,
                         modifier = Modifier
                             .align(Alignment.TopEnd)
-                            .padding(16.dp)
+                            .padding(top = 15.dp)
+                            .offset(x = offsetX)
+                            .pointerInput(Unit) {
+                                awaitPointerEventScope {
+                                    while (true) {
+                                        val event = awaitPointerEvent()
+                                        when (event.type) {
+                                            PointerEventType.Enter -> isHovered = true
+                                            PointerEventType.Exit -> isHovered = false
+                                        }
+                                    }
+                                }
+                            }
                     ) {
                         IconButton(
                             onClick = {
@@ -778,14 +802,14 @@ fun MainScreenWithDrawer(
                                 .size(55.dp)
                                 .alpha(0.6f)
                                 .background(
-                                    color = Color.Blue,
+                                    color = MaterialTheme.colorScheme.tertiary,
                                     shape = CircleShape
                                 )
                         ) {
                             Icon(
                                 imageVector = if (isSearchActive) Icons.Default.Close else Icons.Default.Search,
                                 contentDescription = null,
-                                tint = Color.White
+                                tint = MaterialTheme.colorScheme.onTertiary
                             )
                         }
                     }
@@ -884,20 +908,19 @@ fun MainScreenWithDrawer(
 @Composable
 private fun MyFAB(
     onClick: () -> Unit,
-    containerColor: Color,
     size: Dp ?= 55.dp,
     icon: ImageVector
 ) {
     FloatingActionButton(
         onClick = onClick,
         modifier = Modifier.size(size!!),
-        containerColor = containerColor,
+        containerColor = MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.1f),
         elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = Color.Blue.copy(alpha = 0.75f)
+            tint = MaterialTheme.colorScheme.primary
         )
     }
 }

@@ -1,14 +1,19 @@
 package mg.dot.feufaro.ui
 
+import SharedScreenModel
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,10 +25,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import SharedScreenModel
-import androidx.compose.material.icons.automirrored.filled.Undo
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import mg.dot.feufaro.DisplayConfigManager
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.midi.Dynamic
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,6 +46,22 @@ fun Settings(
     val isFullScreenEnabled by sharedScreenModel.isFullScreen.collectAsState()
     val platform = getPlatform()
     val isAndroid = platform.name.startsWith("Android")
+
+    // Load Configurations
+    val displayConfigManager = koinInject<DisplayConfigManager>()
+    val currentDisplayConfig by displayConfigManager.displayConfig.collectAsState()
+
+    val currentTheme = currentDisplayConfig.themeMode
+    val isDarkModeActive = currentTheme == "DARK"
+    val configScope = CoroutineScope(Dispatchers.Default)
+
+    var tempDarkMode by remember(currentDisplayConfig.themeMode) {
+        mutableStateOf(currentDisplayConfig.themeMode == "DARK")
+    }
+    var tempFontSize by remember(currentDisplayConfig.fontSize) {
+        mutableStateOf(currentDisplayConfig.fontSize)
+    }
+
     AlertDialog(
         onDismissRequest = onDismissRequest,
         title = {
@@ -63,8 +86,8 @@ fun Settings(
                     onToggle = { expandedGeneral = !expandedGeneral }
                 ) {
                     Column(
-                        modifier = Modifier.padding(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         if(isAndroid) {
                             Row(
@@ -80,6 +103,109 @@ fun Settings(
                                     }
                                 )
                             }
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Thème Sombre",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+
+                            Switch(
+                                checked = tempDarkMode,
+                                onCheckedChange = { checked ->
+                                    val newMode = if (checked) "DARK" else "LIGHT"
+                                    displayConfigManager.updateThemeMode(newMode)
+                                },
+                                thumbContent = {
+                                    Icon(
+                                        imageVector = if (tempDarkMode) Icons.Default.DarkMode else Icons.Default.LightMode,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSecondary
+                                    )
+                                },
+                                colors = SwitchDefaults.colors(
+                                    checkedThumbColor = MaterialTheme.colorScheme.primary,
+                                    checkedTrackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
+                                    uncheckedThumbColor = MaterialTheme.colorScheme.error,
+                                    uncheckedTrackColor = MaterialTheme.colorScheme.error.copy(alpha = 0.2f),
+                                    checkedBorderColor = Color.Transparent,
+                                    uncheckedBorderColor = Color.Transparent,
+                                    checkedIconColor = Color.White,
+                                    uncheckedIconColor = MaterialTheme.colorScheme.onTertiary,
+                                )
+                            )
+                        }
+
+                        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Taille de la police",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(15.dp)
+                            ) {
+                                IconButton(
+                                    onClick = {
+                                        if (currentDisplayConfig.fontSize > 8f) {
+                                            displayConfigManager.updateFontSize(currentDisplayConfig.fontSize - 0.5f)
+                                        }
+                                    },
+                                    modifier = Modifier.size(25.dp).background(MaterialTheme.colorScheme.primary, CircleShape)
+                                ) {
+                                    Text("-", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge, color = Color.White)
+                                }
+
+                                OutlinedTextField(
+                                    value = tempFontSize.toString(),
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    textStyle = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center),
+                                    modifier = Modifier.width(80.dp),
+                                    shape = RoundedCornerShape(12.dp)
+                                )
+
+                                IconButton(
+                                    onClick = {
+                                        if (currentDisplayConfig.fontSize < 30f) {
+                                            displayConfigManager.updateFontSize(currentDisplayConfig.fontSize + 0.5f)
+                                        }
+                                    },
+                                    modifier = Modifier.size(25.dp).background(MaterialTheme.colorScheme.primary, CircleShape)
+                                ) {
+                                    Text("+", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge, color = Color.White)
+                                }
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.weight(1f))
+                        OutlinedButton(
+                            onClick = { displayConfigManager.resetToDefault() },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                contentColor = MaterialTheme.colorScheme.error
+                            )
+                        ) {
+                            Text("Réinitialiser", style = MaterialTheme.typography.labelLarge)
                         }
                     }
                 }
@@ -145,7 +271,7 @@ fun Settings(
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Default.Undo,
                                         contentDescription = null,
-                                        tint = Color.Red
+                                        tint = MaterialTheme.colorScheme.error
                                     )
                                 }
                             }
