@@ -1,6 +1,6 @@
 {
-  "themeMode": "DARK",
-  "fontSize": 18.5,
+  "themeMode": "LIGHT",
+  "fontSize": 14,
   "playlist": [
     "assets://a.txt",
     "assets://ffpm-617.txt",

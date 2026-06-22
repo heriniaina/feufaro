@@ -91,10 +91,16 @@ fun TUODetailDialog(
             if (existing.isEmpty() && canAdd) add("_") else add(existing)
         }
     }
-    val lyricsLines = result
-        .flatMap { it.split("\n") }
-        .map { it.trim() }
-        .toMutableList()
+    val lyricsLines = remember(editState.lyricsByStanza) {
+        mutableStateListOf<String>().apply {
+            addAll(editState.lyricsByStanza.values.toList())
+        }
+    }
+    val editedLyricsMap = remember {
+        mutableStateMapOf<Int, String>().apply {
+            putAll(editState.lyricsByStanza)
+        }
+    }
 
     var canAddMark = mutableStateOf(false)
     Popup(
@@ -111,7 +117,7 @@ fun TUODetailDialog(
                 .widthIn(max=125.dp)
                 .heightIn(max = 400.dp),
             shape = MaterialTheme.shapes.small,
-            color = Color(0xFF2D2D2D).copy(0.75f),
+            color = MaterialTheme.colorScheme.onSecondaryContainer.copy(0.75f),
         ) {
             Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp).fillMaxWidth()) {
                 Row (
@@ -269,7 +275,7 @@ fun TUODetailDialog(
                                             }) {
                                             Text(
                                                 text = "/",
-                                                color = Color.Cyan,
+                                                color = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
                                                 fontSize = 18.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 textAlign = TextAlign.Center
@@ -283,7 +289,7 @@ fun TUODetailDialog(
                                             }) {
                                             Icon(
                                                 imageVector = Icons.Default.Add,
-                                                tint = Color.Cyan,
+                                                tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
                                                 contentDescription = null
                                             )
                                         }
@@ -297,7 +303,7 @@ fun TUODetailDialog(
                             MyTextEditField(
                                 value = templateFragment,
                                 customFontSize = 14.sp,
-                                color = Color.Yellow,
+                                color = MaterialTheme.colorScheme.tertiary.copy(alpha = 1.5f),
                                 customPadding = 8.dp,
                                 customBrush = SolidColor(Color.White),
                                 isEditable = false,
@@ -313,7 +319,7 @@ fun TUODetailDialog(
                                 MyTextEditField(
                                     value = marker,
                                     customFontSize = 14.sp,
-                                    color = Color.Yellow,
+                                    color = MaterialTheme.colorScheme.tertiary.copy(alpha = 1.5f),
                                     customPadding = 8.dp,
                                     customBrush = SolidColor(Color.White),
                                     isEditable = isEditable,
@@ -342,7 +348,7 @@ fun TUODetailDialog(
                                     }) {
                                     Icon(
                                         imageVector = Icons.Default.Add,
-                                        tint = Color.Green,
+                                        tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
                                         contentDescription = null
                                     )
                                 }
@@ -366,7 +372,7 @@ fun TUODetailDialog(
                                 .fillMaxWidth()
                                 .padding(bottom = 12.dp),
                             shape = RoundedCornerShape(8.dp),
-                            color = if (firstValidation.isValid) Color(0xFF10B981) else Color(0xFFF59E0B),
+                            color = if (firstValidation.isValid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary.copy(alpha = 1.5f),
                             shadowElevation = 2.dp
                         ) {
                             Row(
@@ -414,6 +420,14 @@ fun TUODetailDialog(
 
                     // --- SECTION LYRICS ---
                     lyricsLines.forEachIndexed { index, line ->
+                        val displayedLine = line
+                        LaunchedEffect(displayedLine) {
+                            if (displayedLine != line) {
+                                lyricsLines[index] = displayedLine
+                                val updatedLyricsMap = editState.lyricsByStanza.toMutableMap()
+                                updatedLyricsMap[index + 1] = displayedLine
+                            }
+                        }
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.padding(vertical = 2.dp)
@@ -421,18 +435,47 @@ fun TUODetailDialog(
                             Column(
                                 modifier = Modifier.fillMaxWidth(0.8f)
                             ) {
-                                MyTextEditField(
-                                    value = line,
-                                    customFontSize = 13.sp,
-                                    color = Color.White,
-                                    customPadding = 8.dp,
-                                    customBrush = SolidColor(Color.White),
-                                    isEditable = isEditable,
-                                    isAddable = canAdd,
-                                    onValueChng = { newValue ->
-                                        lyricsLines[index] = newValue
+
+                                val isLyricsValid = validateLyricsInput(line, templateFragment)
+                                val tooltipState2 = rememberTooltipState(isPersistent = false)
+                                Row(
+                                ) {
+                                    TooltipBox(
+                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                        tooltip = {
+                                            if (!isLyricsValid) {
+                                                PlainTooltip(
+                                                    containerColor = Color(0XFF34EB71),
+                                                    contentColor = Color.White
+                                                ) {
+                                                    Text("Veuillez suivre ce format: $templateFragment")
+                                                }
+                                            }
+                                        },
+                                        state = tooltipState2
+                                    ) {
+                                        MyTextEditField(
+                                            value = displayedLine,
+                                            customFontSize = 13.sp,
+                                            color = Color.White,
+                                            customPadding = 8.dp,
+                                            customBrush = SolidColor(Color.White),
+                                            isEditable = isEditable,
+                                            isAddable = canAdd,
+                                            isWarn = !isLyricsValid,
+                                            funTransform = { input -> transformLyricsInput(input, templateFragment) },
+                                            onValueChng = { newValue ->
+                                                val trimmedValue = newValue.trimStart()
+                                                val dataToSave = if (trimmedValue.endsWith(" ")) trimmedValue else "$trimmedValue "
+                                                lyricsLines[index] = trimmedValue
+                                                val updatedLyricsMap = editState.lyricsByStanza.toMutableMap()
+                                                editedLyricsMap[index + 1] = dataToSave
+
+                                                val updatedState = editState.copy(lyricsByStanza = updatedLyricsMap)
+                                            }
+                                        )
                                     }
-                                )
+                                }
                             }
                             if (isEditable || canAdd) {
                                 IconButton(
@@ -440,10 +483,10 @@ fun TUODetailDialog(
                                         if (index >= 0) {
                                             if (index == 0) lyricsLines.add("_") else lyricsLines.removeAt(index)
                                         }
-                                }) {
+                                    }) {
                                     Icon(
                                         imageVector = if (index == 0) Icons.Default.Add else Icons.Default.Clear,
-                                        tint = if (index == 0) Color.Green else Color.Red,
+                                        tint = if (index == 0) MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f) else MaterialTheme.colorScheme.tertiary.copy(alpha = 1.5f),
                                         contentDescription = null
                                     )
                                 }
@@ -467,12 +510,17 @@ fun TUODetailDialog(
                     if (isEditable || canAdd) {
                         IconButton(
                             onClick = {
+                                val finalLyricsMap = editState.lyricsByStanza.toMutableMap()
+                                finalLyricsMap.putAll(editedLyricsMap)
+                                if (!finalLyricsMap.containsKey(currentStanza)) {
+                                    finalLyricsMap[currentStanza] = lyricsLines.getOrNull(0)?.trim() ?: ""
+                                }
                                 val state = TUOEditState(
                                     tuoIndex = globalIndex,
                                     notesByVoice = notes.toMap(),
                                     originalNotes = originalNotes.toMap(),
                                     originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
-                                    lyricsByStanza = mutableMapOf(currentStanza to lyricsLines.joinToString(" ")),
+                                    lyricsByStanza = finalLyricsMap,
                                     templateFragment = templateFragment,
                                     marker = if(marker.isEmpty()) "_" else marker,
                                     originalSep = initialSep,
@@ -485,7 +533,7 @@ fun TUODetailDialog(
                             Icon(
                                 Icons.Default.Build,
                                 contentDescription = null,
-                                tint = Color.Green
+                                tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f)
                             )
                         }
                     }
@@ -493,6 +541,102 @@ fun TUODetailDialog(
             }
         }
     }
+}
+
+private fun unpackLyrics(lyrics: String): String {
+    val comments = Solfa.REGEX_COMMENT.findAll(lyrics)
+    val commentsIterator = comments.iterator()
+    val loadedLyrics = lyrics
+        .replace(Solfa.REGEX_LYRICS_REPETITION) { matchResult ->
+            val repeating = matchResult.destructured.match.groupValues[1]
+            "_".repeat(repeating.toString().toInt())
+        }
+        .replace(Regex("(?<![\\?:,\\.; ])_"), "-_")
+        .replace(Regex("_-(?=_)"), "_")
+        .replace(" -_", "_")
+        .replace("--_", "-_")
+        .replace(Regex("_$"), "")
+
+    val lyricsFinal = Solfa.REGEX_COMMENT.replace(loadedLyrics) { matchResult ->
+        commentsIterator.next().value
+    }
+    return lyricsFinal
+}
+private fun smartYLyrics(lyrics: String): String {
+    val comments = Solfa.REGEX_COMMENT.findAll(lyrics)
+    val commentsIterator = comments.iterator()
+    val loadedLyrics = lyrics
+        .replace(Solfa.REGEX_VOWELS_STAGE1, "$0_")
+        .replace(Solfa.REGEX_VOWELS_STAGE2, "$1_")
+        .replace(Solfa.REGEX_VOWELS_STAGE3, "$1_")
+        .replace(" ", " _")
+        .replace("_\\ _", " ")
+        .replace("_\\", "")
+        .replace("_0", "")
+        .replace(Solfa.REGEX_MALAGASY_MN, "$1$2_$3")
+        .replace(Solfa.REGEX_MALAGASY_MN_STAGE2, "$1-_")
+        .replace("_n'", "n'_")
+    val lyricsFinal = Solfa.REGEX_COMMENT.replace(loadedLyrics) { matchResult ->
+        commentsIterator.next().value
+    }
+    return unpackLyrics(lyricsFinal)
+}
+public fun transformLyricsInput(input: String, template: String): String {
+    val templateCount = template.count { it.isLetter() && it.lowercaseChar() != 'z' }
+
+    val processed = smartYLyrics(input)
+    val currentSyllables = processed.split("_").filter { it.isNotEmpty() }
+    val currentCount = currentSyllables.size
+
+//    println("\n\n\tDEBUG [Start] Input: '$input' | TemplateCount: $templateCount | Found: $currentCount ${currentSyllables.joinToString("|")}")
+//    println("DEBUG [Segments]: $currentSyllables")
+
+    val rawResult = if (currentCount <= templateCount) {
+//        println("DEBUG [Status]: Pas de fusion nécessaire.")
+        input
+    } else {
+        val parts = currentSyllables.toMutableList()
+        val excess = currentCount - templateCount
+//        println("DEBUG [Fusion]: Besoin de fusionner $excess fois.")
+
+        for (i in 0 until excess) {
+            val idx = parts.size - 2/* - i*/
+            if (idx >= 0) {
+//                println("DEBUG [Loop $i]: Fusion de l'index $idx avec ${idx + 1}")
+//                println("DEBUG [Avant]: '${parts[idx]}' et '${parts[idx + 1]}'")
+                val part1 = parts[idx].trimEnd()
+                val part2 = parts[idx + 1].trimStart()
+                val cleanPart1 = part1.replace("-", "")
+                val lastChar = if (cleanPart1.isNotEmpty()) cleanPart1.last() else ' '
+
+                val endsWithVowel = "aeiouyòàéìỳAEIOUY".contains(lastChar)
+                val isVowelConsonantPair = endsWithVowel && part2.length == 1 && !"aeiouyòàéìỳAEIOUY".contains(part2.first())
+
+                if (part2.isNotEmpty()) {
+                    if (isVowelConsonantPair) {
+                        parts[idx] = part1 + part2
+                    } else {
+                        parts[idx] = part1 + "\\ " + part2
+                    }
+                } else {
+                    parts[idx] = part1 + "\\"
+                }
+                parts.removeAt(idx + 1)
+            }
+//            println("DEBUG [Après]: Résultat index $idx -> '${parts}'")
+        }
+
+        val result = parts.joinToString("")
+//        println("DEBUG [Final]: '$result'")
+        result
+    }
+    val REGEX_MALAGASY_MN_OUTPUT = Regex("-([mn])")
+    val correctedResult = rawResult.replace(REGEX_MALAGASY_MN_OUTPUT, "$1-")
+
+    if (correctedResult != rawResult) {
+//        println("DEBUG [Correction MN]: '$rawResult' -> '$correctedResult'")
+    }
+    return correctedResult
 }
 private fun transformMusicalInput(input: String): String {
     return input.lowercase()
@@ -585,7 +729,7 @@ fun MyTextEditField(
             .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
             .border(
                 if (isWarn!!) 1.dp else 0.dp,
-                if (isWarn!!) Color(0xFFF59E0B) else Color.Transparent,
+                if (isWarn!!) MaterialTheme.colorScheme.tertiary.copy(alpha = 1.5f) else Color.Transparent,
                 shape = RoundedCornerShape(4.dp)
             )
             .padding(customPadding),

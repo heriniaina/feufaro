@@ -4,6 +4,7 @@ import SharedScreenModel
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -14,32 +15,25 @@ import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import cafe.adriel.voyager.navigator.CurrentScreen
 import cafe.adriel.voyager.navigator.Navigator
+import mg.dot.feufaro.ui.FeufaroTheme
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
 
 @Composable
 fun App() {
 
-    Navigator(screen = ScreenSolfa) {
-        CurrentScreen()
+    val displayConfigManager = koinInject<DisplayConfigManager>()
+    val currentDisplayConfig by displayConfigManager.displayConfig.collectAsState()
+
+    FeufaroTheme(themeModeSelected = currentDisplayConfig.themeMode, userFontSize = currentDisplayConfig.fontSize) {
+        Navigator(screen = ScreenSolfa) {
+            CurrentScreen()
+        }
     }
     val fileRepository = koinInject<FileRepository>()
 
-    val displayConfigManager = koinInject<DisplayConfigManager>()
-    val currentDisplayConfig by displayConfigManager.displayConfig.collectAsState()
-    // Load Configurations
     val configScope = CoroutineScope(Dispatchers.Default)
     val sharedScreenModel = koinInject<SharedScreenModel>()
     val solfaScreenModel = koinInject<SolfaScreenModel>()
-
-    LaunchedEffect(Unit) {
-        configScope.launch {
-            try {
-                displayConfigManager.loadConfigFromFile("assets://config.json")
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
-    }
 
     LaunchedEffect(currentDisplayConfig) {
         if (currentDisplayConfig.playlist.isNotEmpty()) {
@@ -94,10 +88,10 @@ fun MGButton(
     val displayConfigManager = koinInject<DisplayConfigManager>()
     val currentDisplayConfig by displayConfigManager.displayConfig.collectAsState()
     val buttonColors = ButtonDefaults.buttonColors(
-        containerColor = currentDisplayConfig.buttonContainerColorHex.toColor(),
-        disabledContainerColor = currentDisplayConfig.buttonDisabledContainerColorHex.toColor(),
-        contentColor = currentDisplayConfig.buttonDisabledContentColorHex.toColor(),
-        disabledContentColor = currentDisplayConfig.buttonDisabledContentColorHex.toColor()
+        containerColor = MaterialTheme.colorScheme.error,
+        contentColor = MaterialTheme.colorScheme.onError,
+        disabledContainerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.6f),
+        disabledContentColor = MaterialTheme.colorScheme.onError.copy(alpha = 0.7f)
     )
     Button(
         onClick = onClick,

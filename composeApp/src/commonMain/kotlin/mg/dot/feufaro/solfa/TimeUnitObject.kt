@@ -268,11 +268,11 @@ fun TimeUnitComposable(
     parentFocusRequester: FocusRequester? = null,
     transpositionInterval: Int
 ) {
-    val col = if (tuo.getNum() % 2 == 0) Color(0xff, 0xfa, 0xf7) else  Color(0xfb, 0xf3, 0xff)
+    val col = if (tuo.getNum() % 2 == 0) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.05f) else MaterialTheme.colorScheme.error.copy(alpha = 0.05f)
     val currentDensity = LocalDensity.current
 
     val animatedColor by animateColorAsState(
-        targetValue = if (gridActive) Color.Cyan.copy(alpha = 0.5f) else col,
+        targetValue = if (gridActive) MaterialTheme.colorScheme.secondary.copy(alpha = 1f) else col,
         animationSpec = tween(durationMillis = 100) // Très court pour rester réactif
     )
     val focusRequesters = remember { List(4) { FocusRequester() } }
@@ -449,7 +449,7 @@ fun TimeUnitComposable(
                                     fontSize = 10.sp,
                                     baselineShift = BaselineShift.Superscript,
                                     //fontStyle = FontStyle.Italic,
-                                    color = FEUFAROO_KEY_CHANGE_COLOR
+                                    color = MaterialTheme.colorScheme.primary
                                 )) {
                                     append(text+" ")
                                 }
@@ -459,6 +459,7 @@ fun TimeUnitComposable(
                 }
                 Text(
                     text = annotatedText,
+                    style = MaterialTheme.typography.bodyLarge,
                     onTextLayout = { result ->
                         textLayoutResult = result
                     }
@@ -768,8 +769,8 @@ fun LazyVerticalGridTUO(
                                         fontStyle = fontStyle,
                                         fontWeight = fontWeight,
                                         style = TextStyle(
-                                            color = Color.Black,
-                                            fontSize = 17.sp
+                                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                            fontSize = MaterialTheme.typography.titleMedium.fontSize
                                         )
                                     )
                                 }
@@ -792,11 +793,11 @@ fun LazyVerticalGridTUO(
                                     .width(gridWidthDp / gridColumnCount)
                                     .border(
                                         width = if (isSelectedByKeyboard && editMode) 2.dp else 0.dp,
-                                        color = if (isSelectedByKeyboard && editMode) Color(0xFF9C27B0) else Color.Transparent,
+                                        color = if (isSelectedByKeyboard && editMode) MaterialTheme.colorScheme.error else Color.Transparent,
                                         shape = RoundedCornerShape(4.dp)
                                     )
                                     .background(
-                                        if (isHovered) Color.Black.copy(alpha = 0.05f) else Color.Transparent,
+                                        if (isHovered) MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.05f) else Color.Transparent,
                                         RoundedCornerShape(4.dp)
                                     )
                                     .combinedClickable(
@@ -994,18 +995,18 @@ fun LazyVerticalGridTUO(
                                         text = dynamicSpaceSyl,
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(end = 4.dp)/*.border(1.dp, Color.Yellow, RectangleShape)*/
+                                            .padding(end = 4.dp)
                                             .wrapContentSize(unbounded = true, align = alignmentText),
                                         softWrap = false,
                                         maxLines = 1,
                                         overflow = TextOverflow.Visible,
                                         style = TextStyle(
                                             color = when {
-                                                (isTooLong) -> Color(0XFF121212)
-                                                (index == 0) -> Color.Black
-                                                else -> Color(0XFF3B3A39)
+                                                (isTooLong) -> MaterialTheme.colorScheme.onBackground
+                                                (index == 0) -> MaterialTheme.colorScheme.onBackground
+                                                else -> MaterialTheme.colorScheme.onBackground
                                             },
-                                            fontSize = 16.sp,
+                                            fontSize = MaterialTheme.typography.titleMedium.fontSize,
                                         ),
                                         onTextLayout = { txtLayoutRes ->
                                             textWidth = with(density) { txtLayoutRes.size.width.toDp() }

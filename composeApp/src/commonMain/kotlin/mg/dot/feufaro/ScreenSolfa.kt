@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -151,14 +152,15 @@ object ScreenSolfa : Screen {
                             val measureString: String by sharedScreenModel.measure.collectAsState()
                             val songTitle: String by sharedScreenModel.songTitle.collectAsState()
                             val songKey: String by sharedScreenModel.songKey.collectAsState()
-                            Text(text = songTitle, fontWeight = FontWeight.Bold)
+                            Text(text = songTitle, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
                             Text(
                                 text = songKey,
-                                modifier = Modifier.background(Color(0xff, 0xea, 0xe7))
+                                style = MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.1f))
                                     .padding(horizontal = 4.dp)
                             )
-                            Text(text = measureString)
-                            Text(text = "Stanza: $stanza")
+                            Text(text = measureString, style = MaterialTheme.typography.bodyLarge)
+                            Text(text = "Stanza: $stanza", style = MaterialTheme.typography.bodyLarge)
                             //ScreenTranspose.Content()
                         }
                         LazyVerticalGridTUO(

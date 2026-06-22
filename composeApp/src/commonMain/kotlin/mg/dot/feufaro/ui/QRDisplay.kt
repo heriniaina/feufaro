@@ -5,12 +5,16 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -26,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import feufaro.composeapp.generated.resources.Res
 import feufaro.composeapp.generated.resources.compose_multiplatform
 import mg.dot.feufaro.FileRepository
+import mg.dot.feufaro.MGButton
 import mg.dot.feufaro.solfa.ColorPrefixA
 import mg.dot.feufaro.solfa.ColorPrefixB
 import mg.dot.feufaro.solfa.ColorValue
@@ -62,96 +67,129 @@ fun QRDisplay(sharedScreenModel: SharedScreenModel, fileRepository: FileReposito
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.6f)) // Assombrissement moderne
-            .clickable { sharedScreenModel.toggleQRCodeVisibility() } // Fermer au clic
-            .imePadding()
-            .systemBarsPadding(),
-        contentAlignment = Alignment.Center
+            .background(Color.Black.copy(alpha = 0.4f))
+            .clickable { sharedScreenModel.toggleQRCodeVisibility() },
+        contentAlignment = Alignment.BottomCenter
     ) {
-        Card(
-            modifier = Modifier
-                .width(400.dp)
-                .wrapContentHeight()
-                .shadow(24.dp, shape = RoundedCornerShape(28.dp)),
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        BoxWithConstraints(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.BottomCenter
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(24.dp)
+            val screenHeight = maxHeight
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 450.dp)
+                    .height(screenHeight * 0.85f)
+                    .clickable(enabled = false) {}
+                    .shadow(16.dp, shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)),
+                shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
-                Text(
-                    text = "Partager la partition",
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.5.sp
-                    )
-                )
-
-                Text(
-                    text = "Scannez pour ouvrir instantanément",
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    ),
-                    modifier = Modifier.padding(top = 4.dp, bottom = 24.dp)
-                )
-
-                if (qrCodeImage != null) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp)
+                        .padding(top = 12.dp, bottom = 32.dp)
+                ) {
                     Box(
-                        contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .size(350.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(Color.White)
-                            .padding(5.dp)
-                    ) {
-                        Image(
-                            bitmap = qrCodeImage!!,
-                            contentDescription = "Code QR du fichier actif",
-                            modifier = Modifier.fillMaxSize()
-                        )
+                            .size(width = 40.dp, height = 4.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f))
+                    )
 
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = "Scanner ce QR Code",
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 22.sp
+                        )
+                    )
+
+                    Spacer(modifier = Modifier.height(5.dp))
+
+                    if (qrCodeImage != null) {
                         Box(
+                            contentAlignment = Alignment.Center,
                             modifier = Modifier
-                                .size(54.dp)
-                                .background(Color.White, shape = RoundedCornerShape(12.dp))
-                                .padding(4.dp),
-                            contentAlignment = Alignment.Center
+                                .weight(10f)
+                                .fillMaxHeight(1f)
+                                .aspectRatio(1f)
+                                .clip(RoundedCornerShape(24.dp))
+                                .padding(12.dp)
                         ) {
                             Image(
-                                painter = painterResource(Res.drawable.compose_multiplatform),
-                                contentDescription = "App Logo",
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .clip(RoundedCornerShape(8.dp))
+                                bitmap = qrCodeImage!!,
+                                contentDescription = "Code QR du fichier actif",
+                                modifier = Modifier.fillMaxSize()
                             )
+
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxHeight(0.18f)
+                                    .aspectRatio(1f)
+                                    .background(Color.White, shape = RoundedCornerShape(12.dp))
+                                    .padding(4.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Image(
+                                    painter = painterResource(Res.drawable.compose_multiplatform),
+                                    contentDescription = "App Logo",
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .clip(RoundedCornerShape(8.dp))
+                                )
+                            }
+                        }
+                    } else {
+                        Box(
+                            modifier = Modifier.size(280.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(48.dp),
+                                    color = ColorPrefixA,
+                                    strokeWidth = 4.dp,
+                                    trackColor = ColorPrefixB.copy(alpha = 0.2f)
+                                )
+                                Spacer(modifier = Modifier.height(16.dp))
+                                Text(
+                                    text = "Génération du QR Code...",
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                                    )
+                                )
+                            }
                         }
                     }
-                } else {
-                    Box(
-                        modifier = Modifier.size(280.dp),
-                        contentAlignment = Alignment.Center
+                    Spacer(modifier = Modifier.height(2.dp))
+
+                    Text(
+                        text = "Partager et charger rapidement cette partition",
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                            letterSpacing = 0.2.sp
+                        )
+                    )
+
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Button(
+                        onClick = { sharedScreenModel.toggleQRCodeVisibility() },
+                        modifier = Modifier
+                            .width(450.dp),
+
                     ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(48.dp),
-                                color = ColorPrefixA,
-                                strokeWidth = 4.dp,
-                                trackColor = ColorPrefixB.copy(alpha = 0.2f)
-                            )
-                            Spacer(modifier = Modifier.height(16.dp))
-                            Text(
-                                text = "Génération du QR Code...",
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = ColorValue,
-                                    fontWeight = FontWeight.Medium
-                                )
-                            )
-                        }
+                        Text(
+                            text = "Fermer",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp
+                        )
                     }
                 }
-
-                Spacer(modifier = Modifier.height(12.dp))
             }
         }
     }

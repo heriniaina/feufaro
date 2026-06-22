@@ -2,7 +2,6 @@ package mg.dot.feufaro.ui
 
 import SharedScreenModel
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -13,9 +12,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.EventNote
-import androidx.compose.material.icons.automirrored.filled.Note
-import androidx.compose.material.icons.automirrored.filled.StarHalf
+import androidx.compose.material.icons.automirrored.filled.ListAlt
+import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -25,7 +23,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -87,23 +84,28 @@ fun SimpleDrawerContent(
                         onCheckedChange = { newState ->
                             sharedScreenModel.toggleEditorMode(newState)
                         },
-                        label = "Mode Edit",
-                        color = MaterialTheme.colorScheme.primary
+                        thumbIcon = Icons.Default.Edit,
+                        label = "Mode Edit"
                     )
 
                     CustomSwitchItem(
                         checked = state1,
                         onCheckedChange = { state1 = it },
+                        thumbIcon = Icons.Default.MusicNote,
                         label = "Analyse chords",
-                        color = Color(0xFFE57373)
                     )
-
-                    CustomSwitchItem(
-                        checked = state2,
-                        onCheckedChange = { state2 = it },
-                        label = "Titre 3",
-                        color = Color(0xFFBFBF11)
-                    )
+                    Column(
+                        modifier = Modifier.padding(5.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        IconButton(
+                            onClick = { },
+                            modifier = Modifier.background(Color(0xFF81C784), shape = CircleShape).size(40.dp)
+                        ) {
+                            Icon(Icons.Default.Add, contentDescription = null, tint = Color.White)
+                        }
+                        Text("Ajouter", style = MaterialTheme.typography.labelSmall)
+                    }
                 }
             }
 
@@ -123,8 +125,7 @@ fun SimpleDrawerContent(
                         stickyHeader {
                             DrawerHeaderSticky(
                                 title = "Solfa disponibles",
-                                icon = Icons.AutoMirrored.Filled.Note,
-                                color = MaterialTheme.colorScheme.primary,
+                                icon = Icons.AutoMirrored.Filled.ListAlt,
                                 isExpanded = internalExpanded,
                                 onToggle = { internalExpanded = !internalExpanded },
                                 count = internalList.size
@@ -134,11 +135,29 @@ fun SimpleDrawerContent(
                         if (internalExpanded) {
                             items(internalList) { item ->
                                 val isSelected = item.path == activePath
+                                val favoriteLists by sharedScreenModel.playlistItems.collectAsState()
+                                val isFavorite = favoriteLists.contains(item)
+                                
                                 NavigationDrawerItem(
                                     icon = {
-                                        Text("\uD834\uDD1E", fontSize = 18.sp)
+                                        Text("\uD834\uDD1E", fontSize = 22.sp)
                                     },
-                                    label = { DrawerItemLabel(item, sharedScreenModel) },
+                                    label = { DrawerItemLabel(item) },
+                                    badge = {
+                                        IconButton(
+                                            onClick = {
+                                                sharedScreenModel.toggleFavorite(item.path)
+                                            },
+                                            modifier = Modifier.size(32.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.PlaylistAddCircle,
+                                                contentDescription = null,
+                                                tint = if (!isFavorite) Color.LightGray else Color(0xFFFFD700),
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    },
                                     selected = isSelected,
                                     onClick = {
                                         scope.launch { drawerState.close() }
@@ -149,8 +168,8 @@ fun SimpleDrawerContent(
                                     shape = RoundedCornerShape(5.dp),
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp),
                                     colors = NavigationDrawerItemDefaults.colors(
-                                        selectedContainerColor = Color(0, 157, 255).copy(alpha = 0.1f),
-                                        selectedTextColor = Color(0, 157, 255)
+                                        selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                                        selectedTextColor = MaterialTheme.colorScheme.primary
                                     )
                                 )
                             }
@@ -159,8 +178,7 @@ fun SimpleDrawerContent(
                         stickyHeader {
                             DrawerHeaderSticky(
                                 title = "Personnel",
-                                icon = Icons.AutoMirrored.Filled.EventNote,
-                                color = MaterialTheme.colorScheme.tertiary,
+                                icon = Icons.Default.LibraryMusic,
                                 isExpanded = externalExpanded,
                                 onToggle = { externalExpanded = !externalExpanded },
                                 count = externalList.size
@@ -170,12 +188,30 @@ fun SimpleDrawerContent(
                         if (externalExpanded) {
                             items(externalList) { item ->
                                 val isSelected = item.path == activePath
+                                val favoriteLists by sharedScreenModel.playlistItems.collectAsState()
+                                val isFavorite = favoriteLists.contains(item)
+
                                 if (item.path != "") {
                                     NavigationDrawerItem(
                                         icon = {
-                                            Text("♬", fontSize = 18.sp)
+                                            Text("♬", fontSize = 20.sp)
                                         },
-                                        label = { DrawerItemLabel(item, sharedScreenModel) },
+                                        label = { DrawerItemLabel(item) },
+                                        badge = {
+                                            IconButton(
+                                                onClick = {
+                                                    sharedScreenModel.toggleFavorite(item.path)
+                                                },
+                                                modifier = Modifier.size(32.dp)
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Default.PlaylistAddCircle,
+                                                    contentDescription = null,
+                                                    tint = if (!isFavorite) Color.LightGray else Color(0xFFFFD700),
+                                                    modifier = Modifier.size(18.dp)
+                                                )
+                                            }
+                                        },
                                         selected = isSelected,
                                         onClick = {
                                             scope.launch { drawerState.close() }
@@ -186,8 +222,8 @@ fun SimpleDrawerContent(
                                         shape = RoundedCornerShape(5.dp),
                                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp),
                                         colors = NavigationDrawerItemDefaults.colors(
-                                            selectedContainerColor = Color.Blue.copy(alpha = 0.1f),
-                                            selectedTextColor = Color.Blue
+                                            selectedContainerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f),
+                                            selectedTextColor = MaterialTheme.colorScheme.onSecondary
                                         )
                                     )
                                 }
@@ -197,8 +233,7 @@ fun SimpleDrawerContent(
                         stickyHeader {
                             DrawerHeaderSticky(
                                 title = "Playlist",
-                                icon = Icons.AutoMirrored.Filled.StarHalf,
-                                color = MaterialTheme.colorScheme.tertiary,
+                                icon = Icons.AutoMirrored.Filled.PlaylistPlay,
                                 isExpanded = playListExpanded,
                                 onToggle = { playListExpanded = !playListExpanded },
                                 count = playList.size
@@ -211,8 +246,36 @@ fun SimpleDrawerContent(
                                     val isSelected = item.path == activePath
 
                                     NavigationDrawerItem(
+                                        icon = {
+                                            Text("♯", fontSize = 22.sp)
+                                        },
                                         label = {
-                                            DrawerFavorisItemLabel(item, index, isSelected, sharedScreenModel)
+                                            DrawerItemLabel(item)
+                                        },
+                                        badge = {
+                                            if (index > 0) {
+                                                IconButton(
+                                                    onClick = { sharedScreenModel.moveToTop(index) },
+                                                    modifier = Modifier.size(30.dp)
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.VerticalAlignTop,
+                                                        contentDescription = null,
+                                                        modifier = Modifier.size(16.dp),
+                                                        tint = MaterialTheme.colorScheme.onSecondary
+                                                    )
+                                                }
+                                            }
+                                            IconButton(
+                                                onClick = { sharedScreenModel.toggleFavorite(item.path) },
+                                                modifier = Modifier.size(30.dp)
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Default.Star,
+                                                    contentDescription = null,
+                                                    tint = if (isSelected) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.tertiary
+                                                )
+                                            }
                                         },
                                         selected = isSelected,
                                         onClick = {
@@ -221,11 +284,11 @@ fun SimpleDrawerContent(
                                             solfaScreenModel.loadFromFile(item.path)
                                             onSongSelected(midi)
                                         },
+                                        shape = RoundedCornerShape(5.dp),
                                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp),
                                         colors = NavigationDrawerItemDefaults.colors(
-                                            selectedContainerColor = Color(0xFFFFD700).copy(alpha = 0.3f),
-                                            selectedTextColor = Color(0xFF665500),
-                                            selectedIconColor = Color(0xFF665500)
+                                            selectedContainerColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f),
+                                            selectedTextColor = MaterialTheme.colorScheme.onTertiary,
                                         )
                                     )
                                 }
@@ -250,7 +313,7 @@ fun SimpleDrawerContent(
                     IconButton(onClick = {
                         scope.launch { drawerState.close() }
                     }) {
-                        Icon(Icons.Default.GraphicEq, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Icon(Icons.Default.GraphicEq, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondary)
                     }
                 }
 
@@ -263,7 +326,7 @@ fun SimpleDrawerContent(
                         solfaScreenModel.loadCustomFile()
                         scope.launch { drawerState.close() }
                     }) {
-                        Icon(Icons.Default.FolderOpen, contentDescription = null)
+                        Icon(Icons.Default.FolderOpen, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondary)
                     }
                 }
 
@@ -276,7 +339,7 @@ fun SimpleDrawerContent(
                         onSettingsCheck()
                         scope.launch { drawerState.close() }
                     }) {
-                        Icon(Icons.Default.Settings, contentDescription = null)
+                        Icon(Icons.Default.Settings, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondary)
                     }
                 }
 
@@ -288,7 +351,7 @@ fun SimpleDrawerContent(
                     IconButton(onClick = {
                         scope.launch { drawerState.close() }
                     }) {
-                        Icon(Icons.Default.Info, contentDescription = null)
+                        Icon(Icons.Default.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondary)
                     }
                 }
             }
@@ -300,7 +363,6 @@ fun SimpleDrawerContent(
 fun DrawerHeaderSticky(
     title: String,
     icon: ImageVector,
-    color: Color,
     isExpanded: Boolean,
     onToggle: () -> Unit,
     count: Int
@@ -315,23 +377,23 @@ fun DrawerHeaderSticky(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(12.dp))
             Text(
-                text = "$title".uppercase(),
+                text = title.uppercase(),
                 modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                color = color
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.primary
             )
             Surface(
-                color = Color.Green.copy(alpha = 0.1f),
+                color = MaterialTheme.colorScheme.error.copy(alpha = 0.1f),
                 shape = MaterialTheme.shapes.extraSmall
             ) {
                 Text(
-                    text = "${count}",
+                    text = count.toString() ,
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.Green
+                    color = MaterialTheme.colorScheme.error
                 )
             }
             Icon(
@@ -344,94 +406,25 @@ fun DrawerHeaderSticky(
 }
 
 @Composable
-fun DrawerItemLabel(item: DrawerItem, sharedScreenModel: SharedScreenModel) {
-    val favoriteLists by sharedScreenModel.playlistItems.collectAsState()
-    val isFavorite = favoriteLists.contains(item)
+fun DrawerItemLabel(item: DrawerItem) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = item.title, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
+            Text(text = item.title, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleSmall)
             Text(text = item.contentTitle, style = MaterialTheme.typography.labelSmall, maxLines = 1)
         }
-
-        Row {
-            IconButton(
-                onClick = {
-                    sharedScreenModel.toggleFavorite(item.path)
-                },
-                modifier = Modifier.size(32.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.PlaylistAddCircle,
-                    contentDescription = null,
-                    tint = if (!isFavorite) Color.LightGray else Color(0xFFFFD700),
-                    modifier = Modifier.size(18.dp)
-                )
-            }
-        }
     }
 }
 
-@Composable
-fun DrawerFavorisItemLabel(item: DrawerItem, index: Int, isSelected: Boolean, sharedScreenModel: SharedScreenModel) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = Icons.Default.Reorder,
-            contentDescription = null,
-            modifier = Modifier.padding(end = 8.dp).size(18.dp),
-            tint = Color.Gray.copy(alpha = 0.5f)
-        )
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = item.title,
-                fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.bodyMedium
-            )
-            Text(
-                text = item.contentTitle,
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1
-            )
-        }
-
-        if (index > 0) {
-            IconButton(
-                onClick = { sharedScreenModel.moveToTop(index) },
-                modifier = Modifier.size(30.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.VerticalAlignTop,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                    tint = if (isSelected) Color.White else Color.Gray
-                )
-            }
-        }
-
-        IconButton(
-            onClick = { sharedScreenModel.toggleFavorite(item.path) },
-            modifier = Modifier.size(30.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Default.Star,
-                contentDescription = null,
-                tint = if (isSelected) Color.White else Color(0xFFFFD700)
-            )
-        }
-    }
-}
 @Composable
 fun CustomSwitchItem(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     label: String,
-    color: Color
+    thumbIcon: ImageVector
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
@@ -440,11 +433,20 @@ fun CustomSwitchItem(
             checked = checked,
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
-                checkedTrackColor = color,
-                uncheckedTrackColor = color.copy(alpha = 0.3f)
+                checkedThumbColor = MaterialTheme.colorScheme.error,
+                checkedTrackColor = MaterialTheme.colorScheme.error.copy(alpha = 0.5f),
+                uncheckedThumbColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f),
+                uncheckedTrackColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f),
+                uncheckedBorderColor =  MaterialTheme.colorScheme.error.copy(alpha = 0.2f),
             ),
-            modifier = Modifier.scale(0.7f)
+            modifier = Modifier.scale(0.8f),
+            thumbContent = {
+                Icon(
+                    imageVector = if (checked) thumbIcon else Icons.Default.Visibility,
+                    contentDescription = null,
+                    modifier = Modifier.size(SwitchDefaults.IconSize)
+                )
+            }
         )
         Text(
             text = label,

@@ -4,12 +4,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class DisplayConfig (
-    val themeMode: String,
-    val fontSize: Float,
-    val playlist: List<String>,
-    val buttonContainerColorHex: String,
-    val buttonContentColorHex: String ,
-    val buttonDisabledContainerColorHex: String,
-    val buttonDisabledContentColorHex: String ,
+    val themeMode: String = "LIGHT",
+    val fontSize: Float = 14f,
+    val playlist: List<String> = emptyList(),
+    val buttonContainerColorHex: String = "#737EFC",
+    val buttonContentColorHex: String = "#FFFFFF",
+    val buttonDisabledContainerColorHex: String = "#CCCCCC",
+    val buttonDisabledContentColorHex: String = "#888888"
 
     )
