@@ -72,6 +72,7 @@ kotlin {
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.bundles.voyager)
             implementation(libs.cafe.voyager.koin)
+            implementation(libs.multiplatform.settings)
             implementation(compose.materialIconsExtended)
             //implementation(kotlin("stdlib-jdk8"))
             //implementation("org.jetbrains.compose.foundation:foundation-desktop")

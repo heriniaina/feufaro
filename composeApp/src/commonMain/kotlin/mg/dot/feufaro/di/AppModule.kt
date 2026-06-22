@@ -11,7 +11,7 @@ import org.koin.core.module.dsl.singleOf
 
 val commonModule = module {
     singleOf(::MusicXML)
-    single { DisplayConfigManager(fileRepository = get())}
+    single { DisplayConfigManager(fileRepository = get(), settings = get()) }
     single { SharedScreenModel(fileRepository = get()) }
 
     single { Solfa(get(), get()) }
