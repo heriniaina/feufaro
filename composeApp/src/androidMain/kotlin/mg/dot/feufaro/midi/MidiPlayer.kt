@@ -1,15 +1,18 @@
 package mg.dot.feufaro.midi
 
 import SharedScreenModel
+import com.russhwolf.settings.Settings
 import kotlinx.coroutines.*
 import org.billthefarmer.mididriver.MidiDriver
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 import java.io.File
 import java.io.RandomAccessFile
 
 actual class FMediaPlayer actual constructor(
     private val filename: String,
     private val onFinished: () -> Unit
-) {
+): KoinComponent {
     private data class MidiEvent(
         val tickAbsolute: Long,
         val type: Int,
@@ -137,6 +140,7 @@ actual class FMediaPlayer actual constructor(
     private var syncJob: Job? = null
     private var dynamicJob: Job? = null
     private var boundModel: SharedScreenModel? = null
+    private val settings: Settings by inject()
 
     private data class NavigationStep(
         val marker: String,
@@ -162,6 +166,7 @@ actual class FMediaPlayer actual constructor(
 
     init {
         midiDriver.start()
+        loadVoiceVolumes()
         val file = File(filename)
         if (file.exists()) {
             try {
@@ -698,8 +703,27 @@ actual class FMediaPlayer actual constructor(
     actual fun clearLoop() { isLoopingAB = false; pointA = -1L; pointB = -1L }
     actual fun getLoopState() = Triple(pointA, pointB, isLoopingAB)
     actual fun toggleVoice(index: Int) { applyVoiceStates() }
+    private fun saveVoicesVolumes() {
+        val data = voiceVolumes.joinToString(",")
+        settings.putString("voices_volumes", data)
+    }
+
+    private fun loadVoiceVolumes() {
+        val data = settings.getString("voices_volumes", "127,127,127,127")
+        val volumesArray = data.split(",")
+
+        if (volumesArray.size == 4) {
+            for (i in 0 until 4) {
+                voiceVolumes[i] = volumesArray[i].toFloatOrNull() ?: 127f
+            }
+        }
+    }
     actual fun updateVoiceVolume(voiceIndex: Int, newVolume: Float) {
-        if (voiceIndex in 0..3) { voiceVolumes[voiceIndex] = newVolume; applyVoiceStates() }
+        if (voiceIndex in 0..3) {
+            voiceVolumes[voiceIndex] = newVolume;
+            saveVoicesVolumes()
+            applyVoiceStates()
+        }
     }
     actual fun getVoiceVolumes(): List<Float> = voiceVolumes.toList()
     actual fun changeInstru(noInstru: Int) {

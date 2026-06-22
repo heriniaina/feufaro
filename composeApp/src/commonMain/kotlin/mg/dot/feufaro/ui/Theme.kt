@@ -1,61 +1,98 @@
 package mg.dot.feufaro.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Typography
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import mg.dot.feufaro.config.DisplayConfig
 
+fun String.toColorOrDefault(defaultColor: Color): Color {
+    return try {
+        val cleaned = this.removePrefix("#").trim()
+
+        when (cleaned.length) {
+            6 -> {
+                val longValue = "FF$cleaned".toLong(16)
+                Color(longValue)
+            }
+            8 -> {
+                val longValue = cleaned.toLong(16)
+                Color(longValue)
+            }
+            else -> defaultColor
+        }
+    } catch (e: Exception) {
+        defaultColor
+    }
+}
 object ThemeDefaults {
-    val PrimaryBlue = Color(0xFF5061FF)
-    val AccentYellow = Color(0xFFFFFA54)
-    val AccentGreen = Color(0xFF3EFF96)
-    val AccentPink = Color(0xFFFF4FA8)
+    val availableColors = listOf(
+        "#5061FF", // Bleu (défaut)
+        "#FFD662", // Jaune (défaut)
+        "#3EFF96", // Vert (défaut)
+        "#FF4FA8", // Rose (défaut)
+        "#FF1744", // Rouge
+        "#FF8C42", // Orange
+        "#FFC857", // Or
+        "#6BCB77", // Vert nature
+        "#00C2A8", // Turquoise
+        "#4D96FF", // Bleu ciel
+        "#422057", // Violet
+        "#D65DB1", // Magenta
+        "#7B61FF", // Lavande
+        "#00B8D9", // Cyan
+        "#009688", // Sarcelle
+        "#8BC34A", // Vert lime
+        "#795548", // Marron
+        "#607D8B", // Bleu gris
+        "#E91E63", // Fuchsia
+        "#1A1A1A", // Noir profond
+    )
 
     val LightBackground = Color(0xFFF9F9FB)
     val DarkBackground = Color(0xFF121214)
 
 
-    fun getSelectedThemeColors(themeModeStr: String): Pair<ColorScheme, ColorScheme> {
-        return when (themeModeStr.uppercase()) {
-            "SYSTEM", "DARK", "LIGHT" -> Pair(
+    fun getSelectedThemeColors(config: DisplayConfig): Pair<ColorScheme, ColorScheme> {
+        val primaryBlue = config.primaryBlueHex.toColorOrDefault(Color(0xFF5061FF))
+        val accentYellow = config.accentYellowHex.toColorOrDefault(Color(0xFFFFD662))
+        val accentGreen = config.accentGreenHex.toColorOrDefault(Color(0xFF3EFF96))
+        val accentPink = config.accentPinkHex.toColorOrDefault(Color(0xFFFF4FA8))
+
+        return Pair(
             lightColorScheme(
-                primary = PrimaryBlue.copy(alpha = 0.85f),
+                primary = primaryBlue.copy(alpha = 0.85f),
                 onPrimary = LightBackground,
 
-                secondary = AccentGreen.copy(alpha = 0.85f),
+                secondary = accentGreen.copy(alpha = 0.85f),
                 onSecondary = DarkBackground,
-                secondaryContainer = AccentGreen.copy(alpha = 0.85f),
+                secondaryContainer = accentGreen.copy(alpha = 0.85f),
                 onSecondaryContainer = DarkBackground,
 
-                tertiary = AccentYellow.copy(alpha = 0.85f),
+                tertiary = accentYellow.copy(alpha = 0.85f),
                 onTertiary = DarkBackground,
 
-                error = AccentPink.copy(alpha = 0.85f),
+                error = accentPink.copy(alpha = 0.85f),
                 onError = LightBackground,
 
                 background = LightBackground,
                 surface = LightBackground
             ),
             darkColorScheme(
-                primary = PrimaryBlue,
+                primary = primaryBlue,
                 onPrimary = LightBackground,
 
-                secondary = AccentGreen,
+                secondary = accentGreen,
                 onSecondary = LightBackground,
-                secondaryContainer = AccentGreen,
+                secondaryContainer = accentGreen,
                 onSecondaryContainer = DarkBackground,
 
-                tertiary = AccentYellow,
+                tertiary = accentYellow,
                 onTertiary = DarkBackground,
 
-                error = AccentPink,
+                error = accentPink,
                 onError = LightBackground,
 
                 background = DarkBackground,
@@ -63,31 +100,25 @@ object ThemeDefaults {
                 onBackground = LightBackground,
                 onSurface = LightBackground
             )
-            )
-            else -> Pair(
-                lightColorScheme(primary = PrimaryBlue, background = LightBackground),
-                darkColorScheme(primary = PrimaryBlue, background = DarkBackground)
-            )
-        }
+        )
     }
 }
 
+
 @Composable
 fun FeufaroTheme(
-    themeModeSelected: String,
-    userFontSize: Float,
+    config: DisplayConfig,
     content: @Composable () -> Unit
 ) {
-    val (lightScheme, darkScheme) = ThemeDefaults.getSelectedThemeColors(themeModeSelected)
-    val useDarkTheme = when (themeModeSelected.uppercase()) {
+    val (lightScheme, darkScheme) = ThemeDefaults.getSelectedThemeColors(config)
+    val useDarkTheme = when (config.themeMode.uppercase()) {
         "DARK" -> true
         "LIGHT" -> false
         else -> isSystemInDarkTheme()
     }
-
     val colorScheme = if (useDarkTheme) darkScheme else lightScheme
 
-    val baseSize = userFontSize
+    val baseSize = config.fontSize
 
     val customTypography = Typography(
         displayLarge = TextStyle(

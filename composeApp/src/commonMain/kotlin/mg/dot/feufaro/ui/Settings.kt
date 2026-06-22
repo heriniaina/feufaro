@@ -32,7 +32,7 @@ import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.midi.Dynamic
 import org.koin.compose.koinInject
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun Settings(
     sharedScreenModel: SharedScreenModel,
@@ -146,12 +146,11 @@ fun Settings(
 
                         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
 
-                        Row(
+                        Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                                .padding(vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
                                 text = "Taille de la police",
@@ -160,8 +159,9 @@ fun Settings(
                             )
 
                             Row(
+                                modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(15.dp)
+                                horizontalArrangement = Arrangement.Center
                             ) {
                                 IconButton(
                                     onClick = {
@@ -169,10 +169,12 @@ fun Settings(
                                             displayConfigManager.updateFontSize(currentDisplayConfig.fontSize - 0.5f)
                                         }
                                     },
-                                    modifier = Modifier.size(25.dp).background(MaterialTheme.colorScheme.primary, CircleShape)
+                                    modifier = Modifier.size(32.dp).background(MaterialTheme.colorScheme.primary, CircleShape)
                                 ) {
                                     Text("-", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge, color = Color.White)
                                 }
+
+                                Spacer(modifier = Modifier.width(16.dp))
 
                                 OutlinedTextField(
                                     value = tempFontSize.toString(),
@@ -183,15 +185,93 @@ fun Settings(
                                     shape = RoundedCornerShape(12.dp)
                                 )
 
+                                Spacer(modifier = Modifier.width(16.dp))
+
                                 IconButton(
                                     onClick = {
                                         if (currentDisplayConfig.fontSize < 30f) {
                                             displayConfigManager.updateFontSize(currentDisplayConfig.fontSize + 0.5f)
                                         }
                                     },
-                                    modifier = Modifier.size(25.dp).background(MaterialTheme.colorScheme.primary, CircleShape)
+                                    modifier = Modifier.size(32.dp).background(MaterialTheme.colorScheme.primary, CircleShape)
                                 ) {
                                     Text("+", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge, color = Color.White)
+                                }
+                            }
+                        }
+
+                        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text(
+                                text = "Personnalisation des couleurs",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.Bold
+                            )
+
+                            val colorPickers = listOf(
+                                Triple("Couleur Primaire", "primaryBlueHex", currentDisplayConfig.primaryBlueHex),
+                                Triple("Couleur Secondaire", "accentGreenHex", currentDisplayConfig.accentGreenHex),
+                                Triple("Couleur Tertiaire", "accentYellowHex", currentDisplayConfig.accentYellowHex),
+                                Triple("Autre couleur", "accentPinkHex", currentDisplayConfig.accentPinkHex)
+                            )
+
+                            val availableColors = ThemeDefaults.availableColors
+
+                            colorPickers.forEach { (label, configKey, currentHex) ->
+                                var showLocalPicker by remember { mutableStateOf(false) }
+
+                                Column(modifier = Modifier.fillMaxWidth()) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(label, style = MaterialTheme.typography.bodyMedium)
+
+                                        Box(
+                                            modifier = Modifier
+                                                .size(36.dp)
+                                                .clip(CircleShape)
+                                                .background(currentHex.toColorOrDefault(Color.Gray))
+                                                .border(2.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                                                .clickable { showLocalPicker = !showLocalPicker }
+                                        )
+                                    }
+
+                                    AnimatedVisibility(visible = showLocalPicker) {
+                                        FlowRow(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
+                                                .padding(12.dp),
+                                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                                        ) {
+                                            availableColors.forEach { colorHex ->
+                                                Box(
+                                                    modifier = Modifier
+                                                        .size(32.dp)
+                                                        .clip(CircleShape)
+                                                        .background(colorHex.toColorOrDefault(Color.Gray))
+                                                        .border(
+                                                            width = if (currentHex.uppercase() == colorHex.uppercase()) 2.5.dp else 0.dp,
+                                                            color = MaterialTheme.colorScheme.onSurface,
+                                                            shape = CircleShape
+                                                        )
+                                                        .clickable {
+                                                            displayConfigManager.updateCustomColor(configKey, colorHex)
+                                                        }
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }

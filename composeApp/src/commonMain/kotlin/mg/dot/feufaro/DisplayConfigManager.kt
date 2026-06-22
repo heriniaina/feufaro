@@ -11,6 +11,7 @@ import kotlinx.serialization.json.Json
 import mg.dot.feufaro.config.AppConfigJson
 import mg.dot.feufaro.config.DisplayConfig
 import java.util.prefs.Preferences
+import com.russhwolf.settings.Settings
 
 @Serializable
 data class AppConfigJson(
@@ -35,10 +36,10 @@ fun AppConfigJson.toDisplayConfig(defaultConfig: DisplayConfig): DisplayConfig {
     )
 }
 class DisplayConfigManager(
-    private val fileRepository: FileRepository
+    private val fileRepository: FileRepository,
+    private val settings: Settings
 )
 {
-    private val prefs = Preferences.userRoot().node("mg.dot.feufaro")
     private val _displayConfig = MutableStateFlow(DisplayConfig())
     val displayConfig: StateFlow<DisplayConfig> = _displayConfig.asStateFlow()
     private val configScope = CoroutineScope(Dispatchers.Default)
@@ -52,13 +53,33 @@ class DisplayConfigManager(
             loadConfigFromFile("assets://config.json")
 
             val jsonConfig = _displayConfig.value
-            val finalTheme = prefs.get("themeMode", jsonConfig.themeMode)
-            val finalFontSize = prefs.getFloat("fontSize", jsonConfig.fontSize)
+            val finalTheme = settings.getString("themeMode", jsonConfig.themeMode)
+            val finalFontSize = settings.getFloat("fontSize", jsonConfig.fontSize)
+
+            val pBlue = settings.getString("primaryBlueHex", jsonConfig.primaryBlueHex)
+            val aYellow = settings.getString("accentYellowHex", jsonConfig.accentYellowHex)
+            val aGreen = settings.getString("accentGreenHex", jsonConfig.accentGreenHex)
+            val aPink = settings.getString("accentPinkHex", jsonConfig.accentPinkHex)
 
             _displayConfig.value = jsonConfig.copy(
                 themeMode = finalTheme,
-                fontSize = finalFontSize
+                fontSize = finalFontSize,
+                primaryBlueHex = pBlue,
+                accentYellowHex = aYellow,
+                accentGreenHex = aGreen,
+                accentPinkHex = aPink
             )
+        }
+    }
+    fun updateCustomColor(key: String, hexValue: String) {
+        settings.putString(key, hexValue)
+
+        _displayConfig.value = when(key) {
+            "primaryBlueHex" -> _displayConfig.value.copy(primaryBlueHex = hexValue)
+            "accentYellowHex" -> _displayConfig.value.copy(accentYellowHex = hexValue)
+            "accentGreenHex" -> _displayConfig.value.copy(accentGreenHex = hexValue)
+            "accentPinkHex" -> _displayConfig.value.copy(accentPinkHex = hexValue)
+            else -> _displayConfig.value
         }
     }
     suspend fun loadConfigFromFile(filePath: String) {
@@ -74,22 +95,23 @@ class DisplayConfigManager(
     }
 
     fun updateThemeMode(themeMode: String) {
-        prefs.put("themeMode", themeMode)
-        prefs.flush()
+        settings.putString("themeMode", themeMode)
         _displayConfig.value = _displayConfig.value.copy(themeMode = themeMode)
     }
 
     fun updateFontSize(fontSize: Float) {
-        prefs.putFloat("fontSize", fontSize)
-        prefs.flush()
+        settings.putFloat("fontSize", fontSize)
         _displayConfig.value = _displayConfig.value.copy(fontSize = fontSize)
     }
 
     fun resetToDefault() {
         try {
-            prefs.remove("themeMode")
-            prefs.remove("fontSize")
-            prefs.flush()
+            settings.remove("themeMode")
+            settings.remove("fontSize")
+            settings.remove("primaryBlueHex")
+            settings.remove("accentYellowHex")
+            settings.remove("accentGreenHex")
+            settings.remove("accentPinkHex")
 
             loadInitialConfig()
         } catch (e: Exception) {

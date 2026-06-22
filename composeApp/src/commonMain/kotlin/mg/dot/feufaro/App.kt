@@ -24,7 +24,7 @@ fun App() {
     val displayConfigManager = koinInject<DisplayConfigManager>()
     val currentDisplayConfig by displayConfigManager.displayConfig.collectAsState()
 
-    FeufaroTheme(themeModeSelected = currentDisplayConfig.themeMode, userFontSize = currentDisplayConfig.fontSize) {
+    FeufaroTheme(config = currentDisplayConfig) {
         Navigator(screen = ScreenSolfa) {
             CurrentScreen()
         }
