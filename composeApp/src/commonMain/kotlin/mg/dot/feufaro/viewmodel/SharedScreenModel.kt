@@ -226,6 +226,12 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun toggleEditorMode(enabled: Boolean) {
         _modeEditor.value = enabled
     }
+    private val _harmonyView = MutableStateFlow(false)
+    val harmonyView: StateFlow<Boolean> = _harmonyView
+    fun toggleHarmonyMode(enabled: Boolean) {
+        _harmonyView.value = enabled
+    }
+
     private val _isFullScreen = MutableStateFlow(false)
     val isFullScreen = _isFullScreen.asStateFlow()
 
@@ -658,6 +664,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _expandedFAB.value = false
         _showSearchMenu.value = false
         _editModeState.value = false
+        _harmonyView.value = false
         setTranspositionInterval(0)
         _midiMarkersList.value = emptyList()
         _tuoTimestamps.value   = emptyList()

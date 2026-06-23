@@ -587,6 +587,8 @@ fun LazyVerticalGridTUO(
     }
 
     val editMode by sharedScreenModel.modeEditor.collectAsState()
+    val showFullChord by sharedScreenModel.harmonyView.collectAsState()
+    var toggleWithDegreeAndChord by remember { mutableStateOf (false) }
 
     val focusManager = LocalFocusManager.current
     Column(
@@ -773,6 +775,63 @@ fun LazyVerticalGridTUO(
                                             fontSize = MaterialTheme.typography.titleMedium.fontSize
                                         )
                                     )
+                                }
+                            }
+                        }
+                    }
+                    if(showFullChord) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.Start,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            measureTUOs.forEachIndexed { indexInMeasure, tuo ->
+                                val chordMap = (1..4).mapNotNull { voice ->
+                                    val noteStr = tuo.tuNotes.getOrNull(voice)?.toString()
+                                    if (noteStr != null) voice to noteStr else null
+                                }.toMap()
+
+                                val degreeName = remember(chordMap) {
+                                    if (chordMap.isNotEmpty()) HarmonicAnalyzer.analyzeDegree(chordMap) else null
+                                }
+                                val chordName = remember(chordMap) {
+                                    if (chordMap.isNotEmpty()) HarmonicAnalyzer.analyzeChordName(chordMap, sharedScreenModel.songKey.value) else null
+                                }
+
+                                Column(
+                                    modifier = Modifier
+                                        .width(gridWidthDp / gridColumnCount)
+                                ) {
+                                    val maxFontSize = 12.sp
+                                    val minFontSize = 10.sp
+                                    var currentFontSize by remember { mutableStateOf(maxFontSize) }
+
+                                    TextButton(
+                                        onClick = { toggleWithDegreeAndChord = !toggleWithDegreeAndChord },
+                                        contentPadding = PaddingValues(0.dp),
+                                        modifier = Modifier.height(24.dp).fillMaxWidth()
+                                    ) {
+                                        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                                            val textToDisplay = if (toggleWithDegreeAndChord) (chordName ?: "") else (degreeName ?: "")
+
+                                            Text(
+                                                text = textToDisplay,
+                                                onTextLayout = { textLayoutResult ->
+                                                    if (textLayoutResult.hasVisualOverflow && currentFontSize > minFontSize) {
+                                                        currentFontSize = (currentFontSize.value * 0.9f).sp
+                                                    }
+                                                },
+                                                softWrap = false,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Visible,
+                                                style = TextStyle(
+                                                    color = if (!toggleWithDegreeAndChord) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary.copy(red = MaterialTheme.colorScheme.secondary.red * 0.4f, green = MaterialTheme.colorScheme.secondary.green * 0.4f, blue = MaterialTheme.colorScheme.secondary.blue * 0.4f ),
+                                                    fontWeight = FontWeight.Bold,
+                                                    fontSize = currentFontSize
+                                                )
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }

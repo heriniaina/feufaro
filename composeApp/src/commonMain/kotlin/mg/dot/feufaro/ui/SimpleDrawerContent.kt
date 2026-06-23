@@ -62,7 +62,7 @@ fun SimpleDrawerContent(
     var playListExpanded by remember { mutableStateOf(false) }
 
     val editMode by sharedScreenModel.modeEditor.collectAsState()
-    var state1 by remember { mutableStateOf(false) }
+    val chordView by sharedScreenModel.harmonyView.collectAsState()
     var state2 by remember { mutableStateOf(false) }
     ModalDrawerSheet(
         modifier = Modifier.width(300.dp)
@@ -85,14 +85,16 @@ fun SimpleDrawerContent(
                             sharedScreenModel.toggleEditorMode(newState)
                         },
                         thumbIcon = Icons.Default.Edit,
-                        label = "Mode Edit"
+                        label = "Edition"
                     )
 
                     CustomSwitchItem(
-                        checked = state1,
-                        onCheckedChange = { state1 = it },
+                        checked = chordView,
+                        onCheckedChange = { newStateMod ->
+                            sharedScreenModel.toggleHarmonyMode(newStateMod)
+                        },
                         thumbIcon = Icons.Default.MusicNote,
-                        label = "Analyse chords",
+                        label = "Analyse d\'accords"
                     )
                     Column(
                         modifier = Modifier.padding(5.dp),
