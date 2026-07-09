@@ -441,8 +441,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
             val isDC = markerText.contains(Regex("""D\.?C\.?"""))
             val isDS = markerText.contains(Regex("""D\.?S\.?"""))
-            val isFarany = markerText.trim().equals("Farany", ignoreCase = true)
-
+            val isFarany = markerText.trim().contains(Regex("""^(fine|fin|farany|end)$""", RegexOption.IGNORE_CASE))
             val isRit = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
 
             var resultMarker: MidiMarkers = marker
