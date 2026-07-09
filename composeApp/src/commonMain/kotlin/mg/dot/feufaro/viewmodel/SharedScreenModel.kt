@@ -88,6 +88,19 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         }
         .stateIn(screenModelScope, SharingStarted.Lazily, emptyList())
 
+
+    private val _measureInt = MutableStateFlow<Int>(4)
+    val measureInt: StateFlow<Int> = _measureInt.asStateFlow()
+    fun setMeasureInt(measure: Int) {
+        _measureInt.value = measure
+    }
+
+    private val _silentDurationBefore = MutableStateFlow<Int>(0)
+    val silentDurationBefore: StateFlow<Int> = _silentDurationBefore.asStateFlow()
+    fun setSilentDurBefr(silent: Int) {
+        _silentDurationBefore.value = silent
+    }
+
     private val playlistFilename = "playlist.json"
     private val _playlistPaths = MutableStateFlow<List<String>>(emptyList())
     val playlistItems: StateFlow<List<DrawerItem>> = combine(_playlistPaths, _drawerItems) { paths, allItems ->
@@ -567,7 +580,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         try {
             val midiFileName = fileRepository.getFileName(newMidiFile)
             println("Opening xx129 $midiFileName")
-            _mediaPlayer = FMediaPlayer(filename = midiFileName, onFinished = {
+            _mediaPlayer = FMediaPlayer(filename = midiFileName, sharedScreenModel = this, onFinished = {
 //            _isPos.value = true
 //            _isPlay.value = false
                 _currentPos.value = 0f
@@ -666,6 +679,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _editModeState.value = false
         _harmonyView.value = false
         setTranspositionInterval(0)
+        setSilentDurBefr(0)
         _midiMarkersList.value = emptyList()
         _tuoTimestamps.value   = emptyList()
         _searchTitle.value = ""

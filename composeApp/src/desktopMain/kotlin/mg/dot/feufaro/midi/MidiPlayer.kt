@@ -18,6 +18,7 @@ import javax.sound.sampled.FloatControl
 
 actual class FMediaPlayer actual constructor(
     private val filename: String,
+    private val sharedScreenModel: SharedScreenModel,
     private val onFinished: () -> Unit
 ) {
     private var sequencer: Sequencer? = try {
@@ -636,7 +637,64 @@ actual class FMediaPlayer actual constructor(
         applyVoiceStates()
     }
 
+    private fun getCountInBeats(measureStr: String): Int {
+        val firstNumeratorChar = measureStr.substringBefore('/').trim()
+        return firstNumeratorChar.toIntOrNull() ?: 4
+    }
     actual fun play(){
+        if (sequencer?.isOpen == true) {
+            val currentTick = sequencer?.tickPosition ?: 0L
+            if (currentTick == 0L) {
+                playCountIn()
+            } else {
+                startMidiPlayback()
+            }
+        }
+    }
+    private var countInJob: Job? = null
+
+    private fun playCountIn() {
+        val nbMeasure = sharedScreenModel.measureInt.value
+        val nbSilent = sharedScreenModel.silentDurationBefore.value
+        countInJob?.cancel()
+        countInJob = playerScope.launch(Dispatchers.Default) {
+            if (sequencer?.isOpen == true && synthetizer?.isOpen == true) {
+                val bpm = targetBpm
+                val beatDurationMs = (60_000L / bpm).toLong()
+
+                val metronomeChannel = synthetizer?.channels?.getOrNull(9)
+                val noteEvent = 42
+                val velocity = 100
+
+                val originalMeasure = sharedScreenModel.measureInt.value
+                val nbSilent = sharedScreenModel.silentDurationBefore.value
+
+                val adjustedMeasure = when {
+                    originalMeasure == 6 -> 3
+                    originalMeasure % 2 != 0 && originalMeasure > 3 -> 3
+                    originalMeasure % 2 == 0 && originalMeasure > 4 -> 4
+                    else -> originalMeasure
+                }
+
+                val anacrouseBeats = nbSilent / 4
+                val totalBeats = if(anacrouseBeats > 5) anacrouseBeats else adjustedMeasure + anacrouseBeats
+//                println("Décompte total : $totalBeats bips ($adjustedMeasure de préparation + $anacrouseBeats d'anacrouse [$nbSilent / $4 ]) à $bpm BPM")
+
+                for (i in 1..totalBeats) {
+                    metronomeChannel?.noteOn(noteEvent, velocity)
+                    delay(100)
+                    metronomeChannel?.noteOff(noteEvent)
+
+                    delay((beatDurationMs - 100).coerceAtLeast(0L))
+                }
+
+                withContext(Dispatchers.Main) {
+                    startMidiPlayback()
+                }
+            }
+        }
+    }
+    private fun startMidiPlayback() {
         if (sequencer?.isOpen == true){
             applyBpm()
             sequencer?.start()
@@ -645,6 +703,7 @@ actual class FMediaPlayer actual constructor(
         }
     }
     actual fun pause(){
+        countInJob?.cancel()
         sequencer?.stop()
     }
     actual fun requestSync(sharedScreenModel: SharedScreenModel) {
@@ -700,6 +759,7 @@ actual class FMediaPlayer actual constructor(
 
     actual fun stop(){
         //        sequencer?.stop()
+        countInJob?.cancel()
         sequencer?.microsecondPosition = 0
         navigationJob?.cancel()
         resetNavigationFlags()

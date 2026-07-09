@@ -4,7 +4,7 @@ import SharedScreenModel
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.viewmodel.MidiMarkers
 
-expect class FMediaPlayer(filename: String, onFinished: () -> Unit) {
+expect class FMediaPlayer(filename: String, sharedScreenModel: SharedScreenModel, onFinished: () -> Unit) {
     fun play()
     fun pause()
     fun stop()

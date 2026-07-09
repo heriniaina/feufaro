@@ -1991,12 +1991,41 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         T.add(newTemplateItem)
     }
 
+    private fun decodeDuration(duration: String): Int {
+        return when (duration) {
+            "0" -> 0
+            "1" -> 1
+            "2" -> 2
+            "3" -> 3
+            "4" -> 4
+            "6" -> 6
+            "8" -> 8
+            "A" -> 10
+            "B" -> 11
+            "C" -> 12
+            "E" -> 14
+            "G" -> 16
+            "K" -> 20
+            "O" -> 24
+            "S" -> 28
+            "W" -> 32
+            else -> 0
+        }
+    }
     fun loadU(line: String) {
         val measureLong = meta.getOrElse("m") { "4/4" }
         val measure = measureLong.split("/")[0].toIntOrNull() ?: 4
         val uObject = ParseULine(line, measure)
         val parsedULine = uObject.parsed()
         loadT(parsedULine)
+
+        val regex = Regex("""z([^:]):""")
+        val match = regex.find(line)
+        val silentDuration = match?.groupValues?.get(1) ?: "0"
+
+        sharedScreenModel.setMeasureInt(measure)
+        sharedScreenModel.setSilentDurBefr(decodeDuration(silentDuration))
+//        println(silentDuration)
     }
 
     fun loadO(index: Int, line: String) {

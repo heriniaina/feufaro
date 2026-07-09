@@ -11,6 +11,7 @@ import java.io.RandomAccessFile
 
 actual class FMediaPlayer actual constructor(
     private val filename: String,
+    private val sharedScreenModel: SharedScreenModel,
     private val onFinished: () -> Unit
 ): KoinComponent {
     private data class MidiEvent(
@@ -643,17 +644,68 @@ actual class FMediaPlayer actual constructor(
         }
     }
 
+    private var countInJob: Job? = null
+
+    private fun getCountInBeats(measureStr: String): Int {
+        val firstNumeratorChar = measureStr.substringBefore('/').trim()
+        return firstNumeratorChar.toIntOrNull() ?: 4
+    }
     actual fun play() {
         if (sequence == null) return
-        applyVoiceStates()
-        startPlaybackLoop()
-        println("Android MIDI play — tick=$currentTickPos bpm=$targetBpm")
+        if(currentTickPos == 0L) {
+            playCountIn()
+        } else {
+            applyVoiceStates()
+            startPlaybackLoop()
+            println("Android MIDI play — tick=$currentTickPos bpm=$targetBpm")
+        }
+    }
+
+    private fun playCountIn() {
+        countInJob?.cancel()
+        countInJob = playerScope.launch(Dispatchers.Default) {
+            val bpm = targetBpm
+            val beatDurationMs = (60_000L / bpm).toLong()
+
+            val noteEvent = 42 // 39:Hand clap
+            val velocity = 100
+            val originalMeasure = sharedScreenModel.measureInt.value
+            val nbSilent = sharedScreenModel.silentDurationBefore.value
+
+            val adjustedMeasure = when {
+                originalMeasure == 6 -> 3
+                originalMeasure % 2 != 0 && originalMeasure > 3 -> 3
+                originalMeasure % 2 == 0 && originalMeasure > 4 -> 4
+                else -> originalMeasure
+            }
+            val anacrouseBeats = nbSilent / 4
+            val totalBeats = if (anacrouseBeats > 5) anacrouseBeats else adjustedMeasure + anacrouseBeats
+//            println("Android Décompte total : $totalBeats bips ($adjustedMeasure de préparation + $anacrouseBeats d'anacrouse) à $bpm BPM")
+
+            val noteOnEvent = byteArrayOf(0x99.toByte(), noteEvent.toByte(), velocity.toByte())
+            val noteOffEvent = byteArrayOf(0x89.toByte(), noteEvent.toByte(), 0.toByte())
+
+            for (i in 1..totalBeats) {
+                midiDriver.write(noteOnEvent)
+                delay(100)
+                midiDriver.write(noteOffEvent)
+
+                delay((beatDurationMs - 100).coerceAtLeast(0L))
+            }
+
+            withContext(Dispatchers.Main) {
+                applyVoiceStates()
+                startPlaybackLoop()
+            }
+        }
     }
     actual fun pause() {
+        countInJob?.cancel()
         isRunning = false; isHolding = false
         playJob?.cancel(); allNotesOff()
     }
     actual fun stop() {
+        countInJob?.cancel()
         isRunning = false; isHolding = false
         playJob?.cancel(); navigationJob?.cancel()
         allNotesOff(); currentTickPos = 0L
