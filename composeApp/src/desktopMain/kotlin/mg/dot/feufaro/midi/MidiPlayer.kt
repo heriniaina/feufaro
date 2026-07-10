@@ -679,14 +679,41 @@ actual class FMediaPlayer actual constructor(
 
                 val anacrouseBeats = nbSilent / 4
                 val totalBeats = if(anacrouseBeats > 5) anacrouseBeats else adjustedMeasure + anacrouseBeats
-//                println("Décompte total : $totalBeats bips ($adjustedMeasure de préparation + $anacrouseBeats d'anacrouse [$nbSilent / $4 ]) à $bpm BPM")
+                println("Décompte total : $totalBeats bips ($adjustedMeasure de préparation + $anacrouseBeats d'anacrouse [$nbSilent / $4 ]) à $bpm BPM")
 
-                for (i in 1..totalBeats) {
-                    metronomeChannel?.noteOn(noteEvent, velocity)
-                    delay(100)
-                    metronomeChannel?.noteOff(noteEvent)
+                val isEvenMeasure = adjustedMeasure in setOf(2, 4, 8)
 
-                    delay((beatDurationMs - 100).coerceAtLeast(0L))
+                if (isEvenMeasure) {
+                    for (i in 1..2) {
+                        metronomeChannel?.noteOn(noteEvent, velocity)
+                        delay(100)
+                        metronomeChannel?.noteOff(noteEvent)
+
+                        val slowDuration = beatDurationMs * 2
+                        delay((slowDuration - 100).coerceAtLeast(0L))
+                    }
+
+                    val remainingBeats = if(anacrouseBeats == 0) 4 else anacrouseBeats
+                    for (i in 1..remainingBeats) {
+                        val currentNote = if (i == remainingBeats) 38 else noteEvent
+
+                        metronomeChannel?.noteOn(currentNote, velocity)
+                        delay(100)
+                        metronomeChannel?.noteOff(currentNote)
+
+                        delay((beatDurationMs - 100).coerceAtLeast(0L))
+                    }
+
+                } else {
+                    for (i in 1..totalBeats) {
+                        val currentNote = if (i == adjustedMeasure) 38 else noteEvent
+
+                        metronomeChannel?.noteOn(currentNote, velocity)
+                        delay(100)
+                        metronomeChannel?.noteOff(currentNote)
+
+                        delay((beatDurationMs - 100).coerceAtLeast(0L))
+                    }
                 }
 
                 withContext(Dispatchers.Main) {
