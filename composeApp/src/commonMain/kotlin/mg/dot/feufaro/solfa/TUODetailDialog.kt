@@ -16,9 +16,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -29,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
+import mg.dot.feufaro.solfa.MarkerPopup
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.solfa.TUOEditState
 import mg.dot.feufaro.solfa.TimeUnitObject
@@ -102,7 +107,11 @@ fun TUODetailDialog(
         }
     }
 
-    var canAddMark = mutableStateOf(false)
+    var showMarkerPopup by remember { mutableStateOf(false) }
+    var markerButtonPos by remember {
+        mutableStateOf(IntOffset.Zero)
+    }
+
     Popup(
         offset = menuPosition,
         onDismissRequest = onDismiss,
@@ -271,7 +280,18 @@ fun TUODetailDialog(
                                         IconButton(
                                             modifier = Modifier.size(20.dp),
                                             onClick = {
-                                                newSep = ""
+                                                val state = TUOEditState(
+                                                    tuoIndex = globalIndex,
+                                                    notesByVoice = notes.toMap(),
+                                                    originalNotes = originalNotes.toMap(),
+                                                    originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
+                                                    lyricsByStanza = mutableMapOf(),
+                                                    templateFragment = templateFragment,
+                                                    marker = if(marker.isEmpty()) "_" else marker,
+                                                    originalSep = initialSep,
+                                                    sep = ""
+                                                )
+                                                onSave(state)
                                             }) {
                                             Text(
                                                 text = "/",
@@ -285,7 +305,19 @@ fun TUODetailDialog(
                                         IconButton(
                                             modifier = Modifier.size(20.dp),
                                             onClick = {
-                                                newSep = "/"
+
+                                                val state = TUOEditState(
+                                                    tuoIndex = globalIndex,
+                                                    notesByVoice = notes.toMap(),
+                                                    originalNotes = originalNotes.toMap(),
+                                                    originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
+                                                    lyricsByStanza = mutableMapOf(),
+                                                    templateFragment = templateFragment,
+                                                    marker = if(marker.isEmpty()) "_" else marker,
+                                                    originalSep = initialSep,
+                                                    sep = "/"
+                                                )
+                                                onSave(state)
                                             }) {
                                             Icon(
                                                 imageVector = Icons.Default.Add,
@@ -312,23 +344,13 @@ fun TUODetailDialog(
                             )
 
                         }
-                        if(!editState.marker.isNullOrEmpty() || canAddMark.value) {
-                            Column(
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                MyTextEditField(
-                                    value = marker,
-                                    customFontSize = 14.sp,
-                                    color = MaterialTheme.colorScheme.tertiary.copy(alpha = 1.5f),
-                                    customPadding = 8.dp,
-                                    customBrush = SolidColor(Color.White),
-                                    isEditable = isEditable,
-                                    isAddable = canAdd,
-                                    funTransform = ::transformMarkerInput,
-                                    onValueChng = { marker = it }
-                                )
+                        if(!templateFragment.isNullOrBlank() && templateFragment !="-") {
+                            val hasMarker = marker.isNotEmpty()
+                            val tooltipText = if (hasMarker) {
+                                "Enlever la marqueur"
+                            } else {
+                                "Ajouter une marqueur"
                             }
-                        } else {
                             TooltipBox(
                                 positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
                                 tooltip = {
@@ -336,18 +358,41 @@ fun TUODetailDialog(
                                         containerColor = Color.DarkGray,
                                         contentColor = Color.White
                                     ) {
-                                        Text(text = "Ajouter une marqueur", fontSize = 12.sp)
+                                        Text(text = tooltipText, fontSize = MaterialTheme.typography.titleSmall.fontSize)
                                     }
                                 },
                                 state = rememberTooltipState()
                             ) {
                                 IconButton(
-                                    modifier = Modifier.size(30.dp),
+                                    modifier = Modifier.size(30.dp)
+                                        .onGloballyPositioned { coordinates ->
+                                        markerButtonPos = coordinates.positionInParent()
+                                                .let {
+                                                    IntOffset(
+                                                        it.x.toInt(),
+                                                        it.y.toInt()
+                                                    )
+                                                }
+                                    },
                                     onClick = {
-                                        canAddMark.value = true
+                                        if(hasMarker) {
+                                            val state = TUOEditState(
+                                                tuoIndex = globalIndex,
+                                                notesByVoice = notes.toMap(),
+                                                originalNotes = originalNotes.toMap(),
+                                                originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
+                                                lyricsByStanza = mutableMapOf(),
+                                                templateFragment = templateFragment,
+                                                marker = "_",
+                                                originalSep = initialSep,
+                                                sep = newSep
+                                            )
+                                            onSave(state)
+                                        }
+                                        showMarkerPopup = true
                                     }) {
                                     Icon(
-                                        imageVector = Icons.Default.Add,
+                                        imageVector = if(hasMarker) Icons.Default.Remove else Icons.Default.Add,
                                         tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
                                         contentDescription = null
                                     )
@@ -540,6 +585,33 @@ fun TUODetailDialog(
                 }
             }
         }
+    }
+    if (showMarkerPopup) {
+        MarkerPopup(
+            menuPosition = IntOffset(
+                x = markerButtonPos.x + 180,
+                y = markerButtonPos.y + 100
+            ),
+            onDismiss = {
+                showMarkerPopup = false
+            },
+            onMarkerSelected = { marker ->
+                showMarkerPopup = false
+
+                val state = TUOEditState(
+                    tuoIndex = globalIndex,
+                    notesByVoice = notes.toMap(),
+                    originalNotes = originalNotes.toMap(),
+                    originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
+                    lyricsByStanza =  mutableMapOf(),
+                    templateFragment = templateFragment,
+                    marker = marker,
+                    originalSep = initialSep,
+                    sep = newSep
+                )
+                onSave(state)
+            }
+        )
     }
 }
 
