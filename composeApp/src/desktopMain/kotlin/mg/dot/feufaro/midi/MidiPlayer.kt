@@ -94,6 +94,7 @@ actual class FMediaPlayer actual constructor(
             sequencer?.tempoFactor = 1.0f
             loadVoiceVolumes()
             applyVoiceStates()
+            loadSavedInstrumentsToPlayer(this)
             sequencer?.addMetaEventListener { meta ->
                 if(meta.type == 47){
                     val totalGrids = (sequencer!!.sequence.tickLength / sequencer!!.sequence.resolution).toInt()
@@ -881,6 +882,40 @@ actual class FMediaPlayer actual constructor(
         }
         println("Tempo réglé à : $bpm BPM")
     }
+    actual fun getAvalaibleInstruments(): List<MidiInstrument> {
+        return try {
+            val synthesizer = MidiSystem.getSynthesizer()
+            if (!synthesizer.isOpen) {
+                synthesizer.open()
+            }
+            synthesizer.availableInstruments.map { instrument ->
+                MidiInstrument(
+                    program = instrument.patch.program,
+                    name = instrument.name.trim()
+                )
+            }.sortedBy { it.program }
+        } catch (e: Exception) {
+            listOf(MidiInstrument(0, "Acoustic Grand Piano"), MidiInstrument(19, "Church Organ"))
+        }
+    }
+
+    actual fun saveVoiceInstrument(program: Int) {
+        prefs.putInt("voice_instrument", program)
+        try { prefs.flush() } catch (e: Exception) { e.printStackTrace() }
+    }
+
+    actual fun getVoiceInstrument(): Int {
+        val defaultProgram = 0
+        return prefs.getInt("voice_instrument", defaultProgram)
+    }
+
+    fun loadSavedInstrumentsToPlayer(mediaPlayer: FMediaPlayer) {
+        for (i in 0 until 4) {
+            val savedProgram = getVoiceInstrument()
+            mediaPlayer.changeInstru(savedProgram)
+        }
+    }
+
 
     private fun saveVoicesVolumes() {
         val data = voiceVolumes.joinToString(",")

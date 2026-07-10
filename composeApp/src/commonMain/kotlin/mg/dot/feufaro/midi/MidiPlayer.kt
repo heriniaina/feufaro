@@ -26,4 +26,9 @@ expect class FMediaPlayer(filename: String, sharedScreenModel: SharedScreenModel
     fun requestSync(sharedScreenModel: SharedScreenModel)
     fun syncNavigationMonitor(sharedScreenModel: SharedScreenModel)
     fun release()
+    fun getAvalaibleInstruments(): List<MidiInstrument>
+    fun saveVoiceInstrument(program: Int)
+    fun getVoiceInstrument(): Int
 }
+
+data class MidiInstrument(val program: Int, val name: String)

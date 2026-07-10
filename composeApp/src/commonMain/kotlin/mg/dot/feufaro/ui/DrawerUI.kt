@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -225,12 +226,15 @@ fun MainScreenWithDrawer(
                 }
             )
         }
+
+        var expandedDropdown by remember { mutableStateOf(false) }
         if (showSettingsDialog) {
             Settings(
                 sharedScreenModel = sharedScreenModel,
                 onDismissRequest = {
                     showSettingsDialog = false
-                }
+                },
+                expandedDropdown
             )
         }
         val favoritePaths by sharedScreenModel.playlistItems.collectAsState()

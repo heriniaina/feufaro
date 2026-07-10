@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.LightMode
@@ -21,22 +22,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import feufaro.composeapp.generated.resources.Emmentaler
+import feufaro.composeapp.generated.resources.Res
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import mg.dot.feufaro.DisplayConfigManager
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.midi.Dynamic
+import mg.dot.feufaro.midi.MidiInstrument
+import org.jetbrains.compose.resources.Font
+import org.jetbrains.compose.resources.FontResource
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun Settings(
     sharedScreenModel: SharedScreenModel,
-    onDismissRequest: () -> Unit
+    onDismissRequest: () -> Unit,
+    expandedDropdownN: Boolean
 ) {
     var isDynamicEnabled by remember { mutableStateOf(Dynamic.isGloballyEnabled) }
     var refreshTrigger by remember { mutableStateOf(0) }
@@ -62,7 +70,33 @@ fun Settings(
         mutableStateOf(currentDisplayConfig.fontSize)
     }
 
+    var emmentaler = FontFamily(Font(Res.font.Emmentaler))
+    val player = sharedScreenModel.mediaPlayer
+    val instruments = remember { player?.getAvalaibleInstruments() ?: emptyList() }
+    var globalInstrumentProgram by remember {
+        mutableStateOf(player?.getVoiceInstrument() ?: 1)
+    }
+    val selectedInstrument = instruments.find { it.program == globalInstrumentProgram }
+        ?: MidiInstrument(globalInstrumentProgram, "Instrument $globalInstrumentProgram")
+
+    val menuScrollState = rememberScrollState()
+    var expandedDropdown by remember { mutableStateOf(false) }
+
+    LaunchedEffect(expandedDropdown, globalInstrumentProgram) {
+        if (expandedDropdown) {
+            val selectedIndex = instruments.indexOfFirst { it.program == globalInstrumentProgram }
+            if (selectedIndex != -1) {
+                val itemHeightPx = 16 * 3
+
+                kotlinx.coroutines.yield()
+                menuScrollState.scrollTo(selectedIndex * itemHeightPx)
+            }
+        }
+    }
+
     AlertDialog(
+        modifier = Modifier
+            .fillMaxSize(),
         onDismissRequest = onDismissRequest,
         title = {
             Text(
@@ -417,9 +451,11 @@ fun Settings(
                                             }
                                             Text(
                                                 text = dynamicItem.label.lowercase(),
-                                                fontSize = 12.sp,
+                                                style = MaterialTheme.typography.displaySmall.copy(
+                                                    fontFamily = emmentaler
+                                                ),
                                                 fontWeight = FontWeight.Bold,
-                                                color = if (isDynamicEnabled) Color.White else Color.Gray,
+                                                color = if (isDynamicEnabled) MaterialTheme.colorScheme.onSecondary else Color.Gray,
                                                 textAlign = TextAlign.Center,
                                                 modifier = Modifier.width(30.dp)
                                             )
@@ -520,6 +556,99 @@ fun Settings(
                                             } else {
                                                 Spacer(modifier = Modifier.width(32.dp))
                                             }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
+                            modifier = Modifier.padding(vertical = 12.dp)
+                        )
+
+                        Text(
+                            text = "Règlage des Instruments",
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(bottom = 8.dp)
+                        )
+                        val currentProgram = 0
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            ExposedDropdownMenuBox(
+                                expanded = expandedDropdown,
+                                onExpandedChange = { expandedDropdown = !expandedDropdown },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                OutlinedTextField(
+                                    value = "${selectedInstrument.name}",
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedDropdown) },
+                                    colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
+                                    modifier = Modifier.menuAnchor(type = MenuAnchorType.PrimaryEditable, true).fillMaxWidth(),
+                                    textStyle = MaterialTheme.typography.bodyMedium,
+                                    shape = RoundedCornerShape(8.dp)
+                                )
+
+                                DropdownMenu(
+                                    expanded = expandedDropdown,
+                                    onDismissRequest = { expandedDropdown = false },
+                                    modifier = Modifier
+                                        .width(400.dp)
+                                        .heightIn(max = 250.dp)
+                                ) {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .heightIn(max = 250.dp)
+                                            .verticalScroll(menuScrollState)
+                                    ) {
+                                        instruments.forEach { instrument ->
+                                            val isSelected = selectedInstrument.program == instrument.program
+                                            DropdownMenuItem(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                text = {
+                                                    Text(
+                                                        "${instrument.program} - ${instrument.name}",
+                                                        fontWeight = if(isSelected) FontWeight.Bold else FontWeight.Normal,
+                                                        style = MaterialTheme.typography.bodyMedium
+                                                    )
+                                                   },
+                                                onClick = {
+                                                    globalInstrumentProgram = instrument.program
+
+                                                    player?.changeInstru(instrument.program)
+                                                    player?.saveVoiceInstrument(instrument.program)
+                                                    expandedDropdown = false
+                                                },
+                                                leadingIcon = {
+                                                    Text("🎹")
+                                                },
+                                                trailingIcon = {
+                                                    if (isSelected) {
+                                                        Icon(
+                                                            imageVector = Icons.Default.Check,
+                                                            contentDescription = null,
+                                                            tint = MaterialTheme.colorScheme.primary,
+                                                            modifier = Modifier.size(18.dp)
+                                                        )
+                                                    }
+                                                },
+                                                colors = MenuDefaults.itemColors(
+                                                    textColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                                    leadingIconColor = MaterialTheme.colorScheme.primary,
+                                                    trailingIconColor = MaterialTheme.colorScheme.primary
+                                                ),
+                                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+                                            )
                                         }
                                     }
                                 }
