@@ -172,7 +172,7 @@ fun FeufaroTheme(
 
         labelLarge = TextStyle(
             fontSize = (baseSize - 0.5f).sp,
-            letterSpacing = 0.1.sp
+            letterSpacing = 0.03.sp
         ),
         labelMedium = TextStyle(
             fontSize = (baseSize - 2.5f).sp,
