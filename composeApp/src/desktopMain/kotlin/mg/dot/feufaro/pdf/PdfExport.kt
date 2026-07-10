@@ -414,6 +414,10 @@ private fun drawNoteWithModulation(
     parts.forEachIndexed { index, part ->
         if (part.isEmpty()) return@forEachIndexed
 
+        val sanitizedPart = part
+            .replace('\u2015', '-')
+            .replace('\u2014', '-')
+            .replace('\u2013', '-')
         // RÈGLE : Si c'est avant le dernier segment, c'est un exposant
         // Dans ">t>m", 't' est à l'index 1 (exposant), 'm' est à l'index 2 (normal)
         // ATTENTION : selon votre logique, si c'est ">t>m", t=exposant, m=normal ?
@@ -427,10 +431,10 @@ private fun drawNoteWithModulation(
         cs.beginText()
         cs.setTextMatrix(Matrix.getTranslateInstance(currentX, currentY))
         cs.setFont(font, currentSize)
-        cs.showText(part)
+        cs.showText(sanitizedPart)
         cs.endText()
 
-        currentX += textWidth(font, currentSize, part) + 0.5f
+        currentX += textWidth(font, currentSize, sanitizedPart) + 0.5f
     }
 }
 
@@ -443,23 +447,22 @@ private fun drawNoteWithSubscript(
     y: Float
 ) {
     var curX = x
-    var i = 0
-    while (i < text.length) {
-        val ch = text[i]
-        val str = ch.toString()
+    val superscriptOffset = fontSize * 0.35f
+
+    for (char in text) {
+        val str = char.toString().sanitize()
+        val isSuperscript = char in setOf('¹', '²', '³')
+        val isSubscript = char in setOf('₁', '₂', '₃')
+
+        val currentSize = if (isSuperscript || isSubscript) fontSize * 0.6f else fontSize
+        val currentY = if (isSuperscript) y + superscriptOffset else y
+
         cs.beginText()
-        when(ch) {
-            '₁', '₂', '₃', '¹', '²', '³' -> {
-                cs.setFont(font, fontSize * 0.6f)
-            } else -> {
-                cs.setFont(font, fontSize)
-            }
-        }
-        cs.newLineAtOffset(curX, y)
-        cs.showText(str.sanitize())
+        cs.setFont(font, currentSize)
+        cs.newLineAtOffset(curX, currentY)
+        cs.showText(str)
         cs.endText()
-        curX += font.getStringWidth(str.sanitize()) / 1000f * fontSize
-        i++
+        curX += font.getStringWidth(str) / 1000f * currentSize + 0.5f
     }
 }
 
@@ -647,11 +650,11 @@ private suspend fun generatePdfToBytes(
     val customNbGrid   = settings.nbGridOnMeasure
 
     // ── Polices ────────────────────────────────────────────────────
-    val noteFontBytes = Res.readBytes("files/PTSerif-Regular.ttf")
-    val lyricFontBytes = Res.readBytes("files/LinLibertine_R.ttf")
-    val markerItalicBoldFontBytes = Res.readBytes("files/PT Serif Bold Italic.ttf")
-    val markerBoldFontBytes = Res.readBytes("files/PTSerif-Bold.ttf")
-    val emmentalerFontBytes = Res.readBytes("files/emmentaler-20.ttf")
+    val noteFontBytes = Res.readBytes("font/PTSerif-Regular.ttf")
+    val lyricFontBytes = Res.readBytes("font/LinLibertine_R.ttf")
+    val markerItalicBoldFontBytes = Res.readBytes("font/PT_Serif_Bold_Italic.ttf")
+    val markerBoldFontBytes = Res.readBytes("font/PTSerif_Bold.ttf")
+    val emmentalerFontBytes = Res.readBytes("font/Emmentaler.ttf")
 
     PDDocument().use { doc ->
 
@@ -831,13 +834,23 @@ private suspend fun generatePdfToBytes(
                 )
             }
 
+            if (markerText.contains("♩")) {
+                val textPart = markerText.replace("♩", "BPM")
+                cs.beginText()
+                cs.setFont(italicBoldFont, fontSize)
+                cs.newLineAtOffset(colX, markerY)
+                cs.setFont(boldFont, fontSize-3f)
+                cs.showText(textPart)
+                cs.endText()
+            }
+
             // marqueur
-            if (markerText.isNotBlank() && !markerText.contains("𝄐")) {
+            if (markerText.isNotBlank() && !markerText.contains("𝄐") && !markerText.contains("♩")) {
                 val dsRegex = Regex("""D\.?S\.?""")
                 val dcRegex = Regex("""D\.?C\.?""")
 
                 cs.beginText()
-                if(markerText.matches(Regex("^\\s*(ppp|pp|p|mp|mf|f|ff|fff)\\s*$"))) {
+                if(markerText.matches(Regex("^\\s*(ppp|pp|mp|mf|fff|ff|p|f|sfz|sf|fz|rfz|fp|pf)\\s*$"))) {
                     cs.setFont(emmentalerFont, fontSize+10f)
                 }
                 else if (markerText.contains(dsRegex) ||

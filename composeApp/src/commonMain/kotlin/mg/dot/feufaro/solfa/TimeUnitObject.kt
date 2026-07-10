@@ -43,6 +43,10 @@ import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Popup
+import feufaro.composeapp.generated.resources.Emmentaler
+import feufaro.composeapp.generated.resources.PTSerif_Bold
+import feufaro.composeapp.generated.resources.PT_Serif_Bold_Italic
+import feufaro.composeapp.generated.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -54,6 +58,7 @@ import mg.dot.feufaro.getPathValidator
 import mg.dot.feufaro.ui.rememberFileSaveLauncher
 import mg.dot.feufaro.viewmodel.MidiMarkers
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
+import org.jetbrains.compose.resources.Font
 import java.io.File
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -689,6 +694,11 @@ fun LazyVerticalGridTUO(
         val totalSyllables = sharedScreenModel.synchronizedSyllables.value.size
         //println("Sync complète effectuée SUR stz: ${sharedScreenModel.stanza.value}! Total colonnes : $totalSyllables")
     }
+    var emmentaler = FontFamily(Font(Res.font.Emmentaler))
+    var ptSerifBoldItalic = FontFamily(Font(Res.font.PT_Serif_Bold_Italic))
+    var ptSerif = FontFamily(Font(Res.font.PTSerif_Bold))
+    var markerFontFamily: FontFamily = FontFamily.Default
+
     val textMeasurer = rememberTextMeasurer()
     val containerWidthDp = gridWidthDp / gridColumnCount
     val REGEX_CLEAN_PREFIX = Regex("(\\d+\\.)+")
@@ -757,6 +767,7 @@ fun LazyVerticalGridTUO(
                                     val lineHeightDp : Dp = with(density) {
                                         lineHeight.toDp()
                                     }
+                                    var markerFontSize: Float = MaterialTheme.typography.titleMedium.fontSize.value
                                     var fontStyle = FontStyle.Normal
                                     var fontWeight = FontWeight.Normal
                                     val hairPinSymbol = tuo.hasHairPin()
@@ -811,11 +822,21 @@ fun LazyVerticalGridTUO(
                                     // problème si template = $QD:,-$QD
                                     tuo.pTemplate.resetCalledMarker()
                                     val text = tuo.pTemplate.markerToString()
-                                    if (text.contains(Regex("^([mfp]+|[rR]it.*)$"))) {
-                                        fontStyle = FontStyle.Italic
-                                    }
-                                    if (text.contains(Regex("^\\s*(ppp|pp|p|mp|mf|f|ff|fff)\\s*$"))) {
-                                        fontWeight = FontWeight.Bold
+                                    val musicForPtSerifBIRegex = Regex("""^(Largh\.|Grave|Largo|Lento|Adagio|And\.|Andantino|Mod\.|Moderato|Alleg\.|All\.|Viv\.|Vivacissimo|Presto|Prestiss\.|accel\.|rit\.|rall\.|riten\.|string\.|allarg\.|a tempo|Tempo I|rubato|meno mosso|più mosso|cres\.|<|decresc\.|dim\.|>|rfz|fp|pf|sub\.p|sub\.f)""", RegexOption.IGNORE_CASE)
+                                    val musicForEmmentRegex = Regex("""\b(ppp|pp|mp|mf|fff|ff|p|f|sfz|sf|fz|rfz|fp|pf)\b""", RegexOption.IGNORE_CASE)
+
+                                    when {
+                                        musicForPtSerifBIRegex.containsMatchIn(text) -> {
+                                            markerFontSize = MaterialTheme.typography.titleMedium.fontSize.value
+                                            markerFontFamily = ptSerifBoldItalic
+                                        }
+                                        musicForEmmentRegex.containsMatchIn(text) -> {
+                                            markerFontSize = MaterialTheme.typography.titleMedium.fontSize.value+11
+                                            markerFontFamily = emmentaler
+                                        }
+                                        else -> {
+                                            markerFontFamily = ptSerif
+                                        }
                                     }
                                     Text(text =  text,
                                         modifier = Modifier
@@ -823,10 +844,11 @@ fun LazyVerticalGridTUO(
                                         softWrap = false,
                                         maxLines = 1,
                                         fontStyle = fontStyle,
-                                        fontWeight = fontWeight,
-                                        style = TextStyle(
+                                        fontWeight = FontWeight.Bold,
+                                        style = MaterialTheme.typography.titleMedium.copy(
                                             color = MaterialTheme.colorScheme.onSecondary,
-                                            fontSize = MaterialTheme.typography.titleMedium.fontSize
+                                            fontSize = markerFontSize.sp,
+                                            fontFamily = markerFontFamily
                                         )
                                     )
                                 }

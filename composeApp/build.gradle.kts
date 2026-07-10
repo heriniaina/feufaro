@@ -102,6 +102,9 @@ kotlin {
     }
 }
 
+compose.resources {
+    publicResClass = true
+}
 android {
     namespace = "mg.dot.feufaro"
     compileSdk = libs.versions.android.compileSdk.get().toInt()

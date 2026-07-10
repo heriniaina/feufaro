@@ -253,16 +253,22 @@ private fun drawNoteWithSubscript(
     text: String, x: Float, y: Float
 ) {
     var curX = x
-    var i    = 0
-    while (i < text.length) {
-        val str = text[i].toString()
+    val superscriptOffset = fontSize * 0.35f
+
+    for (char in text) {
+        val str = char.toString().sanitize()
+        val isSuperscript = char in setOf('¹', '²', '³')
+        val isSubscript = char in setOf('₁', '₂', '₃')
+
+        val currentSize = if (isSuperscript || isSubscript) fontSize * 0.6f else fontSize
+        val currentY = if (isSuperscript) y + superscriptOffset else y
+
         cs.beginText()
-        cs.setFont(font, fontSize)
-        cs.newLineAtOffset(curX, y)
-        cs.showText(str.sanitize())
+        cs.setFont(font, currentSize)
+        cs.newLineAtOffset(curX, currentY)
+        cs.showText(str)
         cs.endText()
-        curX += font.getStringWidth(str.sanitize()) / 1000f * fontSize
-        i++
+        curX += font.getStringWidth(str) / 1000f * currentSize + 0.5f
     }
 }
 
@@ -446,11 +452,11 @@ private suspend fun generatePdfToBytes(
     val customNbGrid   = settings.nbGridOnMeasure
 
     // ── Polices ────────────────────────────────────────────────────────────────
-    val noteFontBytes            = Res.readBytes("files/PTSerif-Regular.ttf")
-    val lyricFontBytes           = Res.readBytes("files/LinLibertine_R.ttf")
-    val markerItalicBoldFontBytes = Res.readBytes("files/PT Serif Bold Italic.ttf")
-    val markerBoldFontBytes      = Res.readBytes("files/PTSerif-Bold.ttf")
-    val emmentalerFontBytes      = Res.readBytes("files/emmentaler-20.ttf")
+    val noteFontBytes            = Res.readBytes("font/PTSerif-Regular.ttf")
+    val lyricFontBytes           = Res.readBytes("font/LinLibertine_R.ttf")
+    val markerItalicBoldFontBytes = Res.readBytes("font/PT_Serif_Bold_Italic.ttf")
+    val markerBoldFontBytes      = Res.readBytes("font/PTSerif_Bold.ttf")
+    val emmentalerFontBytes      = Res.readBytes("font/Emmentaler.ttf")
 
     PDDocument().use { doc ->
 
@@ -611,6 +617,15 @@ private suspend fun generatePdfToBytes(
                 drawFermata(cs, colX + colWidth / 2 - 5f, markerY - 2f, 0.3f)
             }
 
+            if (markerText.contains("♩")) {
+                val textPart = markerText.replace("♩", "BPM")
+                cs.beginText()
+                cs.setFont(italicBoldFont, fontSize)
+                cs.newLineAtOffset(colX, markerY)
+                cs.setFont(boldFont, fontSize-3f)
+                cs.showText(textPart)
+                cs.endText()
+            }
             // Marqueur texte
             if (markerText.isNotBlank() && !markerText.contains("𝄐")) {
                 val dsRegex = Regex("""D\.?S\.?""")

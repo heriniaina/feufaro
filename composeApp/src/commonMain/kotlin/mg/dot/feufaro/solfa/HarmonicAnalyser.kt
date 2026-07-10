@@ -33,28 +33,28 @@ object HarmonicAnalyzer {
     )
 
     private val chordDefinitions = listOf(
-        ChordDef("maj7",     setOf(0, 4, 7, 11), setOf(4, 11),    12),
-        ChordDef("7",        setOf(0, 4, 7, 10), setOf(4, 10),    12),
-        ChordDef("m7",       setOf(0, 3, 7, 10), setOf(3, 10),    12),
-        ChordDef("dim7",     setOf(0, 3, 6, 9),  setOf(3, 6, 9),  12),
-        ChordDef("m7b5",     setOf(0, 3, 6, 10), setOf(3, 6, 10), 12),
-        ChordDef("7sus4",    setOf(0, 5, 7, 10), setOf(5, 10),    12),
-        ChordDef("maj7sus2", setOf(0, 2, 7, 11), setOf(2, 11),    12),
-        ChordDef("maj7#11",  setOf(0, 4, 6, 7),  setOf(4, 6),     12),
-        ChordDef("add9",     setOf(0, 2, 4, 7),  setOf(2, 4),     11),
-        ChordDef("madd9",    setOf(0, 2, 3, 7),  setOf(2, 3),     11),
-        ChordDef("add11",    setOf(0, 4, 5, 7),  setOf(4, 5),     11),
+        ChordDef("maj⁷",     setOf(0, 4, 7, 11), setOf(4, 11),    12),
+        ChordDef("⁷",        setOf(0, 4, 7, 10), setOf(4, 10),    12),
+        ChordDef("ₘ⁷",       setOf(0, 3, 7, 10), setOf(3, 10),    12),
+        ChordDef("dim⁷",     setOf(0, 3, 6, 9),  setOf(3, 6, 9),  12),
+        ChordDef("ₘ⁷b⁵",     setOf(0, 3, 6, 10), setOf(3, 6, 10), 12),
+        ChordDef("⁷sus⁴",    setOf(0, 5, 7, 10), setOf(5, 10),    12),
+        ChordDef("maj⁷sus²", setOf(0, 2, 7, 11), setOf(2, 11),    12),
+        ChordDef("maj⁷#¹¹",  setOf(0, 4, 6, 7),  setOf(4, 6),     12),
+        ChordDef("add⁹",     setOf(0, 2, 4, 7),  setOf(2, 4),     11),
+        ChordDef("ₘadd⁹",    setOf(0, 2, 3, 7),  setOf(2, 3),     11),
+        ChordDef("add¹¹",    setOf(0, 4, 5, 7),  setOf(4, 5),     11),
 
         ChordDef("",     setOf(0, 4, 7),  setOf(4),    8),
-        ChordDef("m",    setOf(0, 3, 7),  setOf(3),    8),
+        ChordDef("ₘ",    setOf(0, 3, 7),  setOf(3),    8),
         ChordDef("dim",  setOf(0, 3, 6),  setOf(3, 6), 8),
         ChordDef("aug",  setOf(0, 4, 8),  setOf(4, 8), 8),
-        ChordDef("sus2", setOf(0, 2, 7),  setOf(2),    8),
-        ChordDef("sus4", setOf(0, 5, 7),  setOf(5),    8),
+        ChordDef("sus²", setOf(0, 2, 7),  setOf(2),    8),
+        ChordDef("sus⁴", setOf(0, 5, 7),  setOf(5),    8),
 
-        ChordDef("5",    setOf(0, 7),     setOf(7),    5),
+        ChordDef("⁵",    setOf(0, 7),     setOf(7),    5),
         ChordDef("",     setOf(0, 4),     setOf(4),    5),
-        ChordDef("m",    setOf(0, 3),     setOf(3),    5),
+        ChordDef("ₘ",    setOf(0, 3),     setOf(3),    5),
 
         ChordDef("",     setOf(0),        setOf(),     3)
     )
