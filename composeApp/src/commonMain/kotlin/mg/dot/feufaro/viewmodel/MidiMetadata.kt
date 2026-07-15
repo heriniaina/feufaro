@@ -5,7 +5,7 @@ data class MidiMarkers(
     val gridIndex: Int? = 0,
     val template: String,
     val lastCallerMarker: Int,
-    val marker: String,
+    val marker: List<String>,
     val noteBefore: String,
     val separat: String,
     val note: String

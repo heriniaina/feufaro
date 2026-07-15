@@ -1,5 +1,6 @@
 package mg.dot.feufaro
 
+import SharedScreenModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -12,17 +13,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.sharp.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -48,6 +48,7 @@ fun TUODetailDialog(
     globalIndex: Int,
     isEditable: Boolean,
     canAdd: Boolean,
+    sharedScreenModel: SharedScreenModel,
     onIndexChanged: (Int) -> Unit,
     onDismiss: () -> Unit,
     onSave: (TUOEditState) -> Unit
@@ -344,61 +345,80 @@ fun TUODetailDialog(
                             )
 
                         }
-                        if(!templateFragment.isNullOrBlank() && templateFragment !="-") {
+
+                        if (!templateFragment.isNullOrBlank() && templateFragment != "-") {
                             val hasMarker = marker.isNotEmpty()
-                            val tooltipText = if (hasMarker) {
-                                "Enlever la marqueur"
-                            } else {
-                                "Ajouter une marqueur"
-                            }
-                            TooltipBox(
-                                positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-                                tooltip = {
-                                    PlainTooltip(
-                                        containerColor = Color.DarkGray,
-                                        contentColor = Color.White
+
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+
+                                // 1. Bouton "Remove" (affiché uniquement si hasMarker est true)
+                                if (hasMarker) {
+                                    TooltipBox(
+                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                        tooltip = {
+                                            PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) {
+                                                Text(text = "Enlever le marqueur", fontSize = MaterialTheme.typography.titleSmall.fontSize)
+                                            }
+                                        },
+                                        state = rememberTooltipState()
                                     ) {
-                                        Text(text = tooltipText, fontSize = MaterialTheme.typography.titleSmall.fontSize)
-                                    }
-                                },
-                                state = rememberTooltipState()
-                            ) {
-                                IconButton(
-                                    modifier = Modifier.size(30.dp)
-                                        .onGloballyPositioned { coordinates ->
-                                        markerButtonPos = coordinates.positionInParent()
-                                                .let {
-                                                    IntOffset(
-                                                        it.x.toInt(),
-                                                        it.y.toInt()
-                                                    )
-                                                }
-                                    },
-                                    onClick = {
-                                        if(hasMarker) {
-                                            val state = TUOEditState(
-                                                tuoIndex = globalIndex,
-                                                notesByVoice = notes.toMap(),
-                                                originalNotes = originalNotes.toMap(),
-                                                originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
-                                                lyricsByStanza = mutableMapOf(),
-                                                templateFragment = templateFragment,
-                                                marker = "_",
-                                                originalSep = initialSep,
-                                                sep = newSep
+                                        IconButton(
+                                            modifier = Modifier.size(25.dp),
+                                            onClick = {
+                                                val state = TUOEditState(
+                                                    tuoIndex = globalIndex,
+                                                    notesByVoice = notes.toMap(),
+                                                    originalNotes = originalNotes.toMap(),
+                                                    originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
+                                                    lyricsByStanza = mutableMapOf(),
+                                                    templateFragment = templateFragment,
+                                                    marker = "_", // On remet le marqueur à vide
+                                                    originalSep = initialSep,
+                                                    sep = newSep
+                                                )
+                                                onSave(state)
+                                            }
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Sharp.Delete,
+                                                tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
+                                                contentDescription = "Enlever"
                                             )
-                                            onSave(state)
                                         }
-                                        showMarkerPopup = true
-                                    }) {
-                                    Icon(
-                                        imageVector = if(hasMarker) Icons.Default.Remove else Icons.Default.Add,
-                                        tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
-                                        contentDescription = null
-                                    )
+                                    }
+                                }
+
+                                TooltipBox(
+                                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                    tooltip = {
+                                        PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) {
+                                            Text(
+                                                text = "Ajouter un marqueur",
+                                                fontSize = MaterialTheme.typography.titleSmall.fontSize
+                                            )
+                                        }
+                                    },
+                                    state = rememberTooltipState()
+                                ) {
+                                    IconButton(
+                                        modifier = Modifier.size(25.dp)
+                                            .onGloballyPositioned { coordinates ->
+                                                markerButtonPos = coordinates.positionInParent().let {
+                                                    IntOffset(it.x.toInt(), it.y.toInt())
+                                                }
+                                            },
+                                        onClick = { showMarkerPopup = true }
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Edit,
+                                            tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
+                                            contentDescription = null
+                                        )
+                                    }
                                 }
                             }
                         }
+
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -595,8 +615,20 @@ fun TUODetailDialog(
             onDismiss = {
                 showMarkerPopup = false
             },
-            onMarkerSelected = { marker ->
+            onMarkerSelected = { newMarker ->
                 showMarkerPopup = false
+                val cleanMarker = marker.trim().replace(Regex("""\s+"""), " ")
+                val modulaRegex = Regex("""D(ô|o)?\s*dia\s*(C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B)""", RegexOption.IGNORE_CASE)
+                val formattedExisting = modulaRegex.replace(cleanMarker) { match ->
+                    "c:${match.groupValues[2]}"
+                }
+                val formattedMod = modulaRegex.replace(newMarker) { match -> "c:${match.groupValues[2]}"}
+
+                val markerToSave = if (TimeUnitObject._hasMarker) {
+                    "${formattedExisting.trim()} ${formattedMod.trim()} "
+                } else {
+                    "${formattedMod.trim()} "
+                }
 
                 val state = TUOEditState(
                     tuoIndex = globalIndex,
@@ -605,7 +637,7 @@ fun TUODetailDialog(
                     originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
                     lyricsByStanza =  mutableMapOf(),
                     templateFragment = templateFragment,
-                    marker = marker,
+                    marker = markerToSave,
                     originalSep = initialSep,
                     sep = newSep
                 )

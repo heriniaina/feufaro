@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Popup
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import feufaro.composeapp.generated.resources.Emmentaler
 import feufaro.composeapp.generated.resources.PTSerif_Bold
 import feufaro.composeapp.generated.resources.PT_Serif_Bold_Italic
@@ -646,29 +647,34 @@ fun LazyVerticalGridTUO(
         val currentStanza = viewModel.stanza
 
         val tuoTimestamps by sharedScreenModel.tuoTimestamps.collectAsState()
-        val activeRowIndex by sharedScreenModel.activeIndex.collectAsState()
+        val activeRowIndex by sharedScreenModel.activeIndex.collectAsStateWithLifecycle()
 
         val measures = tuoList.drop(1).chunked(gridColumnCount)
         // Avant column affichage:
         val metadataList = remember(tuoList) {
             tuoList.drop(1).mapIndexedNotNull { globalIndex, oneTUO ->
-                val markerText = oneTUO.pTemplate.markerToString()
+                val rawMarker = oneTUO.pTemplate.markerToString()
                 val hairPin = oneTUO.hasHairPin()
-                val finalMarker = when {
+                val markerList = sharedScreenModel.parseMarkers(rawMarker)
+                /*val finalMarker = when {
                     hairPin != null && markerText.isBlank()    -> hairPin.toString()
                     hairPin != null && markerText.isNotBlank() -> "${markerText.trim()}$hairPin"
                     markerText.isNotBlank()                    -> markerText
                     else                                       -> null
+                }*/
+                if (hairPin != null) {
+                    markerList.add(hairPin.toString())
                 }
-                if (finalMarker != null) {
+
+                if (markerList.isNotEmpty()) {
                     val myTimestamp = sharedScreenModel.tuoTimestamps.value.getOrElse(globalIndex) { 0L }
-//                    println("MetaData[$globalIndex] marker='$finalMarker' hairpin=$hairPin")
+//                    println("MetaData[$globalIndex] marker='${markerList.joinToString(", ")}' hairpin=$hairPin")
                     MidiMarkers(
                         myTimestamp,
                         globalIndex,
                         oneTUO.pTemplate.template,
                         oneTUO.pTemplate.lastCalledMarker,
-                        finalMarker,
+                        markerList,
                         oneTUO.prevTUO?.pTemplate?.template ?: "",
                         oneTUO.sep0,
                         oneTUO.tuNotes.getOrNull(1).toString()
@@ -697,7 +703,6 @@ fun LazyVerticalGridTUO(
     var emmentaler = FontFamily(Font(Res.font.Emmentaler))
     var ptSerifBoldItalic = FontFamily(Font(Res.font.PT_Serif_Bold_Italic))
     var ptSerif = FontFamily(Font(Res.font.PTSerif_Bold))
-    var markerFontFamily: FontFamily = FontFamily.Default
 
     val textMeasurer = rememberTextMeasurer()
     val containerWidthDp = gridWidthDp / gridColumnCount
@@ -764,18 +769,17 @@ fun LazyVerticalGridTUO(
                                 if (TimeUnitObject._hasMarker) {
                                     val lineHeight = 20.sp
                                     val density = LocalDensity.current
-                                    val lineHeightDp : Dp = with(density) {
+                                    val lineHeightDp: Dp = with(density) {
                                         lineHeight.toDp()
                                     }
-                                    var markerFontSize: Float = MaterialTheme.typography.titleMedium.fontSize.value
                                     var fontStyle = FontStyle.Normal
                                     var fontWeight = FontWeight.Normal
                                     val hairPinSymbol = tuo.hasHairPin()
-                                    val yHeight = with(density) { lineHeightDp.toPx()}
+                                    val yHeight = with(density) { lineHeightDp.toPx() }
 
                                     if (tuo.isTriolet()) {
                                         Canvas(modifier = Modifier.fillMaxSize()) {
-                                            val arcWidth = with(density) { size.width * 0.75f}
+                                            val arcWidth = with(density) { size.width * 0.75f }
                                             drawArc(
                                                 color = FEUFAROO_TRIOLET_COLOR,
                                                 startAngle = 200f,
@@ -792,26 +796,26 @@ fun LazyVerticalGridTUO(
 //                                        println("LastHairpin: ${TimeUnitObject.lastHairPinSymbol} ${TimeUnitObject.lastHairPinStart}")
                                         val hairPinStart = TimeUnitObject.lastHairPinStart
                                         val lastHairPinSymbol = TimeUnitObject.lastHairPinSymbol
-                                        val hairPinStartLine: Int  = (hairPinStart - 1) / gridColumnCount
+                                        val hairPinStartLine: Int = (hairPinStart - 1) / gridColumnCount
                                         val hairPinEndLine: Int = (tuo.numBlock - 1) / gridColumnCount
 //                                        if (hairPinStartLine == hairPinEndLine) {
-                                            Canvas(
-                                                modifier = Modifier.fillMaxSize()
-                                            ) {
-                                                val xStart = if (lastHairPinSymbol == '>') -size.width * (tuo.numBlock - hairPinStart) else size.width/2
-                                                val xEnd = if (lastHairPinSymbol == '>') size.width/2 else -size.width * (tuo.numBlock - hairPinStart)
+                                        Canvas(
+                                            modifier = Modifier.fillMaxSize()
+                                        ) {
+                                            val xStart = if (lastHairPinSymbol == '>') -size.width * (tuo.numBlock - hairPinStart) else size.width / 2
+                                            val xEnd = if (lastHairPinSymbol == '>') size.width / 2 else -size.width * (tuo.numBlock - hairPinStart)
                                             drawLine(
                                                 Color.DarkGray,
-                                                start = Offset(x=xStart, y=0f),
-                                                end = Offset(xEnd, yHeight/2)
+                                                start = Offset(x = xStart, y = 0f),
+                                                end = Offset(xEnd, yHeight / 2)
                                             )
-                                                drawLine(
-                                                    Color.DarkGray,
-                                                    start = Offset(xStart, yHeight),
-                                                    end = Offset(xEnd, yHeight/2)
-                                                )
-                                            }
-                                            TimeUnitObject.endHairPin()
+                                            drawLine(
+                                                Color.DarkGray,
+                                                start = Offset(xStart, yHeight),
+                                                end = Offset(xEnd, yHeight / 2)
+                                            )
+                                        }
+                                        TimeUnitObject.endHairPin()
 //                                        }
 
                                     }
@@ -821,36 +825,55 @@ fun LazyVerticalGridTUO(
                                     // @todo pTemplate.markerToString retourne les marqueurs comme une seule chaîne
                                     // problème si template = $QD:,-$QD
                                     tuo.pTemplate.resetCalledMarker()
-                                    val text = tuo.pTemplate.markerToString()
-                                    val musicForPtSerifBIRegex = Regex("""^(Largh\.|Grave|Largo|Lento|Adagio|And\.|Andantino|Mod\.|Moderato|Alleg\.|All\.|Viv\.|Vivacissimo|Presto|Prestiss\.|accel\.|rit\.|rall\.|riten\.|string\.|allarg\.|a tempo|Tempo I|rubato|meno mosso|più mosso|cres\.|<|decresc\.|dim\.|>|rfz|fp|pf|sub\.p|sub\.f)""", RegexOption.IGNORE_CASE)
-                                    val musicForEmmentRegex = Regex("""\b(ppp|pp|mp|mf|fff|ff|p|f|sfz|sf|fz|rfz|fp|pf)\b""", RegexOption.IGNORE_CASE)
 
-                                    when {
-                                        musicForPtSerifBIRegex.containsMatchIn(text) -> {
-                                            markerFontSize = MaterialTheme.typography.titleMedium.fontSize.value
-                                            markerFontFamily = ptSerifBoldItalic
-                                        }
-                                        musicForEmmentRegex.containsMatchIn(text) -> {
-                                            markerFontSize = MaterialTheme.typography.titleMedium.fontSize.value+11
-                                            markerFontFamily = emmentaler
-                                        }
-                                        else -> {
-                                            markerFontFamily = ptSerif
+                                    val musicForPtSerifBIRegex = Regex("""^(Largh\.|Grave|Largo|Lento|Adagio|And\.|Andantino|Mod\.|Moderato|Alleg\.|All\.|Viv\.|Vivacissimo|Presto|Prestiss\.|accel\.|rit\.|rall\.|riten\.|string\.|allarg\.|a tempo|Tempo I|rubato|meno mosso|più mosso|cres\.|<|decresc\.|dim\.|>|rfz|fp|pf|sub\.p|sub\.f)""",RegexOption.IGNORE_CASE)
+                                    val musicForEmmentRegex = Regex("""^(ppp|pp|mp|mf|fff|ff|p|f|sfz|sf|fz|rfz|fp|pf)\b""",RegexOption.IGNORE_CASE)
+
+                                    val markerList = tuo.pTemplate.markerToList()
+                                    Row(
+                                        modifier = Modifier.wrapContentSize(unbounded = true, align = Alignment.CenterStart),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        markerList.forEach { marker ->
+                                            Column {
+                                                var markerFontFamily: FontFamily = FontFamily.Default
+                                                var markerFontSize: Float = MaterialTheme.typography.titleMedium.fontSize.value
+
+                                                when {
+                                                    musicForPtSerifBIRegex.matches(marker) -> {
+                                                        markerFontSize = MaterialTheme.typography.titleMedium.fontSize.value
+                                                        markerFontFamily = ptSerifBoldItalic
+                                                    }
+
+                                                    musicForEmmentRegex.matches(marker) -> {
+                                                        markerFontSize = MaterialTheme.typography.titleMedium.fontSize.value + 11
+                                                        markerFontFamily = emmentaler
+                                                    }
+
+                                                    else -> {
+                                                        markerFontFamily = ptSerif
+                                                    }
+                                                }
+                                                Text(
+                                                    text = marker,
+                                                    modifier = Modifier
+                                                        .wrapContentSize(unbounded = true, align = Alignment.CenterStart,),
+                                                    softWrap = false,
+                                                    maxLines = 1,
+                                                    fontStyle = fontStyle,
+                                                    fontWeight = FontWeight.Bold,
+                                                    style = MaterialTheme.typography.titleMedium.copy(
+                                                        color = MaterialTheme.colorScheme.onSecondary,
+                                                        fontSize = markerFontSize.sp,
+                                                        fontFamily = markerFontFamily
+                                                    )
+                                                )
+                                                if (marker != markerList.last()) {
+                                                    Spacer(modifier = Modifier.width(2.dp))
+                                                }
+                                            }
                                         }
                                     }
-                                    Text(text =  text,
-                                        modifier = Modifier
-                                        .wrapContentSize(unbounded = true, align = Alignment.CenterStart,),
-                                        softWrap = false,
-                                        maxLines = 1,
-                                        fontStyle = fontStyle,
-                                        fontWeight = FontWeight.Bold,
-                                        style = MaterialTheme.typography.titleMedium.copy(
-                                            color = MaterialTheme.colorScheme.onSecondary,
-                                            fontSize = markerFontSize.sp,
-                                            fontFamily = markerFontFamily
-                                        )
-                                    )
                                 }
                             }
                         }
@@ -1053,6 +1076,7 @@ fun LazyVerticalGridTUO(
                                             globalIndex = globalIndex,
                                             isEditable = canEdit,
                                             canAdd = canAdd,
+                                            sharedScreenModel = sharedScreenModel,
                                             onDismiss = {
                                                 showAddDialog = false
                                                 showDetailDialog = false

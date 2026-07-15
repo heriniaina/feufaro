@@ -23,6 +23,7 @@ import mg.dot.feufaro.data.getCombinedList
 import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.midi.FMediaPlayer
 import mg.dot.feufaro.solfa.TUOEditState
+import mg.dot.feufaro.solfa.getAllMarker
 import mg.dot.feufaro.viewmodel.MidiMarkers
 import java.io.File
 
@@ -430,120 +431,170 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun getTotalGridCount(): Int {
         return _tuoList.value.drop(1).size - 1
     }
+
+    fun parseMarkers(rawText: String): MutableList<String> {
+        val tokens = mutableListOf<String>()
+        if (rawText.isBlank()) return tokens
+
+        var remaining = rawText.replace(",", " ")
+            .replace(Regex("""\b(DC)\b""", RegexOption.IGNORE_CASE), "D.C.")
+            .replace(Regex("""\b(DS)\b""", RegexOption.IGNORE_CASE), "D.S.")
+            .replace(Regex("""(D\.?C\.?)\s*(Fin)""", RegexOption.IGNORE_CASE), "D.C.Fin")
+            .replace(Regex("""(D\.?S\.?)\s*(Fin)""", RegexOption.IGNORE_CASE), "D.S.Fin")
+            .replace(Regex("""(D\.?C\.?)\s*(al\s*Coda)""", RegexOption.IGNORE_CASE), "D.C.alCoda")
+            .replace(Regex("""(D\.?S\.?)\s*(al\s*Coda)""", RegexOption.IGNORE_CASE), "D.S.alCoda")
+
+        val allStaticMarkers = getAllMarker()
+
+        val tempoRegex = Regex("""^(♩\s*=\s*\d+)""", RegexOption.IGNORE_CASE)
+        val modulaRegex = Regex("""^(D(?:ô|o)?\s*dia\s*(?:C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B))""", RegexOption.IGNORE_CASE)
+
+        //  Lexer
+        while (remaining.isNotEmpty()) {
+            remaining = remaining.trimStart()
+            if (remaining.isEmpty()) break
+
+            val tempoMatch = tempoRegex.find(remaining)
+            if (tempoMatch != null) {
+                tokens.add(tempoMatch.value)
+                remaining = remaining.substring(tempoMatch.value.length)
+                continue
+            }
+
+            val modulaMatch = modulaRegex.find(remaining)
+            if (modulaMatch != null) {
+                tokens.add(modulaMatch.value)
+                remaining = remaining.substring(modulaMatch.value.length)
+                continue
+            }
+
+            val matchedMarker = allStaticMarkers.find { remaining.startsWith(it, ignoreCase = true) }
+            if (matchedMarker != null) {
+                tokens.add(matchedMarker)
+                remaining = remaining.substring(matchedMarker.length)
+            } else {
+                val unknownChunk = remaining.takeWhile { !it.isWhitespace() }
+                tokens.add(unknownChunk)
+                remaining = remaining.substring(unknownChunk.length)
+            }
+        }
+
+//        println("Sortie: ${tokens.joinToString(" | ")}")
+        return tokens
+    }
+
     fun updateAndFinalizeMidiData(rawList: List<MidiMarkers>) {
 //        val timestamps = _tuoTimestamps.value
         val tuos = _tuoList.value.drop(1)
 
         val finalizedList = rawList.map { marker ->
-            var markerText = marker.marker
-            val index = marker.gridIndex ?: 0 // On utilise l'index passé par l'UI
-            val isNearEnd = index >= (tuos.size - 2)
+            val originalMarker = marker.marker
+            var currentMarker = marker
 
-            val isDC = markerText.contains(Regex("""D\.?C\.?"""))
-            val isDS = markerText.contains(Regex("""D\.?S\.?"""))
-            val isFarany = markerText.trim().contains(Regex("""^(fine|fin|farany|end)$""", RegexOption.IGNORE_CASE))
-            val isRit = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
+            var newGridIndex = marker.gridIndex ?: 0
+            val newMarkerList = mutableListOf<String>()
 
-            var resultMarker: MidiMarkers = marker
-            if(isFarany) {
-                var forwardIndex = index
-                while (forwardIndex < tuos.size) {
-                    val sep = tuos.getOrNull(forwardIndex)?.sep0 ?: ""
-                    if (sep == "/") {
-                        resultMarker = marker.copy(
-                            gridIndex = forwardIndex - 1,
-                            marker = "Farany_GROUP_PART"
-                        )
-                        println("Farany finalisé : grille $index → ${forwardIndex - 1}")
-                        break
-                    }
-                    forwardIndex++
-                }
-            } else if (isDC) {
-                var forwardIndex = index
-                while (forwardIndex < tuos.size) {
-                    val currentTuo = tuos.getOrNull(forwardIndex)
-                    val currentNote = currentTuo?.tuNotes?.getOrNull(1)?.toString() ?: ""
-                    val currentSep = currentTuo?.sep0 ?: ""
+            originalMarker.forEach { markerText->
+                val index = marker.gridIndex ?: 0 // On utilise l'index passé par l'UI
+                val isNearEnd = index >= (tuos.size - 2)
+//                println("MARKERS:> $markerText\n")
 
-//                    println("Je suis sur $forwardIndex note $currentNote Sep $currentSep \t condition: ${(currentNote == "―")} || ${(currentSep == "/")}")
-                    // Tant que fin de mesure
-                    if (currentSep == "/") {
-                        resultMarker = marker.copy(
-                            gridIndex = forwardIndex-1,
-                            marker = "${markerText.trim()}_GROUP_PART"
-                        )
-                        break
-                    }
-                    forwardIndex++
-                }
+                val isDC = markerText.contains(Regex("""D\.?C\.?"""))
+                val isDS = markerText.contains(Regex("""D\.?S\.?"""))
+                val isFarany = markerText.trim().contains(Regex("""^(fine|fin|farany|end)$""", RegexOption.IGNORE_CASE))
+                val isRit = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
+                val isRall = Regex("""rall\.?|rallent\.?|rallentando""", RegexOption.IGNORE_CASE)
 
-            } else if (isDS && isNearEnd) {
-                val currentNote = tuos.getOrNull(index)?.tuNotes?.getOrNull(1)?.toString() ?: ""
-                val nextNote = tuos.getOrNull(index + 1)?.tuNotes?.getOrNull(1)?.toString() ?: ""
-
-                // Cas où le marker et la note suivante sont vides
-                val isEmptySituation = currentNote.trim().isEmpty() && nextNote.trim().isEmpty()
-
-                if (isEmptySituation) {
-                    // vers arrière une note non vide
-                    var backwardIndex = index - 1
-                    while (backwardIndex >= 0) {
-                        val note = tuos.getOrNull(backwardIndex)?.tuNotes?.getOrNull(1)?.toString() ?: ""
-                        if (note.trim().isNotEmpty()) {
-                            val cleanText = if (markerText.trim() == "DSFin") "DS" else markerText.trim()
-
-                            resultMarker = marker.copy(
-                                gridIndex = backwardIndex,
-                                marker = "${cleanText}_GROUP_PART"
-                            )
-                            break
-                        }
-                        backwardIndex--
-                    }
-                } else {
-                    // vers avant le séparateur "/"
+                if (isFarany) {
                     var forwardIndex = index
                     while (forwardIndex < tuos.size) {
-                        val sep = tuos.getOrNull(forwardIndex)?.sep0 ?: ""
-                        if (sep == "/") {
-                            val cleanText = if (markerText.trim() == "DSFin") "DS" else markerText.trim()
-
-                            resultMarker = marker.copy(
-                                gridIndex = forwardIndex,
-                                marker = "${cleanText}_GROUP_PART"
-                            )
+                        if (tuos.getOrNull(forwardIndex)?.sep0 == "/") {
+                            newGridIndex = forwardIndex - 1
+                            newMarkerList.add("Farany_GROUP_PART")
                             break
                         }
                         forwardIndex++
                     }
-                }
-            } else if(isRit.containsMatchIn(markerText)) {
-                var forwardIndex = index + 1
-                var foundSeparator = false
-
-                while (forwardIndex < tuos.size) {
-                    val sep = tuos.getOrNull(forwardIndex)?.sep0 ?: ""
-                    if (sep == "/") {
-                        resultMarker = marker.copy(
-                            gridIndex = index,
-                            lastCallerMarker = forwardIndex - 1,
-                            marker = "Ritenuto"
-                        )
-                        println("Rit finalisé : grille $index → ${forwardIndex - 1}")
-                        foundSeparator = true
-                        break
+                    println("Farany finalisé : grille $index → ${forwardIndex - 1}")
+                } else if (isDC) {
+                    var found = false
+                    var forwardIndex = index
+                    while (forwardIndex < tuos.size) {
+                        if (tuos.getOrNull(forwardIndex)?.sep0 == "/") {
+                            newGridIndex = forwardIndex - 1
+                            newMarkerList.add("${markerText.trim()}_GROUP_PART")
+                            println("DC gp finalisé grille $newGridIndex")
+                            found = true
+                            break
+                        }
+                        forwardIndex++
                     }
-                    forwardIndex++
+                    if (!found) {
+                        newMarkerList.add(markerText)
+                    }
+                } else if (isDS && isNearEnd) {
+                    val currentNote = tuos.getOrNull(index)?.tuNotes?.getOrNull(1)?.toString() ?: ""
+                    val nextNote = tuos.getOrNull(index + 1)?.tuNotes?.getOrNull(1)?.toString() ?: ""
+
+                    if (currentNote.isBlank() && nextNote.isBlank()) {
+                        var backwardIndex = index - 1
+                        while (backwardIndex >= 0) {
+                            if (tuos.getOrNull(backwardIndex)?.tuNotes?.getOrNull(1)?.toString()?.isNotBlank() == true) {
+                                newGridIndex = backwardIndex
+                                newMarkerList.add("${if (markerText.trim() == "DSFin") "DS" else markerText.trim()}_GROUP_PART")
+                                println("DS finalisé grille $newGridIndex")
+                                break
+                            }
+                            backwardIndex--
+                        }
+                    } else {
+                        var forwardIndex = index
+                        while (forwardIndex < tuos.size) {
+                            if (tuos.getOrNull(forwardIndex)?.sep0 == "/") {
+                                newGridIndex = forwardIndex
+                                newMarkerList.add("${if (markerText.trim() == "DSFin") "DS" else markerText.trim()}_GROUP_PART")
+                                println("DS gp finalisé grille $newGridIndex")
+                                break
+                            }
+                            forwardIndex++
+                        }
+                    }
+                } else if (isRit.containsMatchIn(markerText)) {
+                    var forwardIndex = index + 1
+                    while (forwardIndex < tuos.size) {
+                        if (tuos.getOrNull(forwardIndex)?.sep0 == "/") {
+                            currentMarker = currentMarker.copy(lastCallerMarker = forwardIndex - 1)
+                            newMarkerList.add("Ritenuto")
+                            break
+                        }
+                        forwardIndex++
+                    }
+                    println("Rit finalisé : grille $index → ${forwardIndex - 1}")
+
+                } else if (isRall.containsMatchIn(markerText)) {
+                    var forwardIndex = index + 1
+                    while (forwardIndex < tuos.size) {
+                        if (tuos.getOrNull(forwardIndex)?.sep0 == "/") {
+                            currentMarker = currentMarker.copy(lastCallerMarker = forwardIndex - 1)
+                            newMarkerList.add("Rallentando")
+                            break
+                        }
+                        forwardIndex++
+                    }
+                    println("Rall finalisé : grille $index → ${forwardIndex - 1}")
+
+                } else {
+                    newMarkerList.add(markerText)
                 }
-            } else {
-                marker
             }
-            resultMarker
+            currentMarker.copy(
+                gridIndex = newGridIndex,
+                marker = newMarkerList
+            )
         }
 
         _midiMarkersList.value = finalizedList
-        println("Markers finalisés et mis à jour : ${finalizedList.size}")
+        println("Markers finalisés et mis à jour : ${finalizedList.size} ${finalizedList.joinToString(", ")}")
     }
 
     private val _tuoEditState = MutableStateFlow<TUOEditState?>(null)
@@ -709,6 +760,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun setStanza(theStanza: Int) {
         try {
             _stanza.value = theStanza
+            _showMidiCtrl.value = false
         } catch (e: NumberFormatException) {
             _stanza.value = 0
         }
@@ -758,28 +810,33 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
     fun getHairPins(): List<HairPinData> {
         val allMarkers = _midiMarkersList.value
+
+        fun isStartToken(s: String): Boolean {
+            val m = s.trim()
+            return m == "<" ||
+                    m == ">" ||
+                    m.contains("cres", ignoreCase = true) ||
+                    m.contains("dim", ignoreCase = true)
+        }
         val starts = allMarkers
-            .filter {
-                val m = it.marker.trim()
-                m == "<" ||
-                m == ">" ||
-                m.contains("cres", ignoreCase = true) ||
-                m.contains("dim",  ignoreCase = true)
+            .filter { markerObj ->
+                markerObj.marker.any { isStartToken(it) }
             }
             .sortedBy { it.gridIndex }
         val ends = allMarkers
-            .filter { it.marker.trim().endsWith("=") }
+            .filter { markerObjt ->
+                markerObjt.marker.any { it.trim().endsWith("=") }
+            }
             .sortedBy { it.gridIndex }
             .toMutableList()
 
 //        println("HairPins starts: ${starts.size} | ends: ${ends.size}")
         return starts.mapNotNull { start ->
             val startGrid = start.gridIndex ?: return@mapNotNull null
-            val symbol    = when {
-                start.marker.trim() == "<" -> '<'
-                start.marker.trim() == ">" -> '>'
-                start.marker.contains("cres", ignoreCase = true) -> '<'
-                start.marker.contains("dim",  ignoreCase = true) -> '>'
+            val startString = start.marker.firstOrNull { isStartToken(it) } ?: return@mapNotNull null
+            val symbol = when {
+                startString.contains("<") || startString.contains("cres", ignoreCase = true) -> '<'
+                startString.contains(">") || startString.contains("dim", ignoreCase = true) -> '>'
                 else -> return@mapNotNull null
             }
 

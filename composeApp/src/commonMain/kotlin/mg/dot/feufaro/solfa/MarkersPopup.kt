@@ -7,27 +7,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.RemoveCircleOutline
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +37,13 @@ data class MarkerGroup(
     val markers: List<Marker>
 )
 
+fun getAllMarker(): List<String> {
+    return markerGroups
+        .flatMap { group -> group.markers }
+        .map { marker -> marker.abbr }
+        .filter { it != "♩=" && it != "Dô dia" }
+        .sortedByDescending { it.length }
+}
 private val markerGroups = listOf(
     MarkerGroup(
         title = "Nuances",
@@ -71,6 +63,8 @@ private val markerGroups = listOf(
             Marker("dim.", "Diminuendo"),
             Marker(">", "Decrescendo"),
 
+            Marker("poco", "Un peu (modifie la nuance suivante)"),
+            Marker("organa", "Style ornementé"),
             Marker("sf", "Accent soudain"),
             Marker("sfz", "Sforzato"),
             Marker("fz", "Forzando"),
@@ -106,11 +100,11 @@ private val markerGroups = listOf(
             Marker("string.", "Presser le tempo"),
             Marker("♩=", "Changement tempo", canEditValue = true, defaultValue = "60"),
             Marker("allarg.", "Élargir le tempo"),
-            Marker("a tempo", "Retour au tempo initial"),
+            Marker("a_tempo", "Retour au tempo initial"),
             Marker("Tempo I", "Retour au premier tempo"),
             Marker("rubato", "Tempo libre"),
-            Marker("meno mosso", "Moins rapide"),
-            Marker("più mosso", "Plus rapide")
+            Marker("meno_mosso", "Moins rapide"),
+            Marker("più_mosso", "Plus rapide")
         )
     ),
 
@@ -118,16 +112,19 @@ private val markerGroups = listOf(
         title = "Reprises",
         markers = listOf(
             Marker("D.C.", "Da Capo"),
-            Marker("D.C. Fin", "Retour au début jusqu'à Fine"),
-            Marker("D.C. al Coda", "Retour au début puis aller à la Coda"),
+            Marker("D.C.Fin", "Retour au début jusqu'à Fine"),
+            Marker("D.C.alCoda", "Retour au début puis aller à la Coda"),
             Marker("D.S.", "Retour au Segno"),
             Marker("End", "Fin"),
-            Marker("D.S. Fin", "Retour au Segno jusqu'à Fine"),
+            Marker("D.S.Fin", "Retour au Segno jusqu'à Fine"),
             Marker("Farany", "Fin"),
             Marker("$", "Segno"),
             Marker("Fine", "Fin"),
+            Marker("Fiverenana", "Réfrain"),
+            Marker("Isan\'andininy", "Réfrain"),
+            Marker("Fine", "Fin"),
             Marker("𝄌", "Coda"),
-            Marker("To Coda", "Aller à la Coda"),
+            Marker("To_Coda", "Aller à la Coda"),
             Marker("||:", "Début de reprise"),
             Marker(":||", "Fin de reprise"),
             Marker("Bis", "Rejouer")

@@ -48,9 +48,6 @@ fun Settings(
 ) {
     var isDynamicEnabled by remember { mutableStateOf(Dynamic.isGloballyEnabled) }
     var refreshTrigger by remember { mutableStateOf(0) }
-    var expandedGeneral by remember { mutableStateOf(true) }
-    var expandedPrint by remember { mutableStateOf(false) }
-    var expandedAudio by remember { mutableStateOf(false) }
     val isFullScreenEnabled by sharedScreenModel.isFullScreen.collectAsState()
     val platform = getPlatform()
     val isAndroid = platform.name.startsWith("Android")
@@ -72,6 +69,16 @@ fun Settings(
 
     var emmentaler = FontFamily(Font(Res.font.Emmentaler))
     val player = sharedScreenModel.mediaPlayer
+    var expandedAudio by remember { mutableStateOf(player?.getCurrentPosition() != 0L) }
+    var expandedGeneral by remember { mutableStateOf(true) }
+    var expandedPrint by remember { mutableStateOf(false) }
+
+    fun openExclusive(target: String) {
+        expandedGeneral = (target == "General")
+        expandedPrint = (target == "Print")
+        expandedAudio = (target == "Audio")
+    }
+
     val instruments = remember { player?.getAvalaibleInstruments() ?: emptyList() }
     var globalInstrumentProgram by remember {
         mutableStateOf(player?.getVoiceInstrument() ?: 1)
@@ -117,7 +124,9 @@ fun Settings(
                 SettingsAccordion(
                     title = "Paramètres Général",
                     isExpanded = expandedGeneral,
-                    onToggle = { expandedGeneral = !expandedGeneral }
+                    onToggle = {
+                        openExclusive("General")
+                    }
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp),
@@ -327,7 +336,9 @@ fun Settings(
                 SettingsAccordion(
                     title = "Paramètres Impression",
                     isExpanded = expandedPrint,
-                    onToggle = { expandedPrint = !expandedPrint }
+                    onToggle = {
+                        openExclusive("Print")
+                    }
                 ) {
                     Column(
                         modifier = Modifier.padding(8.dp),
@@ -346,7 +357,9 @@ fun Settings(
                 SettingsAccordion(
                     title = "Paramètres Audio & Nuances",
                     isExpanded = expandedAudio,
-                    onToggle = { expandedAudio = !expandedAudio }
+                    onToggle = {
+                        openExclusive("Audio")
+                    }
                 ) {
                     Column(modifier = Modifier.padding(top = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp)

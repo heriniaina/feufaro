@@ -255,214 +255,255 @@ actual class FMediaPlayer actual constructor(
         val ritRegex = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
         val rallRegex = Regex("""rall\.?|rallent\.?|rallentando""", RegexOption.IGNORE_CASE)
 
-        metadataList.forEach { (timestamp, gridIndex, template, lastCallerMarker, marker, noteBefore, separat, note) ->
-            val currentIndex = gridIndex ?: 0
+        metadataList.forEach { midiMarker ->
+            val currentIndex = midiMarker.gridIndex ?: 0
+            val markerList = midiMarker.marker
+            val last_grid = sharedScreenModel.getTotalGridCount()
+            val hairPins = sharedScreenModel.getHairPins()
 
             val dsRegex = Regex("""D\.?S\.?""")
             val dcRegex = Regex("""D\.?C\.?""")
             val dsGPattern = Regex("""D\.?S\.?_GROUP_PART""")
             val dcGPattern = Regex("""D\.?C\.?_GROUP_PART""")
+            val finReg    = Regex("""(fine|fin|farany|end)""", RegexOption.IGNORE_CASE)
 
-            val last_grid = sharedScreenModel.getTotalGridCount()
-            val hairPins = sharedScreenModel.getHairPins()
-            when {
-                // segno
-                marker.contains("$") -> {
-                    lastSegno = currentIndex
-                    println("Cible ($) mémorisée au $lastSegno")
-                }
-                // Point d'orgue
-                marker.contains("\uD834\uDD10") -> {
-                    val beat = if(note.contains('•')) 2 else 1 // demi-ton sur .) ou non
-                    navigationSteps.add(
-                        FMediaPlayer.NavigationStep(
-                            marker,
-                            currentIndex,
-                            isHold = true,
-                            beatInDC = beat
-                        )
-                    )
-                    println("Point d'orgue (\uD834\uDD10) mémorisée au grille n° $gridIndex")
-                }
-                // Rit ...
-                ritRegex.containsMatchIn(marker) -> {
-                    val endGrid = if(lastCallerMarker == 0) last_grid else lastCallerMarker
-
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker = marker,
-                            gridIndex = currentIndex,
-                            isTempoChange = true,
-                            tempoType = "rit",
-                            endGridForTempo = endGrid,
-                            targetTempoMultiplier = 0.55f // 55% du tempo initial
-                        )
-                    )
-                    println("Ritardando mémorisé à grille $currentIndex jusqu'à $endGrid")
-                }
-                rallRegex.containsMatchIn(marker) -> {
-                    val endGrid = last_grid
-
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker = marker,
-                            gridIndex = currentIndex,
-                            isTempoChange = true,
-                            tempoType = "rall",
-                            endGridForTempo = endGrid,
-                            targetTempoMultiplier = 0.50f // 50% du tempo initial
-                        )
-                    )
-                    println("Rallentando mémorisé à grille $currentIndex jusqu'à $endGrid")
-                }
-                // DS
-                dsGPattern.matches(marker.trim())-> {
-                    val target = if (lastSegno > 0) lastSegno else 0
-                    var indx = if((last_grid - currentIndex) <= 0) {
-                        currentIndex - 1
-                    } else currentIndex
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker,
-                            gridIndex = indx,
-                            targetGrid = target,
-                        )
-                    )
-                    println("Lien créé : $marker à grille n° $indx vers cible $target ........")
-                }
-                dsRegex.matches(marker.trim()) || marker == "DSFin" -> {
-                    val target = if (lastSegno > 0) lastSegno else 0
-
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker,
-                            currentIndex,
-                            targetGrid =  target
-                        ))
-                    println("Lien DS créé : Saut immédiat à $gridIndex vers Segno $target")
-                }
-
-                // DC
-                dcGPattern.matches(marker.trim()) -> {
-                    val indx = if((last_grid - currentIndex) <= 0) {
-                        currentIndex - 1
-                    } else currentIndex
-//                    println("monn index est $indx car dernier est $last_grid et curr $currentIndex")
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker,
-                            indx,
-                            targetGrid = 0
-                        )
-                    )
-                    println("Lien créé : $marker à $indx vers cible 0 ")
-                }
-                (dcRegex.matches(marker.trim()) && !marker.contains("DC_GROUP_PART")) -> {
-                    println("dernier grille $last_grid")
-                    var indx = if((last_grid - currentIndex) <= 0) {
-                        currentIndex /*- 1*/
-                    } else currentIndex
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker,
-                            indx,
-                            targetGrid = 0
-                        )
-                    )
-                    println("Lien DC créé : $marker à $indx vers le début")
-                }
-
-                // Farany
-                marker.trim().equals("Farany_GROUP_PART", ignoreCase = true) -> {
-                    val hasDcAfter = metadataList.any { (_, gi, _, _, mk, _, _, _) ->
-                        (gi ?: 0) > currentIndex &&
-                                (dcGPattern.matches(mk.trim()) ||
-                                        dcRegex.matches(mk.trim()))
+            markerList.forEach { marker ->
+                val mTrim = marker.trim()
+                when {
+                    // segno
+                    marker.contains("$") -> {
+                        lastSegno = currentIndex
+                        println("Cible ($) mémorisée au $lastSegno")
                     }
-                    if (hasDcAfter) {
+                    // Point d'orgue
+                    marker.contains("\uD834\uDD10") -> {
+                        val beat = if (midiMarker.note.contains('•')) 2 else 1 // demi-ton sur .) ou non
                         navigationSteps.add(
-                            NavigationStep(
-                                marker    = marker,
-                                gridIndex = currentIndex,
-                                targetGrid = last_grid,
-                                isFin  = true,
-                                finActive = false
+                            FMediaPlayer.NavigationStep(
+                                marker,
+                                currentIndex,
+                                isHold = true,
+                                beatInDC = beat
                             )
                         )
-                        println("Farany mémorisé à la grille $currentIndex")
+                        println("Point d'orgue (\uD834\uDD10) mémorisée au grille n° ${midiMarker.gridIndex}")
                     }
-                }
-                // velocité
-                extractDynamic(marker) != null && marker.trim() != "=" -> {
-                    val dyn = extractDynamic(marker) ?: return@forEach
-                    lastFactor = when (dyn) {
-                        Dynamic.MF -> 1.0f
-                        else       -> dyn.factor
-                    }
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker = marker,
-                            gridIndex = currentIndex,
-                            dynamic = dyn
+                    // Rit ...
+                    ritRegex.containsMatchIn(marker) -> {
+                        val endGrid = if (midiMarker.lastCallerMarker == 0) last_grid else midiMarker.lastCallerMarker
+
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker = marker,
+                                gridIndex = currentIndex,
+                                isTempoChange = true,
+                                tempoType = "rit",
+                                endGridForTempo = endGrid,
+                                targetTempoMultiplier = 0.55f // 55% du tempo initial
+                            )
                         )
-                    )
-                    println("Dynamique '${dyn.label}' (vel=${dyn.velocity}) mémorisée à la grille $currentIndex")
-                }
-                // Soufflet
-                marker.trim() == "<" || marker.trim() == ">" ||
-                        marker.trim().contains("cres", ignoreCase = true) ||
-                        marker.trim().contains("dim",  ignoreCase = true) -> {
-                    val symbol = when {
-                        marker.trim() == "<" -> '<'
-                        marker.trim() == ">" -> '>'
-                        marker.trim().contains("cres", ignoreCase = true) -> '<'
-                        marker.trim().contains("dim",  ignoreCase = true) -> '>'
-                        else -> return@forEach
+                        println("Ritardando mémorisé à grille $currentIndex jusqu'à $endGrid")
                     }
-                    val pair   = hairPins.find { it.startGrid == currentIndex } ?: return@forEach
+                    rallRegex.containsMatchIn(marker) -> {
+                        val endGrid = last_grid
 
-                    val dynBefore = navigationSteps
-                        .filter { it.dynamic != null && it.gridIndex <= currentIndex }
-                        .maxByOrNull { it.gridIndex }?.dynamic ?: Dynamic.MF
-
-                    val dynAfter = metadataList
-                        .filter { (_, gi, _, _, mk, _, _, _) ->
-                            (gi ?: 0) >= pair.endGrid && Dynamic.entries.any { d -> d.label == mk.trim() }
-                        }
-                        .minByOrNull { it.gridIndex ?: 0 }
-                        ?.let { m -> Dynamic.entries.find { d -> d.label == m.marker.trim() } }
-
-                    val explicitDynAfter = metadataList
-                        .filter { (_, gi, _, _, mk, _, _, _) ->
-                            (gi ?: 0) >= pair.endGrid &&
-                                    extractDynamic(mk) != null
-                        }
-                        .minByOrNull { it.gridIndex ?: 0 }
-                        ?.let { m -> extractDynamic(m.marker) }
-
-                    val fromFactor = lastFactor
-                    val toFactor   = when {
-                        explicitDynAfter != null && symbol == '<' && explicitDynAfter.factor > fromFactor -> {
-                            explicitDynAfter.factor
-                        }
-                        explicitDynAfter != null && symbol == '>' && explicitDynAfter.factor < fromFactor -> {
-                            explicitDynAfter.factor
-                        }
-                        else -> nextDynamic(fromFactor, symbol)
-                    }
-                    lastFactor = toFactor
-
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker            = marker.trim(),
-                            gridIndex         = currentIndex,
-                            hairPin           = symbol,
-                            hairPinEndGrid    = pair.endGrid,
-                            hairPinFromFactor = fromFactor,
-                            hairPinToFactor   = toFactor
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker = marker,
+                                gridIndex = currentIndex,
+                                isTempoChange = true,
+                                tempoType = "rall",
+                                endGridForTempo = endGrid,
+                                targetTempoMultiplier = 0.50f // 50% du tempo initial
+                            )
                         )
-                    )
-                    println("NavigationStep HairPin '$symbol' : $currentIndex→${pair.endGrid} | ${fromFactor})→${toFactor})")
+                        println("Rallentando mémorisé à grille $currentIndex jusqu'à $endGrid")
+                    }
+                    // DS
+                    dsGPattern.matches(mTrim) -> {
+                        val target = if (lastSegno > 0) lastSegno else 0
+                        var indx = if ((last_grid - currentIndex) <= 0) {
+                            currentIndex - 1
+                        } else currentIndex
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker,
+                                gridIndex = indx,
+                                targetGrid = target,
+                            )
+                        )
+                        println("Lien créé : $marker à grille n° $indx vers cible $target ........")
+                    }
+
+                    dsRegex.matches(mTrim) || marker == "DSFin" -> {
+                        val target = if (lastSegno > 0) lastSegno else 0
+
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker,
+                                currentIndex,
+                                targetGrid = target
+                            )
+                        )
+                        println("Lien DS créé : Saut immédiat à ${midiMarker.gridIndex} vers Segno $target")
+                    }
+
+                    // DC
+                    dcGPattern.matches(mTrim) -> {
+                        val indx = if ((last_grid - currentIndex) <= 0) {
+                            currentIndex - 1
+                        } else currentIndex
+    //                    println("monn index est $indx car dernier est $last_grid et curr $currentIndex")
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker,
+                                indx,
+                                targetGrid = 0
+                            )
+                        )
+                        println("Lien créé : $marker à $indx vers cible 0 ")
+                    }
+
+                    (dcRegex.matches(mTrim) && !marker.contains("DC_GROUP_PART")) -> {
+                        println("dernier grille $last_grid")
+                        var indx = if ((last_grid - currentIndex) <= 0) {
+                            currentIndex /*- 1*/
+                        } else currentIndex
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker,
+                                indx,
+                                targetGrid = 0
+                            )
+                        )
+                        println("Lien DC créé : $marker à $indx vers le début")
+                    }
+
+                    // Farany
+                    finReg.containsMatchIn(mTrim) -> {
+                        val hasDcAfter = metadataList.any { m ->
+                            val after = (m.gridIndex ?: 0) > currentIndex
+
+                            println(
+                                "grid=${m.gridIndex}, current=$currentIndex, after=$after"
+                            )
+
+                            val hasMarker = m.marker.any { mk ->
+                                val value = mk.trim()
+                                val ok = dcGPattern.matches(value) || dcRegex.matches(value)
+                                println("marker=$value -> $ok")
+                                ok
+                            }
+
+                            println("after=$after, hasMarker=$hasMarker, result=${after && hasMarker}")
+
+                            after && hasMarker
+                        }
+                        if (hasDcAfter) {
+                            navigationSteps.add(
+                                NavigationStep(
+                                    marker = marker,
+                                    gridIndex = currentIndex,
+                                    targetGrid = last_grid,
+                                    isFin = true,
+                                    finActive = false
+                                )
+                            )
+                            println("Farany mémorisé à la grille $currentIndex")
+                        } else {
+                            val verse = sharedScreenModel.stanza.value
+                            val verses = sharedScreenModel.nbStanzas.value
+                            println("$verse == $verses")
+                            navigationSteps.add(
+                                NavigationStep(
+                                    marker="${marker}_STZ",
+                                    gridIndex = currentIndex,
+                                    isFin = true,
+                                    finActive = if(verse == verses) false else true
+                                )
+                            )
+                        }
+                    }
+                    // velocité
+                    extractDynamic(marker) != null && mTrim != "=" -> {
+                        val dyn = extractDynamic(marker) ?: return@forEach
+                        lastFactor = when (dyn) {
+                            Dynamic.MF -> 1.0f
+                            else -> dyn.factor
+                        }
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker = marker,
+                                gridIndex = currentIndex,
+                                dynamic = dyn
+                            )
+                        )
+                        println("Dynamique '${dyn.label}' (vel=${dyn.velocity}) mémorisée à la grille $currentIndex")
+                    }
+                    // Soufflet
+                    mTrim == "<" || mTrim == ">" ||
+                            mTrim.contains("cres", ignoreCase = true) ||
+                            mTrim.contains("dim", ignoreCase = true) -> {
+                        val symbol = when {
+                            mTrim == "<" -> '<'
+                            mTrim == ">" -> '>'
+                            mTrim.contains("cres", ignoreCase = true) -> '<'
+                            mTrim.contains("dim", ignoreCase = true) -> '>'
+                            else -> return@forEach
+                        }
+                        val pair = hairPins.find { it.startGrid == currentIndex } ?: return@forEach
+
+                        val dynBefore = navigationSteps
+                            .filter { it.dynamic != null && it.gridIndex <= currentIndex }
+                            .maxByOrNull { it.gridIndex }?.dynamic ?: Dynamic.MF
+
+                        val dynAfter = metadataList
+                            .filter { m -> (m.gridIndex ?: 0) >= pair.endGrid }
+                            .mapNotNull { m ->
+                                val label = m.marker.firstOrNull { mk -> Dynamic.entries.any { d -> d.label == mk.trim() } }
+                                val dynamic = label?.let { l -> Dynamic.entries.find { d -> d.label == l.trim() } }
+                                if (dynamic != null) (m.gridIndex ?: 0) to dynamic else null
+                            }
+                            .minByOrNull { it.first }
+                            ?.second
+
+
+                        val explicitDynAfter = metadataList
+                            .filter { m -> (m.gridIndex ?: 0) >= pair.endGrid }
+                            .mapNotNull { m ->
+                                val dynamic = m.marker.firstNotNullOfOrNull { mk -> extractDynamic(mk) }
+                                if (dynamic != null) (m.gridIndex ?: 0) to dynamic else null
+                            }
+                            .minByOrNull { it.first }
+                            ?.second
+
+
+                        val fromFactor = lastFactor
+                        val toFactor = when {
+                            explicitDynAfter != null && symbol == '<' && explicitDynAfter.factor > fromFactor -> {
+                                explicitDynAfter.factor
+                            }
+
+                            explicitDynAfter != null && symbol == '>' && explicitDynAfter.factor < fromFactor -> {
+                                explicitDynAfter.factor
+                            }
+
+                            else -> nextDynamic(fromFactor, symbol)
+                        }
+                        lastFactor = toFactor
+
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker = mTrim,
+                                gridIndex = currentIndex,
+                                hairPin = symbol,
+                                hairPinEndGrid = pair.endGrid,
+                                hairPinFromFactor = fromFactor,
+                                hairPinToFactor = toFactor
+                            )
+                        )
+                        println("NavigationStep HairPin '$symbol' : $currentIndex→${pair.endGrid} | ${fromFactor})→${toFactor})")
+                    }
                 }
             }
         }
@@ -483,8 +524,6 @@ actual class FMediaPlayer actual constructor(
         navigationJob?.cancel()
         navigationJob = playerScope.launch(Dispatchers.Default) {
             sharedScreenModel.activeIndex.collect { currentIndex ->
-
-                val availableIndices = navigationSteps.map { it.gridIndex }
 //                println("bpm:$targetBpm _ ${sequencer?.tempoInBPM}| Index en mémoire : $availableIndices")
 //                println("i $currentIndex  ")
 
@@ -494,12 +533,10 @@ actual class FMediaPlayer actual constructor(
                     }
                     if (currentIndex < 0) return@collect
 
-                    val step = navigationSteps.find {
-                        it.gridIndex == currentIndex &&
-                                !it.alreadyDone
+                    val currentSteps = navigationSteps.filter {
+                        it.gridIndex == currentIndex && !it.alreadyDone
                     }
-
-                    if (step != null) {
+                    currentSteps.forEach { step ->
                         if (Math.abs(sequencer!!.tempoInBPM - targetBpm) > 0.1 && !isInTempoChange) {
                             forceTempo(targetBpm.toDouble())
                         }

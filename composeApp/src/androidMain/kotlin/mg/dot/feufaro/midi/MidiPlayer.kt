@@ -291,6 +291,9 @@ actual class FMediaPlayer actual constructor(
                 if (needsClockSync) {
                     clockNano = System.nanoTime()
                     clockTick = currentTickPos
+                    idx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
+                        .takeIf { it >= 0 } ?: events.size
+
                     needsClockSync = false
                 }
                 if (isHolding) {
@@ -304,7 +307,6 @@ actual class FMediaPlayer actual constructor(
                 if (idx >= events.size) {
                     val dc = getPendingDcStep()
                     if (dc != null) {
-                        dc.alreadyDone = true
                         allNotesOff()
                         seekToGrid(dc.targetGrid)
                         clockNano = System.nanoTime(); clockTick = currentTickPos
@@ -312,7 +314,10 @@ actual class FMediaPlayer actual constructor(
                             .takeIf { it >= 0 } ?: events.size
                         continue
                     } else {
-                        isRunning = false; allNotesOff(); onFinished(); break
+                        isRunning = false
+                        allNotesOff()
+                        onFinished()
+                        break
                     }
                 }
 
@@ -335,6 +340,10 @@ actual class FMediaPlayer actual constructor(
                         yield()
                     }
                 }
+                if (needsClockSync) {
+                    continue
+                }
+
                 currentTickPos = ev.tickAbsolute
                 lastEventNano  = System.nanoTime()
 
@@ -357,7 +366,7 @@ actual class FMediaPlayer actual constructor(
                     0xC0 -> send(0xC0 or ev.channel, ev.data1)
                     0xFF -> { /* tempo ignoré */ }
                 }
-                val currentGrid = (ev.tickAbsolute / resolution).toLong()
+                val currentGrid = (currentTickPos/* ev.tickAbsolute*/ / resolution).toLong()
                 if (boundModel?.activeIndex?.value != currentGrid.toInt()) {
                     boundModel?.updateActiveIndex(currentGrid)
                 }
@@ -368,12 +377,15 @@ actual class FMediaPlayer actual constructor(
 
     actual fun seekToGrid(gridIndex: Int) {
         currentTickPos = gridIndex.toLong() * resolution
-        lastEventNano  = System.nanoTime()  // ← recaler l'horloge d'interpolation
+        lastEventNano  = System.nanoTime()
+
         val lastDyn = navigationSteps
             .filter { it.dynamic != null && it.gridIndex <= gridIndex }
             .maxByOrNull { it.gridIndex }?.dynamic ?: Dynamic.MF
         currentDynamicFactor = if (lastDyn == Dynamic.MF) 1.0f else lastDyn.factor
         applyVoiceStates()
+
+        needsClockSync = true
     }
     private fun ticksToMs(ticks: Long) = (ticks * usPerTick / 1000.0).toLong()
     private fun msToTicks(ms: Long)    = (ms * 1000.0 / usPerTick).toLong()
@@ -399,120 +411,147 @@ actual class FMediaPlayer actual constructor(
         val ritRegex = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
         val rallRegex = Regex("""rall\.?|rallent\.?|rallentando""", RegexOption.IGNORE_CASE)
 
-        metadataList.forEach { (timestamp, gridIndex, template, lastCallerMarker, marker, noteBefore, separat, note) ->
-            val ci        = gridIndex ?: 0
+        metadataList.forEach { midiMarker ->
+            val ci        = midiMarker.gridIndex ?: 0
             val dsR       = Regex("""D\.?S\.?""");
-            val dcR = Regex("""D\.?C\.?""")
+            val dcR       = Regex("""D\.?C\.?""")
             val dsG       = Regex("""D\.?S\.?_GROUP_PART""");
-            val dcG = Regex("""D\.?C\.?_GROUP_PART""")
+            val dcG       = Regex("""D\.?C\.?_GROUP_PART""")
+            val finReg    = Regex("""(fine|fin|farany|end)""", RegexOption.IGNORE_CASE)
             val last_grid = sharedScreenModel.getTotalGridCount()
             val hairPins  = sharedScreenModel.getHairPins()
+            val markerList = midiMarker.marker
 
-            when {
-                marker.contains("$") -> lastSegno = ci
+            markerList.forEach { marker ->
+                val mTrim = marker.trim()
+                when {
+                    marker.contains("$") -> lastSegno = ci
 
-                marker.contains("\uD834\uDD10") -> {
-                    val beat = if(note.contains('•')) 2 else 1
-                    navigationSteps.add(NavigationStep(marker, ci, isHold=true, beatInDC=beat))
-                }
-                ritRegex.containsMatchIn(marker) -> {
-                    val endGrid = if(lastCallerMarker == 0) last_grid else lastCallerMarker
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker = marker,
-                            gridIndex = ci,
-                            isTempoChange = true,
-                            tempoType = "rit",
-                            endGridForTempo = endGrid,
-                            targetTempoMultiplier = 0.55f
-                        )
-                    )
-                }
-                rallRegex.containsMatchIn(marker) -> {
-                    val endGrid = last_grid
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker = marker,
-                            gridIndex = ci,
-                            isTempoChange = true,
-                            tempoType = "rall",
-                            endGridForTempo = endGrid,
-                            targetTempoMultiplier = 0.50f
-                        )
-                    )
-                }
-                dsG.matches(marker.trim()) -> {
-                    val target = if(lastSegno>0) lastSegno else 0
-                    val indx   = if((last_grid-ci)<=0) ci-1 else ci
-                    navigationSteps.add(NavigationStep(marker, indx, targetGrid=target))
-                }
-
-                dsR.matches(marker.trim()) || marker == "DSFin" -> {
-                    navigationSteps.add(NavigationStep(marker, ci,
-                        targetGrid = if(lastSegno>0) lastSegno else 0))
-                }
-
-                dcG.matches(marker.trim()) -> {
-                    val indx = if((last_grid-ci)<=0) ci-1 else ci
-                    navigationSteps.add(NavigationStep(marker, indx, targetGrid=0))
-                    println("DC_GROUP créé à $indx → 0")
-                }
-
-                dcR.matches(marker.trim()) && !marker.contains("DC_GROUP_PART") -> {
-                    val indx = if((last_grid-ci)<=0) ci else ci
-                    navigationSteps.add(NavigationStep(marker, indx, targetGrid=0))
-                    println("DC créé à $indx → 0")
-                }
-
-                // ── Farany ────────────────────────────────
-                marker.trim().equals("Farany_GROUP_PART", ignoreCase = true) -> {
-                    val hasDcAfter = metadataList.any { (_, gi, _, _, mk, _, _, _) ->
-                        (gi ?: 0) > ci &&
-                                (mk.contains(Regex("""D\.?C\.?""")) || mk.contains("DC_GROUP_PART"))
+                    marker.contains("\uD834\uDD10") -> {
+                        val beat = if(midiMarker.note.contains('•')) 2 else 1
+                        navigationSteps.add(NavigationStep(marker, ci, isHold=true, beatInDC=beat))
                     }
-                    if (hasDcAfter) {
+                    ritRegex.containsMatchIn(marker) -> {
+                        val endGrid = if(midiMarker.lastCallerMarker == 0) last_grid else midiMarker.lastCallerMarker
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker = marker,
+                                gridIndex = ci,
+                                isTempoChange = true,
+                                tempoType = "rit",
+                                endGridForTempo = endGrid,
+                                targetTempoMultiplier = 0.55f
+                            )
+                        )
+                    }
+                    rallRegex.containsMatchIn(marker) -> {
+                        val endGrid = last_grid
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker = marker,
+                                gridIndex = ci,
+                                isTempoChange = true,
+                                tempoType = "rall",
+                                endGridForTempo = endGrid,
+                                targetTempoMultiplier = 0.50f
+                            )
+                        )
+                    }
+                    dsG.matches(mTrim) -> {
+                        val target = if(lastSegno>0) lastSegno else 0
+                        val indx   = if((last_grid-ci)<=0) ci-1 else ci
+                        navigationSteps.add(NavigationStep(marker, indx, targetGrid=target))
+                    }
+
+                    dsR.matches(mTrim) || marker == "DSFin" -> {
+                        navigationSteps.add(NavigationStep(marker, ci,
+                            targetGrid = if(lastSegno>0) lastSegno else 0))
+                    }
+
+                    dcG.matches(mTrim) -> {
+                        val indx = if((last_grid-ci)<=0) ci-1 else ci
+                        navigationSteps.add(NavigationStep(marker, indx, targetGrid=0))
+                        println("DC_GROUP créé à $indx → 0")
+                    }
+
+                    dcR.matches(mTrim) && !marker.contains("DC_GROUP_PART") -> {
+                        val indx = if((last_grid-ci)<=0) ci else ci
+                        navigationSteps.add(NavigationStep(marker, indx, targetGrid=0))
+                        println("DC créé à $indx → 0")
+                    }
+
+                    // ── Farany ────────────────────────────────
+                    finReg.containsMatchIn(mTrim) -> {
+                        val hasDcAfter = metadataList.any { m ->
+                            val after = (m.gridIndex ?: 0) > ci
+
+                            val hasMarker = m.marker.any { mk ->
+                                val value = mk.trim()
+                                val ok = dcG.matches(value) || dcR.matches(value)
+                                ok
+                            }
+                            after && hasMarker
+                        }
+                        if (hasDcAfter) {
+                            navigationSteps.add(NavigationStep(
+                                marker       = marker,
+                                gridIndex    = ci,
+                                targetGrid   = last_grid,
+                                isFarany     = true,
+                                faranyActive = false
+                            ))
+                            println("Farany mémorisé à $ci")
+                        } else {
+                            val verse = sharedScreenModel.stanza.value
+                            val verses = sharedScreenModel.nbStanzas.value
+                            println("Farany ignoré à $ci i $verse == $verses")
+                            navigationSteps.add(
+                                NavigationStep(
+                                    marker="${marker}_STZ",
+                                    gridIndex=ci,
+                                    isFarany = true,
+                                    faranyActive = if(verse == verses) false else true
+                                )
+                            )
+                        }
+                    }
+
+                    extractDynamic(marker) != null && mTrim != "=" -> {
+                        val dyn = extractDynamic(marker) ?: return@forEach
+                        lastFactor = if(dyn==Dynamic.MF) 1.0f else dyn.factor
+                        navigationSteps.add(NavigationStep(marker=marker, gridIndex=ci, dynamic=dyn))
+                    }
+
+                    mTrim=="<" || mTrim==">" ||
+                            mTrim.contains("cres", ignoreCase=true) ||
+                            mTrim.contains("dim",  ignoreCase=true) -> {
+                        val sym = when {
+                            mTrim=="<" -> '<'; mTrim==">" -> '>'
+                            mTrim.contains("cres",ignoreCase=true) -> '<'; else -> '>'
+                        }
+                        val pair = hairPins.find{it.startGrid==ci} ?: return@forEach
+                        val explicitAfter = metadataList
+                            .filter{ m ->(m.gridIndex ?:0) >= pair.endGrid }
+                            .mapNotNull { m ->
+                                val dynamic = m.marker.firstNotNullOfOrNull { mk -> extractDynamic(mk) }
+                                if (dynamic != null) (m.gridIndex ?: 0) to dynamic else null
+                            }
+                            .minByOrNull { it.first }
+                            ?.second
+
+                        val from = lastFactor
+                        val to = when {
+                            explicitAfter!=null && sym=='<' && explicitAfter.factor>from -> explicitAfter.factor
+                            explicitAfter!=null && sym=='>' && explicitAfter.factor<from -> explicitAfter.factor
+                            else -> nextDynamic(from, sym)
+                        }
+                        lastFactor = to
                         navigationSteps.add(NavigationStep(
-                            marker       = marker,
-                            gridIndex    = ci,
-                            targetGrid   = last_grid,
-                            isFarany     = true,
-                            faranyActive = false
+                            marker=mTrim, gridIndex=ci, hairPin=sym,
+                            hairPinEndGrid=pair.endGrid,
+                            hairPinFromFactor=from, hairPinToFactor=to
                         ))
-                        println("Farany mémorisé à $ci")
-                    } else {
-                        println("Farany ignoré à $ci")
                     }
-                }
-
-                extractDynamic(marker) != null && marker.trim() != "=" -> {
-                    val dyn = extractDynamic(marker) ?: return@forEach
-                    lastFactor = if(dyn==Dynamic.MF) 1.0f else dyn.factor
-                    navigationSteps.add(NavigationStep(marker=marker, gridIndex=ci, dynamic=dyn))
-                }
-
-                marker.trim()=="<" || marker.trim()==">" ||
-                        marker.trim().contains("cres", ignoreCase=true) ||
-                        marker.trim().contains("dim",  ignoreCase=true) -> {
-                    val sym = when {
-                        marker.trim()=="<" -> '<'; marker.trim()==">" -> '>'
-                        marker.trim().contains("cres",ignoreCase=true) -> '<'; else -> '>'
-                    }
-                    val pair = hairPins.find{it.startGrid==ci} ?: return@forEach
-                    val explicitAfter = metadataList
-                        .filter{(_,gi,_,_,mk,_,_,_)->(gi?:0)>=pair.endGrid && extractDynamic(mk)!=null}
-                        .minByOrNull{it.gridIndex?:0}?.let{m->extractDynamic(m.marker)}
-                    val from = lastFactor
-                    val to = when {
-                        explicitAfter!=null && sym=='<' && explicitAfter.factor>from -> explicitAfter.factor
-                        explicitAfter!=null && sym=='>' && explicitAfter.factor<from -> explicitAfter.factor
-                        else -> nextDynamic(from, sym)
-                    }
-                    lastFactor = to
-                    navigationSteps.add(NavigationStep(
-                        marker=marker.trim(), gridIndex=ci, hairPin=sym,
-                        hairPinEndGrid=pair.endGrid,
-                        hairPinFromFactor=from, hairPinToFactor=to
-                    ))
                 }
             }
         }
@@ -520,89 +559,100 @@ actual class FMediaPlayer actual constructor(
 
     private fun startNavigationMonitor(sharedScreenModel: SharedScreenModel) {
         var lastProcessedIndex = -1
+        var isJumping = false
+        var pendingFin = false
         navigationJob?.cancel()
+
         navigationJob = playerScope.launch(Dispatchers.Default) {
             sharedScreenModel.activeIndex.collect { currentIndex ->
-                if (currentIndex <= lastProcessedIndex) {
-                    return@collect
-                }
+                //if (currentIndex <= lastProcessedIndex && lastProcessedIndex != -1) return@collect
+
                 lastProcessedIndex = currentIndex
+
                 if (!isRunning || currentIndex < 0) return@collect
-
-                val step = navigationSteps.find {
+                val currentSteps = navigationSteps.filter {
                     it.gridIndex == currentIndex && !it.alreadyDone
-                }
-                println("pas: ${currentIndex}")
-                if (step != null) {
+                }.sortedBy { step ->
                     when {
-                    // ── Farany ────────────────────────────
-                    step.isFarany -> {
-                        if (step.faranyActive) {
-                            println("Farany activé → STOP à grille $currentIndex")
+                        step.isHold -> 0
+                        step.isTempoChange -> 1
+                        step.isFarany -> 1
+                        step.dynamic != null || step.hairPin != null -> 1
+                        else -> 3
+                    }
+                }
+                for(step in currentSteps) {
+                    when {
+                        // ── Point d'orgue ─────────────────────
+                        step.isHold -> {
+                                val beatMs = (60_000 / targetBpm).toLong()
+                                val holdDuration = if(step.beatInDC==2) beatMs/2 else beatMs*2
+
+                                isHolding = true
+                                for (ch in 0 until 4) controlChange(ch, 64, 127)
+                                delay(holdDuration)
+                                for (ch in 0 until 4) controlChange(ch, 64, 0)
+                                isHolding = false
+                                println("POINT D'ORGUE grille $currentIndex | ${holdDuration}ms")
+                            }
+                        //  Rit. / Rall. , ...
+                        step.isTempoChange -> {
                             step.alreadyDone = true
-                            isHolding = false
-                            isRunning  = false
-                            playJob?.cancel()
-                            allNotesOff()
-                            onFinished()
-                        } else {
-                            println("Farany 1er passage — DC pas encore vu → on continue ✅")
+                            val startBpm      = currentPlaybackBpm
+                            val endBpm        = targetBpm * step.targetTempoMultiplier
+                            val gridDistance  = (step.endGridForTempo - step.gridIndex).coerceAtLeast(1)
+                            val beatDurationMs = (60_000L / targetBpm).toLong()
+                            val durationMs    = (gridDistance * beatDurationMs).coerceIn(1000L, 8000L)
+
+                            println("${step.tempoType.uppercase()} : Grille ${step.gridIndex} → ${step.endGridForTempo}")
+                            println("  $startBpm BPM → $endBpm BPM sur ${durationMs}ms")
+
+                            applyTempoChange(
+                                startBpm   = startBpm,
+                                endBpm     = endBpm,
+                                durationMs = durationMs,
+                                tempoType  = step.tempoType
+                            )
                         }
-                    }
 
-                    // ── Point d'orgue ─────────────────────
-                    step.isHold -> {
-                        val beatMs       = (60_000 / targetBpm).toLong()
-                        val holdDuration = if(step.beatInDC==2) beatMs/2 else beatMs*2
-                        println("POINT D'ORGUE grille $currentIndex | ${holdDuration}ms")
-                        for (ch in 0 until 4) controlChange(ch, 64, 127)
-                        isHolding = true
-                        delay(holdDuration)
-                        isHolding = false
-                        for (ch in 0 until 4) controlChange(ch, 64, 0)
-                        step.alreadyDone = true
-                    }
-                    //  Rit. / Rall. , ...
-                    step.isTempoChange -> {
-                        step.alreadyDone = true
-                        val startBpm      = currentPlaybackBpm
-                        val endBpm        = targetBpm * step.targetTempoMultiplier
-                        val gridDistance  = (step.endGridForTempo - step.gridIndex).coerceAtLeast(1)
-                        val beatDurationMs = (60_000L / targetBpm).toLong()
-                        val durationMs    = (gridDistance * beatDurationMs).coerceIn(1000L, 8000L)
+                        // ── Soufflet ──────────────────────────
+                        step.hairPin != null -> {
+                            step.alreadyDone = true
+                            val dist   = (step.hairPinEndGrid - step.gridIndex).coerceAtLeast(1)
+                            val beatMs = (60_000L / targetBpm).toLong()
+                            applyCrescendo(step.hairPinFromFactor, step.hairPinToFactor,
+                                (dist * beatMs).coerceIn(200L, 5000L))
+                        }
 
-                        println("${step.tempoType.uppercase()} : Grille ${step.gridIndex} → ${step.endGridForTempo}")
-                        println("  $startBpm BPM → $endBpm BPM sur ${durationMs}ms")
+                        // ── Dynamique ─────────────────────────
+                        step.dynamic != null -> {
+                            step.alreadyDone = true
+                            applyDynamic(step.dynamic)
+                        }
 
-                        applyTempoChange(
-                            startBpm   = startBpm,
-                            endBpm     = endBpm,
-                            durationMs = durationMs,
-                            tempoType  = step.tempoType
-                        )
-                    }
-
-                    // ── Soufflet ──────────────────────────
-                    step.hairPin != null -> {
-                        step.alreadyDone = true
-                        val dist   = (step.hairPinEndGrid - step.gridIndex).coerceAtLeast(1)
-                        val beatMs = (60_000L / targetBpm).toLong()
-                        applyCrescendo(step.hairPinFromFactor, step.hairPinToFactor,
-                            (dist * beatMs).coerceIn(200L, 5000L))
-                    }
-
-                    // ── Dynamique ─────────────────────────
-                    step.dynamic != null -> {
-                        step.alreadyDone = true
-                        applyDynamic(step.dynamic)
-                    }
-
+                        // ── Farany ─────────────────────────
+                        step.isFarany -> {
+                            println("C  Farany ok $step")
+                            if (pendingFin || step.faranyActive) {
+                                println("Farany activé → STOP à grille $currentIndex")
+                                isRunning  = false
+                                allNotesOff()
+                                onFinished()
+                                return@collect
+                            } else {
+                                println("Farany 1er passage — DC pas encore vu")
+                                pendingFin = true
+                                step.alreadyDone = true
+                                continue
+                            }
+                        }
                     // ── DC / DS ───────────────────────────
                     else -> {
                         step.alreadyDone = true
                         val beatMs = (60_000 / targetBpm).toLong()
                         println("avant de sauter bpm=$targetBpm")
 
+                        //lastProcessedIndex = -1
                         for (ch in 0 until 4) controlChange(ch, 64, 127)
                         isHolding = true
                         delay(beatMs)
@@ -621,9 +671,8 @@ actual class FMediaPlayer actual constructor(
                             }
 
                         startPlaybackLoop()
-                        println("DC/DS → grille ${step.targetGrid}")
+                        }
                     }
-                }
                 }
             }
         }
