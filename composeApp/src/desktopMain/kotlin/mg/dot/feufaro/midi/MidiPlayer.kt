@@ -267,9 +267,37 @@ actual class FMediaPlayer actual constructor(
             val dcGPattern = Regex("""D\.?C\.?_GROUP_PART""")
             val finReg    = Regex("""(fine|fin|farany|end)""", RegexOption.IGNORE_CASE)
 
-            markerList.forEach { marker ->
+           var i = 0
+            while(i < markerList.size) {
+                val marker = markerList[i]
                 val mTrim = marker.trim()
+                val nextTrim = markerList.getOrNull(i + 1)?.trim() ?: ""
+
+                val hasDs = dsRegex.containsMatchIn(mTrim)
+                val hasDc = dcRegex.containsMatchIn(mTrim)
+                val hasFin = finReg.containsMatchIn(mTrim)
+
+                val isDsFin = (dsRegex.containsMatchIn(mTrim) && finReg.containsMatchIn(nextTrim))
+                val isDcFin = (dcRegex.containsMatchIn(mTrim) && finReg.containsMatchIn(nextTrim))
+
                 when {
+                    //DSFin
+                    isDsFin || isDcFin -> {
+                        val target = if (lastSegno > 0) lastSegno else 0
+                        val combinedMarker = "$mTrim$nextTrim"
+
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker = combinedMarker,
+                                gridIndex = currentIndex,
+                                targetGrid = target
+                            )
+                        )
+                        println("Lien $combinedMarker créé : Saut à $currentIndex vers Segno $target")
+
+                        i += 2
+                        continue
+                    }
                     // segno
                     marker.contains("$") -> {
                         lastSegno = currentIndex
@@ -304,6 +332,7 @@ actual class FMediaPlayer actual constructor(
                         )
                         println("Ritardando mémorisé à grille $currentIndex jusqu'à $endGrid")
                     }
+                    //Rall
                     rallRegex.containsMatchIn(marker) -> {
                         val endGrid = last_grid
 
@@ -319,23 +348,8 @@ actual class FMediaPlayer actual constructor(
                         )
                         println("Rallentando mémorisé à grille $currentIndex jusqu'à $endGrid")
                     }
-                    // DS
-                    dsGPattern.matches(mTrim) -> {
-                        val target = if (lastSegno > 0) lastSegno else 0
-                        var indx = if ((last_grid - currentIndex) <= 0) {
-                            currentIndex - 1
-                        } else currentIndex
-                        navigationSteps.add(
-                            NavigationStep(
-                                marker,
-                                gridIndex = indx,
-                                targetGrid = target,
-                            )
-                        )
-                        println("Lien créé : $marker à grille n° $indx vers cible $target ........")
-                    }
-
-                    dsRegex.matches(mTrim) || marker == "DSFin" -> {
+                    //DS
+                    dsRegex.matches(mTrim) -> {
                         val target = if (lastSegno > 0) lastSegno else 0
 
                         navigationSteps.add(
@@ -347,24 +361,8 @@ actual class FMediaPlayer actual constructor(
                         )
                         println("Lien DS créé : Saut immédiat à ${midiMarker.gridIndex} vers Segno $target")
                     }
-
-                    // DC
-                    dcGPattern.matches(mTrim) -> {
-                        val indx = if ((last_grid - currentIndex) <= 0) {
-                            currentIndex - 1
-                        } else currentIndex
-    //                    println("monn index est $indx car dernier est $last_grid et curr $currentIndex")
-                        navigationSteps.add(
-                            NavigationStep(
-                                marker,
-                                indx,
-                                targetGrid = 0
-                            )
-                        )
-                        println("Lien créé : $marker à $indx vers cible 0 ")
-                    }
-
-                    (dcRegex.matches(mTrim) && !marker.contains("DC_GROUP_PART")) -> {
+                    //DC
+                    dcRegex.matches(mTrim) -> {
                         println("dernier grille $last_grid")
                         var indx = if ((last_grid - currentIndex) <= 0) {
                             currentIndex /*- 1*/
@@ -378,7 +376,6 @@ actual class FMediaPlayer actual constructor(
                         )
                         println("Lien DC créé : $marker à $indx vers le début")
                     }
-
                     // Farany
                     finReg.containsMatchIn(mTrim) -> {
                         val hasDcAfter = metadataList.any { m ->
@@ -389,10 +386,7 @@ actual class FMediaPlayer actual constructor(
                             )
 
                             val hasMarker = m.marker.any { mk ->
-                                val value = mk.trim()
-                                val ok = dcGPattern.matches(value) || dcRegex.matches(value)
-                                println("marker=$value -> $ok")
-                                ok
+                                dcRegex.matches(mk.trim())
                             }
 
                             println("after=$after, hasMarker=$hasMarker, result=${after && hasMarker}")
@@ -505,6 +499,7 @@ actual class FMediaPlayer actual constructor(
                         println("NavigationStep HairPin '$symbol' : $currentIndex→${pair.endGrid} | ${fromFactor})→${toFactor})")
                     }
                 }
+                i++
             }
         }
     }

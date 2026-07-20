@@ -487,6 +487,11 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 //        val timestamps = _tuoTimestamps.value
         val tuos = _tuoList.value.drop(1)
 
+        val hasDCDS = rawList.any { midiMarker ->
+            midiMarker.marker.any { text ->
+                text.contains(Regex("""D\.?C\.?|D\.?S\.?""", RegexOption.IGNORE_CASE))
+            }
+        }
         val finalizedList = rawList.map { marker ->
             val originalMarker = marker.marker
             var currentMarker = marker
@@ -499,92 +504,55 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
                 val isNearEnd = index >= (tuos.size - 2)
 //                println("MARKERS:> $markerText\n")
 
-                val isDC = markerText.contains(Regex("""D\.?C\.?"""))
-                val isDS = markerText.contains(Regex("""D\.?S\.?"""))
-                val isFarany = markerText.trim().contains(Regex("""^(fine|fin|farany|end)$""", RegexOption.IGNORE_CASE))
+                val isDC = markerText.trim().matches(Regex("""D\.?C\.?"""))
+                val isDS = markerText.trim().matches(Regex("""D\.?S\.?"""))
+                val isFarany = markerText.trim().matches(Regex("""^(fine|fin|farany|end)$""", RegexOption.IGNORE_CASE))
+                val isDSFin = markerText.trim().contains(Regex("""D\.?S\.?""", RegexOption.IGNORE_CASE)) && markerText.trim().contains(Regex("""(fine|fin|farany|end)""", RegexOption.IGNORE_CASE))
                 val isRit = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
                 val isRall = Regex("""rall\.?|rallent\.?|rallentando""", RegexOption.IGNORE_CASE)
 
-                if (isFarany) {
-                    var forwardIndex = index
-                    while (forwardIndex < tuos.size) {
-                        if (tuos.getOrNull(forwardIndex)?.sep0 == "/") {
-                            newGridIndex = forwardIndex - 1
-                            newMarkerList.add("Farany_GROUP_PART")
-                            break
-                        }
-                        forwardIndex++
+                var searchIndex = index + 1
+                var lastValidIndex = index
+
+                while (searchIndex < tuos.size && tuos.getOrNull(searchIndex)?.tuNotes?.getOrNull(1)?.toString() == "―") {
+                    lastValidIndex = searchIndex
+                    searchIndex++
+                }
+
+                val targetIndex = if (lastValidIndex > index) lastValidIndex else index
+
+                when {
+                    isDSFin -> {
+                        newGridIndex = targetIndex
+                        newMarkerList.add("${markerText.trim()}")
                     }
-                    println("Farany finalisé : grille $index → ${forwardIndex - 1}")
-                } else if (isDC) {
-                    var found = false
-                    var forwardIndex = index
-                    while (forwardIndex < tuos.size) {
-                        if (tuos.getOrNull(forwardIndex)?.sep0 == "/") {
-                            newGridIndex = forwardIndex - 1
-                            newMarkerList.add("${markerText.trim()}_GROUP_PART")
-                            println("DC gp finalisé grille $newGridIndex")
-                            found = true
-                            break
+                    isFarany -> {
+                        newGridIndex = if(hasDCDS) {
+                            targetIndex
+                        } else {
+                            index
                         }
-                        forwardIndex++
+                        newMarkerList.add("Farany")
                     }
-                    if (!found) {
+                    isDC -> {
+                        newGridIndex = targetIndex
+                        newMarkerList.add("${markerText.trim()}")
+                    }
+                    isDS -> {
+                        newGridIndex = targetIndex
+                        newMarkerList.add("${markerText.trim()}")
+                    }
+                    isRit.containsMatchIn(markerText) -> {
+                        currentMarker = currentMarker.copy(lastCallerMarker = targetIndex)
+                        newMarkerList.add("Ritenuto")
+                    }
+                    isRall.containsMatchIn(markerText) -> {
+                        currentMarker = currentMarker.copy(lastCallerMarker = targetIndex)
+                        newMarkerList.add("Rallentando")
+                    }
+                    else -> {
                         newMarkerList.add(markerText)
                     }
-                } else if (isDS && isNearEnd) {
-                    val currentNote = tuos.getOrNull(index)?.tuNotes?.getOrNull(1)?.toString() ?: ""
-                    val nextNote = tuos.getOrNull(index + 1)?.tuNotes?.getOrNull(1)?.toString() ?: ""
-
-                    if (currentNote.isBlank() && nextNote.isBlank()) {
-                        var backwardIndex = index - 1
-                        while (backwardIndex >= 0) {
-                            if (tuos.getOrNull(backwardIndex)?.tuNotes?.getOrNull(1)?.toString()?.isNotBlank() == true) {
-                                newGridIndex = backwardIndex
-                                newMarkerList.add("${if (markerText.trim() == "DSFin") "DS" else markerText.trim()}_GROUP_PART")
-                                println("DS finalisé grille $newGridIndex")
-                                break
-                            }
-                            backwardIndex--
-                        }
-                    } else {
-                        var forwardIndex = index
-                        while (forwardIndex < tuos.size) {
-                            if (tuos.getOrNull(forwardIndex)?.sep0 == "/") {
-                                newGridIndex = forwardIndex
-                                newMarkerList.add("${if (markerText.trim() == "DSFin") "DS" else markerText.trim()}_GROUP_PART")
-                                println("DS gp finalisé grille $newGridIndex")
-                                break
-                            }
-                            forwardIndex++
-                        }
-                    }
-                } else if (isRit.containsMatchIn(markerText)) {
-                    var forwardIndex = index + 1
-                    while (forwardIndex < tuos.size) {
-                        if (tuos.getOrNull(forwardIndex)?.sep0 == "/") {
-                            currentMarker = currentMarker.copy(lastCallerMarker = forwardIndex - 1)
-                            newMarkerList.add("Ritenuto")
-                            break
-                        }
-                        forwardIndex++
-                    }
-                    println("Rit finalisé : grille $index → ${forwardIndex - 1}")
-
-                } else if (isRall.containsMatchIn(markerText)) {
-                    var forwardIndex = index + 1
-                    while (forwardIndex < tuos.size) {
-                        if (tuos.getOrNull(forwardIndex)?.sep0 == "/") {
-                            currentMarker = currentMarker.copy(lastCallerMarker = forwardIndex - 1)
-                            newMarkerList.add("Rallentando")
-                            break
-                        }
-                        forwardIndex++
-                    }
-                    println("Rall finalisé : grille $index → ${forwardIndex - 1}")
-
-                } else {
-                    newMarkerList.add(markerText)
                 }
             }
             currentMarker.copy(
@@ -760,7 +728,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun setStanza(theStanza: Int) {
         try {
             _stanza.value = theStanza
-            _showMidiCtrl.value = false
+            _mediaPlayer?.syncNavigationMonitor(this)
         } catch (e: NumberFormatException) {
             _stanza.value = 0
         }
