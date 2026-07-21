@@ -1,0 +1,9 @@
+M0:|t:FFPM 307 (2) Iza no hanompo an'i Jesoa soa|a:R. Baron 1847-1907|c:Ab|m:4/4|r:11.11.11.11.11.11|h:C. Roberts, 1878 - 1936
+I0:ffpm-307-1.txt:^(M|U|N|Y1)
+U0:z0:${mf}4444 88 4444 (88)/ 44${<}4${=}4 4(22)44 8(${>}4${=}4) G/ 4444 88 4(22)44 G/ 4444 4444 ${>}(4${=}4) (44)Cz4/ 4462 44(22)4 4462 44(224)/ 6244 4444 (44)(44) Cz4
+N1:s,dl,rdt,t,mdfmr rssfrf-fmrm-r mrdrdt,dt,-t,l,s, s,dl,rt,mdfm-r-d mmmmm---- sssss---- slsdfsmrm-r-d
+N2:#f, ssflssstlddt sssttdrrdtldt dtlllSls-sFs ssflstlrrd-td zzSltSdtl zztdrtmrd dddddrdlsd-td
+N3:dmdfmrrsmls- t,drrss-sssF-s sfmfmmmrmrdm dmdfrsmls--fm mmmmm---- sssss---- ffsslssfds-fm
+N4:#r, md,frsssmlfs- sltssltddr'r-s dslrmmltdr'rs md,frsmlfs-s-d zzmFSmltd zzsltsdr'm' f'f'm'm'r'tdfs-s-d,
+O1:v24:_2Jeso Tomponay ô! _2I\ndreto izahay.
+Y1:Iza no hanompo an’i Jeso soa?/Iza no hanaiky mba ho Azy moa?/He, ny hatsarany; he, ny antra be!/Izy ta hamonjy ka meteza re!/${R=}${O:1}Jeso Tomponay, _3i\ndreto izahay_2/Avy mba hanaiky, ka mandraisa\ anay!
