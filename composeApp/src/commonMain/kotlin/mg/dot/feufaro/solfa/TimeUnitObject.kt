@@ -13,8 +13,10 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.*
@@ -780,13 +782,14 @@ fun LazyVerticalGridTUO(
 
                                     if (tuo.isTriolet()) {
                                         Canvas(modifier = Modifier.fillMaxSize()) {
-                                            val arcWidth = with(density) { size.width * 0.75f }
+                                            val arcWidth = with(density) { size.width * 0.65f }
                                             drawArc(
                                                 color = FEUFAROO_TRIOLET_COLOR,
                                                 startAngle = 200f,
                                                 sweepAngle = 140f,
                                                 useCenter = false,
-                                                topLeft = Offset(0f, yHeight / 2),
+                                                //topLeft = Offset(0f, yHeight/* / 2*/),
+                                                topLeft = Offset(size.width *0.05f, -yHeight * 0.1f),
                                                 size = Size(arcWidth, yHeight),
                                                 style = Stroke(width = 2f)
 
@@ -805,15 +808,24 @@ fun LazyVerticalGridTUO(
                                         ) {
                                             val xStart = if (lastHairPinSymbol == '>') -size.width * (tuo.numBlock - hairPinStart) else size.width / 2
                                             val xEnd = if (lastHairPinSymbol == '>') size.width / 2 else -size.width * (tuo.numBlock - hairPinStart)
+                                            val offsetUp = -yHeight * 0.30f
+                                            val hairpinHeight = yHeight * 0.70f
+
+                                            val yTop = 0f + offsetUp
+                                            val yCenter = (hairpinHeight / 2) + offsetUp
+                                            val yBottom = hairpinHeight + offsetUp
+
                                             drawLine(
                                                 Color.DarkGray,
-                                                start = Offset(x = xStart, y = 0f),
-                                                end = Offset(xEnd, yHeight / 2)
+                                                start = Offset(x = xStart, y = yTop),
+                                                end = Offset(xEnd, yCenter),
+                                                strokeWidth = 0.5f
                                             )
                                             drawLine(
                                                 Color.DarkGray,
-                                                start = Offset(xStart, yHeight),
-                                                end = Offset(xEnd, yHeight / 2)
+                                                start = Offset(xStart, yBottom),
+                                                end = Offset(xEnd, yCenter),
+                                                strokeWidth = 0.5f
                                             )
                                         }
                                         TimeUnitObject.endHairPin()
@@ -942,6 +954,32 @@ fun LazyVerticalGridTUO(
                             val isActive = (globalIndex == activeRowIndex)
                             val isSelectedByKeyboard = (globalIndex == selectedGridIndex)
 
+                            val isAbsoluteLastGrid = (globalIndex == tuoList.size - 2)
+                            if (editMode && isAbsoluteLastGrid) {
+                                Box(
+                                    modifier = Modifier
+                                        .width(gridWidthDp / gridColumnCount)
+                                        .fillMaxHeight(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    GridActionMenu(
+                                        onAddMeasureRight = {
+                                            val state = TUOEditState(
+                                                tuoIndex = 9999,
+                                                templateFragment = "+"
+                                            )
+                                            sharedScreenModel.openTUOEditor(state)
+                                        },
+                                        onDeleteMeasure = {
+                                            val state = TUOEditState(
+                                                tuoIndex = 9999,
+                                                templateFragment = "-"
+                                            )
+                                            sharedScreenModel.openTUOEditor(state)
+                                        }
+                                    )
+                                }
+                            } else {
                             val myTimestamp = sharedScreenModel.tuoTimestamps.value.getOrElse(globalIndex) { 0L }
                             var menuOffset by remember { mutableStateOf(Offset.Zero) }
                             val interactionSource = remember { MutableInteractionSource() }
@@ -1132,6 +1170,7 @@ fun LazyVerticalGridTUO(
                                         )
                                     }
                                 }
+                            }
                             }
                         }
                     }
