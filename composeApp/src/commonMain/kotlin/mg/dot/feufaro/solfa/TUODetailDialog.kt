@@ -37,6 +37,7 @@ import mg.dot.feufaro.solfa.MarkerPopup
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.solfa.TUOEditState
 import mg.dot.feufaro.solfa.TimeUnitObject
+import mg.dot.feufaro.solfa.extractAnchorFromNoteLine
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,6 +50,7 @@ fun TUODetailDialog(
     isEditable: Boolean,
     canAdd: Boolean,
     sharedScreenModel: SharedScreenModel,
+    anchorsByVoice: Map<Int, String?>,
     onIndexChanged: (Int) -> Unit,
     onDismiss: () -> Unit,
     onSave: (TUOEditState) -> Unit
@@ -348,10 +350,9 @@ fun TUODetailDialog(
 
                         if (!templateFragment.isNullOrBlank() && templateFragment != "-") {
                             val hasMarker = marker.isNotEmpty()
+                            val hairPinState by sharedScreenModel.isPendingHairPinOnEdit.collectAsState()
 
                             Row(verticalAlignment = Alignment.CenterVertically) {
-
-                                // 1. Bouton "Remove" (affiché uniquement si hasMarker est true)
                                 if (hasMarker) {
                                     TooltipBox(
                                         positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
@@ -363,7 +364,7 @@ fun TUODetailDialog(
                                         state = rememberTooltipState()
                                     ) {
                                         IconButton(
-                                            modifier = Modifier.size(25.dp),
+                                            modifier = Modifier.size(22.dp),
                                             onClick = {
                                                 val state = TUOEditState(
                                                     tuoIndex = globalIndex,
@@ -376,6 +377,9 @@ fun TUODetailDialog(
                                                     originalSep = initialSep,
                                                     sep = newSep
                                                 )
+                                                if(hairPinState.gridIndex == globalIndex) {
+                                                    sharedScreenModel.setPendingHairPin(false)
+                                                }
                                                 onSave(state)
                                             }
                                         ) {
@@ -388,32 +392,65 @@ fun TUODetailDialog(
                                     }
                                 }
 
-                                TooltipBox(
-                                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-                                    tooltip = {
-                                        PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) {
-                                            Text(
-                                                text = "Ajouter un marqueur",
-                                                fontSize = MaterialTheme.typography.titleSmall.fontSize
+                                if(hairPinState.isPending && hairPinState.gridIndex < globalIndex) {
+                                    TooltipBox(
+                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                        tooltip = {
+                                            PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) {
+                                                Text(
+                                                    text = "Complèter le marqueur",
+                                                    fontSize = MaterialTheme.typography.titleSmall.fontSize
+                                                )
+                                            }
+                                        },
+                                        state = rememberTooltipState()
+                                    ) {
+                                        IconButton(
+                                            modifier = Modifier.size(22.dp),
+                                            onClick = {
+                                                marker = "="
+                                                val state = TUOEditState(
+                                                    tuoIndex = globalIndex,
+                                                    marker = marker
+                                                )
+                                                onSave(state)
+                                            }
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.Check,
+                                                tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
+                                                contentDescription = null
                                             )
                                         }
-                                    },
-                                    state = rememberTooltipState()
-                                ) {
-                                    IconButton(
-                                        modifier = Modifier.size(25.dp)
-                                            .onGloballyPositioned { coordinates ->
-                                                markerButtonPos = coordinates.positionInParent().let {
-                                                    IntOffset(it.x.toInt(), it.y.toInt())
-                                                }
-                                            },
-                                        onClick = { showMarkerPopup = true }
+                                    }
+                                } else {
+                                    TooltipBox(
+                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                        tooltip = {
+                                            PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) {
+                                                Text(
+                                                    text = "Ajouter un marqueur",
+                                                    fontSize = MaterialTheme.typography.titleSmall.fontSize
+                                                )
+                                            }
+                                        },
+                                        state = rememberTooltipState()
                                     ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Edit,
-                                            tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
-                                            contentDescription = null
-                                        )
+                                        IconButton(
+                                            modifier = Modifier.size(22.dp)
+                                                .onGloballyPositioned { coordinates ->
+                                                    markerButtonPos = coordinates.positionInParent().let {
+                                                        IntOffset(it.x.toInt(), it.y.toInt())
+                                                    }
+                                                },
+                                            onClick = { showMarkerPopup = true }
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.Edit,
+                                                tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
+                                                contentDescription = null
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -461,6 +498,9 @@ fun TUODetailDialog(
                         (0..3).forEach { voice ->
                             val currentNote = notes[voice] ?: ""
                             val validation = validateMusicalInput(currentNote, templateFragment)
+                            val voiceAnchor = anchorsByVoice[voice]?.replace("#","")
+                            val hasAnchor = !voiceAnchor.isNullOrBlank()
+
                             Box(modifier = Modifier.wrapContentSize()
                             ) {
                                 MyTextEditField(
@@ -477,6 +517,32 @@ fun TUODetailDialog(
                                         notes[voice] = newValue
                                     }
                                 )
+                                if (hasAnchor) {
+                                    Spacer(modifier = Modifier.width(2.dp))
+
+                                    TooltipBox(
+                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                        tooltip = {
+                                            PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) {
+                                                Text("Ancrée sur ${transformMusicalInput(voiceAnchor)}", fontSize = 11.sp)
+                                            }
+                                        },
+                                        state = rememberTooltipState()
+                                    ) {
+                                        Surface(
+                                            shape = RoundedCornerShape(3.dp),
+                                            color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.8f),
+                                            modifier = Modifier.padding(start = 2.dp)
+                                        ) {
+                                            Text(
+                                                text = "⚓",
+                                                fontSize = 10.sp,
+                                                color = Color.Black,
+                                                modifier = Modifier.padding(horizontal = 2.dp, vertical = 1.dp)
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                     }

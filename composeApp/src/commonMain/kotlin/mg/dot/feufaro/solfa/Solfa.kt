@@ -827,6 +827,13 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         initMarkerValue: String,
         editState: TUOEditState
     ): String {
+
+        /* Set Pending Hairpin */
+        when (initMarkerValue) {
+            "\${>}", "\${<}" -> sharedScreenModel.setPendingHairPin(true, targetPointer)
+            "\${=}" -> sharedScreenModel.setPendingHairPin(false)
+        }
+
         val notesByVoice = editState.notesByVoice
         val originalNotes = editState.originalNotes
         val separat = editState.sep

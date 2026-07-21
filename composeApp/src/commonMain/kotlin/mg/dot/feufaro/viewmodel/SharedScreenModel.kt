@@ -234,12 +234,23 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     private val _editModeState = mutableStateOf(false)
     val editModeState: State<Boolean> = _editModeState
 
+    data class HairPinEditState(
+        val isPending: Boolean = false,
+        val gridIndex: Int = 0
+    )
+    private val _isPendingHairPinOnEdit = MutableStateFlow(HairPinEditState())
+    val isPendingHairPinOnEdit: StateFlow<HairPinEditState> = _isPendingHairPinOnEdit.asStateFlow()
+    fun setPendingHairPin(isPending: Boolean, gridIdx: Int = 0) {
+        _isPendingHairPinOnEdit.value = HairPinEditState(isPending, gridIdx)
+    }
+
     private val _modeEditor = MutableStateFlow(false)
     val modeEditor: StateFlow<Boolean> = _modeEditor
 
     fun toggleEditorMode(enabled: Boolean) {
         _modeEditor.value = enabled
     }
+
     private val _harmonyView = MutableStateFlow(false)
     val harmonyView: StateFlow<Boolean> = _harmonyView
     fun toggleHarmonyMode(enabled: Boolean) {
@@ -499,7 +510,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             var newGridIndex = marker.gridIndex ?: 0
             val newMarkerList = mutableListOf<String>()
 
-            originalMarker.forEach { markerText->
+            originalMarker.forEach { markerText ->
                 val index = marker.gridIndex ?: 0 // On utilise l'index passé par l'UI
                 val isNearEnd = index >= (tuos.size - 2)
 //                println("MARKERS:> $markerText\n")
@@ -701,6 +712,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _midiMarkersList.value = emptyList()
         _tuoTimestamps.value   = emptyList()
         _searchTitle.value = ""
+        _isPendingHairPinOnEdit.value = HairPinEditState(false, 0)
         tempTimeUnitObjectList.clear()
         resetGridCount()
     }

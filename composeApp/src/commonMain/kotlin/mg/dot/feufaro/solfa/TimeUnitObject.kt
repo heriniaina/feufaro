@@ -594,6 +594,7 @@ fun LazyVerticalGridTUO(
         showDetailDialog = false
         showAddDialog = false
         selectedIndex = -1
+        selectedGridIndex = -1
         selectedTUO = null
     }
 
@@ -946,9 +947,21 @@ fun LazyVerticalGridTUO(
                             val interactionSource = remember { MutableInteractionSource() }
                             val isHovered by interactionSource.collectIsHoveredAsState()
 
+                            val hairPinState by sharedScreenModel.isPendingHairPinOnEdit.collectAsState()
+
                             key(oneTUO.numBlock) {
                                 Box(modifier = Modifier
                                     .width(gridWidthDp / gridColumnCount)
+                                    .then(
+                                        if (hairPinState.isPending && hairPinState.gridIndex == globalIndex) {
+                                            Modifier.background(
+                                                color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f),
+                                                shape = RoundedCornerShape(4.dp)
+                                            )
+                                        } else {
+                                            Modifier
+                                        }
+                                    )
                                     .border(
                                         width = if (isSelectedByKeyboard && editMode) 2.dp else 0.dp,
                                         color = if (isSelectedByKeyboard && editMode) MaterialTheme.colorScheme.error else Color.Transparent,
@@ -971,9 +984,18 @@ fun LazyVerticalGridTUO(
                                                     menuOffset = offset
                                                     selectedTUO = oneTUO
                                                     selectedIndex = globalIndex
-                                                    showContextualMenu = true
+                                                    showEditDialog = true
                                                 } else {
                                                     sharedScreenModel.seekToGrid(globalIndex)
+                                                }
+                                            },
+                                            onDoubleTap = { offset ->
+                                                if(editMode) {
+                                                    selectedGridIndex = globalIndex
+                                                    menuOffset = offset
+                                                    selectedTUO = oneTUO
+                                                    selectedIndex = globalIndex
+                                                    showContextualMenu = true
                                                 }
                                             }
                                         )
@@ -1021,7 +1043,7 @@ fun LazyVerticalGridTUO(
                                     }
 
                                     val currentSelected = selectedTUO
-                                    if ((showEditDialog || showAddDialog || showDetailDialog) && currentSelected != null && selectedIndex == globalIndex) {
+                                    if ((showEditDialog || showDetailDialog) && currentSelected != null && selectedIndex == globalIndex) {
                                         val canAdd = showAddDialog
                                         val canEdit = showEditDialog || canAdd
 
@@ -1047,6 +1069,11 @@ fun LazyVerticalGridTUO(
                                         val match = blankPrefixRegex.find(afterU0T0)
                                         val blankPrefix = match?.groups?.get(1)?.value ?: ""
 
+                                        val anchorsByVoice = (0..3).associate { voiceIdx ->
+                                            val linePrefix = "N${voiceIdx + 1}:"
+                                            val fullLine = lines.firstOrNull { it.startsWith(linePrefix) } ?: ""
+                                            voiceIdx to extractAnchorFromNoteLine(fullLine)
+                                        }
                                         val editState = TUOEditState(
                                             tuoIndex         = oneTUO.firstTuoIndex,
                                             notesByVoice = (0..3).associate { i ->
@@ -1077,6 +1104,7 @@ fun LazyVerticalGridTUO(
                                             isEditable = canEdit,
                                             canAdd = canAdd,
                                             sharedScreenModel = sharedScreenModel,
+                                            anchorsByVoice = anchorsByVoice,
                                             onDismiss = {
                                                 showAddDialog = false
                                                 showDetailDialog = false
@@ -1089,6 +1117,7 @@ fun LazyVerticalGridTUO(
                                             },
                                             onIndexChanged = { newIndex ->
                                                 selectedIndex = newIndex
+                                                selectedGridIndex = newIndex
                                                 val globalList = sharedScreenModel.tuoList.value
                                                 val nextTUO = globalList.getOrNull(newIndex)
 
@@ -1627,4 +1656,9 @@ private fun transformMusicalInput(input: String): String {
         .replace("₂,", "₃")
         .replace("₂₁", "₃")
         .replace("'", "¹")
+}
+
+fun extractAnchorFromNoteLine(noteLine: String): String? {
+    val match = Regex("#[drmfsltDRFSTz][',]*").find(noteLine)
+    return match?.value
 }
