@@ -8,6 +8,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
@@ -93,21 +94,19 @@ object ScreenSolfa : Screen {
             },
             solfaScrollState = scrollState
         ) { paddingValues ->
-            val partitionInsets = if (isFullScreenEnabled) {
-                WindowInsets(0, 0, 0, 0)
-            } else {
-                WindowInsets.ime
-            }
             Box(
-                Modifier.fillMaxSize()
+                modifier = Modifier
+                    .fillMaxSize()
                     .padding(paddingValues)
-                    .consumeWindowInsets(paddingValues)
-                    .windowInsetsPadding(partitionInsets)
                     .padding(horizontal = 16.dp)
             ) {
                 Column(
                     Modifier
                         .verticalScroll(scrollState)
+                        .windowInsetsPadding(
+                            if (isFullScreenEnabled) WindowInsets(0)
+                            else WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
+                        )
                         .pointerInput(Unit) {
                             detectTapGestures(
                                 onDoubleTap = { offset ->
@@ -181,7 +180,7 @@ object ScreenSolfa : Screen {
                                 modifier = Modifier.size(40.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (isEditMode) Icons.Filled.Check else Icons.Filled.Edit,
+                                    imageVector = if (isEditMode) Icons.Filled.Check else Icons.Filled.Code,
                                     contentDescription = "Mode édition",
                                     tint = if (isEditMode) ColorPrefixB else Color.Gray
                                 )

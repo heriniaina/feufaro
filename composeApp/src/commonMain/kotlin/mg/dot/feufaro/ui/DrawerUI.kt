@@ -111,9 +111,7 @@ fun MainScreenWithDrawer(
     val fullscreenController = LocalFullscreenController.current
 
     LaunchedEffect(isFullScreenEnabled, isSearchActive) {
-        if(isFullScreenEnabled) {
-            fullscreenController(true)
-        }
+        fullscreenController(isFullScreenEnabled)
     }
     val isImeVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
     LaunchedEffect(isImeVisible) {
@@ -252,8 +250,9 @@ fun MainScreenWithDrawer(
         }
         val favoritePaths by sharedScreenModel.playlistItems.collectAsState()
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val isLandscape = maxWidth > maxHeight
             val topAppBarHeight = if (isAndroid) {
-                if(maxWidth > maxHeight) {
+                if(isLandscape) {
                     55.dp
                 } else {
                     if (isFullScreenEnabled) 70.dp else 80.dp
@@ -261,23 +260,26 @@ fun MainScreenWithDrawer(
             } else {
                 50.dp
             }
-            val isLandscape = maxWidth > maxHeight
+
             Scaffold(
-                contentWindowInsets = if (isAndroid && !isFullScreenEnabled && !isLandscape) {
-                    WindowInsets.safeDrawing.union(WindowInsets.displayCutout)
-                } else {
+                contentWindowInsets = if (isFullScreenEnabled) {
                     WindowInsets(0, 0, 0, 0)
+                } else {
+                    if(!isLandscape) {
+                        WindowInsets.safeDrawing
+                    } else {
+                        WindowInsets(0, 0, 0, 0)
+                    }
                 },
                 topBar = {
                     TopAppBar(
-                        modifier = Modifier.height(topAppBarHeight)
-                            .windowInsetsPadding(
-                                if (isAndroid && !isFullScreenEnabled && !isLandscape) {
-                                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
-                                } else {
-                                    WindowInsets(0, 0, 0, 0)
-                                }
-                            ),
+                        modifier = Modifier.height(topAppBarHeight),
+                        windowInsets = if(!isLandscape) {
+                            WindowInsets.safeDrawing.only(
+                                WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+                        } else {
+                            WindowInsets(0, 0, 0, 0)
+                        },
                         title = {
                             AnimatedContent(
                                 targetState = isSearchActive,
@@ -758,8 +760,6 @@ fun MainScreenWithDrawer(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(paddingValues)
-                        .consumeWindowInsets(paddingValues)
-                    /*.windowInsetsPadding(currentInsets.union(WindowInsets.ime))*/
                 ) {
                     content(PaddingValues(0.dp))
 

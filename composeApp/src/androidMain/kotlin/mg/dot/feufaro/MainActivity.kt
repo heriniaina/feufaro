@@ -59,33 +59,25 @@ class MainActivity : ComponentActivity() {
     fun updateSystemBarsVisibility(isFullScreen: Boolean) {
         val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
 
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         if (isFullScreen) {
-            windowInsetsController.hide(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars())
+            windowInsetsController.hide(WindowInsetsCompat.Type.navigationBars())
+            windowInsetsController.show(WindowInsetsCompat.Type.statusBars())
             windowInsetsController.systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-
-            window.decorView.setOnSystemUiVisibilityChangeListener { visibility ->
-                if (isFullScreen && (visibility and View.SYSTEM_UI_FLAG_FULLSCREEN) == 0) {
-                    windowInsetsController.hide(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars())
-                }
-            }
-                // Empêcher de rétablir la StatusBar quand le clavier s'ouvre
-            ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { view, insets ->
-                if (isFullScreen) {
-                    windowInsetsController.hide(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars())
-                }
-                ViewCompat.onApplyWindowInsets(view, insets)
-            }
+            window.statusBarColor = android.graphics.Color.TRANSPARENT
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 window.attributes.layoutInDisplayCutoutMode =
                     WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
         } else {
-            window.decorView.setOnSystemUiVisibilityChangeListener(null)
-            ViewCompat.setOnApplyWindowInsetsListener(window.decorView, null)
+            windowInsetsController.show(WindowInsetsCompat.Type.systemBars())
             windowInsetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_DEFAULT
-            windowInsetsController.show(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars())
+
+            val isNightMode = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
+            windowInsetsController.isAppearanceLightStatusBars = !isNightMode
+            windowInsetsController.isAppearanceLightNavigationBars = !isNightMode
         }
     }
     @Suppress("OVERRIDE_DEPRECATION")
