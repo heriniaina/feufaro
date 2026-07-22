@@ -110,9 +110,18 @@ fun MainScreenWithDrawer(
     val isFullScreenEnabled by sharedScreenModel.isFullScreen.collectAsState()
     val fullscreenController = LocalFullscreenController.current
 
-    LaunchedEffect(isFullScreenEnabled) {
-        fullscreenController(isFullScreenEnabled)
+    LaunchedEffect(isFullScreenEnabled, isSearchActive) {
+        if(isFullScreenEnabled) {
+            fullscreenController(true)
+        }
     }
+    val isImeVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
+    LaunchedEffect(isImeVisible) {
+        if (!isImeVisible && isFullScreenEnabled) {
+            fullscreenController(true)
+        }
+    }
+
     val fileContent = sharedScreenModel.fileContent.value ?: ""
     LaunchedEffect(Unit) {
         if(fileContent == "") {
@@ -214,6 +223,8 @@ fun MainScreenWithDrawer(
             songComp = songComposer,
             songRythm = songRhythm
         )
+        val platform = getPlatform()
+        val isAndroid = platform.name.startsWith("Android")
 
         if (showPrintSettings) {
             PrintSettingsDialog(
@@ -223,7 +234,8 @@ fun MainScreenWithDrawer(
                 onConfirm = { settings ->
                     showPrintSettings = false
                     pdfExportAction(settings)
-                }
+                },
+                isAndroid
             )
         }
 
@@ -234,13 +246,12 @@ fun MainScreenWithDrawer(
                 onDismissRequest = {
                     showSettingsDialog = false
                 },
-                expandedDropdown
+                expandedDropdown,
+                isAndroid
             )
         }
         val favoritePaths by sharedScreenModel.playlistItems.collectAsState()
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val platform = getPlatform()
-            val isAndroid = platform.name.startsWith("Android")
             val topAppBarHeight = if (isAndroid) {
                 if(maxWidth > maxHeight) {
                     55.dp
@@ -248,11 +259,11 @@ fun MainScreenWithDrawer(
                     if (isFullScreenEnabled) 70.dp else 80.dp
                 }
             } else {
-                55.dp
+                50.dp
             }
-
+            val isLandscape = maxWidth > maxHeight
             Scaffold(
-                contentWindowInsets = if (isAndroid && !isFullScreenEnabled) {
+                contentWindowInsets = if (isAndroid && !isFullScreenEnabled && !isLandscape) {
                     WindowInsets.safeDrawing.union(WindowInsets.displayCutout)
                 } else {
                     WindowInsets(0, 0, 0, 0)
@@ -261,8 +272,8 @@ fun MainScreenWithDrawer(
                     TopAppBar(
                         modifier = Modifier.height(topAppBarHeight)
                             .windowInsetsPadding(
-                                if (isAndroid && !isFullScreenEnabled) {
-                                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+                                if (isAndroid && !isFullScreenEnabled && !isLandscape) {
+                                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
                                 } else {
                                     WindowInsets(0, 0, 0, 0)
                                 }

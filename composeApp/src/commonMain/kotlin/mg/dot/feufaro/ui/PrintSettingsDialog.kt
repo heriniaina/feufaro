@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import mg.dot.feufaro.pdf.PageOrientation
 import mg.dot.feufaro.pdf.PageSize
 import mg.dot.feufaro.pdf.PrintSettings
@@ -34,6 +35,7 @@ fun PrintSettingsDialog(
     initialSettings: PrintSettings = defaultPrintSettings(),
     onDismiss: () -> Unit,
     onConfirm: (PrintSettings) -> Unit,
+    isAndroid: Boolean
 ) {
     // ── État local (copie mutable des paramètres) ─────────────────────────────
     var pageSize        by remember { mutableStateOf(initialSettings.pageSize) }
@@ -51,11 +53,15 @@ fun PrintSettingsDialog(
     var headerH         by remember { mutableStateOf(initialSettings.headerH) }
     var nbGridOnMeasure by remember { mutableStateOf(initialSettings.nbGridOnMeasure) }
 
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false
+        ),
+        onDismissRequest = onDismiss
+    ) {
         Surface(
             modifier = Modifier
-                .fillMaxWidth(0.92f)
-                .fillMaxHeight(0.92f),
+                .fillMaxWidth(if(isAndroid) 0.9f else 0.55f),
             shape = RoundedCornerShape(16.dp),
             tonalElevation = 8.dp,
             color = MaterialTheme.colorScheme.surface

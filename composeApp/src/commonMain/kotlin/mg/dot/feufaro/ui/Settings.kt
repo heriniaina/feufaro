@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 import feufaro.composeapp.generated.resources.Emmentaler
 import feufaro.composeapp.generated.resources.Res
 import kotlinx.coroutines.CoroutineScope
@@ -44,7 +45,8 @@ import org.koin.compose.koinInject
 fun Settings(
     sharedScreenModel: SharedScreenModel,
     onDismissRequest: () -> Unit,
-    expandedDropdownN: Boolean
+    expandedDropdownN: Boolean,
+    isAndroid: Boolean
 ) {
     var isDynamicEnabled by remember { mutableStateOf(Dynamic.isGloballyEnabled) }
     var refreshTrigger by remember { mutableStateOf(0) }
@@ -102,8 +104,11 @@ fun Settings(
     }
 
     AlertDialog(
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false
+        ),
         modifier = Modifier
-            .fillMaxSize(),
+            .fillMaxWidth(if(isAndroid) 0.9f else 0.55f),
         onDismissRequest = onDismissRequest,
         title = {
             Text(
