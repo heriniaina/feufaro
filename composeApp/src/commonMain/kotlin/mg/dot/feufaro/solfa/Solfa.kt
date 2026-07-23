@@ -8,6 +8,7 @@ import mg.dot.feufaro.getGlobalTemplate
 import mg.dot.feufaro.launchFilePicker
 import mg.dot.feufaro.midi.MidiPitch
 import mg.dot.feufaro.midi.MidiWriterKotlin
+import mg.dot.feufaro.viewmodel.PartitionMetadata
 import mg.dot.feufaro.transformLyricsInput
 import java.io.File
 import kotlin.math.min
@@ -713,7 +714,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                         /** Si y a '-' dans template inutile d' ajouter au notes */
                         val hasDashInTemplate = editState.templateFragment.contains("-")
                         val newUserTokens = if (hasDashInTemplate) {
-                            rawUserTokens.filter { it.matches(Regex("[drmfsltDRFSTzw].*")) }
+                            rawUserTokens.filter { it.matches(Regex("[drmfsltDRFSTzw\\(\\)].*")) }
                         } else {
                             rawUserTokens
                         }
@@ -760,26 +761,29 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 //                                    println("Suppression de la note $ut (gérée par le saut du fragment d'origine)")
                                 }
                             } else {
-                                val processedToken = if (ut.matches(Regex("[drmfsltDRFSTzw].*"))) {
-                                    val (fileBase, fileLvl) = parseNoteAndOctave(allTokens[i])
-                                    val (uBase, _) = parseNoteAndOctave(ut)
-                                    uBase + formatOctave(fileLvl + octaveDiff)
+                                if (ut == "(" || ut == ")") {
+                                    resultTokens.add(ut) // Insertion directe de la parenthèse sans incrémenter currentLogicalIdx
                                 } else {
-                                    ut
-                                }
-//                                println("j'aoute $processedToken")
+                                    val processedToken = if (ut.matches(Regex("[drmfsltDRFSTzw].*"))) {
+                                        val (fileBase, fileLvl) = parseNoteAndOctave(allTokens[i])
+                                        val (uBase, _) = parseNoteAndOctave(ut)
+                                        uBase + formatOctave(fileLvl + octaveDiff)
+                                    } else {
+                                        ut
+                                    }
+                                    // println("j'aoute $processedToken")
 
-                                resultTokens.add(processedToken)
-
-                                if (processedToken.matches(Regex("[drmfsltDRFSTzw].*|[-―]"))) {
-//                                    println(
-//                                        String.format(
-//                                            "NEW   | %-10s | INSERT | %-12d | REPLACE",
-//                                            processedToken,
-//                                            currentLogicalIdx
-//                                        )
-//                                    )
-                                    currentLogicalIdx++
+                                    resultTokens.add(processedToken)
+                                    if (processedToken.matches(Regex("[drmfsltDRFSTzw].*|[-―]"))) {
+                                        /*println(
+                                            String.format(
+                                                "NEW   | %-10s | INSERT | %-12d | REPLACE",
+                                                processedToken,
+                                                currentLogicalIdx
+                                            )
+                                        )*/
+                                        currentLogicalIdx++
+                                    }
                                 }
                             }
                         }
@@ -1281,8 +1285,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             .replace("si", "S")
             .replace("ta", "T")
 
-            .replace("(","")
-            .replace(")","")
+            /*.replace("(","")
+            .replace(")","")*/
     }
 
     private fun parseNoteLineToArray(noteLine: String): List<String> {
@@ -2606,5 +2610,78 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             }
         }
         return currentPointer
+    }
+    private data class MeasurePattern(val groupSize: Int, val groupsPerSegment: Int, val segments: Int)
+
+    private val measurePatterns = mapOf(
+        "2" to MeasurePattern(groupSize = 4, groupsPerSegment = 2, segments = 2),//16
+        "3" to MeasurePattern(groupSize = 3, groupsPerSegment = 2, segments = 2),//12
+        "4" to MeasurePattern(groupSize = 4, groupsPerSegment = 4, segments = 2),// 32
+        "6" to MeasurePattern(groupSize = 6, groupsPerSegment = 1, segments = 2),// 12
+        "12" to MeasurePattern(groupSize = 12, groupsPerSegment = 1, segments = 2), //24
+    )
+
+    private fun buildTemplatePattern(measure: String): String {
+        val measur = measure.substringBefore('/').trim()
+        val pattern = measurePatterns[measur.trim()] ?: measurePatterns.getValue("4")
+        val group = "4".repeat(pattern.groupSize)
+        val segment = List(pattern.groupsPerSegment) { group }.joinToString(" ")
+        return List(pattern.segments) { segment }.joinToString(" / ")
+    }
+
+
+    suspend fun createNewSolfa(partitionMetadata: PartitionMetadata) {
+        val lyricsPrefix = if(partitionMetadata.language == "Anglais") {
+            'E'
+        } else if(partitionMetadata.language == "Malagasy") {
+            'Y'
+        } else {
+            'Y'
+        }
+        val partUrl = if (partitionMetadata.url.isNotBlank() && partitionMetadata.url != "https://") {
+            "|u:${partitionMetadata.url}"
+        } else {
+            ""
+        }
+
+        val templatePattern = buildTemplatePattern(partitionMetadata.measure)
+        val notesPattern = templatePattern.replace(Regex("[0-9]"), "d")
+
+        val soflaContent = listOf(
+            "M0:|t:${partitionMetadata.title}|" +
+                    "c:${partitionMetadata.key}|" +
+                    "r:${partitionMetadata.rhythm}|" +
+                    "a:${partitionMetadata.author}|" +
+                    "h:${partitionMetadata.composer}|" +
+                    "m:${partitionMetadata.measure}" +
+                    partUrl,
+            "U0:z0:$templatePattern",
+            "N1: $notesPattern",
+            "N2: $notesPattern",
+            "N3: $notesPattern",
+            "N4: $notesPattern",
+            "${lyricsPrefix}1:",
+        ).joinToString("\n")
+
+
+
+        val safeFileName = partitionMetadata.title
+            .ifBlank { "solfa" }
+            .replace(Regex("[\\\\/:*?\"<>|]"), "_")
+
+        val tempFile = File(System.getProperty("java.io.tmpdir"), "$safeFileName.txt")
+        tempFile.deleteOnExit()
+
+
+        try {
+            tempFile.writeText(soflaContent)
+            println("Fichier temporaire créé : ${tempFile.absolutePath}")
+
+            withContext(Dispatchers.Main) {
+                justBuild(tempFile.absolutePath, soflaContent)
+            }
+        } catch (e: Exception) {
+            println("Erreur lors de la création du fichier temporaire : ${e.message}")
+        }
     }
 }

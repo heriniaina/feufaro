@@ -9,7 +9,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
@@ -173,10 +172,10 @@ object ScreenSolfa : Screen {
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            val isEditMode = sharedScreenModel.editModeState.value
+                            val isEditMode = sharedScreenModel.sourceModeState.value
                             IconToggleButton(
                                 checked = isEditMode,
-                                onCheckedChange = { sharedScreenModel.toggleEditMode() },
+                                onCheckedChange = { sharedScreenModel.toggleSourceMode() },
                                 modifier = Modifier.size(40.dp)
                             ) {
                                 Icon(

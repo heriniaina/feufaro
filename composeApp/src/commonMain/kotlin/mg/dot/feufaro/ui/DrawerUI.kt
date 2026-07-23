@@ -3,7 +3,6 @@ package mg.dot.feufaro.ui
 import SharedScreenModel
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -19,7 +18,6 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -27,7 +25,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -127,8 +124,9 @@ fun MainScreenWithDrawer(
         }
     }
     val isEditMode by sharedScreenModel.modeEditor.collectAsState()
-    LaunchedEffect(isEditMode) {
-        if(isEditMode) {
+    val createMode by sharedScreenModel.createMode.collectAsState()
+    LaunchedEffect(isEditMode || createMode) {
+        if(isEditMode || createMode) {
             drawerState.close()
         }
     }
@@ -778,11 +776,28 @@ fun MainScreenWithDrawer(
                         )
                     }
 
+                    if(createMode) {
+                        NewPartition(
+                            onCreate = { partMtdata ->
+                                solfaScreenModel.newSolfa(partMtdata)
+                                sharedScreenModel.toggleCreateMode(!createMode)
+                                sharedScreenModel.toggleEditorMode(createMode)
+                                if(!isAndroid) {
+                                    sharedScreenModel.toggleSourceMode()
+                                }
+                            },
+                            onDismissRequest = {
+                                sharedScreenModel.toggleCreateMode(false)
+                            },
+                            isAndroid
+                        )
+                    }
+
                     var isHovered by remember { mutableStateOf(false) }
                     val offsetX by animateDpAsState(targetValue = if (isHovered || isSearchActive) 0.dp else 15.dp)
 
                     AnimatedVisibility(
-                        visible = !isEditMode && !isQrVisible,
+                        visible = !isEditMode && !isQrVisible && !createMode,
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .padding(top = 15.dp)

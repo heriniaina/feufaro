@@ -13,10 +13,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.*
@@ -58,6 +56,7 @@ import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.TUODetailDialog
 import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.getPathValidator
+import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.ui.rememberFileSaveLauncher
 import mg.dot.feufaro.viewmodel.MidiMarkers
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
@@ -567,6 +566,8 @@ fun AutoResizingText(
         )
     }
 }
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LazyVerticalGridTUO(
     viewModel: GridTUOData,
@@ -605,6 +606,9 @@ fun LazyVerticalGridTUO(
     var toggleWithDegreeAndChord by remember { mutableStateOf (false) }
 
     val focusManager = LocalFocusManager.current
+
+    val platform = getPlatform()
+    val isAndroid = platform.name.startsWith("Android")
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -956,9 +960,10 @@ fun LazyVerticalGridTUO(
 
                             val isAbsoluteLastGrid = (globalIndex == tuoList.size - 2)
                             if (editMode && isAbsoluteLastGrid) {
+                                val lastGridwidth = if(isAndroid) (gridWidthDp / gridColumnCount)*2 else ((gridWidthDp / gridColumnCount)*11)/10
                                 Box(
                                     modifier = Modifier
-                                        .width(gridWidthDp / gridColumnCount)
+                                        .width(lastGridwidth)
                                         .fillMaxHeight(),
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -987,7 +992,18 @@ fun LazyVerticalGridTUO(
 
                             val hairPinState by sharedScreenModel.isPendingHairPinOnEdit.collectAsState()
 
+                            val tooltipState = rememberTooltipState(isPersistent = true)
+
+                            val showTooltipWarn = hairPinState.isPending && hairPinState.gridIndex == globalIndex
+                            LaunchedEffect(hairPinState.isPending) {
+                                if (showTooltipWarn) {
+                                    tooltipState.show()
+                                } else {
+                                    tooltipState.dismiss()
+                                }
+                            }
                             key(oneTUO.numBlock) {
+                                val content : @Composable () -> Unit = {
                                 Box(modifier = Modifier
                                     .width(gridWidthDp / gridColumnCount)
                                     .then(
@@ -1169,6 +1185,22 @@ fun LazyVerticalGridTUO(
                                             }
                                         )
                                     }
+                                }
+                                }
+                                if (showTooltipWarn) {
+                                    TooltipBox(
+                                        state = tooltipState,
+                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                        tooltip = {
+                                            PlainTooltip {
+                                                Text("Autre grille pour compléter")
+                                            }
+                                        }
+                                    ) {
+                                        content()
+                                    }
+                                } else {
+                                    content()
                                 }
                             }
                             }
@@ -1361,7 +1393,7 @@ fun EditSourceCompose(
     sharedScreenModel: SharedScreenModel,
     solfaScreenModel: SolfaScreenModel
 ) {
-    var isEditorVisible = sharedScreenModel.editModeState.value
+    var isEditorVisible = sharedScreenModel.sourceModeState.value
     var sourcePath = sharedScreenModel.activeFilePath.value
     var sourceContent = sharedScreenModel.fileContent.value ?: ""
     var sourceTitle = sharedScreenModel.songTitle.value
@@ -1510,7 +1542,7 @@ fun EditSourceCompose(
                                         }
                                     }
                                  },
-                                onClose = { sharedScreenModel.toggleEditMode() }
+                                onClose = { sharedScreenModel.toggleSourceMode() }
                             )
                         }
 

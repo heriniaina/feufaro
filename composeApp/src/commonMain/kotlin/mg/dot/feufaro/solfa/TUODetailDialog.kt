@@ -1042,57 +1042,18 @@ public fun getGlobalTemplate(editState: TUOEditState): String {
         val filteredNotes = notes
             .replace(Solfa.REGEX_NOTE_TOADD, "$3$4")
             .replace("<", "")
-        val tpl = notesToTemplate(filteredNotes)
+        val tpl = notesToTemplate(filteredNotes).replace(Regex("[()]"), "")
 //        println("Voix $voiceIdx | Notes: '$filteredNotes' -> Template: '$tpl'")
         tpl
     }
 
-    val rythmicTemplates = voiceTemplates.map { tpl -> tpl.replace(Regex("[()]"), "") }
+    val rythmicTemplates = voiceTemplates
     val maxLen = rythmicTemplates.maxOfOrNull { it.length } ?: 1
 //     println("Longueur rythmique max détectée: $maxLen")
-
-    val openBefore = BooleanArray(maxLen)
-    val closeBefore = BooleanArray(maxLen)
-    val openAfter = BooleanArray(maxLen)
-    val closeAfter = BooleanArray(maxLen)
-
-    var openAtTheEnd = false
-    var closeAtTheEnd = false
-
-    voiceTemplates.forEach { tpl ->
-        var rythmicIdx = 0
-        for (i in tpl.indices) {
-            val char = tpl[i]
-            if (char == '(' || char == ')') {
-                val textAfter = tpl.substring(i + 1)
-                val hasRythmicAfter = textAfter.any { it != '(' && it != ')' }
-
-                if (hasRythmicAfter) {
-                    if (rythmicIdx < maxLen) {
-                        if (char == '(') openBefore[rythmicIdx] = true
-                        if (char == ')') closeBefore[rythmicIdx] = true
-                    }
-                } else {
-                    if (rythmicIdx > 0) {
-                        if (char == '(') openAfter[rythmicIdx - 1] = true
-                        if (char == ')') closeAfter[rythmicIdx - 1] = true
-                    } else {
-                        if (char == '(') openAtTheEnd = true
-                        if (char == ')') closeAtTheEnd = true
-                    }
-                }
-            } else {
-                rythmicIdx++
-            }
-        }
-    }
 
     val result = StringBuilder()
 
     for (i in 0 until maxLen) {
-        if (openBefore[i]) result.append('(')
-        if (closeBefore[i]) result.append(')')
-
         val chars = rythmicTemplates.mapNotNull { it.getOrNull(i) }.toSet()
         val previousChars = if(i>0) rythmicTemplates.mapNotNull { it.getOrNull(i-1) }.toSet() else "".toSet()
         val activeChars = rythmicTemplates.mapNotNull { it.getOrNull(i) }
@@ -1116,13 +1077,7 @@ public fun getGlobalTemplate(editState: TUOEditState): String {
             result.append(combinedChar)
         }
 //        println("all = ${result.toString()}")
-
-        if (openAfter[i]) result.append('(')
-        if (closeAfter[i]) result.append(')')
     }
-
-    if (openAtTheEnd) result.append('(')
-    if (closeAtTheEnd) result.append(')')
 
 //    println("Template Global Final: '${result.toString()}'")
 //    println("----------------------------------\n")
@@ -1149,8 +1104,9 @@ private fun notesToTemplate(notes: String): String {
     for (match in matches) {
         val value = match.value
         when {
-            value.matches(Regex("[.,()-]")) -> template.append(value)
+            value.matches(Regex("[.,-]")) -> template.append(value)
             value.trim().isEmpty() -> template.append(" ")
+            value.matches(Regex("[()]")) -> template.append("")
             else -> template.append("D")
         }
     }

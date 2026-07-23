@@ -231,8 +231,8 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     private val _isQRCodeVisible = mutableStateOf(false)
     val isQRCodeVisible: State<Boolean> = _isQRCodeVisible
 
-    private val _editModeState = mutableStateOf(false)
-    val editModeState: State<Boolean> = _editModeState
+    private val _sourceModeState = mutableStateOf(false)
+    val sourceModeState: State<Boolean> = _sourceModeState
 
     data class HairPinEditState(
         val isPending: Boolean = false,
@@ -249,6 +249,13 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
     fun toggleEditorMode(enabled: Boolean) {
         _modeEditor.value = enabled
+    }
+
+    private val _createMode = MutableStateFlow(false)
+    val createMode: StateFlow<Boolean> = _createMode
+
+    fun toggleCreateMode(state: Boolean) {
+        _createMode.value = state
     }
 
     private val _harmonyView = MutableStateFlow(false)
@@ -304,8 +311,8 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun toggleQRCodeVisibility() {
         _isQRCodeVisible.value = !_isQRCodeVisible.value
     }
-    fun toggleEditMode() {
-        _editModeState.value = !_editModeState.value
+    fun toggleSourceMode() {
+        _sourceModeState.value = !_sourceModeState.value
     }
     val qrCodeContent: State<String?>
         get() = mutableStateOf(
@@ -604,7 +611,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _currentPos.value = 0f
         _dcDone.value = false
         _dsDone.value = false
-        _editModeState.value = false
+        _sourceModeState.value = false
         setTranspositionInterval(0)
         try {
             val midiFileName = fileRepository.getFileName(newMidiFile)
@@ -705,7 +712,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _showMidiCtrl.value = false
         _expandedFAB.value = false
         _showSearchMenu.value = false
-        _editModeState.value = false
+        _sourceModeState.value = false
         _harmonyView.value = false
         setTranspositionInterval(0)
         setSilentDurBefr(0)

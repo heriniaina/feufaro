@@ -50,4 +50,9 @@ class SolfaScreenModel(
             solfa.saveTUOEdit(editState)
         }
     }
+    fun newSolfa(metadata: PartitionMetadata) {
+        screenModelScope.launch(Dispatchers.IO) {
+            solfa.createNewSolfa(metadata)
+        }
+    }
 }

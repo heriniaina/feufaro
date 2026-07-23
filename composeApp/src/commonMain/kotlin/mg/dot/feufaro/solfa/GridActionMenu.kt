@@ -28,6 +28,7 @@ fun GridActionMenu(
                 )
             ) {
                 Icon(
+                    modifier = Modifier.width(50.dp),
                     imageVector = Icons.Default.Add,
                     contentDescription = null
                 )
@@ -44,6 +45,7 @@ fun GridActionMenu(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f))
             ) {
                 Icon(
+                    modifier = Modifier.width(50.dp),
                     imageVector = Icons.Default.Delete,
                     contentDescription = null
                 )
