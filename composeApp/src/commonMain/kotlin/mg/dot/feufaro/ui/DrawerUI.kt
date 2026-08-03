@@ -182,6 +182,12 @@ fun MainScreenWithDrawer(
 
     val isQrVisible = sharedScreenModel.isQRCodeVisible.value
 
+    LaunchedEffect(drawerState.isOpen) {
+        if (drawerState.isOpen) {
+            sharedScreenModel.loadItems()
+        }
+    }
+
     ModalNavigationDrawer(drawerState = drawerState, drawerContent = {
         SimpleDrawerContent(
             items,

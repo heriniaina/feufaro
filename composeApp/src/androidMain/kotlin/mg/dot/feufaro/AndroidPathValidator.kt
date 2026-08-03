@@ -4,6 +4,7 @@ package mg.dot.feufaro
 class AndroidPathValidator : PathValidator {
     override fun isRestrictedPath(path: String): Boolean {
         if (path.isEmpty()) return true
+        if (path.startsWith("content://")) return false
 
         val lowerPath = path.lowercase()
 

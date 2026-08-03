@@ -13,6 +13,8 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.OutputStream
+import java.net.URLDecoder
+import java.nio.charset.StandardCharsets
 
 class AndroidFileRepository(private val context: Context) : FileRepository {
 
@@ -84,11 +86,30 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
         if (!file.exists()) throw IOException("File not found: ${file.absolutePath}")
         file.readBytes()
     }*/
+
+    private fun String.parseSafToRelativePath(): String {
+        if (!this.startsWith("content://")) return this
+
+        return try {
+            val decodedUri = URLDecoder.decode(this, StandardCharsets.UTF_8.name())
+            val documentPath = decodedUri.substringAfter("/document/", decodedUri)
+
+            when {
+                documentPath.startsWith("home:") -> "Documents/" + documentPath.substringAfter("home:")
+                documentPath.startsWith("primary:") -> documentPath.substringAfter("primary:")
+                documentPath.contains(":") -> documentPath.substringAfter(":")
+                else -> documentPath
+            }
+        } catch (e: Exception) {
+            this
+        }
+    }
+
     override suspend fun saveLocalFile(filePath: String, data: ByteArray) = withContext(Dispatchers.IO) {
         try {
             if (filePath.startsWith("content://") || filePath.startsWith("file://")) {
                 val uri = Uri.parse(filePath)
-                context.contentResolver.openOutputStream(uri)?.use { outputStream ->
+                context.contentResolver.openOutputStream(uri, "rwt")?.use { outputStream ->
                     outputStream.write(data)
                     outputStream.flush()
                 } ?: throw Exception("Impossible d'ouvrir l'Uri pour écriture")
@@ -96,11 +117,13 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
                 val file = if (filePath.contains("/")) {
                     File(filePath)
                 } else {
-                    File(getPAppPublicFolder(), filePath)
+                    File(getAppPublicFolder(), filePath)
                 }
                 file.parentFile?.mkdirs()
                 file.writeBytes(data)
             }
+
+            val displayPath = filePath.parseSafToRelativePath()
 
             withContext(Dispatchers.Main) {
                 if (filePath.endsWith(".pdf", ignoreCase = true)) {
@@ -108,8 +131,8 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
                 } else {
                     Toast.makeText(
                         context.applicationContext,
-                        "Sauvegarde réussie",
-                        Toast.LENGTH_LONG
+                        "Sauvegarde réussie : ${displayPath.substringAfterLast('/')}",
+                                   Toast.LENGTH_LONG
                     ).show()
                 }
             }

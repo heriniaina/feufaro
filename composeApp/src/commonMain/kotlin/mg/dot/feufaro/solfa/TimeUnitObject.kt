@@ -1441,6 +1441,7 @@ fun EditSourceCompose(
                     solfaScreenModel.fileRepository.saveLocalFile(chosenPath, data)
                     withContext(Dispatchers.Main) {
                         println("Fichier sauvegardé avec succès")
+                        sharedScreenModel.setFileContent(codeContent, chosenPath)
                         solfaScreenModel.loadExternalFile(chosenPath)
                     }
                 } catch (e: Exception) {
