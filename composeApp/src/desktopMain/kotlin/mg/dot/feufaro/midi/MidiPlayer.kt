@@ -275,11 +275,9 @@ actual class FMediaPlayer actual constructor(
 
                 val hasDs = dsRegex.containsMatchIn(mTrim)
                 val hasDc = dcRegex.containsMatchIn(mTrim)
-                val hasFin = finReg.containsMatchIn(mTrim)
-
-                val isDsFin = (dsRegex.containsMatchIn(mTrim) && finReg.containsMatchIn(nextTrim))
-                val isDcFin = (dcRegex.containsMatchIn(mTrim) && finReg.containsMatchIn(nextTrim))
-
+                val hasFin = finReg.containsMatchIn(mTrim) || finReg.containsMatchIn(nextTrim)
+                val isDcFin = hasDc && hasFin
+                val isDsFin = hasDs && hasFin
                 when {
                     //DSFin
                     isDsFin || isDcFin -> {

@@ -429,10 +429,12 @@ actual class FMediaPlayer actual constructor(
                 val nextMarker = markerList.getOrNull(i + 1)
                 val nextTrim = nextMarker?.trim() ?: ""
 
-                val isDsFin = (dsR.containsMatchIn(mTrim) && finReg.containsMatchIn(nextTrim)) ||
-                        (dsR.containsMatchIn(nextTrim) && finReg.containsMatchIn(mTrim))
-                val isDcFin = (dcR.containsMatchIn(mTrim) && finReg.containsMatchIn(nextTrim)) ||
-                        (dcR.containsMatchIn(nextTrim) && finReg.containsMatchIn(mTrim))
+                val hasDs = dsR.containsMatchIn(mTrim)
+                val hasDc = dcR.containsMatchIn(mTrim)
+                val hasFin = finReg.containsMatchIn(mTrim) || finReg.containsMatchIn(nextTrim)
+
+                val isDsFin = hasDs && hasFin
+                val isDcFin = hasDc && hasFin
                 when {
                     isDsFin || isDcFin -> {
                         val target = if (lastSegno > 0) lastSegno else 0
