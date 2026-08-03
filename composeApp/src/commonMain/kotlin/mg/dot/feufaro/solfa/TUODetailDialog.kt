@@ -1,14 +1,11 @@
 package mg.dot.feufaro
 
 import SharedScreenModel
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -23,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -37,7 +35,7 @@ import mg.dot.feufaro.solfa.MarkerPopup
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.solfa.TUOEditState
 import mg.dot.feufaro.solfa.TimeUnitObject
-import mg.dot.feufaro.solfa.extractAnchorFromNoteLine
+import mg.dot.feufaro.ui.LocalSolfaKeyboardState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,6 +57,18 @@ fun TUODetailDialog(
     val notes = remember {
         mutableStateMapOf<Int, String>().apply {
             putAll(editState.notesByVoice)
+        }
+    }
+    val isAndroid = remember { getPlatform().name.startsWith("Android") }
+    val keyboardState = LocalSolfaKeyboardState.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    var selectedVoiceIndex by remember { mutableStateOf(0) }
+
+    DisposableEffect(Unit) {
+        keyboardState.isDialogActive = true
+        onDispose {
+            keyboardState.hide()
+            keyboardState.isDialogActive = false
         }
     }
     val originalNotes = mutableStateMapOf<Int, String>().apply {
@@ -114,20 +124,103 @@ fun TUODetailDialog(
     var markerButtonPos by remember {
         mutableStateOf(IntOffset.Zero)
     }
+    LaunchedEffect(selectedVoiceIndex, notes[selectedVoiceIndex]) {
+        if (keyboardState.isVisible) {
+            val currentRawText = notes[selectedVoiceIndex] ?: ""
+            keyboardState.currentText = transformMusicalInput(currentRawText)
+        }
+    }
+
+    fun attachKeyboardToVoice(voiceIndex: Int) {
+        selectedVoiceIndex = voiceIndex
+        if(isAndroid) {
+            keyboardController?.hide()
+
+            val rawInitialText = notes[voiceIndex] ?: ""
+            val formattedInitialText = transformMusicalInput(rawInitialText)
+            keyboardState.currentText = formattedInitialText
+
+            keyboardState.show(
+                initialVoice = voiceIndex,
+                initialValue = formattedInitialText,
+                onNote = { noteToAdd ->
+                    val currentText = notes[voiceIndex] ?: ""
+                    val newText = currentText + noteToAdd
+                    val formattedText = transformMusicalInput(newText)
+                    notes[voiceIndex] = formattedText
+                    keyboardState.currentText = formattedText
+                },
+                onDelete = {
+                    val currentText = notes[voiceIndex] ?: ""
+                    if (currentText.isNotEmpty()) {
+                        val octaveRegex = Regex("['`,₁₂₃₄₅¹²³⁴⁵]+$")
+
+                        val newText = if (octaveRegex.containsMatchIn(currentText)) {
+                            currentText.replace(octaveRegex, "")
+                        } else {
+                            currentText.dropLast(1)
+                        }
+
+                        notes[voiceIndex] = transformMusicalInput(newText)
+                        keyboardState.currentText = transformMusicalInput(newText)
+                    }
+                },
+                onSymbol = { symbol ->
+                    val currentText = notes[voiceIndex] ?: ""
+                    val newText = currentText + symbol
+                    notes[voiceIndex] = transformMusicalInput(newText)
+                    keyboardState.currentText = transformMusicalInput(newText)
+                },
+                onClose = {
+                    onDismiss()
+                },
+                onBuild = {
+                    val finalLyricsMap = editState.lyricsByStanza.toMutableMap()
+                    finalLyricsMap.putAll(editedLyricsMap)
+                    if (!finalLyricsMap.containsKey(currentStanza)) {
+                        finalLyricsMap[currentStanza] = lyricsLines.getOrNull(0)?.trim() ?: ""
+                    }
+                    val state = TUOEditState(
+                        tuoIndex = globalIndex,
+                        notesByVoice = notes.toMap(),
+                        originalNotes = originalNotes.toMap(),
+                        originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
+                        lyricsByStanza = finalLyricsMap,
+                        templateFragment = templateFragment,
+                        marker = if(marker.isEmpty()) "_" else marker,
+                        originalSep = initialSep,
+                        sep = newSep
+                    )
+                    onSave(state)
+                },
+                onTab = {
+                    val nextVoice = (selectedVoiceIndex + 1) % 4
+                    attachKeyboardToVoice(nextVoice)
+                }
+            )
+        }
+    }
+
 
     Popup(
         offset = menuPosition,
-        onDismissRequest = onDismiss,
+        onDismissRequest = {
+            if(!isAndroid && !keyboardState.isVisible) {
+                onDismiss()
+            }
+       },
         properties = PopupProperties(
-            focusable = true,
-            dismissOnBackPress = true,
-            dismissOnClickOutside = true
+            focusable = if(isAndroid) false else true,
+            dismissOnBackPress = !isAndroid || !keyboardState.isVisible,
+            dismissOnClickOutside = !isAndroid || !keyboardState.isVisible
         ),
     ) {
         Surface(
             modifier = Modifier
                 .widthIn(max=125.dp)
-                .heightIn(max = 400.dp),
+                .heightIn(max = 400.dp)
+                .imePadding()
+                .navigationBarsPadding(),
             shape = MaterialTheme.shapes.small,
             color = MaterialTheme.colorScheme.onSecondaryContainer.copy(0.75f),
         ) {
@@ -500,48 +593,76 @@ fun TUODetailDialog(
                             val validation = validateMusicalInput(currentNote, templateFragment)
                             val voiceAnchor = anchorsByVoice[voice]?.replace("#","")
                             val hasAnchor = !voiceAnchor.isNullOrBlank()
+                            val isSelected = selectedVoiceIndex == voice && keyboardState.isVisible
 
-                            Box(modifier = Modifier.wrapContentSize()
+                            Box(modifier = Modifier
+                                //.wrapContentSize()
+                                .fillMaxWidth()
                             ) {
-                                MyTextEditField(
-                                    value = currentNote ?: "",
-                                    customFontSize = 14.sp,
-                                    color = Color.White,
-                                    customPadding = 8.dp,
-                                    customBrush = SolidColor(Color.White),
-                                    isEditable = isEditable,
-                                    isAddable = canAdd,
-                                    isWarn = !validation.isValid,
-                                    funTransform = ::transformMusicalInput,
-                                    onValueChng = { newValue ->
-                                        notes[voice] = newValue
-                                    }
-                                )
-                                if (hasAnchor) {
-                                    Spacer(modifier = Modifier.width(2.dp))
+                                if(!isAndroid) {
+                                    MyTextEditField(
+                                        value = currentNote ?: "",
+                                        customFontSize = 14.sp,
+                                        color = Color.White,
+                                        customPadding = 8.dp,
+                                        customBrush = SolidColor(Color.White),
+                                        isEditable = isEditable,
+                                        isAddable = canAdd,
+                                        isWarn = !validation.isValid,
+                                        funTransform = ::transformMusicalInput,
+                                        onValueChng = { newValue ->
+                                            notes[voice] = newValue
+                                        }
+                                    )
+                                    if (hasAnchor) {
+                                        Spacer(modifier = Modifier.width(2.dp))
 
-                                    TooltipBox(
-                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-                                        tooltip = {
-                                            PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) {
-                                                Text("Ancrée sur ${transformMusicalInput(voiceAnchor)}", fontSize = 11.sp)
-                                            }
-                                        },
-                                        state = rememberTooltipState()
-                                    ) {
-                                        Surface(
-                                            shape = RoundedCornerShape(3.dp),
-                                            color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.8f),
-                                            modifier = Modifier.padding(start = 2.dp)
+                                        TooltipBox(
+                                            positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                            tooltip = {
+                                                PlainTooltip(containerColor = Color.DarkGray, contentColor = Color.White) {
+                                                    Text("Ancrée sur ${transformMusicalInput(voiceAnchor)}", fontSize = 11.sp)
+                                                }
+                                            },
+                                            state = rememberTooltipState()
                                         ) {
-                                            Text(
-                                                text = "⚓",
-                                                fontSize = 10.sp,
-                                                color = Color.Black,
-                                                modifier = Modifier.padding(horizontal = 2.dp, vertical = 1.dp)
-                                            )
+                                            Surface(
+                                                shape = RoundedCornerShape(3.dp),
+                                                color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.8f),
+                                                modifier = Modifier.padding(start = 2.dp)
+                                            ) {
+                                                Text(
+                                                    text = "⚓",
+                                                    fontSize = 10.sp,
+                                                    color = Color.Black,
+                                                    modifier = Modifier.padding(horizontal = 2.dp, vertical = 1.dp)
+                                                )
+                                            }
                                         }
                                     }
+                                } else {
+                                    SolfaTextEditField(
+                                        value = currentNote ?: "",
+                                        customFontSize = 14.sp,
+                                        color = if (isSelected) MaterialTheme.colorScheme.tertiary else Color.White,
+                                        customPadding = 8.dp,
+                                        customBrush = SolidColor(Color.White),
+                                        isWarn = !validation.isValid,
+                                        readOnly = isAndroid,
+                                        funTransform = ::transformMusicalInput,
+                                        onValueChng = { newValue ->
+                                            notes[voice] = newValue
+                                        }
+                                    )
+                                }
+                                if(isAndroid) {
+                                    Box(
+                                        modifier = Modifier
+                                            .matchParentSize()
+                                            .clickable {
+                                                attachKeyboardToVoice(voice)
+                                            }
+                                    )
                                 }
                             }
                         }
@@ -549,123 +670,135 @@ fun TUODetailDialog(
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    // --- SECTION LYRICS ---
-                    lyricsLines.forEachIndexed { index, line ->
-                        val displayedLine = line
-                        LaunchedEffect(displayedLine) {
-                            if (displayedLine != line) {
-                                lyricsLines[index] = displayedLine
-                                val updatedLyricsMap = editState.lyricsByStanza.toMutableMap()
-                                updatedLyricsMap[index + 1] = displayedLine
+                    if(!isAndroid) {
+                        // --- SECTION LYRICS ---
+                        lyricsLines.forEachIndexed { index, line ->
+                            val displayedLine = line
+                            LaunchedEffect(displayedLine) {
+                                if (displayedLine != line) {
+                                    lyricsLines[index] = displayedLine
+                                    val updatedLyricsMap = editState.lyricsByStanza.toMutableMap()
+                                    updatedLyricsMap[index + 1] = displayedLine
+                                }
                             }
-                        }
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(vertical = 2.dp)
-                        ) {
-                            Column(
-                                modifier = Modifier.fillMaxWidth(0.8f)
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.padding(vertical = 2.dp)
                             ) {
-
-                                val isLyricsValid = validateLyricsInput(line, templateFragment)
-                                val tooltipState2 = rememberTooltipState(isPersistent = false)
-                                Row(
+                                Column(
+                                    modifier = Modifier.fillMaxWidth(0.8f)
                                 ) {
-                                    TooltipBox(
-                                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-                                        tooltip = {
-                                            if (!isLyricsValid) {
-                                                PlainTooltip(
-                                                    containerColor = Color(0XFF34EB71),
-                                                    contentColor = Color.White
-                                                ) {
-                                                    Text("Veuillez suivre ce format: $templateFragment")
-                                                }
-                                            }
-                                        },
-                                        state = tooltipState2
-                                    ) {
-                                        MyTextEditField(
-                                            value = displayedLine,
-                                            customFontSize = 13.sp,
-                                            color = Color.White,
-                                            customPadding = 8.dp,
-                                            customBrush = SolidColor(Color.White),
-                                            isEditable = isEditable,
-                                            isAddable = canAdd,
-                                            isWarn = !isLyricsValid,
-                                            funTransform = { input -> transformLyricsInput(input, templateFragment) },
-                                            onValueChng = { newValue ->
-                                                val trimmedValue = newValue.trimStart()
-                                                val dataToSave = if (trimmedValue.endsWith(" ")) trimmedValue else "$trimmedValue "
-                                                lyricsLines[index] = trimmedValue
-                                                val updatedLyricsMap = editState.lyricsByStanza.toMutableMap()
-                                                editedLyricsMap[index + 1] = dataToSave
 
-                                                val updatedState = editState.copy(lyricsByStanza = updatedLyricsMap)
+                                    val isLyricsValid = validateLyricsInput(line, templateFragment)
+                                    val tooltipState2 = rememberTooltipState(isPersistent = false)
+                                    Row(
+                                    ) {
+                                        TooltipBox(
+                                            positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                                            tooltip = {
+                                                if (!isLyricsValid) {
+                                                    PlainTooltip(
+                                                        containerColor = Color(0XFF34EB71),
+                                                        contentColor = Color.White
+                                                    ) {
+                                                        Text("Veuillez suivre ce format: $templateFragment")
+                                                    }
+                                                }
+                                            },
+                                            state = tooltipState2
+                                        ) {
+                                            MyTextEditField(
+                                                value = displayedLine,
+                                                customFontSize = 13.sp,
+                                                color = Color.White,
+                                                customPadding = 8.dp,
+                                                customBrush = SolidColor(Color.White),
+                                                isEditable = isEditable,
+                                                isAddable = canAdd,
+                                                isWarn = !isLyricsValid,
+                                                funTransform = { input ->
+                                                    transformLyricsInput(
+                                                        input,
+                                                        templateFragment
+                                                    )
+                                                },
+                                                onValueChng = { newValue ->
+                                                    val trimmedValue = newValue.trimStart()
+                                                    val dataToSave =
+                                                        if (trimmedValue.endsWith(" ")) trimmedValue else "$trimmedValue "
+                                                    lyricsLines[index] = trimmedValue
+                                                    val updatedLyricsMap = editState.lyricsByStanza.toMutableMap()
+                                                    editedLyricsMap[index + 1] = dataToSave
+
+                                                    val updatedState = editState.copy(lyricsByStanza = updatedLyricsMap)
+                                                }
+                                            )
+                                        }
+                                    }
+                                }
+                                if (isEditable || canAdd) {
+                                    IconButton(
+                                        onClick = {
+                                            if (index >= 0) {
+                                                if (index == 0) lyricsLines.add("_") else lyricsLines.removeAt(index)
                                             }
+                                        }) {
+                                        Icon(
+                                            imageVector = if (index == 0) Icons.Default.Add else Icons.Default.Clear,
+                                            tint = if (index == 0) MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f) else MaterialTheme.colorScheme.tertiary.copy(
+                                                alpha = 1.5f
+                                            ),
+                                            contentDescription = null
                                         )
                                     }
                                 }
                             }
-                            if (isEditable || canAdd) {
-                                IconButton(
-                                    onClick = {
-                                        if (index >= 0) {
-                                            if (index == 0) lyricsLines.add("_") else lyricsLines.removeAt(index)
-                                        }
-                                    }) {
-                                    Icon(
-                                        imageVector = if (index == 0) Icons.Default.Add else Icons.Default.Clear,
-                                        tint = if (index == 0) MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f) else MaterialTheme.colorScheme.tertiary.copy(alpha = 1.5f),
-                                        contentDescription = null
-                                    )
-                                }
-                            }
                         }
+                        Spacer(modifier = Modifier.height(10.dp))
                     }
-                    Spacer(modifier = Modifier.height(10.dp))
                 }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    IconButton(onClick = onDismiss, modifier = Modifier.size(20.dp)) {
-                        Icon(
-                            Icons.Default.Clear,
-                            contentDescription = null,
-                            tint = Color.LightGray
-                        )
-                    }
-                    if (isEditable || canAdd) {
-                        IconButton(
-                            onClick = {
-                                val finalLyricsMap = editState.lyricsByStanza.toMutableMap()
-                                finalLyricsMap.putAll(editedLyricsMap)
-                                if (!finalLyricsMap.containsKey(currentStanza)) {
-                                    finalLyricsMap[currentStanza] = lyricsLines.getOrNull(0)?.trim() ?: ""
-                                }
-                                val state = TUOEditState(
-                                    tuoIndex = globalIndex,
-                                    notesByVoice = notes.toMap(),
-                                    originalNotes = originalNotes.toMap(),
-                                    originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
-                                    lyricsByStanza = finalLyricsMap,
-                                    templateFragment = templateFragment,
-                                    marker = if(marker.isEmpty()) "_" else marker,
-                                    originalSep = initialSep,
-                                    sep = newSep
-                                )
-                                onSave(state)
-                            },
-                            modifier = Modifier.size(22.dp)
-                        ) {
+                if(!isAndroid) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        IconButton(onClick = onDismiss, modifier = Modifier.size(20.dp)) {
                             Icon(
-                                Icons.Default.Build,
+                                Icons.Default.Clear,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f)
+                                tint = Color.LightGray
                             )
+                        }
+                        if (isEditable || canAdd) {
+                            IconButton(
+                                onClick = {
+                                    val finalLyricsMap = editState.lyricsByStanza.toMutableMap()
+                                    finalLyricsMap.putAll(editedLyricsMap)
+                                    if (!finalLyricsMap.containsKey(currentStanza)) {
+                                        finalLyricsMap[currentStanza] = lyricsLines.getOrNull(0)?.trim() ?: ""
+                                    }
+                                    val state = TUOEditState(
+                                        tuoIndex = globalIndex,
+                                        notesByVoice = notes.toMap(),
+                                        originalNotes = originalNotes.toMap(),
+                                        originalLyricsByStanza = originalLyricsByStz.toMutableMap(),
+                                        lyricsByStanza = finalLyricsMap,
+                                        templateFragment = templateFragment,
+                                        marker = if(marker.isEmpty()) "_" else marker,
+                                        originalSep = initialSep,
+                                        sep = newSep
+                                    )
+                                    onSave(state)
+                                },
+                                modifier = Modifier.size(22.dp)
+                            ) {
+                                Icon(
+                                    Icons.Default.Build,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f)
+                                )
+                            }
                         }
                     }
                 }
@@ -894,6 +1027,75 @@ fun MyTextEditField(
             fontFamily = font
         ),
         readOnly = !(isEditable || isAddable),
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(4.dp))
+            .border(
+                if (isWarn!!) 1.dp else 0.dp,
+                if (isWarn!!) MaterialTheme.colorScheme.tertiary.copy(alpha = 1.5f) else Color.Transparent,
+                shape = RoundedCornerShape(4.dp)
+            )
+            .padding(customPadding),
+        cursorBrush = customBrush
+    )
+}
+
+@Composable
+fun SolfaTextEditField(
+    value: String,
+    customFontSize: TextUnit,
+    font: FontFamily? = FontFamily.SansSerif,
+    color: Color,
+    customPadding: Dp,
+    customBrush: Brush,
+    isWarn: Boolean? = false,
+    readOnly: Boolean,
+    funTransform: ((String) -> String)? = null,
+    onValueChng: (String) -> Unit
+) {
+    var textFieldValueState by remember {
+        mutableStateOf(TextFieldValue(text = value, selection = TextRange(value.length)))
+    }
+
+    LaunchedEffect(value) {
+        if (textFieldValueState.text != value) {
+            val newSelection = if (textFieldValueState.selection.start <= value.length) {
+                textFieldValueState.selection
+            } else {
+                TextRange(value.length)
+            }
+            textFieldValueState = TextFieldValue(text = value, selection = newSelection)
+        }
+    }
+
+    BasicTextField(
+        value = textFieldValueState,
+        onValueChange = { newValue ->
+            println("ça change $newValue => ${textFieldValueState.text}")
+            val transformedText = funTransform?.invoke(newValue.text) ?: newValue.text
+            val finalSelection = if (transformedText.length != newValue.text.length) {
+                if (newValue.selection.start <= transformedText.length) newValue.selection else TextRange(transformedText.length)
+            } else {
+                newValue.selection
+            }
+
+            textFieldValueState = TextFieldValue(
+                text = transformedText,
+                selection = finalSelection
+            )
+            println("et ça trnasforme en = $transformedText")
+            onValueChng(transformedText)
+        },
+        keyboardOptions = KeyboardOptions(
+            autoCorrectEnabled = false,
+            keyboardType = KeyboardType.Ascii
+        ),
+        textStyle = TextStyle(
+            color = color,
+            fontSize = customFontSize,
+            fontFamily = font
+        ),
+        readOnly = readOnly,
         modifier = Modifier
             .fillMaxWidth()
             .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(4.dp))

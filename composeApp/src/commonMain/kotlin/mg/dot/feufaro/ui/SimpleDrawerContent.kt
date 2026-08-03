@@ -59,6 +59,7 @@ fun SimpleDrawerContent(
     val internalList by sharedScreenModel.internalItems.collectAsState()
     val externalList by sharedScreenModel.externalItems.collectAsState()
     val playList by sharedScreenModel.playlistItems.collectAsState()
+    val favoriteLists by sharedScreenModel.playlistItems.collectAsState()
     val listState = rememberLazyListState()
 
     var internalExpanded by remember { mutableStateOf(false) }
@@ -154,7 +155,6 @@ fun SimpleDrawerContent(
                         if (internalExpanded) {
                             items(internalList) { item ->
                                 val isSelected = item.path == activePath
-                                val favoriteLists by sharedScreenModel.playlistItems.collectAsState()
                                 val isFavorite = favoriteLists.contains(item)
                                 
                                 NavigationDrawerItem(
@@ -207,7 +207,6 @@ fun SimpleDrawerContent(
                         if (externalExpanded) {
                             items(externalList) { item ->
                                 val isSelected = item.path == activePath
-                                val favoriteLists by sharedScreenModel.playlistItems.collectAsState()
                                 val isFavorite = favoriteLists.contains(item)
 
                                 if (item.path != "") {

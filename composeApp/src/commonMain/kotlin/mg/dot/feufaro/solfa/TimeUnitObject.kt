@@ -265,6 +265,13 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
             }
 }
 
+private val REGEX_CLEAN_PREFIX = Regex("(\\d+\\.)+")
+private val musicForPtSerifBIRegex = Regex("""^(Largh\.|Grave|Largo|Lento|Adagio|And\.|Andantino|Mod\.|Moderato|Alleg\.|All\.|Viv\.|Vivacissimo|Presto|Prestiss\.|accel\.|rit\.|rall\.|riten\.|string\.|allarg\.|a tempo|Tempo I|rubato|meno mosso|più mosso|cres\.|<|decresc\.|dim\.|>|rfz|fp|pf|sub\.p|sub\.f)""",RegexOption.IGNORE_CASE)
+private val musicForEmmentRegex = Regex("""^(ppp|pp|mp|mf|fff|ff|p|f|sfz|sf|fz|rfz|fp|pf)\b""",RegexOption.IGNORE_CASE)
+private val blankPrefixRegex =Regex("""z([0-9A-Z])[:]""")
+private val noteRegex = Regex("([drmfsltDRFSTw][ia]?|―)[0-9'¹²³⁴₁₂₃₄,]*")
+private val inclusionRegex = Regex("^I([0-9]):(.*)")
+
 @Composable
 fun TimeUnitComposable(
     tuo: TimeUnitObject,
@@ -273,16 +280,33 @@ fun TimeUnitComposable(
     gridActive: Boolean,
     isCurrentBlock: Boolean = false,
     parentFocusRequester: FocusRequester? = null,
-    transpositionInterval: Int
+    transpositionInterval: Int,
+    hairpinRange: HairpinRange? = null
 ) {
     val col = if (tuo.getNum() % 2 == 0) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.05f) else MaterialTheme.colorScheme.error.copy(alpha = 0.05f)
     val currentDensity = LocalDensity.current
 
-    val animatedColor by animateColorAsState(
-        targetValue = if (gridActive) MaterialTheme.colorScheme.secondary.copy(alpha = 1f) else col,
-        animationSpec = tween(durationMillis = 100) // Très court pour rester réactif
-    )
+    val animatedColor = if (gridActive) {
+        animateColorAsState(
+            targetValue = MaterialTheme.colorScheme.secondary.copy(alpha = 1f),
+            animationSpec = tween(durationMillis = 100)
+        ).value
+    } else {
+        col
+    }
+
     val focusRequesters = remember { List(4) { FocusRequester() } }
+
+    // Mettre en cache les annotations et les chaînes transposées
+    val multiLineText = remember(tuo, transpositionInterval) {
+        val notes = tuo.noteAsMultiString()
+        Transpose.transposeText(text = notes, interval = transpositionInterval)
+    }
+
+    val annotationsCache = remember(tuo, transpositionInterval) {
+        tuo.annotate()
+        tuo.annotations()
+    }
 
     Column(
         modifier = Modifier
@@ -389,15 +413,13 @@ fun TimeUnitComposable(
                         .fillMaxHeight()
                 )
             }
-            tuo.annotate()
+            /*tuo.annotate()*/
             // Utile pour que Compose recalcule la cellule. La valeur sera toutefois toujours égale à ""
             val mutableNoteVersionX = if (tuo.mutableNoteVersion == -1) "7" else ""
-            val multiLineNotes = tuo.noteAsMultiString()
-            val multiLineText = Transpose.transposeText(text = multiLineNotes, interval = transpositionInterval)
             var textLayoutResult: TextLayoutResult? by remember { mutableStateOf(null) }
             Box (modifier = Modifier.fillMaxWidth()
                 .drawBehind {
-                    tuo.annotations().map { ta ->
+                    annotationsCache.map { ta ->
                         ta.underlineSpec.map { us ->
                             var xStart = 0f
                             val separatorLength = if (tuo.sep0 in listOf(":", "!")) 1 else 0
@@ -435,7 +457,8 @@ fun TimeUnitComposable(
                                 else -> Color.Black
                             }
                             val totalHeight = textLayoutResult?.size?.height ?: 0
-                            val nbNotes = (multiLineText + mutableNoteVersionX).split("\n").size
+                            // # FIX
+                            val nbNotes = multiLineText.count { it == '\n' } +1
                             val yPos = ta.voiceNumber * totalHeight.toFloat() / nbNotes
                             drawLine(
                                 colorUnderline,
@@ -446,22 +469,24 @@ fun TimeUnitComposable(
                     }
                 }
             ){
-                val annotatedText = buildAnnotatedString {
-                    multiLineText.split(">").mapIndexed { index, text ->
-                        if (index %2 == 0) {
-                            append(text)
-                        } else {
-                            withStyle(
-                                style = SpanStyle(
-                                    fontSize = 10.sp,
-                                    baselineShift = BaselineShift.Superscript,
-                                    //fontStyle = FontStyle.Italic,
-                                    color = MaterialTheme.colorScheme.primary
-                                )) {
-                                    append(text+" ")
-                                }
-                        }
+                val annotatedText = remember(multiLineText, MaterialTheme.colorScheme.primary) {
+                    buildAnnotatedString {
+                        multiLineText.split(">").mapIndexed { index, text ->
+                            if (index %2 == 0) {
+                                append(text)
+                            } else {
+                                withStyle(
+                                    style = SpanStyle(
+                                        fontSize = 10.sp,
+                                        baselineShift = BaselineShift.Superscript,
+                                        //fontStyle = FontStyle.Italic,
+                                        /*color = MaterialTheme.colorScheme.primary*/
+                                    )) {
+                                        append(text+" ")
+                                    }
+                            }
 
+                        }
                     }
                 }
                 Text(
@@ -484,6 +509,8 @@ fun TimeUnitComposable(
 }
 
 data class TUOWidthMeasure(val width: Dp, val isReady: Boolean)
+
+data class HairpinRange(val startBlock: Int, val endBlock: Int, val symbol: Char)
 
 @Composable
 fun bestTUOWidth(items: List<TimeUnitObject>): TUOWidthMeasure {
@@ -656,7 +683,9 @@ fun LazyVerticalGridTUO(
         val tuoTimestamps by sharedScreenModel.tuoTimestamps.collectAsState()
         val activeRowIndex by sharedScreenModel.activeIndex.collectAsStateWithLifecycle()
 
-        val measures = tuoList.drop(1).chunked(gridColumnCount)
+        val measures = remember(tuoList, gridColumnCount) {
+            tuoList.drop(1).chunked(gridColumnCount)
+        }
         // Avant column affichage:
         val metadataList = remember(tuoList) {
             tuoList.drop(1).mapIndexedNotNull { globalIndex, oneTUO ->
@@ -691,6 +720,32 @@ fun LazyVerticalGridTUO(
             }.distinctBy { it.gridIndex }
         }
 
+       val hairpinByEndBlock: Map<Int, HairpinRange> = remember(tuoList) {
+            val map = mutableMapOf<Int, HairpinRange>()
+            var pendingStartBlock: Int? = null
+            var pendingSymbol: Char? = null
+            tuoList.drop(1).forEach { oneTUO ->
+                when (oneTUO.hasHairPin()) {
+                    '<', '>' -> {
+                        pendingStartBlock = oneTUO.numBlock
+                        pendingSymbol = oneTUO.hasHairPin()
+                    }
+                    '=' -> {
+                        val startBlock = pendingStartBlock
+                        val symbol = pendingSymbol
+                        if (startBlock != null && symbol != null) {
+                            map[oneTUO.numBlock] = HairpinRange(startBlock, oneTUO.numBlock, symbol)
+                        }
+                        pendingStartBlock = null
+                        pendingSymbol = null
+                    }
+                    else -> Unit
+                }
+            }
+            map
+        }
+
+
     // Envoyer les données au ViewModel une seule fois
     LaunchedEffect(metadataList) {
         if (metadataList.isNotEmpty()) {
@@ -713,7 +768,6 @@ fun LazyVerticalGridTUO(
 
     val textMeasurer = rememberTextMeasurer()
     val containerWidthDp = gridWidthDp / gridColumnCount
-    val REGEX_CLEAN_PREFIX = Regex("(\\d+\\.)+")
     val isAnySyllableTooLong = remember(currentStanza, gridWidthDp, gridColumnCount) {
         val allMeasuresSyllables = tuoList.drop(1).chunked(gridColumnCount).map { measureTUOss ->
             measureTUOss.map { it.getSingleSyllable(currentStanza) }.map { column ->
@@ -786,7 +840,7 @@ fun LazyVerticalGridTUO(
 
                                     if (tuo.isTriolet()) {
                                         Canvas(modifier = Modifier.fillMaxSize()) {
-                                            val arcWidth = with(density) { size.width * 0.65f }
+                                            val arcWidth = size.width * 0.65f
                                             drawArc(
                                                 color = FEUFAROO_TRIOLET_COLOR,
                                                 startAngle = 200f,
@@ -800,18 +854,14 @@ fun LazyVerticalGridTUO(
                                             )
                                         }
                                     }
-                                    if ((hairPinSymbol == '=') && (TimeUnitObject.lastHairPinSymbol != null)) {
-//                                        println("LastHairpin: ${TimeUnitObject.lastHairPinSymbol} ${TimeUnitObject.lastHairPinStart}")
-                                        val hairPinStart = TimeUnitObject.lastHairPinStart
-                                        val lastHairPinSymbol = TimeUnitObject.lastHairPinSymbol
-                                        val hairPinStartLine: Int = (hairPinStart - 1) / gridColumnCount
-                                        val hairPinEndLine: Int = (tuo.numBlock - 1) / gridColumnCount
-//                                        if (hairPinStartLine == hairPinEndLine) {
+
+                                    val hairpinRange = hairpinByEndBlock[tuo.numBlock]
+                                    if (hairpinRange != null) {
                                         Canvas(
                                             modifier = Modifier.fillMaxSize()
                                         ) {
-                                            val xStart = if (lastHairPinSymbol == '>') -size.width * (tuo.numBlock - hairPinStart) else size.width / 2
-                                            val xEnd = if (lastHairPinSymbol == '>') size.width / 2 else -size.width * (tuo.numBlock - hairPinStart)
+                                            val xStart = if (hairpinRange.symbol == '>') -size.width * (tuo.numBlock - hairpinRange.startBlock) else size.width / 2
+                                            val xEnd = if (hairpinRange.symbol == '>') size.width / 2 else -size.width * (tuo.numBlock - hairpinRange.startBlock)
                                             val offsetUp = -yHeight * 0.30f
                                             val hairpinHeight = yHeight * 0.70f
 
@@ -832,19 +882,11 @@ fun LazyVerticalGridTUO(
                                                 strokeWidth = 0.5f
                                             )
                                         }
-                                        TimeUnitObject.endHairPin()
-//                                        }
+                                    }
 
-                                    }
-                                    if (hairPinSymbol != null && hairPinSymbol != '=') {
-                                        TimeUnitObject.startHairPin(hairPinSymbol, tuo.numBlock)
-                                    }
                                     // @todo pTemplate.markerToString retourne les marqueurs comme une seule chaîne
                                     // problème si template = $QD:,-$QD
                                     tuo.pTemplate.resetCalledMarker()
-
-                                    val musicForPtSerifBIRegex = Regex("""^(Largh\.|Grave|Largo|Lento|Adagio|And\.|Andantino|Mod\.|Moderato|Alleg\.|All\.|Viv\.|Vivacissimo|Presto|Prestiss\.|accel\.|rit\.|rall\.|riten\.|string\.|allarg\.|a tempo|Tempo I|rubato|meno mosso|più mosso|cres\.|<|decresc\.|dim\.|>|rfz|fp|pf|sub\.p|sub\.f)""",RegexOption.IGNORE_CASE)
-                                    val musicForEmmentRegex = Regex("""^(ppp|pp|mp|mf|fff|ff|p|f|sfz|sf|fz|rfz|fp|pf)\b""",RegexOption.IGNORE_CASE)
 
                                     val markerList = tuo.pTemplate.markerToList()
                                     Row(
@@ -1063,7 +1105,8 @@ fun LazyVerticalGridTUO(
                                         gridActive = isActive,
                                         isCurrentBlock = isSelectedByKeyboard && editMode,
                                         parentFocusRequester = focusRequester,
-                                        transpositionInterval = currentInterval
+                                        transpositionInterval = currentInterval,
+                                        hairpinRange = hairpinByEndBlock[oneTUO.numBlock]
                                     )
 
                                     if (showContextualMenu && selectedIndex == globalIndex) {
@@ -1119,7 +1162,6 @@ fun LazyVerticalGridTUO(
                                             else -> ""
                                         }
                                         val afterU0T0 = fullLine.substringAfter("0:")
-                                        val blankPrefixRegex =Regex("""z([0-9A-Z])[:]""")
                                         val match = blankPrefixRegex.find(afterU0T0)
                                         val blankPrefix = match?.groups?.get(1)?.value ?: ""
 
@@ -1217,7 +1259,6 @@ fun LazyVerticalGridTUO(
                         horizontalArrangement = Arrangement.Start
                     ) {
                         val columnWidthDp = gridWidthDp / gridColumnCount
-                        val REGEX_CLEAN_PREFIX = Regex("(\\d+\\.)+")
                         val cleanAllTemps = allTemps.map { column ->
                             column.map { syllable ->
                                 syllable.replace(REGEX_CLEAN_PREFIX, "").trim()
@@ -1295,8 +1336,9 @@ fun makeSpaceBetweenSyllables(
     val density = LocalDensity.current
     val noteWidthPx = with(density) { noteWidthDp.toPx() }
     val style = TextStyle(fontSize = fontSize)
-    val spaceWidthPx = textMeasurer.measure("\u00A0", style).size.width
-
+    val spaceWidthPx = remember(textMeasurer, style) {
+        textMeasurer.measure("\u00A0", style).size.width
+    }
 
     return { currentSyl, allT, s_i, index ->
         var textAlign = Alignment.Center
@@ -1308,38 +1350,25 @@ fun makeSpaceBetweenSyllables(
 
             val excessPx = currentWidth - noteWidthPx
             val isExcess = (excessPx > 0)
-            val neededSpaces = if (isExcess) (excessPx / spaceWidthPx).toInt() + 1 else 0
+            val neededSpaces = if (isExcess && spaceWidthPx > 0) (excessPx / spaceWidthPx).toInt() + 1 else 0
 
-            val nextNextSyl = allT.getOrNull(s_i + 2)?.getOrNull(index) ?: ""
-        //  println("801: prev: [$prev_syl]${prev_syl.length}:[${textMeasurer.measure(prev_syl, style).size.width}], current [$currentSyl]:[${textMeasurer.measure(currentSyl, style).size.width}], next [$next_syl]:[${textMeasurer.measure(next_syl, style).size.width}], isExcess=$excessPx & need $neededSpaces \t spwp $spaceWidthPx\n")
-
-            val totalSpacesPossible = (noteWidthPx / spaceWidthPx).toInt()
-            val paddingNeeded = totalSpacesPossible - (currentSyl.length+4)
             val resultText = when {
-                !isExcess && (paddingNeeded > 0)  -> {
-                    textAlign = Alignment.TopStart
-                    currentSyl + "\u00A0".repeat(paddingNeeded)
-                }
-                isExcess && next_syl.length < prev_syl.length -> {
-                    "\u00A0".repeat(neededSpaces) + currentSyl
-                }
-                isExcess && next_syl.length >= prev_syl.length -> {
-                    currentSyl + "\u00A0".repeat(neededSpaces)
-                }
-
-                isExcess && next_syl.isNotEmpty() -> {
-                    val nextWidth = textMeasurer.measure(next_syl, style).size.width
-                    val nextExcess = nextWidth - noteWidthPx
-
-                    if (nextExcess > 0 && (allT.getOrNull(s_i + 2)?.getOrNull(index)?.length ?: 0) > next_syl.length) {
-                        // Si le mot d'après va se décaler à gauche, moi je me décale aussi à gauche
-                        val compensationSpaces = ((nextExcess / spaceWidthPx) / 2).toInt() + 1
-                        "\u00A0".repeat(compensationSpaces) + currentSyl
+                !isExcess && (noteWidthPx > 0 && spaceWidthPx > 0) -> {
+                    val totalSpacesPossible = (noteWidthPx / spaceWidthPx).toInt()
+                    val paddingNeeded = totalSpacesPossible - (currentSyl.length + 4)
+                    if (paddingNeeded > 0) {
+                        textAlign = Alignment.TopStart
+                        currentSyl + "\u00A0".repeat(paddingNeeded)
                     } else {
                         currentSyl
                     }
                 }
-
+                isExcess && spaceWidthPx > 0 && next_syl.length < prev_syl.length -> {
+                    "\u00A0".repeat(neededSpaces) + currentSyl
+                }
+                isExcess && spaceWidthPx > 0 -> {
+                    currentSyl + "\u00A0".repeat(neededSpaces)
+                }
                 else -> currentSyl
             }
             resultText to textAlign
@@ -1356,7 +1385,6 @@ private suspend fun expandInclusions(
     val lastSlash = currentFilePath.lastIndexOf('/')
     val directory = if (lastSlash != -1) currentFilePath.substring(0, lastSlash + 1) else ""
 
-    val inclusionRegex = Regex("^I([0-9]):(.*)")
 
     lines.forEach { line ->
         val match = inclusionRegex.find(line)
@@ -1592,7 +1620,6 @@ fun autoFixNote(rawNote: String, template: String): String {
 //    println("==================================================")
     if (rawNote == "_") return rawNote
 
-    val noteRegex = Regex("([drmfsltDRFSTw][ia]?|―)[0-9'¹²³⁴₁₂₃₄,]*")
     val actualNotes = if (rawNote.isEmpty()) emptyList() else noteRegex.findAll(rawNote).map { it.value }.toList()
 //    println("  • Notes détectées dans RawNote : $actualNotes (Taille: ${actualNotes.size})")
     /*if (rawNote.contains("•") || rawNote.contains("―") || rawNote.contains(",")) {
