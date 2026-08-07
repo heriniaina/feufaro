@@ -261,7 +261,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
     private val prefs: Settings = provideSettings()
 
-    fun generateMidiFile(bpm: Float) {
+    fun generateMidiFile(bpm: Float, outputPath: String = "whawyd3.mid") {
         val parseScope = CoroutineScope(Dispatchers.Default)
         parseScope.launch {
             val pitchesSorted = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
@@ -273,8 +273,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 3 to prefs.getInt("voice_instrument", 0),
                 4 to prefs.getInt("voice_instrument", 0),
             )
-            midiWriter.process(pitchesSorted, sharedScreenModel.getFullMarkers(), initialBpm = bpm, instruments, initialKey = sharedScreenModel.songKey.value)
-            midiWriter.save("whawyd3.mid")
+            midiWriter.process(
+                pitchesSorted,
+                sharedScreenModel.getFullMarkers(),
+                initialBpm = bpm,
+                instruments,
+                initialKey = sharedScreenModel.songKey.value
+            )
+            midiWriter.save(outputPath)
         }
     }
     fun justBuild(sourceFile: String, sourceContent: String)  {

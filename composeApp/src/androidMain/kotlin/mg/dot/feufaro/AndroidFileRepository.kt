@@ -80,12 +80,6 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
         val folder = context.getExternalFilesDir(null)
         return "$folder/$shortName"
     }
-    /*override suspend fun readFileBytes(filePath: String): ByteArray = withContext(Dispatchers.IO) {
-        val folder = context.getExternalFilesDir(null)
-        val file = File(folder, filePath)
-        if (!file.exists()) throw IOException("File not found: ${file.absolutePath}")
-        file.readBytes()
-    }*/
 
     private fun String.parseSafToRelativePath(): String {
         if (!this.startsWith("content://")) return this
@@ -129,10 +123,12 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
                 if (filePath.endsWith(".pdf", ignoreCase = true)) {
                     openPdfFile(context = context, filePath = filePath)
                 } else {
+                    val shortDisplayPath = longPathToShort(displayPath)
+
                     Toast.makeText(
                         context.applicationContext,
-                        "Sauvegarde réussie : ${displayPath.substringAfterLast('/')}",
-                                   Toast.LENGTH_LONG
+                        "Sauvegarde réussie dans : $shortDisplayPath",
+                        Toast.LENGTH_LONG
                     ).show()
                 }
             }
@@ -144,6 +140,15 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
             throw e
         }
     }
+
+    private fun longPathToShort(displayPath: String): String {
+        return if (displayPath.contains("Documents/")) {
+            "Documents/" + displayPath.substringAfter("Documents/")
+        } else {
+            displayPath.substringAfterLast('/')
+        }
+    }
+
     override suspend fun getAppPublicFolder(): File {
         val publicDocsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
         val appDir = File(publicDocsDir, "Feufaro")
@@ -162,7 +167,8 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
     }
 
     override fun pickSavePath(defaultName: String, title: String): String? {
-        val file = File(context.filesDir, defaultName)
+        val publicFolder = getPAppPublicFolder()
+        val file = File(publicFolder, defaultName)
         return file?.absolutePath
     }
     suspend fun openPdfFile(context: Context, filePath: String) {
@@ -182,9 +188,10 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
 
+        val sPath = longPathToShort(filePath)
         try {
             withContext(Dispatchers.Main) {
-                Toast.makeText(context.applicationContext, "Fichier sauvegardé avec succès", Toast.LENGTH_LONG).show()
+                Toast.makeText(context.applicationContext, "Fichier sauvegardé avec succès dans $sPath", Toast.LENGTH_LONG).show()
             }
             context.startActivity(intent)
         } catch (e: Exception) {

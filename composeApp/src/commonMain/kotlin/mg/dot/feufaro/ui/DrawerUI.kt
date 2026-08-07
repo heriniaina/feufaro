@@ -88,6 +88,7 @@ fun MainScreenWithDrawer(
 
     val isExpanded by sharedScreenModel.expandedFAB.collectAsState()
     val showMidiCtrl by sharedScreenModel.showMidiCtrl.collectAsState()
+    var isShareExpanded by remember { mutableStateOf(false) }
 
     val isPlay by sharedScreenModel.isPlay.collectAsState()
     val isPos by sharedScreenModel.isPos.collectAsState()
@@ -732,27 +733,72 @@ fun MainScreenWithDrawer(
                                             enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
                                             exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
                                         ) {
-                                            MyFAB(
-                                                onClick = {
-                                                    sharedScreenModel.toggleQRCodeVisibility()
-                                                    sharedScreenModel.setExpandedFAB(false)
-                                                },
-                                                icon = Icons.Filled.QrCode
-                                            )
-                                        }
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                            ) {
+                                                AnimatedVisibility(
+                                                    visible = isShareExpanded,
+                                                    enter = fadeIn() + expandHorizontally(),
+                                                    exit = fadeOut() + shrinkHorizontally()
+                                                ) {
+                                                    Row(
+                                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                        verticalAlignment = Alignment.CenterVertically
+                                                    ) {
+                                                        MyFAB(
+                                                            onClick = {
+                                                                sharedScreenModel.toggleQRCodeVisibility()
+                                                                sharedScreenModel.setExpandedFAB(false)
+                                                                isShareExpanded = false
+                                                            },
+                                                            icon = Icons.Filled.QrCode2
+                                                        )
 
+                                                        MyFAB(
+                                                            onClick = {
+                                                                showPrintSettings = !showPrintSettings
+                                                                isShareExpanded = false
+                                                            },
+                                                            icon = Icons.Filled.Print
+                                                        )
 
-                                        AnimatedVisibility(
-                                            visible = isExpanded and !showMidiCtrl,
-                                            enter = fadeIn() + scaleIn() + slideInVertically { it / 2 },
-                                            exit = fadeOut() + scaleOut() + slideOutVertically { it / 2 }
-                                        ) {
-                                            MyFAB(
-                                                onClick = {
-                                                    showPrintSettings = !showPrintSettings
-                                                },
-                                                icon = Icons.Filled.Print
-                                            )
+                                                        MyFAB(
+                                                            onClick = {
+                                                                isShareExpanded = false
+                                                                scope.launch {
+                                                                    withContext(Dispatchers.IO) {
+                                                                        try {
+                                                                            val cleanS = songTitle.replace(' ','_')
+                                                                            val exportName = "${cleanS.ifEmpty { "partition" }}.mid"
+
+                                                                            val savedPath = solfaScreenModel.fileRepository.pickSavePath(
+                                                                                defaultName = exportName,
+                                                                                title = "Enregistrer le fichier MIDI"
+                                                                            )
+
+                                                                            if (!savedPath.isNullOrEmpty()) {
+                                                                                val bpm = sharedScreenModel.getBpmFlow().value ?: 120f
+
+                                                                                solfaScreenModel.generateMidiFile(bpm, savedPath)
+                                                                                println("Fichier MIDI enregistré avec succès sous : $savedPath")
+                                                                            }
+                                                                        } catch (e: Exception) {
+                                                                            e.printStackTrace()
+                                                                        }
+                                                                    }
+                                                                }
+                                                            },
+                                                            icon = Icons.Filled.AudioFile
+                                                        )
+                                                    }
+                                                }
+
+                                                MyFAB(
+                                                    onClick = { isShareExpanded = !isShareExpanded },
+                                                    icon = Icons.Filled.Share
+                                                )
+                                            }
                                         }
 
                                         AnimatedVisibility(

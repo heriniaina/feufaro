@@ -3,6 +3,7 @@ package mg.dot.feufaro.midi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.solfa.Transpose
 import mg.dot.feufaro.viewmodel.MidiMarkers
@@ -37,16 +38,12 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         }
         lastPitch[voiceNumber] = midiNote
     }
-    fun save(filePath: String) {
-        val parseScope = CoroutineScope(Dispatchers.Default)
-        parseScope.launch {
-            sequence.write()
-            fileRepository.saveFile(filePath, sequence.out.toByteArray())
-            //val fout = fileRepository.getOutputStream(filePath)
-        }
+    suspend fun save(filePath: String) = withContext(Dispatchers.Default) {
+        sequence.write()
+        fileRepository.saveLocalFile(filePath, sequence.out.toByteArray())
     }
     fun addMetaMessage(type: Int, tick: Int, nbData: Int, metaBytes: ByteArray) {
-        sequence.addMeta(type, tick, nbData, metaBytes.toString())
+        sequence.addMetaFe(type, tick, nbData, metaBytes)
     }
 
     fun setTempoMeta(bpm: Float, tickPosition: Int = 0) {
