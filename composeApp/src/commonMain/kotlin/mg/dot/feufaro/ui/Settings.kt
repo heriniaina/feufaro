@@ -38,7 +38,6 @@ import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.midi.Dynamic
 import mg.dot.feufaro.midi.MidiInstrument
 import mg.dot.feufaro.provideSettings
-import mg.dot.feufaro.viewmodel.SolfaScreenModel
 import org.jetbrains.compose.resources.Font
 import org.koin.compose.koinInject
 
@@ -46,7 +45,6 @@ import org.koin.compose.koinInject
 @Composable
 fun Settings(
     sharedScreenModel: SharedScreenModel,
-    solfaScreenModel: SolfaScreenModel,
     onDismissRequest: () -> Unit,
     expandedDropdownN: Boolean,
     isAndroid: Boolean
@@ -664,8 +662,6 @@ fun Settings(
                                                 onClick = {
                                                     globalInstrumentProgram = instrument.program
                                                     sharedScreenModel.saveVoiceInstrument(instrument.program)
-                                                    solfaScreenModel.regenMidi(120.0f)
-                                                    sharedScreenModel.loadNewSong("whawyd3.mid")
                                                     expandedDropdown = false
                                                 },
                                                 leadingIcon = {

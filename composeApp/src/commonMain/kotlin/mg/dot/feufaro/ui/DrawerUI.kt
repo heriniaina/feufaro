@@ -254,7 +254,6 @@ fun MainScreenWithDrawer(
         if (showSettingsDialog) {
             Settings(
                 sharedScreenModel = sharedScreenModel,
-                solfaScreenModel,
                 onDismissRequest = {
                     showSettingsDialog = false
                 },
