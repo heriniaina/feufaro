@@ -1,9 +1,11 @@
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
+import com.russhwolf.settings.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -22,6 +24,7 @@ import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.data.getCombinedList
 import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.midi.FMediaPlayer
+import mg.dot.feufaro.provideSettings
 import mg.dot.feufaro.solfa.TUOEditState
 import mg.dot.feufaro.solfa.getAllMarker
 import mg.dot.feufaro.viewmodel.MidiMarkers
@@ -72,6 +75,17 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     private val _drawerItems = MutableStateFlow<List<DrawerItem>>(emptyList())
     val drawerItems: StateFlow<List<DrawerItem>> = _drawerItems.asStateFlow()
 
+    private val prefs: Settings = provideSettings()
+
+    private val _currentBpmFlow = MutableStateFlow(120f)
+    val currentBpmFlow: StateFlow<Float> = _currentBpmFlow.asStateFlow()
+
+    fun setBpmFlow(newBpm: Float) {
+        _currentBpmFlow.value = newBpm
+    }
+    fun getBpmFlow(): StateFlow<Float> {
+        return currentBpmFlow
+    }
     val internalItems: StateFlow<List<DrawerItem>> = _drawerItems
         .map { list -> list.filter { it.path.startsWith("assets://") } }
         .stateIn(screenModelScope, SharingStarted.Lazily, emptyList())
@@ -845,4 +859,11 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         return _playlist.value[playlistIndex]
     }
 
+    fun getVoiceInstrument(): Int {
+        val defaultProgram = 0
+        return prefs.getInt("voice_instrument", defaultProgram)
+    }
+    fun saveVoiceInstrument(program: Int) {
+        prefs.putInt("voice_instrument", program)
+    }
 }

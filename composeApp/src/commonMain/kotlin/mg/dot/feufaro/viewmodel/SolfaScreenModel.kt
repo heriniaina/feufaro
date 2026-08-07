@@ -55,4 +55,7 @@ class SolfaScreenModel(
             solfa.createNewSolfa(metadata)
         }
     }
+    fun regenMidi(bpm: Float) {
+        solfa.generateMidiFile(bpm)
+    }
 }

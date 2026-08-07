@@ -53,7 +53,8 @@ class MidiWriterKotlin  constructor(private val fileRepository: FileRepository) 
         tick = 0
         pitches.forEach {
             if (it.metaType > 0) {
-                addMetaMessage(it.metaType, it.tick, it.metaByteSize, it.metaBytes)
+                val metaDataString = String(it.metaBytes, Charsets.ISO_8859_1)
+                addMetaMessage(it.metaType, it.tick, it.metaByteSize, metaDataString)
             } else if (it.pitch != "") {
                 addNote(it.voiceNumber, it.pitch.toInt(), 100, it.tick.toLong())
             }

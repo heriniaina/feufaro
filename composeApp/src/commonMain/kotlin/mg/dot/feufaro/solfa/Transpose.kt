@@ -24,7 +24,7 @@ class Transpose {
         val octaveSigns = listOf("₄", "₃", "₂", "₁", "", "¹", "²", "³", "⁴")
         val noteToNumber = listOf("d", "di", "r", "ri", "m", "f", "fi", "s", "si", "l", "ta", "t")
         val keyToNumber = listOf("C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B" )
-        val keyToArmature = listOf(0,   -7,   2,  -3,   4,   -1,  -6,   1,    -4,  3,   -2,   5  )
+        val keyToArmature = listOf(0,   -5,   2,  -3,   4,   -1,  -6,   1,    -4,  3,   -2,   5  )
         fun transposeText(text: String, interval: Int): String {
             if (text.isEmpty()) return text
 
@@ -100,9 +100,51 @@ class Transpose {
             }
         }
         fun toArmature(note: String): Int {
-            val index = keyToNumber.indexOf(note)
-            return keyToArmature.getOrNull(index) ?: 0
+            val cleanKey = note.trim()
+            val isMinor = cleanKey.endsWith("m", ignoreCase = true) && !cleanKey.lowercase().endsWith("dim")
+            val rootNote = if (isMinor) cleanKey.dropLast(1) else cleanKey
+            if (isMinor) {
+                val relativeMajor = when (rootNote.uppercase()) {
+                    "AB" -> "CB"
+                    "EB" -> "GB"
+                    "BB" -> "DB"
+                    "F"  -> "AB"
+                    "C"  -> "EB"
+                    "G"  -> "BB"
+                    "D"  -> "F"
+                    "A"  -> "C"
+                    "E"  -> "G"
+                    "B"  -> "D"
+                    "F#" -> "A"
+                    "C#" -> "E"
+                    "G#" -> "B"
+                    "D#" -> "F#"
+                    "A#" -> "C#"
+                    else -> rootNote
+                }
+                return toArmature(relativeMajor)
+            }
+
+            return when (rootNote.uppercase()) {
+                "C"  -> 0
+                "G"  -> 1
+                "D"  -> 2
+                "A"  -> 3
+                "E"  -> 4
+                "B"  -> 5
+                "F#" -> 6
+                "C#" -> 7
+                "F"  -> -1
+                "BB" -> -2
+                "EB" -> -3
+                "AB" -> -4
+                "DB" -> -5
+                "GB" -> -6
+                "CB" -> -7
+                else -> 0
+            }
         }
+
         fun transposeMidi(note: String, fromKey: String) : Pair<String, Int> {
             return Pair(note, 4)
         }

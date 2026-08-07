@@ -1,16 +1,23 @@
 package mg.dot.feufaro.solfa
 
 import SharedScreenModel
+import com.russhwolf.settings.Settings
 import kotlinx.coroutines.*
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.SaveSettings
 import mg.dot.feufaro.getGlobalTemplate
+import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.launchFilePicker
 import mg.dot.feufaro.midi.MidiPitch
 import mg.dot.feufaro.midi.MidiWriterKotlin
+import mg.dot.feufaro.midi.MidiWriterforEXport
+import mg.dot.feufaro.provideSettings
 import mg.dot.feufaro.viewmodel.PartitionMetadata
 import mg.dot.feufaro.transformLyricsInput
+import org.koin.core.component.inject
 import java.io.File
+import java.util.prefs.Preferences
+import kotlin.getValue
 import kotlin.math.min
 
 //@todo: split voices (ffpm19/ews22) ${S:mfs} in N4:, idem ffpm-212
@@ -249,6 +256,25 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             midiWriter.process(pitches)
             midiWriter.save("whawyd3.mid")
             sharedScreenModel.setStanza(1)
+        }
+    }
+
+    private val prefs: Settings = provideSettings()
+
+    fun generateMidiFile(bpm: Float) {
+        val parseScope = CoroutineScope(Dispatchers.Default)
+        parseScope.launch {
+            val pitchesSorted = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
+            val midiWriter = MidiWriterforEXport(fileRepository)
+
+            val instruments = mapOf(
+                1 to prefs.getInt("voice_instrument", 0),
+                2 to prefs.getInt("voice_instrument", 0),
+                3 to prefs.getInt("voice_instrument", 0),
+                4 to prefs.getInt("voice_instrument", 0),
+            )
+            midiWriter.process(pitchesSorted, sharedScreenModel.getFullMarkers(), initialBpm = bpm, instruments, initialKey = sharedScreenModel.songKey.value)
+            midiWriter.save("whawyd3.mid")
         }
     }
     fun justBuild(sourceFile: String, sourceContent: String)  {
@@ -1987,12 +2013,17 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 val z = midiPitch.copy()
                 if (z.tick != 0) {
                     val tickMeta = midiPitch.tick
-                    val numerator = midiPitch.metaBytes.toByteArray()[0].toInt()
-                    val denominatorPower = midiPitch.metaBytes.toByteArray()[1].toInt()
+                    val numerator = (midiPitch.metaBytes.getOrNull(0)?.toInt() ?: 4) and 0xFF
+                    val denominatorPower = (midiPitch.metaBytes.getOrNull(1)?.toInt() ?: 2) and 0xFF
                     val denominator = 1 shl denominatorPower
                     z.tick = 0
                     val newNumerator = tickMeta / 15 / denominator
-                    z.metaBytes = "" + newNumerator.toChar() + denominatorPower.toChar() + 60.toChar() + 20.toChar()
+                    z.metaBytes = byteArrayOf(
+                        newNumerator.toByte(),
+                        denominatorPower.toByte(),
+                        60.toByte(),
+                        20.toByte()
+                    )
 
                     pitches.add(z)
                 }
@@ -2005,7 +2036,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             } else if (typeBlock == "meta") {
                 pitches.add(midiPitch.copy())
             }
-            midiPitch.metaBytes = ""
+            midiPitch.metaBytes = byteArrayOf()
             midiPitch.metaType = -1
             midiPitch.duration = 0
             lastNoteString = ""
@@ -2015,7 +2046,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
         midiPitch.currentVoiceNumber(voiceNumber)
         if (voiceNumber == 1) {
-            midiPitch.initKey(meta["C"] ?: "C")
+            midiPitch.initKey(meta["C"] ?: "C", meta["C"]?.endsWith("m") ?: false)
             pushMidi("meta")
             if (midiPitch.initMeasure(meta["m"] ?: "4/4")) {
                 pushMidi("measure")

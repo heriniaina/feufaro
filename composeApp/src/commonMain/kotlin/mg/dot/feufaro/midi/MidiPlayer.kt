@@ -31,4 +31,4 @@ expect class FMediaPlayer(filename: String, sharedScreenModel: SharedScreenModel
     fun getVoiceInstrument(): Int
 }
 
-data class MidiInstrument(val program: Int, val name: String)
+data class MidiInstrument(val icon: String = "\uD83C\uDFB9", val program: Int, val name: String)

@@ -1,18 +1,12 @@
 package mg.dot.feufaro.midi
 
 import SharedScreenModel
+import com.russhwolf.settings.Settings
 import kotlinx.coroutines.*
-import mg.dot.feufaro.getConfigDirectoryPath
-import mg.dot.feufaro.viewmodel.MidiMarkers
+import mg.dot.feufaro.provideSettings
+import mg.dot.feufaro.solfa.Transpose
 import java.io.File
-import java.util.prefs.Preferences
-import javax.sound.midi.MetaMessage
-import javax.sound.midi.MidiSystem
-import javax.sound.midi.Sequence
-import javax.sound.midi.Sequencer
-import javax.sound.midi.ShortMessage
-import javax.sound.midi.Synthesizer
-import javax.sound.midi.Track
+import javax.sound.midi.*
 import javax.sound.sampled.AudioSystem
 import javax.sound.sampled.FloatControl
 
@@ -29,7 +23,7 @@ actual class FMediaPlayer actual constructor(
         null
     }
 
-    private val prefs = Preferences.userRoot().node("mg.dot.feufaro")
+    private val prefs: Settings = provideSettings()
     private var synthetizer = MidiSystem.getSynthesizer() as Synthesizer?
 
     private var pointA: Long = -1L
@@ -41,8 +35,8 @@ actual class FMediaPlayer actual constructor(
     private var currentDynamicVelocity: Int = Dynamic.MF.velocity
     private var currentDynamicFactor: Float = Dynamic.MF.factor
 
-    private var currentTempo: Float = 1.0f
     private var targetBpm: Float = 120f
+    private var initialBpm: Float = 120f
     private val playerScope = CoroutineScope(Dispatchers.Default + SupervisorJob())
     private var abJob: Job? = null
 
@@ -69,7 +63,9 @@ actual class FMediaPlayer actual constructor(
         val isTempoChange: Boolean = false,
         val tempoType: String = "",
         val endGridForTempo: Int = -1,
-        val targetTempoMultiplier: Float = 0.6f
+        val targetTempoMultiplier: Float = 0.6f,
+        val newBpm: Float? = null,
+        val newKey: String? = null
 
     )
     private val navigationSteps = mutableListOf<NavigationStep>()
@@ -254,6 +250,8 @@ actual class FMediaPlayer actual constructor(
         var lastFactor = Dynamic.MF.factor
         val ritRegex = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
         val rallRegex = Regex("""rall\.?|rallent\.?|rallentando""", RegexOption.IGNORE_CASE)
+        val modulaRegex = Regex("""D(ô|o)?\s*dia\s*(C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B)""", RegexOption.IGNORE_CASE)
+        val tempoRegex = Regex("""^♩\s*=\s*(\d+)""", RegexOption.IGNORE_CASE)
 
         metadataList.forEach { midiMarker ->
             val currentIndex = midiMarker.gridIndex ?: 0
@@ -278,6 +276,37 @@ actual class FMediaPlayer actual constructor(
                 val hasFin = finReg.containsMatchIn(mTrim) || finReg.containsMatchIn(nextTrim)
                 val isDcFin = hasDc && hasFin
                 val isDsFin = hasDs && hasFin
+
+                // Changement de Tempo ♩=
+                val tempoMatch = tempoRegex.find(mTrim)
+                if (tempoMatch != null) {
+                    val bpmVal = tempoMatch.groupValues[1].toFloatOrNull()
+                    if (bpmVal != null) {
+                        navigationSteps.add(
+                            NavigationStep(
+                                marker = mTrim,
+                                gridIndex = currentIndex,
+                                newBpm = bpmVal
+                            )
+                        )
+                        println("Changement de BPM mémorisé à la grille $currentIndex -> $bpmVal BPM")
+                    }
+                }
+
+                // ModulationDo dia C
+                val modMatch = modulaRegex.find(mTrim)
+                if (modMatch != null) {
+                    val targetKey = modMatch.groupValues[2]
+                    navigationSteps.add(
+                        NavigationStep(
+                            marker = mTrim,
+                            gridIndex = currentIndex,
+                            newKey = targetKey
+                        )
+                    )
+                    println("Modulation mémorisée à la grille $currentIndex -> $targetKey")
+                }
+
                 when {
                     //DSFin
                     isDsFin || isDcFin -> {
@@ -529,11 +558,46 @@ actual class FMediaPlayer actual constructor(
                     val currentSteps = navigationSteps.filter {
                         it.gridIndex == currentIndex && !it.alreadyDone
                     }
-                    currentSteps.forEach { step ->
+                    for (step in currentSteps) {
                         if (Math.abs(sequencer!!.tempoInBPM - targetBpm) > 0.1 && !isInTempoChange) {
                             forceTempo(targetBpm.toDouble())
                         }
                         when {
+                            //♩
+                            step.newBpm != null -> {
+                                step.alreadyDone = true
+                                println("Exécution changement de tempo : ${step.newBpm} BPM à la grille $currentIndex")
+                                targetBpm = step.newBpm
+                                forceTempo(targetBpm.toDouble())
+                                sharedScreenModel.setBpmFlow(step.newBpm)
+                            }
+
+                            // Modulation
+                            step.newKey != null -> {
+                                step.alreadyDone = true
+                                //println("Exécution modulation vers tonalité ${step.newKey} à la grille $currentIndex")
+                                val baseKeyIdx = Transpose.keyToNumber.indexOf("C").coerceAtLeast(0)
+                                val targetKeyIdx = Transpose.keyToNumber.indexOf(step.newKey).coerceAtLeast(0)
+                                val semitonesShift = targetKeyIdx - baseKeyIdx
+
+                                val pitchBendValue = (8192 + (semitonesShift * 2048)).coerceIn(0, 16383)
+
+                                try {
+                                    val synth = synthetizer
+                                    if (synth != null) {
+                                        val channels = synth.channels
+                                        if (channels != null) {
+                                            val count = if (channels.size < 4) channels.size else 4
+                                            for (i in 0 until count) {
+                                                val channel: MidiChannel? = channels[i]
+                                                channel?.setPitchBend(pitchBendValue)
+                                            }
+                                        }
+                                    }
+                                } catch (e: Exception) {
+                                    e.printStackTrace()
+                                }
+                            }
                             step.isFin -> {
                                 if(step.finActive) {
                                     step.alreadyDone = true
@@ -658,13 +722,24 @@ actual class FMediaPlayer actual constructor(
         val tick = (gridIndex.toDouble() * resolution).toLong()
         sequencer?.tickPosition = tick
 
+        val initialOrPreviousBpm = navigationSteps
+            .filter { it.newBpm != null && it.gridIndex <= gridIndex }
+            .maxByOrNull { it.gridIndex }?.newBpm ?: 120f
+
+        targetBpm = initialOrPreviousBpm
         applyBpm()
+        sharedScreenModel.setBpmFlow(initialOrPreviousBpm)
         // Voir les velocity avant
         val lastDynamic = navigationSteps
             .filter { it.dynamic != null && it.gridIndex <= gridIndex }
             .maxByOrNull { it.gridIndex }
             ?.dynamic ?: Dynamic.MF
         currentDynamicFactor = lastDynamic.factor
+        navigationSteps.forEach { step ->
+            if (step.gridIndex > gridIndex) {
+                step.alreadyDone = false
+            }
+        }
         applyVoiceStates()
     }
 
@@ -676,6 +751,13 @@ actual class FMediaPlayer actual constructor(
         if (sequencer?.isOpen == true) {
             val currentTick = sequencer?.tickPosition ?: 0L
             if (currentTick == 0L) {
+                resetNavigationFlags()
+                targetBpm = initialBpm
+                forceTempo(initialBpm.toDouble())
+                boundModel?.setBpmFlow(initialBpm)
+            }
+            val countInEnable = prefs.getBoolean("isCountIn", true)
+            if (currentTick == 0L && countInEnable) {
                 playCountIn()
             } else {
                 startMidiPlayback()
@@ -805,6 +887,9 @@ actual class FMediaPlayer actual constructor(
         navigationJob?.cancel()
         resetNavigationFlags()
         navigationSteps.clear()
+        targetBpm = initialBpm
+        sequencer?.tempoInBPM = initialBpm
+        boundModel?.setBpmFlow(initialBpm)
         clearLoop()
         currentDynamicFactor = Dynamic.MF.factor
         resetTempoToNormal()
@@ -929,12 +1014,14 @@ actual class FMediaPlayer actual constructor(
 
     actual fun setTempo(bpm: Float){
         this.targetBpm = bpm
+        this.initialBpm = bpm
         sequencer?.tempoInBPM = bpm
         boundModel?.let { modele ->
             val seq = sequencer?.sequence
             if (seq != null) {
                 syncTuoWithMidi(seq, modele)
             }
+            modele.setBpmFlow(bpm)
             prepareNavigation(modele)
         }
         println("Tempo réglé à : $bpm BPM")
@@ -947,18 +1034,18 @@ actual class FMediaPlayer actual constructor(
             }
             synthesizer.availableInstruments.map { instrument ->
                 MidiInstrument(
+                    icon = "\uD83C\uDFB9",
                     program = instrument.patch.program,
                     name = instrument.name.trim()
                 )
             }.sortedBy { it.program }
         } catch (e: Exception) {
-            listOf(MidiInstrument(0, "Acoustic Grand Piano"), MidiInstrument(19, "Church Organ"))
+            listOf(MidiInstrument("🎹", 0, "Acoustic Grand Piano"), MidiInstrument("🎹", 19, "Church Organ"))
         }
     }
 
     actual fun saveVoiceInstrument(program: Int) {
         prefs.putInt("voice_instrument", program)
-        try { prefs.flush() } catch (e: Exception) { e.printStackTrace() }
     }
 
     actual fun getVoiceInstrument(): Int {
@@ -976,11 +1063,11 @@ actual class FMediaPlayer actual constructor(
 
     private fun saveVoicesVolumes() {
         val data = voiceVolumes.joinToString(",")
-        prefs.put("voices_volumes", data)
+        prefs.putString("voices_volumes", data)
     }
 
     private fun loadVoiceVolumes() {
-        val data = prefs.get("voices_volumes", "127,127,127,127")
+        val data = prefs.getString("voices_volumes", "127,127,127,127")
         val volumesArray = data.split(",")
 
         if (volumesArray.size == 4) {

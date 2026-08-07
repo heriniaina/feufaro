@@ -3,6 +3,7 @@ package mg.dot.feufaro.midi
 import SharedScreenModel
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.*
+import mg.dot.feufaro.provideSettings
 import org.billthefarmer.mididriver.MidiDriver
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -76,7 +77,16 @@ actual class FMediaPlayer actual constructor(
                         val mt=readByte();
                         val len=readVarLen().toInt();
                         val md=ByteArray(len){data[pos++]};
-                        out.add(MidiEvent(tick,0xFF,0,0,0,mt,md))
+
+                        if (mt == 0x51 && md.size == 3) {
+                            val usPerQuarter = ((md[0].toInt() and 0xFF) shl 16) or
+                                    ((md[1].toInt() and 0xFF) shl 8) or
+                                    (md[2].toInt() and 0xFF)
+                            val bpm = 60_000_000f / usPerQuarter
+                            out.add(MidiEvent(tick, 0xFF, 0, 0, 0, mt, md))
+                        } else {
+                            out.add(MidiEvent(tick, 0xFF, 0, 0, 0, mt, md))
+                        }
                     }
                     status == 0xF0 || status == 0xF7 -> repeat(readVarLen().toInt()) {
                         pos++
@@ -164,16 +174,25 @@ actual class FMediaPlayer actual constructor(
         val targetTempoMultiplier: Float = 0.6f
     )
     private val navigationSteps = mutableListOf<NavigationStep>()
+    private val prefs: Settings = provideSettings()
 
     init {
         midiDriver.start()
         loadVoiceVolumes()
-        loadSavedInstrumentsToPlayer(this)
         val file = File(filename)
         if (file.exists()) {
             try {
                 sequence   = MidiParser.parse(file)
                 resolution = sequence!!.resolution
+                val tempoEvent = sequence!!.events.firstOrNull { it.type == 0xFF && it.metaType == 0x51 }
+                if (tempoEvent != null && tempoEvent.metaData.size == 3) {
+                    val md = tempoEvent.metaData
+                    val usPerQuarter = ((md[0].toInt() and 0xFF) shl 16) or
+                            ((md[1].toInt() and 0xFF) shl 8) or
+                            (md[2].toInt() and 0xFF)
+                    targetBpm = 60_000_000f / usPerQuarter
+                }
+
                 usPerTick  = (60_000_000.0 / targetBpm) / resolution
             } catch (e: Exception) { e.printStackTrace() }
         }
@@ -277,28 +296,37 @@ actual class FMediaPlayer actual constructor(
     }
 
     private fun startPlaybackLoop() {
-        val seq = sequence ?: return
+        val seq = sequence ?: run {
+            return
+        }
         isRunning = true
+        needsClockSync = true
+
         playJob?.cancel()
         playJob = playerScope.launch(Dispatchers.Default) {
             val events = seq.events
-            var idx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
-                .takeIf { it >= 0 } ?: events.size
+
             var clockNano = System.nanoTime()
             var clockTick = currentTickPos
+            var idx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
+                .takeIf { it >= 0 } ?: events.size
 
             while (isActive && isRunning) {
                 if (needsClockSync) {
                     clockNano = System.nanoTime()
                     clockTick = currentTickPos
-                    idx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
+
+                    val targetIdx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
                         .takeIf { it >= 0 } ?: events.size
+                    if (targetIdx > idx) {
+                        idx = targetIdx
+                    }
 
                     needsClockSync = false
                 }
+
                 if (isHolding) {
                     yield()
-//                    delay(10)
                     clockNano = System.nanoTime()
                     clockTick = currentTickPos
                     continue
@@ -309,7 +337,8 @@ actual class FMediaPlayer actual constructor(
                     if (dc != null) {
                         allNotesOff()
                         seekToGrid(dc.targetGrid)
-                        clockNano = System.nanoTime(); clockTick = currentTickPos
+                        clockNano = System.nanoTime()
+                        clockTick = currentTickPos
                         idx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
                             .takeIf { it >= 0 } ?: events.size
                         continue
@@ -322,16 +351,11 @@ actual class FMediaPlayer actual constructor(
                 }
 
                 val ev = events[idx]
-//                val waitNano = (clockNano + ((ev.tickAbsolute - clockTick) * usPerTick * 1000)
-//                    .toLong()) - System.nanoTime()
-
                 val targetNano = clockNano + ((ev.tickAbsolute - clockTick) * usPerTick * 1000).toLong()
                 val now = System.nanoTime()
                 val waitNano = targetNano - now
 
-//                if (waitNano > 0) delay((waitNano / 1_000_000).coerceAtLeast(0L))
-                if (waitNano > 0) {
-                    // Thread.sleep est beaucoup plus précis que delay() pour les micro-délais MIDI
+                if (waitNano > 0 && waitNano < 3_000_000_000L) {
                     val ms = waitNano / 1_000_000
                     val ns = (waitNano % 1_000_000).toInt()
                     try {
@@ -339,19 +363,23 @@ actual class FMediaPlayer actual constructor(
                     } catch (e: Exception) {
                         yield()
                     }
-                }
-                if (needsClockSync) {
-                    continue
+                } else if (waitNano < -100_000_000L) {
+                    clockNano = System.nanoTime()
+                    clockTick = ev.tickAbsolute
+                } else {
+                    yield()
                 }
 
                 currentTickPos = ev.tickAbsolute
-                lastEventNano  = System.nanoTime()
+                lastEventNano = System.nanoTime()
 
                 // A-B loop
                 if (isLoopingAB && pointA >= 0 && pointB > pointA &&
                     ticksToMs(currentTickPos) >= pointB) {
-                    allNotesOff(); currentTickPos = msToTicks(pointA)
-                    clockNano = System.nanoTime(); clockTick = currentTickPos
+                    allNotesOff()
+                    currentTickPos = msToTicks(pointA)
+                    clockNano = System.nanoTime()
+                    clockTick = currentTickPos
                     idx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
                         .takeIf { it >= 0 } ?: events.size
                     continue
@@ -364,9 +392,21 @@ actual class FMediaPlayer actual constructor(
                     0xB0 -> if (ev.data1 != 7 && ev.data1 != 11)
                         send(0xB0 or ev.channel, ev.data1, ev.data2)
                     0xC0 -> send(0xC0 or ev.channel, ev.data1)
-                    0xFF -> { /* tempo ignoré */ }
+                    0xFF -> {
+                        if (ev.metaType == 0x51 && ev.metaData.size == 3) {
+                            val md = ev.metaData
+                            val usPerQuarter = ((md[0].toInt() and 0xFF) shl 16) or
+                                    ((md[1].toInt() and 0xFF) shl 8) or
+                                    (md[2].toInt() and 0xFF)
+                            currentPlaybackBpm = targetBpm
+                            usPerTick = (60_000_000.0 / targetBpm) / resolution
+                            clockNano = System.nanoTime()
+                            clockTick = ev.tickAbsolute
+                        }
+                    }
                 }
-                val currentGrid = (currentTickPos/* ev.tickAbsolute*/ / resolution).toLong()
+
+                val currentGrid = (currentTickPos / resolution).toLong()
                 if (boundModel?.activeIndex?.value != currentGrid.toInt()) {
                     boundModel?.updateActiveIndex(currentGrid)
                 }
@@ -704,7 +744,10 @@ actual class FMediaPlayer actual constructor(
     }
     actual fun play() {
         if (sequence == null) return
-        if(currentTickPos == 0L) {
+        usPerTick = (60_000_000.0 / targetBpm.toDouble()) / resolution.toDouble()
+        currentPlaybackBpm = targetBpm
+        val countInEnable = prefs.getBoolean("isCountIn", true)
+        if (currentTickPos == 0L && countInEnable) {
             playCountIn()
         } else {
             applyVoiceStates()
@@ -778,6 +821,7 @@ actual class FMediaPlayer actual constructor(
 
             withContext(Dispatchers.Main) {
                 applyVoiceStates()
+                needsClockSync = true
                 startPlaybackLoop()
             }
         }
@@ -812,9 +856,11 @@ actual class FMediaPlayer actual constructor(
         applyVoiceStates()
     }
     actual fun setTempo(bpm: Float) {
-        targetBpm = bpm; usPerTick = (60_000_000.0/bpm)/resolution
+        targetBpm = bpm
+        currentPlaybackBpm = bpm
+        usPerTick = (60_000_000.0 / bpm.toDouble()) / resolution.toDouble()
         boundModel?.let { prepareNavigation(it) }
-        println("Tempo → $bpm BPM")
+        needsClockSync = true
     }
     actual fun getCurrentBPM(): Float = targetBpm
     actual fun requestSync(sharedScreenModel: SharedScreenModel) {
@@ -865,12 +911,14 @@ actual class FMediaPlayer actual constructor(
         for (ch in 0 until 4) send(0xC0 or ch, noInstru)
     }
     actual fun getAvalaibleInstruments(): List<MidiInstrument> {
-        val gmInstruments = listOf(
-            "Acoustic Grand Piano", "Bright Acoustic Piano", "Electric Grand Piano", "Honky-tonk Piano", "Electric Piano 1", "Electric Piano 2", "Harpsichord", "Clavi", "Celesta", "Glockenspiel", "Music Box", "Vibraphone", "Marimba", "Xylophone", "Tubular Bells", "Dulcimer", "Drawbar Organ", "Percussive Organ", "Rock Organ", "Church Organ", "Reed Organ", "Accordion", "Harmonica", "Tango Accordion", "Acoustic Guitar (nylon)", "Acoustic Guitar (steel)", "Electric Guitar (jazz)", "Electric Guitar (clean)", "Electric Guitar (muted)", "Overdriven Guitar", "Distortion Guitar", "Guitar harmonics", "Acoustic Bass", "Electric Bass (finger)", "Electric Bass (pick)", "Fretless Bass", "Slap Bass 1", "Slap Bass 2", "Synth Bass 1", "Synth Bass 2", "Violin", "Viola", "Cello", "Contrabass", "Tremolo Strings", "Pizzicato Strings", "Orchestral Harp", "Timpani", "String Ensemble 1", "String Ensemble 2", "SynthStrings 1", "SynthStrings 2", "Choir Aahs", "Voice Oohs", "Synth Voice", "Orchestra Hit", "Trumpet", "Trombone", "Tuba", "Muted Trumpet", "French Horn", "Brass Section", "SynthBrass 1", "SynthBrass 2", "Soprano Sax", "Alto Sax", "Tenor Sax", "Baritone Sax", "Oboe", "English Horn", "Bassoon", "Clarinet", "Piccolo", "Flute", "Recorder", "Pan Flute", "Blown Bottle", "Shakuhachi", "Whistle", "Ocarina", "Lead 1 (square)", "Lead 2 (sawtooth)", "Lead 3 (calliope)", "Lead 4 (chiff)", "Lead 5 (charang)", "Lead 6 (voice)", "Lead 7 (fifths)", "Lead 8 (bass+lead)", "Pad 1 (new age)", "Pad 2 (warm)", "Pad 3 (polysynth)", "Pad 4 (choir)", "Pad 5 (bowed)", "Pad 6 (metallic)", "Pad 7 (halo)", "Pad 8 (sweep)", "FX 1 (rain)", "FX 2 (soundtrack)", "FX 3 (crystal)", "FX 4 (atmosphere)", "FX 5 (brightness)", "FX 6 (goblins)", "FX 7 (echoes)", "FX 8 (sci-fi)", "Sitar", "Banjo", "Shamisen", "Koto", "Kalimba", "Bag pipe", "Fiddle", "Shanai", "Tinkle Bell", "Agogo", "Steel Drums", "Woodblock", "Taiko Drum", "Melodic Tom", "Synth Drum", "Reverse Cymbal", "Guitar Fret Noise", "Breath Noise", "Seashore", "Bird Tweet", "Telephone Ring", "Helicopter", "Applause", "Gunshot"
-        )
+        val gmInstruments = listOf("🎹 Acoustic Grand Piano", "🎹 Bright Acoustic Piano", "🎹 Electric Grand Piano", "🎹 Honky-tonk Piano", "🎹 Electric Piano 1", "🎹 Electric Piano 2", "🎹 Harpsichord", "🎹 Clavi", "🔔 Celesta", "🔔 Glockenspiel", "🔔 Music Box", "🔔 Vibraphone", "🔔 Marimba", "🔔 Xylophone", "🔔 Tubular Bells", "🔔 Dulcimer", "🎹 Drawbar Organ", "🎹 Percussive Organ", "🎹 Rock Organ", "🎹 Church Organ", "🎹 Reed Organ", "🎹 Accordion", "🎹 Harmonica", "🎹 Tango Accordion", "🎸 Acoustic Guitar (nylon)", "🎸 Acoustic Guitar (steel)", "🎸 Electric Guitar (jazz)", "🎸 Electric Guitar (clean)", "🎸 Electric Guitar (muted)", "🎸 Overdriven Guitar", "🎸 Distortion Guitar", "🎸 Guitar harmonics", "🎸 Acoustic Bass", "🎸 Electric Bass (finger)", "🎸 Electric Bass (pick)", "🎸 Fretless Bass", "🎸 Slap Bass 1", "🎸 Slap Bass 2", "🎸 Synth Bass 1", "🎸 Synth Bass 2", "🎻 Violin", "🎻 Viola", "🎻 Cello", "🎻 Contrabass", "🎻 Tremolo Strings", "🎻 Pizzicato Strings", "🎻 Orchestral Harp", "🎻 Timpani", "🧑‍🤝‍🧑 String Ensemble 1", "🧑‍🤝‍🧑 String Ensemble 2", "🧑‍🤝‍🧑 SynthStrings 1", "🧑‍🤝‍🧑 SynthStrings 2", "🧑‍🤝‍🧑 Choir Aahs", "🧑‍🤝‍🧑 Voice Oohs", "🧑‍🤝‍🧑 Synth Voice", "🧑‍🤝‍🧑 Orchestra Hit", "🎺 Trumpet", "🎺 Trombone", "🎺 Tuba", "🎺 Muted Trumpet", "🎺 French Horn", "🎺 Brass Section", "🎺 SynthBrass 1", "🎺 SynthBrass 2", "🎷 Soprano Sax", "🎷 Alto Sax", "🎷 Tenor Sax", "🎷 Baritone Sax", "🍾 Oboe", "🍾 English Horn", "🍾 Bassoon", "🍾 Clarinet", "🍾 Piccolo", "🍾 Flute", "🍾 Recorder", "🍾 Pan Flute", "🍾 Blown Bottle", "🍾 Shakuhachi", "🍾 Whistle", "🍾 Ocarina", "🕹️ Lead 1 (square)", "🕹️ Lead 2 (sawtooth)", "🕹️ Lead 3 (calliope)", "🕹️ Lead 4 (chiff)", "🕹️ Lead 5 (charang)", "🕹️ Lead 6 (voice)", "🕹️ Lead 7 (fifths)", "🕹️ Lead 8 (bass+lead)", "🔮 Pad 1 (new age)", "🔮 Pad 2 (warm)", "🔮 Pad 3 (polysynth)", "🔮 Pad 4 (choir)", "🔮 Pad 5 (bowed)", "🔮 Pad 6 (metallic)", "🔮 Pad 7 (halo)", "🔮 Pad 8 (sweep)", "⚡ FX 1 (rain)", "⚡ FX 2 (soundtrack)", "⚡ FX 3 (crystal)", "⚡ FX 4 (atmosphere)", "⚡ FX 5 (brightness)", "⚡ FX 6 (goblins)", "⚡ FX 7 (echoes)", "⚡ FX 8 (sci-fi)", "🍛 Sitar", "🍛 Banjo", "🍛 Shamisen", "🍛 Koto", "🍛 Kalimba", "🍛 Bag pipe", "🍛 Fiddle", "🍛 Shanai", "🥁 Tinkle Bell", "🥁 Agogo", "🥁 Steel Drums", "🥁 Woodblock", "🥁 Taiko Drum", "🥁 Melodic Tom", "🥁 Synth Drum", "🥁 Reverse Cymbal", "🚁 Guitar Fret Noise", "🚁 Breath Noise", "🚁 Seashore", "🚁 Bird Tweet", "🚁 Telephone Ring", "🚁 Helicopter", "🚁 Applause", "🚁 Gunshot")
 
-        return gmInstruments.mapIndexed { index, name ->
+        return gmInstruments.mapIndexed { index, text ->
+            val icon = text.substringBefore(' ')
+            val name = text.substringAfter(' ')
+
             MidiInstrument(
+                icon = icon,
                 program = index,
                 name = name
             )
@@ -884,10 +932,5 @@ actual class FMediaPlayer actual constructor(
     actual fun getVoiceInstrument(): Int {
         val defaultProgram = 0
         return settings.getInt("voice_instrument", defaultProgram)
-    }
-
-    fun loadSavedInstrumentsToPlayer(mediaPlayer: FMediaPlayer) {
-        val savedProgram = getVoiceInstrument()
-        mediaPlayer.changeInstru(savedProgram)
     }
 }

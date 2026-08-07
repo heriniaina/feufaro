@@ -254,6 +254,7 @@ fun MainScreenWithDrawer(
         if (showSettingsDialog) {
             Settings(
                 sharedScreenModel = sharedScreenModel,
+                solfaScreenModel,
                 onDismissRequest = {
                     showSettingsDialog = false
                 },
@@ -448,8 +449,10 @@ fun MainScreenWithDrawer(
                             }, actions = {
                                 var tempInterval by remember(fileContent) { mutableStateOf(0) }
                                 var isEyeVisible by remember { mutableStateOf(false) }
+                                val isMinor = songKey.endsWith("m", ignoreCase = true)
+                                val cleanSongKey = if (isMinor) songKey.dropLast(1) else songKey
                                 val keysOrder = Transpose.keyToNumber
-                                val songKeyIndex = keysOrder.indexOf(songKey).takeIf { it != -1 } ?: 0
+                                val songKeyIndex = keysOrder.indexOf(cleanSongKey).takeIf { it != -1 } ?: 0
                                 val rawKeyIndex = (songKeyIndex + tempInterval) % 12
                                 val tempUiKey = keysOrder[if (rawKeyIndex < 0) rawKeyIndex + 12 else rawKeyIndex]
                                 val appliedInterval by sharedScreenModel.transpositionInterval.collectAsState()
@@ -465,7 +468,7 @@ fun MainScreenWithDrawer(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = tempUiKey,
+                                            text = if(isMinor) "${tempUiKey}m" else tempUiKey,
                                             style = MaterialTheme.typography.displaySmall,
                                             fontWeight = FontWeight.Black,
                                             textAlign = TextAlign.Center,
@@ -477,7 +480,7 @@ fun MainScreenWithDrawer(
                                                 ) {
                                                     isEyeVisible = !isEyeVisible
                                                 }
-                                                .width(45.dp)
+                                                .width(65.dp)
                                         )
                                     }
 
@@ -809,7 +812,8 @@ fun MainScreenWithDrawer(
                                                         },
                                                         onVoiceVolumeChange = { index, volume ->
                                                             player?.updateVoiceVolume(index, volume)
-                                                        }
+                                                        },
+                                                        sharedScreenModel = sharedScreenModel
                                                     )
                                                 } else {
                                                     Text("Sélectionner un morceau")

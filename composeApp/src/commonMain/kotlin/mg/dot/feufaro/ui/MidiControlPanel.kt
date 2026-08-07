@@ -1,5 +1,6 @@
 package mg.dot.feufaro.ui
 
+import SharedScreenModel
 import androidx.compose.animation.*
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -32,6 +33,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.russhwolf.settings.Settings
 import feufaro.composeapp.generated.resources.Res
 import feufaro.composeapp.generated.resources.ic_mixer_satb
 import feufaro.composeapp.generated.resources.ic_organ
@@ -40,6 +42,7 @@ import feufaro.composeapp.generated.resources.mixer_fader
 import kotlinx.coroutines.delay
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.midi.FMediaPlayer
+import mg.dot.feufaro.provideSettings
 import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -55,6 +58,7 @@ fun MidiControlPanel(
     onVolumeChange: (Float) -> Unit,
     onVoiceVolumeChange: (voiceIndex: Int, newVolume: Float) -> Unit,
     mediaPlayer: FMediaPlayer,
+    sharedScreenModel: SharedScreenModel,
     modifier: Modifier = Modifier
 ) {
     val momo = duration.toInt() - currentPos.toInt()
@@ -71,8 +75,14 @@ fun MidiControlPanel(
     }
     val labels = listOf("S", "A", "T", "B")
     listOf("Soprano", "Alto", "Ténor", "Basse")
+    val activeBpm by sharedScreenModel.getBpmFlow().collectAsState(initial = 120f)
+    var tempo by remember { mutableStateOf(120f) }
 
-    var tempo by remember { mutableStateOf(120.toFloat()) }
+    LaunchedEffect(activeBpm) {
+        if (activeBpm > 0f) {
+            tempo = activeBpm
+        }
+    }
     var currentBpm by remember { mutableStateOf(mediaPlayer.getCurrentBPM()) }
 
     var isPianoSelected by remember { mutableStateOf(true) }
@@ -82,6 +92,7 @@ fun MidiControlPanel(
     val platform = getPlatform().name
     val coroutineScope = rememberCoroutineScope()
 
+    val prefs: Settings = provideSettings()
     LaunchedEffect(currentPos, duration, solfaScrollState.viewportSize, solfaScrollState.maxValue) {
         if (duration > 0f && solfaScrollState.maxValue > 0) {
             val progress = (currentPos / duration).coerceIn(0f, 1f)
@@ -99,9 +110,9 @@ fun MidiControlPanel(
             )
         }
     }
-    LaunchedEffect(tempo) {
+    /*LaunchedEffect(tempo) {
         currentBpm = mediaPlayer.getCurrentBPM()
-    }
+    }*/
     fun updateTempoToBpm(newBpm: Int) {
         tempo = newBpm.toFloat()
         mediaPlayer?.setTempo(tempo)
@@ -319,7 +330,7 @@ fun MidiControlPanel(
                                     }
                                 }
 
-                                if (tempo <= 160) { // limite 160BPM
+                                if (tempo <= 320) {
                                     IconButton(
                                         modifier = Modifier.background(Color(0XFF2C3130)),
                                         onClick = { updateTempoByBpmStep(10) }) {
@@ -436,11 +447,12 @@ fun MidiControlPanel(
                         }
                     }
 
+                    val selectedInstru = prefs.getInt("voice_instrument", 1)
                     val instrumentButton = @Composable {
                         IconButton(
                             onClick = {
                                 isPianoSelected = !isPianoSelected
-                                mediaPlayer?.changeInstru(if (isPianoSelected) 1 else 20)
+                                mediaPlayer?.changeInstru(if (isPianoSelected) selectedInstru else 16)
                             }
                         ) {
                             if (isPianoSelected) {

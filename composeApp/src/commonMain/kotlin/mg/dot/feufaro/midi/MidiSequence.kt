@@ -36,7 +36,26 @@ class MidiSequence(val resolution: Int = 60) {
 
     fun addSequence(channel: Int, pitch: Int, currentTick: Long, type: Int = 80, finalVelocity: Int = 100) {
         val myTrack = tracks[0]
-        myTrack.addNote(channel, pitch, currentTick, type, finalVelocity)
+        if (type == 0xC0) {
+            myTrack.addProgramChange(channel, pitch, currentTick)
+        } else {
+            myTrack.addNote(channel, pitch, currentTick, type, finalVelocity)
+        }
+    }
+    fun MutableList<Byte>.addProgramChange(channel: Int, program: Int, currentTick: Long) {
+        val delta = currentTick - lastTick
+        lastTick = currentTick
+        val status = 0xC0 or (channel and 0x0F)
+
+        this.addMidiEvent(delta, status, program, null)
+    }
+    fun addControlChange(channel: Int, controller: Int, value: Int, currentTick: Long) {
+        val myTrack = if (tracks.isEmpty()) createTrack() else tracks[0]
+        val delta = (currentTick - lastTick).coerceAtLeast(0L)
+        lastTick = currentTick
+
+        val status = 0xB0 or (channel and 0x0F)
+        myTrack.addMidiEvent(delta, status, controller, value)
     }
     fun MutableList<Byte>.addNote(channel: Int, pitch: Int, currentTick: Long, type: Int = 80, finalVelocity: Int = 100) {
         // Calcul du Delta-Time
@@ -126,5 +145,21 @@ class MidiSequence(val resolution: Int = 60) {
         // Ajout des données
         outTrack.addAll(data.toList().take(nbData))
 
+    }
+    fun addMetaFe(type: Int, tick: Int, nbData: Int, metaByte: ByteArray) {
+        if (tracks.isEmpty()) {
+            tracks.add(mutableListOf<Byte>(0))
+        }
+        val outTrack = tracks[0]
+        // Un Meta Message commence toujours par FF, puis le type, puis la longueur
+        outTrack.addAll(0L.toVLQList())
+        outTrack.add(0xFF.toByte())        // Status byte
+        outTrack.add(type.toByte())        // Meta-event type
+        outTrack.addAll(nbData.toLong().toVLQList())
+        // Ajout des données
+        for (i in 0 until nbData) {
+            val byteVal = metaByte.getOrElse(i) { 0 }
+            outTrack.add(byteVal)
+        }
     }
 }

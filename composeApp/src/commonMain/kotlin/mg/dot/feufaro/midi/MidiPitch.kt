@@ -12,7 +12,7 @@ data class MidiPitch (
     var duration: Int = 0,
     var markers: List<String> = listOf(),
     var tick : Int = 0,
-    var metaBytes: String = "",
+    var metaBytes: ByteArray = byteArrayOf(),
     var metaByteSize: Int = 0,
     var metaType : Int = -1
 ) {
@@ -22,8 +22,11 @@ data class MidiPitch (
         var curVoiceNumber: Int = 0
         var nextTick : MutableList<Int> = mutableListOf()
     }
-    fun setMeta(type: Int, tickMeta: Int, nb: Int, data0: Int, data1: Int = 0, data2: Int = 0, data3: Int = 0, data4: Int = 0) {
-        metaBytes = ""+ data0.toChar() + data1.toChar() + data2.toChar() + data3.toChar() + data4.toChar()
+    fun setMeta(type: Int, tickMeta: Int, nb: Int, vararg data: Int) {
+        val bytes = ByteArray(nb) { i ->
+            (data.getOrElse(i) { 0 } and 0xFF).toByte()
+        }
+        metaBytes = bytes
         tick = tickMeta
         metaByteSize = nb
         metaType = type
@@ -55,29 +58,32 @@ data class MidiPitch (
             nextTick.add(0)
         }
     }
-    fun initKey(theKey: String) {
+    fun initKey(theKey: String, isMinor: Boolean = false) {
         key = theKey
-        val armature = Transpose.toArmature(key)
+        val armature = Transpose.toArmature(theKey)
+
         val tickMeta = nextTick.getOrNull(0) ?: 0
-        setMeta(0x59, tickMeta, 2, armature)
+        val mode = if (isMinor) 1 else 0
+        setMeta(0x59, tickMeta, 2, armature, mode)
     }
     fun initMeasure(theMeasure: String): Boolean {
-        val numerator = theMeasure.replace(Regex("/.*"), "").toIntOrNull()
-        val denominator = theMeasure.replace(Regex("^[^/]*/(\\d+).*$"), "$1").toIntOrNull() ?: 4
-        val data1 = when (denominator) {
+        val parts = theMeasure.split("/")
+        val numerator = parts.getOrNull(0)?.toIntOrNull() ?: return false
+        val denominator = parts.getOrNull(1)?.toIntOrNull() ?: 4
+
+        val denomPower = when (denominator) {
             1 -> 0
             2 -> 1
             4 -> 2
             8 -> 3
             16 -> 4
-            else -> 5
+            32 -> 5
+            else -> 2
         }
-        val blankDuration = (4 * (numerator ?: 4) - ParseULine.blankDuration) * 15
-        if (numerator != null) {
-            setMeta(0x58, blankDuration, 4, numerator, data1, 60, 20)
-            return true
-        }
-        return false
+        val tickMeta = nextTick.getOrNull(0) ?: 0
+        setMeta(0x58, tickMeta, 4, numerator, denomPower, 24, 8)
+
+        return true
     }
     fun reset() {
         tick = 0

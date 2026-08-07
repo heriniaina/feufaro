@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
+import com.russhwolf.settings.Settings
 import feufaro.composeapp.generated.resources.Emmentaler
 import feufaro.composeapp.generated.resources.Res
 import kotlinx.coroutines.CoroutineScope
@@ -36,18 +37,22 @@ import mg.dot.feufaro.DisplayConfigManager
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.midi.Dynamic
 import mg.dot.feufaro.midi.MidiInstrument
+import mg.dot.feufaro.provideSettings
+import mg.dot.feufaro.viewmodel.SolfaScreenModel
 import org.jetbrains.compose.resources.Font
-import org.jetbrains.compose.resources.FontResource
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun Settings(
     sharedScreenModel: SharedScreenModel,
+    solfaScreenModel: SolfaScreenModel,
     onDismissRequest: () -> Unit,
     expandedDropdownN: Boolean,
     isAndroid: Boolean
 ) {
+    val prefs: Settings = provideSettings()
+    var hasCountIn by remember { mutableStateOf(prefs.getBoolean("isCountIn", true)) }
     var isDynamicEnabled by remember { mutableStateOf(Dynamic.isGloballyEnabled) }
     var refreshTrigger by remember { mutableStateOf(0) }
     val isFullScreenEnabled by sharedScreenModel.isFullScreen.collectAsState()
@@ -86,7 +91,7 @@ fun Settings(
         mutableStateOf(player?.getVoiceInstrument() ?: 1)
     }
     val selectedInstrument = instruments.find { it.program == globalInstrumentProgram }
-        ?: MidiInstrument(globalInstrumentProgram, "Instrument $globalInstrumentProgram")
+        ?: MidiInstrument(program = globalInstrumentProgram, name = "Instrument $globalInstrumentProgram")
 
     val menuScrollState = rememberScrollState()
     var expandedDropdown by remember { mutableStateOf(false) }
@@ -369,24 +374,40 @@ fun Settings(
                     Column(modifier = Modifier.padding(top = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End,
-                            verticalAlignment = Alignment.CenterVertically
+                        Text(
+                            text = "Réglage de la nuance",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                            modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                modifier = Modifier.fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(if(isDynamicEnabled) "Désactiver" else "Activer", fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                                Switch(
-                                    checked = isDynamicEnabled,
-                                    onCheckedChange = { enabled ->
-                                        isDynamicEnabled = enabled
-                                        Dynamic.isGloballyEnabled = enabled
-                                        refreshTrigger++
-                                    }
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                ) {
+                                    Switch(
+                                        checked = isDynamicEnabled,
+                                        onCheckedChange = { enabled ->
+                                            isDynamicEnabled = enabled
+                                            Dynamic.isGloballyEnabled = enabled
+                                            refreshTrigger++
+                                        }
+                                    )
+                                    Text(
+                                        if (isDynamicEnabled) "Désactiver" else "Activer",
+                                        fontSize = 15.sp
+                                    )
+                                }
 
                                 OutlinedButton(
                                     onClick = {
@@ -606,7 +627,7 @@ fun Settings(
                                 modifier = Modifier.weight(1f)
                             ) {
                                 OutlinedTextField(
-                                    value = "${selectedInstrument.name}",
+                                    value = "${selectedInstrument.icon} - ${selectedInstrument.name}",
                                     onValueChange = {},
                                     readOnly = true,
                                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedDropdown) },
@@ -642,13 +663,13 @@ fun Settings(
                                                    },
                                                 onClick = {
                                                     globalInstrumentProgram = instrument.program
-
-                                                    player?.changeInstru(instrument.program)
-                                                    player?.saveVoiceInstrument(instrument.program)
+                                                    sharedScreenModel.saveVoiceInstrument(instrument.program)
+                                                    solfaScreenModel.regenMidi(120.0f)
+                                                    sharedScreenModel.loadNewSong("whawyd3.mid")
                                                     expandedDropdown = false
                                                 },
                                                 leadingIcon = {
-                                                    Text("🎹")
+                                                    Text(instrument.icon)
                                                 },
                                                 trailingIcon = {
                                                     if (isSelected) {
@@ -669,6 +690,67 @@ fun Settings(
                                             )
                                         }
                                     }
+                                }
+                            }
+                        }
+
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
+                            modifier = Modifier.padding(vertical = 12.dp)
+                        )
+
+                        Text(
+                            text = "Règlage du player",
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(bottom = 8.dp)
+                        )
+
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "Décompte avant la lecture ",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Normal,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(bottom = 8.dp)
+                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    if(!isAndroid) {
+                                        Text(
+                                            if (hasCountIn) "Désactiver" else "Activer",
+                                            fontSize = 15.sp
+                                        )
+                                    }
+                                    Switch(
+                                        checked = hasCountIn,
+                                        onCheckedChange = { enabled ->
+                                            hasCountIn = enabled
+                                            prefs.putBoolean("isCountIn", enabled)
+                                        },
+                                        colors = SwitchDefaults.colors(
+                                            checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                                            checkedTrackColor = MaterialTheme.colorScheme.primary,
+                                            uncheckedThumbColor = MaterialTheme.colorScheme.outline,
+                                            uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                            uncheckedBorderColor = MaterialTheme.colorScheme.outline
+                                        ),
+                                        modifier = Modifier.size(45.dp)
+                                    )
                                 }
                             }
                         }
