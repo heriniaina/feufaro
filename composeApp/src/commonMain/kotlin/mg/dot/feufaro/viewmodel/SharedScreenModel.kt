@@ -865,5 +865,6 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     }
     fun saveVoiceInstrument(program: Int) {
         prefs.putInt("voice_instrument", program)
+        _mediaPlayer?.changeInstru(program)
     }
 }

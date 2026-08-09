@@ -184,6 +184,7 @@ actual class FMediaPlayer actual constructor(
     init {
         midiDriver.start()
         loadVoiceVolumes()
+        loadSavedInstrumentsToPlayer(this)
         val file = File(filename)
         if (file.exists()) {
             try {
@@ -1011,5 +1012,10 @@ actual class FMediaPlayer actual constructor(
     actual fun getVoiceInstrument(): Int {
         val defaultProgram = 0
         return settings.getInt("voice_instrument", defaultProgram)
+    }
+
+    fun loadSavedInstrumentsToPlayer(mediaPlayer: FMediaPlayer) {
+        val savedProgram = getVoiceInstrument()
+        mediaPlayer.changeInstru(savedProgram)
     }
 }
