@@ -471,21 +471,26 @@ fun TimeUnitComposable(
             ){
                 val annotatedText = remember(multiLineText, MaterialTheme.colorScheme.primary) {
                     buildAnnotatedString {
-                        multiLineText.split(">").mapIndexed { index, text ->
-                            if (index %2 == 0) {
-                                append(text)
-                            } else {
-                                withStyle(
-                                    style = SpanStyle(
-                                        fontSize = 10.sp,
-                                        baselineShift = BaselineShift.Superscript,
-                                        //fontStyle = FontStyle.Italic,
-                                        /*color = MaterialTheme.colorScheme.primary*/
-                                    )) {
+                        val lines = multiLineText.lines()
+                        lines.forEachIndexed { lineIndex, line ->
+                            if (lineIndex > 0) {
+                                append("\n")
+                            }
+                            line.split(">").mapIndexed { index, text ->
+                                if (index % 2 == 0) {
+                                    append(text)
+                                } else {
+                                    withStyle(
+                                        style = SpanStyle(
+                                            fontSize = 10.sp,
+                                            baselineShift = BaselineShift.Superscript,
+                                            //fontStyle = FontStyle.Italic,
+                                            /*color = MaterialTheme.colorScheme.primary*/
+                                        )) {
                                         append(text+" ")
                                     }
+                                }
                             }
-
                         }
                     }
                 }

@@ -16,9 +16,15 @@ class POneVoiceNote {
         oneVoiceNote.lastOrNull()?.addMarker(marker.toString())
     }
     fun addItem(noteString: String = "") {
-        val newNote: PNotes = PNotes(noteString, nextMarkers)
+        val newNote: PNotes = PNotes(note = noteString, noteSplit = mutableListOf(), markers = nextMarkers)
         oneVoiceNote.add(newNote)
         nextNote = ""
         nextMarkers = mutableListOf()
+    }
+    fun appendLastSplitNote(splitNote: String) {
+        oneVoiceNote.lastOrNull()?.addSplitNote(splitNote)
+    }
+    fun appendLastSplitNoteSuffix(suffix: Char) {
+        oneVoiceNote.lastOrNull()?.appendSplitNote(suffix)
     }
 }
