@@ -44,6 +44,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Popup
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import cafe.adriel.voyager.core.annotation.InternalVoyagerApi
+import cafe.adriel.voyager.navigator.internal.BackHandler
 import feufaro.composeapp.generated.resources.Emmentaler
 import feufaro.composeapp.generated.resources.PTSerif_Bold
 import feufaro.composeapp.generated.resources.PT_Serif_Bold_Italic
@@ -1421,12 +1423,17 @@ private suspend fun expandInclusions(
     return result.toString().trimEnd()
 }
 
+@OptIn(InternalVoyagerApi::class)
 @Composable
 fun EditSourceCompose(
     sharedScreenModel: SharedScreenModel,
     solfaScreenModel: SolfaScreenModel
 ) {
     var isEditorVisible = sharedScreenModel.sourceModeState.value
+    BackHandler(enabled = isEditorVisible) {
+        sharedScreenModel.toggleSourceMode()
+    }
+
     var sourcePath = sharedScreenModel.activeFilePath.value
     var sourceContent = sharedScreenModel.fileContent.value ?: ""
     var sourceTitle = sharedScreenModel.songTitle.value

@@ -1,5 +1,6 @@
 package mg.dot.feufaro
 
+import SharedScreenModel
 import android.Manifest
 import android.app.ComponentCaller
 import android.content.Intent
@@ -10,7 +11,9 @@ import android.os.Environment
 import android.util.Base64
 import android.view.View
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
@@ -22,11 +25,14 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import mg.dot.feufaro.ui.LocalFullscreenController
+import org.koin.android.ext.android.inject
 import org.koin.androidx.compose.KoinAndroidContext
 import java.io.File
 import java.util.zip.GZIPInputStream
 
 class MainActivity : ComponentActivity() {
+    private val sharedScreenModel: SharedScreenModel by inject()
+    private var lastBackTime = 0L
     override fun onCreate(savedInstanceState: Bundle?) {
         ActivityCompat.requestPermissions(
             this,
@@ -42,6 +48,27 @@ class MainActivity : ComponentActivity() {
         setFilePickerActivity(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         intent?.let { handleDeepLinkIntent(it) }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (sharedScreenModel.sourceModeState.value) {
+                    sharedScreenModel.toggleSourceMode()
+                    return
+                }
+
+                val currentTime = System.currentTimeMillis()
+                if (currentTime - lastBackTime < 2000) {
+                    finish()
+                } else {
+                    lastBackTime = currentTime
+                    Toast.makeText(
+                        this@MainActivity,
+                        "Appuyez à nouveau pour quitter",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        })
 
 
         setContent {
@@ -65,7 +92,6 @@ class MainActivity : ComponentActivity() {
             windowInsetsController.show(WindowInsetsCompat.Type.statusBars())
             windowInsetsController.systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            window.statusBarColor = android.graphics.Color.TRANSPARENT
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 window.attributes.layoutInDisplayCutoutMode =
