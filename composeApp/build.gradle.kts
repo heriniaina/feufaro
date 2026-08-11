@@ -13,6 +13,7 @@ plugins {
     alias(libs.plugins.kotlinSerialization)
 }
 
+val appVersion = "1.0.0"
 kotlin {
     /*linuxX64 {
         binaries {
@@ -114,7 +115,7 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
-        versionName = "1.0"
+        versionName = appVersion
     }
     packaging {
         resources {
@@ -143,7 +144,8 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Exe, TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "Feufaro"
-            packageVersion = "1.0.0"
+            packageVersion = appVersion
+            jvmArgs("-Dapp.version=$appVersion")
             modules("java.base", "java.desktop", "jdk.unsupported", "java.naming")
 
             windows {

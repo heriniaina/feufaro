@@ -76,11 +76,9 @@ fun Settings(
     val player = sharedScreenModel.mediaPlayer
     var expandedAudio by remember { mutableStateOf(player?.getCurrentPosition() != 0L) }
     var expandedGeneral by remember { mutableStateOf(true) }
-    var expandedPrint by remember { mutableStateOf(false) }
 
     fun openExclusive(target: String) {
         expandedGeneral = (target == "General")
-        expandedPrint = (target == "Print")
         expandedAudio = (target == "Audio")
     }
 
@@ -146,7 +144,11 @@ fun Settings(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text("Mode Plein Écran")
+                                Text(
+                                    text = "Mode Plein Écran",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
                                 Switch(
                                     checked = isFullScreenEnabled,
                                     onCheckedChange = { isChecked ->
@@ -165,7 +167,7 @@ fun Settings(
                         ) {
                             Text(
                                 text = "Thème Sombre",
-                                style = MaterialTheme.typography.bodyLarge,
+                                style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
 
@@ -205,7 +207,7 @@ fun Settings(
                         ) {
                             Text(
                                 text = "Taille de la police",
-                                style = MaterialTheme.typography.bodyLarge,
+                                style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
 
@@ -342,27 +344,6 @@ fun Settings(
                 }
 
                 SettingsAccordion(
-                    title = "Paramètres Impression",
-                    isExpanded = expandedPrint,
-                    onToggle = {
-                        openExclusive("Print")
-                    }
-                ) {
-                    Column(
-                        modifier = Modifier.padding(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-
-                        }
-                    }
-                }
-
-                SettingsAccordion(
                     title = "Paramètres Audio & Nuances",
                     isExpanded = expandedAudio,
                     onToggle = {
@@ -402,8 +383,9 @@ fun Settings(
                                         }
                                     )
                                     Text(
-                                        if (isDynamicEnabled) "Désactiver" else "Activer",
-                                        fontSize = 15.sp
+                                        text = if (isDynamicEnabled) "Désactiver" else "Activer",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
 
@@ -696,7 +678,7 @@ fun Settings(
                         )
 
                         Text(
-                            text = "Règlage du player",
+                            text = "Règlage du lecteur",
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -727,9 +709,10 @@ fun Settings(
                                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
                                     if(!isAndroid) {
+                                        val countInStat = if (hasCountIn) "Désactiver" else "Activer"
                                         Text(
-                                            if (hasCountIn) "Désactiver" else "Activer",
-                                            fontSize = 15.sp
+                                            text = countInStat,
+                                            style = MaterialTheme.typography.bodyMedium
                                         )
                                     }
                                     Switch(
