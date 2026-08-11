@@ -2,6 +2,7 @@ package mg.dot.feufaro.ui
 
 import SharedScreenModel
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -30,12 +31,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import feufaro.composeapp.generated.resources.Res
+import feufaro.composeapp.generated.resources.icon
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
+import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -325,14 +329,14 @@ fun SimpleDrawerContent(
             ) {
                 TooltipBox(
                     positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-                    tooltip = { PlainTooltip { Text("") } },
+                    tooltip = { PlainTooltip { Text("Feufaro") } },
                     state = rememberTooltipState()
                 ) {
-                    IconButton(onClick = {
-                        scope.launch { drawerState.close() }
-                    }) {
-                        Icon(Icons.Default.GraphicEq, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondary)
-                    }
+                    Image(
+                        painter = painterResource(Res.drawable.icon),
+                        contentDescription = null,
+                        modifier = Modifier.size(45.dp)
+                    )
                 }
 
                 TooltipBox(

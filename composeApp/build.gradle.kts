@@ -146,6 +146,12 @@ compose.desktop {
             packageVersion = "1.0.0"
             modules("java.base", "java.desktop", "jdk.unsupported", "java.naming")
 
+            windows {
+                iconFile.set(project.file("icons/icon.ico"))
+            }
+            linux {
+                iconFile.set(project.file("icons/icon-linux.png"))
+            }
             buildTypes.release.proguard {
                 isEnabled.set(false)
             }

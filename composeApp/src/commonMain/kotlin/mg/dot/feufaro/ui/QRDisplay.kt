@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import feufaro.composeapp.generated.resources.Res
 import feufaro.composeapp.generated.resources.compose_multiplatform
+import feufaro.composeapp.generated.resources.icon
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.MGButton
 import mg.dot.feufaro.solfa.ColorPrefixA
@@ -136,7 +137,7 @@ fun QRDisplay(sharedScreenModel: SharedScreenModel, fileRepository: FileReposito
                                 contentAlignment = Alignment.Center
                             ) {
                                 Image(
-                                    painter = painterResource(Res.drawable.compose_multiplatform),
+                                    painter = painterResource(Res.drawable.icon),
                                     contentDescription = "App Logo",
                                     modifier = Modifier
                                         .fillMaxSize()
