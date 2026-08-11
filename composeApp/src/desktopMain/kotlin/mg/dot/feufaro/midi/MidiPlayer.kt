@@ -735,11 +735,6 @@ actual class FMediaPlayer actual constructor(
             .maxByOrNull { it.gridIndex }
             ?.dynamic ?: Dynamic.MF
         currentDynamicFactor = lastDynamic.factor
-        navigationSteps.forEach { step ->
-            if (step.gridIndex > gridIndex) {
-                step.alreadyDone = false
-            }
-        }
         applyVoiceStates()
     }
 

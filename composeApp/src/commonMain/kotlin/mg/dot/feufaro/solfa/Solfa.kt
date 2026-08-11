@@ -2108,7 +2108,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val lineChar = lineRepeated.toCharArray()
         lineChar.forEach {
             when (it) {
-                '|', ':', '!', '/', '&' -> {
+                '|', ':', '!', '/' -> {
                     if (it == '|' && lastIt == '[') {
                         //  le séparateur split
                     } else if (lastIt == '|' || lastIt == ':' || lastIt == '!' || lastIt == '/') {
@@ -2169,17 +2169,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 'D', 'R', 'F', 'S', 'T',
                 '-', 'Z', 'z'
                     -> {
-                    if (trioletCount == 2) {
-                        trioletCount = 1
-                        midiDuration = nextTrioletDuration / 2
-                        nextTrioletDuration = nextTrioletDuration - midiDuration
+                    val isTripletNote = trioletCount >= 0
+                    if (isTripletNote) {
+                        midiDuration = 20
                         pushMidi()
-                        nextDuration = nextTrioletDuration
-                    } else if (trioletCount == 1) {
-                        midiDuration = nextDuration
-                        pushMidi()
-                        trioletCount = 0
-                        nextTrioletDuration = 0
+                        trioletCount--
+                        if (trioletCount < 0) {
+                            nextDuration = 60
+                        }
                     }
                     var noteString = it.toString().lowercase()
                     if (it == 'D' || it == 'R' || it == 'F' || it == 'S') {
@@ -2194,7 +2191,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                         newN.addItem(noteString)
                         when (noteString) {
                             "-" -> {
-                                midiDuration += nextDuration
+                                midiDuration += if (nextDuration > 0) nextDuration else 20
                                 nextDuration = 0
                             }
 
