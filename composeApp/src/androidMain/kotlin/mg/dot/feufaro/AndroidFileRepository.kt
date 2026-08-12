@@ -125,9 +125,14 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
                 } else {
                     val shortDisplayPath = longPathToShort(displayPath)
 
+                    val message = if (shortDisplayPath.endsWith(".json", ignoreCase = true)) {
+                        "Playlist mise à jour"
+                    } else {
+                        "Sauvegarde réussie dans : $shortDisplayPath"
+                    }
                     Toast.makeText(
                         context.applicationContext,
-                        "Sauvegarde réussie dans : $shortDisplayPath",
+                        message,
                         Toast.LENGTH_LONG
                     ).show()
                 }
