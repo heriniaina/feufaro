@@ -21,7 +21,6 @@ import kotlin.math.min
 //@todo: ffpm-657-1.txt ${m:4/4 Miadana kely}
 //@todo: ews-80.txt ${m:12/4}
 //@todo: bug ffpm-629.txt sssszd au lieu de ssss-d(-rrrrtdr)
-//@todo: bug ews-103.txt Triolet adds one blank
 //@todo: bug ffpm-167-1.txt shoud start with : and not |
 
 class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository: FileRepository) {
