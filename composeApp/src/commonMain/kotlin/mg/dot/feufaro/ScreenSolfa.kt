@@ -56,7 +56,6 @@ object ScreenSolfa : Screen {
         var showContextualMenu = false
         var  viewportHeight by remember { mutableStateOf(0) }
 
-        var isScanning by remember { mutableStateOf(false) }
         var qrCodeResult by remember { mutableStateOf("Aucun code scanné") }
         LaunchedEffect(Unit) {
             DeepLinkHandler.onSongReceived = { content, filePath ->
@@ -88,9 +87,6 @@ object ScreenSolfa : Screen {
             solfaScreenModel,
             sharedScreenModel,
             qrCodeResult = qrCodeResult,
-            onScannerButtonClick = {
-                isScanning = true
-            },
             solfaScrollState = scrollState
         ) { paddingValues ->
             Box(

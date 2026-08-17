@@ -45,7 +45,6 @@ fun SimpleDrawerContent(
     activePath: String = Solfa.currentFile,
     drawerState: DrawerState,
     scope: CoroutineScope,
-    onScannerButtonClick: () -> Unit,
     onSongSelected: (String) -> Unit,
     onSettingsCheck: () -> Unit,
     onAboutCheck: () -> Unit,
@@ -195,7 +194,7 @@ fun SimpleDrawerContent(
 
                         stickyHeader {
                             DrawerHeaderSticky(
-                                title = "Personnel",
+                                title = "Fichiers locaux",
                                 icon = Icons.Default.LibraryMusic,
                                 isExpanded = externalExpanded,
                                 onToggle = { externalExpanded = !externalExpanded },
