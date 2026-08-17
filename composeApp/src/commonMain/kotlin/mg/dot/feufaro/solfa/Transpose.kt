@@ -200,22 +200,81 @@ class Transpose {
                 return note
             }
             val noteNaked = regexFound.groupValues[1]
+            val originalOctaveStr = regexFound.groupValues[2]
+            val rest = regexFound.groupValues[3]
             val noteNum = noteToNumber.indexOf(noteNaked)
             val oldKey = keyToNumber.indexOf(fromKey)
             val newKey = keyToNumber.indexOf(toKey)
-            var newNoteNum = noteNum - newKey + oldKey + alter
-            var suffix = ""
+            if (oldKey == -1 || newKey == -1) return note
+
+            var keyShift = newKey - oldKey
+            if (keyShift > 6) {
+                keyShift -= 12
+            } else if (keyShift < -6) {
+                keyShift += 12
+            }
+
+            var newNoteNum = noteNum + keyShift + alter
+            var octaveShift = 0
             val noteSize = noteToNumber.size
+
             while (newNoteNum < 0) {
-               newNoteNum += noteSize
-               suffix += ","
+                newNoteNum += noteSize
+                octaveShift -= 1
             }
             while (newNoteNum >= noteSize) {
                 newNoteNum -= noteSize
-                suffix += "'"
+                octaveShift += 1
             }
-            val newNote = noteToNumber[newNoteNum] + regexFound.groupValues[2] + suffix
-            return  simplifyNote(newNote) + regexFound.groupValues[3]
+
+            val originalOctaveVal = octaveToInt(originalOctaveStr)
+            val finalOctaveVal = originalOctaveVal + octaveShift
+            val finalOctaveStr = intToOctave(finalOctaveVal)
+
+            val transposedNote = noteToNumber[newNoteNum]
+            return transposedNote + finalOctaveStr + rest
+        }
+        fun octaveToInt(octaveStr: String): Int {
+            var valOctave = 0
+            for (char in octaveStr) {
+                when (char) {
+                    '\'', '¹' -> valOctave += 1
+                    ',', '₁' -> valOctave -= 1
+                    '²' -> valOctave += 2
+                    '₂' -> valOctave -= 2
+                    '³' -> valOctave += 3
+                    '₃' -> valOctave -= 3
+                    '⁴' -> valOctave += 4
+                    '₄' -> valOctave -= 4
+                }
+            }
+            return valOctave
+        }
+
+        fun intToOctave(octaveVal: Int): String {
+            val index = octaveVal + 4
+            return if (index in octaveSigns.indices) {
+                octaveSigns[index]
+            } else if (octaveVal > 0) {
+                "'".repeat(octaveVal)
+            } else if (octaveVal < 0) {
+                ",".repeat(-octaveVal)
+            } else {
+                ""
+            }
+        }
+
+        fun transposeKey(baseKey: String, interval: Int): String {
+            if (baseKey.isBlank()) return "C"
+
+            val isMinor = baseKey.endsWith("m", ignoreCase = true)
+            val rootKey = if (isMinor) baseKey.dropLast(1) else baseKey
+            val baseIndex = keyToNumber.indexOfFirst { it.equals(rootKey, ignoreCase = true) }
+            if (baseIndex == -1) return baseKey
+            val newIndex = (baseIndex + interval).mod(12)
+            val newRootKey = keyToNumber[newIndex]
+
+            return if (isMinor) "${newRootKey}m" else newRootKey
         }
         @OptIn(ExperimentalMaterial3Api::class) // Ajoutez cette annotation pour utiliser ExposedDropdownMenuBox
         @Composable

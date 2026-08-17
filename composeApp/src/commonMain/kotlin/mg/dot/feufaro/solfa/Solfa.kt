@@ -264,7 +264,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
     private val prefs: Settings = provideSettings()
 
-    fun generateMidiFile(bpm: Float, outputPath: String = "whawyd3.mid") {
+    fun generateMidiFile(bpm: Float, outputPath: String = "whawyd3.mid", transpI: Int = 0) {
         val parseScope = CoroutineScope(Dispatchers.Default)
         parseScope.launch {
             val pitchesSorted = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
@@ -276,12 +276,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 3 to prefs.getInt("voice_instrument", 0),
                 4 to prefs.getInt("voice_instrument", 0),
             )
+            val originalKey = sharedScreenModel.songKey.value
+            val transposedKey = Transpose.transposeKey(baseKey = originalKey, interval = transpI)
             midiWriter.process(
                 pitchesSorted,
                 sharedScreenModel.getFullMarkers(),
                 initialBpm = bpm,
                 instruments,
-                initialKey = sharedScreenModel.songKey.value
+                initialKey = transposedKey
             )
             midiWriter.save(outputPath)
         }
@@ -2086,7 +2088,12 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
         midiPitch.currentVoiceNumber(voiceNumber)
         if (voiceNumber == 1) {
-            midiPitch.initKey(meta["C"] ?: "C", meta["C"]?.endsWith("m") ?: false)
+            val rawKey = sharedScreenModel.songKey.value.ifEmpty { meta["C"] ?: "C" }
+            val interval = sharedScreenModel.transpositionInterval.value
+            val isMinor = rawKey.endsWith("m", ignoreCase = true)
+
+            val transposedKey = Transpose.transposeKey(rawKey, interval)
+            midiPitch.initKey(transposedKey, isMinor)
             pushMidi("meta")
             if (midiPitch.initMeasure(meta["m"] ?: "4/4")) {
                 pushMidi("measure")

@@ -55,7 +55,7 @@ class SolfaScreenModel(
             solfa.createNewSolfa(metadata)
         }
     }
-    fun generateMidiFile(bpm: Float, path: String) {
-        solfa.generateMidiFile(bpm, path)
+    fun generateMidiFile(bpm: Float, path: String, transpI: Int) {
+        solfa.generateMidiFile(bpm, path, transpI)
     }
 }

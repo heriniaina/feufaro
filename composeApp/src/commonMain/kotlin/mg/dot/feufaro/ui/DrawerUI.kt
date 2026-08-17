@@ -468,7 +468,8 @@ fun MainScreenWithDrawer(
                                     }
                                 }
                             }, actions = {
-                                var tempInterval by remember(fileContent) { mutableStateOf(0) }
+                                val appliedInterval by sharedScreenModel.transpositionInterval.collectAsState()
+                                var tempInterval by remember(fileContent, appliedInterval) { mutableStateOf(appliedInterval) }
                                 var isEyeVisible by remember { mutableStateOf(false) }
                                 val isMinor = songKey.endsWith("m", ignoreCase = true)
                                 val cleanSongKey = if (isMinor) songKey.dropLast(1) else songKey
@@ -476,10 +477,9 @@ fun MainScreenWithDrawer(
                                 val songKeyIndex = keysOrder.indexOf(cleanSongKey).takeIf { it != -1 } ?: 0
                                 val rawKeyIndex = (songKeyIndex + tempInterval) % 12
                                 val tempUiKey = keysOrder[if (rawKeyIndex < 0) rawKeyIndex + 12 else rawKeyIndex]
-                                val appliedInterval by sharedScreenModel.transpositionInterval.collectAsState()
                                 val isPendingChange = tempInterval != appliedInterval
                                 val isCurrentlyTransposed = appliedInterval != 0
-
+                                val formattedKey = if (isMinor) "${tempUiKey}m" else tempUiKey
                                 Box(
                                     modifier = Modifier.padding(end = 16.dp),
                                     contentAlignment = Alignment.TopCenter
@@ -489,11 +489,11 @@ fun MainScreenWithDrawer(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Text(
-                                            text = if(isMinor) "${tempUiKey}m" else tempUiKey,
+                                            text = formattedKey,
                                             style = MaterialTheme.typography.displaySmall,
                                             fontWeight = FontWeight.Black,
                                             textAlign = TextAlign.Center,
-                                            color = if (isCurrentlyTransposed && !isPendingChange) Color(0xFFFFD700) else Color.White,
+                                            color = if (isCurrentlyTransposed || isPendingChange) MaterialTheme.colorScheme.tertiary else Color.White,
                                             modifier = Modifier
                                                 .clickable(
                                                     interactionSource = sharedInteractionSource,
@@ -507,7 +507,10 @@ fun MainScreenWithDrawer(
 
                                     DropdownMenu(
                                         expanded = isEyeVisible,
-                                        onDismissRequest = { isEyeVisible = false },
+                                        onDismissRequest = {
+                                            tempInterval = appliedInterval
+                                            isEyeVisible = false
+                                        },
                                         containerColor = Color(0xFF2C3135).copy(alpha = 0.75f),
                                         shape = RoundedCornerShape(16.dp),
                                         modifier = Modifier.padding(12.dp)
@@ -517,6 +520,8 @@ fun MainScreenWithDrawer(
                                             verticalArrangement = Arrangement.spacedBy(8.dp)
                                         ) {
                                             /* < = > */
+                                            val isOriginalKeyC = cleanSongKey.equals("C", ignoreCase = true)
+                                            val isTransposedToC = tempUiKey.equals("C", ignoreCase = true) && !isOriginalKeyC
                                             Row(
                                                 verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.SpaceEvenly,
@@ -549,11 +554,11 @@ fun MainScreenWithDrawer(
                                                 }
 
                                                 val centralIcon =
-                                                    if (isPendingChange) Icons.Filled.Check else Icons.Filled.SwapHoriz
+                                                    if (isPendingChange && !isTransposedToC) Icons.Filled.Check else Icons.Filled.SwapHoriz
                                                 val centralTint =
                                                     if (isPendingChange) MaterialTheme.colorScheme.tertiary else Color.White
                                                 val tooltipText =
-                                                    if (isPendingChange) "Transposer en $tempUiKey" else if (isCurrentlyTransposed) "Revenir en $songKey" else "Transposer"
+                                                    if (isPendingChange) "Écoutez en $tempUiKey" else if (isCurrentlyTransposed) "Revenir en $songKey" else ""
 
                                                 TooltipBox(
                                                     positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
@@ -568,13 +573,18 @@ fun MainScreenWithDrawer(
                                                     IconButton(
                                                         modifier = Modifier.size(36.dp),
                                                         onClick = {
-                                                            if (!isPendingChange && isCurrentlyTransposed) {
+                                                            if (isPendingChange) {
+                                                                sharedScreenModel.setTranspositionInterval(tempInterval)
+                                                                sharedScreenModel.stopMidi()
+                                                                sharedScreenModel.seekTo(0f)
+                                                                solfaScreenModel.loadFromFile(sharedScreenModel.activeFilePath.value)
+                                                            } else if (isCurrentlyTransposed) {
                                                                 tempInterval = 0
                                                                 sharedScreenModel.setTranspositionInterval(0)
-                                                            } else {
-                                                                sharedScreenModel.setTranspositionInterval(tempInterval)
+                                                                sharedScreenModel.stopMidi()
+                                                                sharedScreenModel.seekTo(0f)
+                                                                solfaScreenModel.loadFromFile(sharedScreenModel.activeFilePath.value)
                                                             }
-                                                            solfaScreenModel.loadFromFile(sharedScreenModel.activeFilePath.value)
                                                             isEyeVisible = false
                                                         }
                                                     ) {
@@ -613,22 +623,35 @@ fun MainScreenWithDrawer(
 
                                             val cIndex = keysOrder.indexOf("C")
                                             val intervalToC = if (cIndex != -1) cIndex - songKeyIndex else 0
-
+                                            val buttonText = if (isTransposedToC) "Revenir en $songKey" else "Transposer en C"
+                                            val tooltipTextC = if (isTransposedToC) "Revenir en clé $songKey" else "Écrire les notes en Do (C)"
                                             TooltipBox(
                                                 positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
                                                 tooltip = {
                                                     PlainTooltip(
                                                         containerColor = Color.DarkGray,
                                                         contentColor = Color.White
-                                                    ) { Text(text = "Transposer en Do (C)", fontSize = 12.sp) }
+                                                    ) { Text(text = tooltipTextC, fontSize = 12.sp) }
                                                 },
                                                 state = rememberTooltipState()
                                             ) {
                                                 OutlinedButton(
                                                     onClick = {
-                                                        tempInterval = intervalToC
-                                                        sharedScreenModel.setTranspositionInterval(intervalToC)
-                                                        solfaScreenModel.loadFromFile(sharedScreenModel.activeFilePath.value)
+                                                        if (isTransposedToC) {
+                                                            tempInterval = 0
+                                                            sharedScreenModel.setTranspositionInterval(0)
+                                                            sharedScreenModel.setTranspToC(0)
+                                                            sharedScreenModel.stopMidi()
+                                                            sharedScreenModel.seekTo(0f)
+                                                        } else {
+                                                            val currentKey = sharedScreenModel.songKey.value
+                                                            val intervalC = getIntervalToC(currentKey)
+
+                                                            tempInterval = -intervalC
+                                                            sharedScreenModel.setTranspToC(intervalC)
+                                                            sharedScreenModel.stopMidi()
+                                                            sharedScreenModel.seekTo(0f)
+                                                        }
                                                         isEyeVisible = false
                                                     },
                                                     modifier = Modifier.fillMaxWidth().height(36.dp),
@@ -642,7 +665,7 @@ fun MainScreenWithDrawer(
                                                     )
                                                 ) {
                                                     Text(
-                                                        text = "Transposer en C",
+                                                        text = buttonText,
                                                         fontSize = 12.sp,
                                                         fontWeight = FontWeight.Bold
                                                     )
@@ -799,9 +822,10 @@ fun MainScreenWithDrawer(
                                                                             )
 
                                                                             if (!savedPath.isNullOrEmpty()) {
+                                                                                val transpositionInterval = sharedScreenModel.transpositionInterval.value
                                                                                 val bpm = sharedScreenModel.getBpmFlow().value ?: 120f
 
-                                                                                solfaScreenModel.generateMidiFile(bpm, savedPath)
+                                                                                solfaScreenModel.generateMidiFile(bpm, savedPath, transpositionInterval)
                                                                                 println("Fichier MIDI enregistré avec succès sous : $savedPath")
                                                                             }
                                                                         } catch (e: Exception) {
@@ -1137,6 +1161,24 @@ fun MainScreenWithDrawer(
         }
         }
     })
+}
+private fun getIntervalToC(key: String): Int {
+    val cleanKey = key.removeSuffix("m").trim().uppercase()
+    return when (cleanKey) {
+        "C" -> 0
+        "DB" -> 1
+        "D" -> 2
+        "EB" -> 3
+        "E" -> 4
+        "F" -> 5
+        "GB" -> 6
+        "G" -> 7
+        "AB" -> 8
+        "A" -> 9
+        "BB" -> 10
+        "B" -> 11
+        else -> 0
+    }
 }
 
 @Composable

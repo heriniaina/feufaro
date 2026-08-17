@@ -959,8 +959,10 @@ fun LazyVerticalGridTUO(
                                 val degreeName = remember(chordMap) {
                                     if (chordMap.isNotEmpty()) HarmonicAnalyzer.analyzeDegree(chordMap) else null
                                 }
-                                val chordName = remember(chordMap) {
-                                    if (chordMap.isNotEmpty()) HarmonicAnalyzer.analyzeChordName(chordMap, sharedScreenModel.songKey.value) else null
+                                val appliedInterval by sharedScreenModel.transpositionInterval.collectAsState()
+                                val songKey = sharedScreenModel.songKey.value
+                                val chordName = remember(chordMap, songKey, appliedInterval) {
+                                    if (chordMap.isNotEmpty()) HarmonicAnalyzer.analyzeChordName(chordMap, songKey, appliedInterval) else null
                                 }
 
                                 Column(
@@ -1104,7 +1106,7 @@ fun LazyVerticalGridTUO(
                                         )
                                     }
                                 ) {
-                                    val currentInterval by sharedScreenModel.transpositionInterval.collectAsState()
+                                    val currentInterval by sharedScreenModel.transpToCInt.collectAsState()
                                     TimeUnitComposable(
                                         tuo = oneTUO,
                                         stanzaNumber = currentStanza,

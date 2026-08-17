@@ -102,17 +102,19 @@ object HarmonicAnalyzer {
         return degreeLine
     }
 
-    fun analyzeChordName(notes: Map<Int, String>, songKey: String = "C"): String {
+    fun analyzeChordName(notes: Map<Int, String>, songKey: String = "C", transposeInt: Int = 0): String {
         val keyOffset = keyOffsets[songKey] ?: 0
+        val totalOffset = ((keyOffset + transposeInt) % 12 + 12) % 12
         val slices = splitSlices(notes)
 
         val names = slices.map { slice ->
             val cleaned = cleanNotes(slice)
             val match = findChordMatch(cleaned) ?: return@map ""
-            val absoluteRoot = (keyOffset + match.root) % 12
+
+            val absoluteRoot = ((totalOffset + match.root) % 12 + 12) % 12
             val chordName = noteNames[absoluteRoot] + match.quality
             if (match.bass != -1 && match.bass != match.root) {
-                val absoluteBass = (keyOffset + match.bass) % 12
+                val absoluteBass = ((totalOffset + match.bass) % 12 + 12) % 12
                 "$chordName/${noteNames[absoluteBass]}"
             } else {
                 chordName

@@ -290,6 +290,11 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         transpositionInterval.value = interval
     }
 
+    val transpToCInt = MutableStateFlow(0)
+    fun setTranspToC(count: Int) {
+        transpToCInt.value = count
+    }
+
     private val _synchronizedSYllables = MutableStateFlow<List<String>>(emptyList())
     val synchronizedSyllables: StateFlow<List<String>> = _synchronizedSYllables.asStateFlow()
 
@@ -728,6 +733,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _sourceModeState.value = false
         _harmonyView.value = false
         setTranspositionInterval(0)
+        setTranspToC(0)
         setSilentDurBefr(0)
         _midiMarkersList.value = emptyList()
         _tuoTimestamps.value   = emptyList()
