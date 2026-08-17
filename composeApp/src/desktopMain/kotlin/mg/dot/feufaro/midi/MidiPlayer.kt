@@ -405,7 +405,7 @@ actual class FMediaPlayer actual constructor(
                     }
                     // Farany
                     finReg.containsMatchIn(mTrim) -> {
-                        val hasDcAfter = metadataList.any { m ->
+                        val hasDcOrDsAfter = metadataList.any { m ->
                             val after = (m.gridIndex ?: 0) > currentIndex
 
                             println(
@@ -413,14 +413,15 @@ actual class FMediaPlayer actual constructor(
                             )
 
                             val hasMarker = m.marker.any { mk ->
-                                dcRegex.matches(mk.trim())
+                                dcRegex.containsMatchIn(mk) || dsRegex.containsMatchIn(mk)
                             }
 
                             println("after=$after, hasMarker=$hasMarker, result=${after && hasMarker}")
 
                             after && hasMarker
                         }
-                        if (hasDcAfter) {
+
+                        if (hasDcOrDsAfter) {
                             navigationSteps.add(
                                 NavigationStep(
                                     marker = marker,

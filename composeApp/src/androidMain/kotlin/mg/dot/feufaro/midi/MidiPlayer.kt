@@ -388,6 +388,7 @@ actual class FMediaPlayer actual constructor(
                 } else {
                     yield()
                 }
+                if (!isRunning || !isActive) break
 
                 currentTickPos = ev.tickAbsolute
                 lastEventNano = System.nanoTime()
@@ -444,7 +445,7 @@ actual class FMediaPlayer actual constructor(
         currentTickPos = gridIndex.toLong() * resolution
         lastEventNano  = System.nanoTime()
 
-        val initialOrPreviousBpm = if (gridIndex == 0 && userCustomTempo) {
+        val initialOrPreviousBpm = if (userCustomTempo) {
             targetBpm
         } else {
             navigationSteps
@@ -461,6 +462,9 @@ actual class FMediaPlayer actual constructor(
         navigationSteps.forEach { step ->
             if (step.gridIndex > gridIndex) {
                 step.alreadyDone = false
+                if (step.isFarany) {
+                    step.faranyActive = false
+                }
             }
         }
         applyVoiceStates()
@@ -480,7 +484,10 @@ actual class FMediaPlayer actual constructor(
         }
 
     private fun resetNavigationFlags() {
-        navigationSteps.forEach { it.alreadyDone = false }
+        navigationSteps.forEach {
+            it.alreadyDone = false
+            it.faranyActive = false
+        }
     }
 
     private fun prepareNavigation(sharedScreenModel: SharedScreenModel) {
@@ -605,10 +612,12 @@ actual class FMediaPlayer actual constructor(
 
                     // ── Farany ────────────────────────────────
                     finReg.containsMatchIn(mTrim) -> {
-                        val hasDcAfter = metadataList.any { m ->
-                            (m.gridIndex ?: 0) > ci && m.marker.any { mk -> dcR.containsMatchIn(mk) }
+                        val hasDcOrDsAfter = metadataList.any { m ->
+                            (m.gridIndex ?: 0) > ci && m.marker.any { mk ->
+                                dcR.containsMatchIn(mk) || dsR.containsMatchIn(mk)
+                            }
                         }
-                        if (hasDcAfter) {
+                        if (hasDcOrDsAfter) {
                             navigationSteps.add(
                                 NavigationStep(
                                     marker,
@@ -770,9 +779,13 @@ actual class FMediaPlayer actual constructor(
                         step.isFarany -> {
                             println("C  Farany ok $step")
                             if (pendingFin || step.faranyActive) {
-                                println("Farany activé → STOP à grille $currentIndex")
-                                isRunning  = false
+                                step.alreadyDone = true
+                                isRunning = false
                                 allNotesOff()
+                                playJob?.cancel()
+                                seekToGrid(0)
+                                boundModel?.updateActiveIndexByIndex(0)
+                                println("Farany activé → STOP à grille $currentIndex")
                                 onFinished()
                                 return@collect
                             } else {
@@ -825,7 +838,7 @@ actual class FMediaPlayer actual constructor(
                     val interpolated = (currentTickPos + extraTicks) / resolution
                     val rawGrid      = interpolated.toInt().coerceAtLeast(0)
                     //sharedScreenModel.updateActiveIndexByIndex(rawGrid)
-                    if (interpolated.toInt() >= lastSentGrid) {
+                    if (interpolated.toInt() != lastSentGrid) {
                         lastSentGrid = interpolated.toInt()
                         sharedScreenModel.updateActiveIndexByIndex(interpolated.toInt())
                     }
