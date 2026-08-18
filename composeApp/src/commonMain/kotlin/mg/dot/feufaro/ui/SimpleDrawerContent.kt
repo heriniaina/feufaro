@@ -23,10 +23,8 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import feufaro.composeapp.generated.resources.Res
@@ -61,12 +59,13 @@ fun SimpleDrawerContent(
     val internalList by sharedScreenModel.internalItems.collectAsState()
     val externalList by sharedScreenModel.externalItems.collectAsState()
     val playList by sharedScreenModel.playlistItems.collectAsState()
-    val favoriteLists by sharedScreenModel.playlistItems.collectAsState()
+    val favoList by sharedScreenModel.favItems.collectAsState()
     val listState = rememberLazyListState()
 
     var internalExpanded by remember { mutableStateOf(false) }
     var externalExpanded by remember { mutableStateOf(false) }
     var playListExpanded by remember { mutableStateOf(false) }
+    var favoriteExpanded by remember { mutableStateOf(false) }
 
     val editMode by sharedScreenModel.modeEditor.collectAsState()
     val chordView by sharedScreenModel.harmonyView.collectAsState()
@@ -156,7 +155,8 @@ fun SimpleDrawerContent(
                         if (internalExpanded) {
                             items(internalList) { item ->
                                 val isSelected = item.path == activePath
-                                val isFavorite = favoriteLists.contains(item)
+                                val onPlaylist = playList.contains(item)
+                                val isCurrentFavorite = favoList.contains(item)
 
                                 NavigationDrawerItem(
                                     icon = {
@@ -166,14 +166,14 @@ fun SimpleDrawerContent(
                                     badge = {
                                         IconButton(
                                             onClick = {
-                                                sharedScreenModel.toggleFavorite(item.path)
+                                                sharedScreenModel.toPlaylist(item.path)
                                             },
                                             modifier = Modifier.size(32.dp)
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.PlaylistAddCircle,
                                                 contentDescription = null,
-                                                tint = if (!isFavorite) Color.LightGray else Color(0xFFFFD700),
+                                                tint = if (!onPlaylist) Color.LightGray else Color(0xFFFFD700),
                                                 modifier = Modifier.size(18.dp)
                                             )
                                         }
@@ -208,7 +208,7 @@ fun SimpleDrawerContent(
                         if (externalExpanded) {
                             items(externalList) { item ->
                                 val isSelected = item.path == activePath
-                                val isFavorite = favoriteLists.contains(item)
+                                val onPlaylist = playList.contains(item)
 
                                 if (item.path != "") {
                                     NavigationDrawerItem(
@@ -219,14 +219,14 @@ fun SimpleDrawerContent(
                                         badge = {
                                             IconButton(
                                                 onClick = {
-                                                    sharedScreenModel.toggleFavorite(item.path)
+                                                    sharedScreenModel.toPlaylist(item.path)
                                                 },
                                                 modifier = Modifier.size(32.dp)
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.PlaylistAddCircle,
                                                     contentDescription = null,
-                                                    tint = if (!isFavorite) Color.LightGray else Color(0xFFFFD700),
+                                                    tint = if (!onPlaylist) Color.LightGray else Color(0xFFFFD700),
                                                     modifier = Modifier.size(18.dp)
                                                 )
                                             }
@@ -286,11 +286,63 @@ fun SimpleDrawerContent(
                                                 }
                                             }
                                             IconButton(
-                                                onClick = { sharedScreenModel.toggleFavorite(item.path) },
+                                                onClick = { sharedScreenModel.toPlaylist(item.path) },
                                                 modifier = Modifier.size(30.dp)
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.Default.Star,
+                                                    imageVector = Icons.Default.PlaylistRemove,
+                                                    contentDescription = null,
+                                                    tint = if (isSelected) Color.LightGray else Color(0xFFFFD700)
+                                                )
+                                            }
+                                        },
+                                        selected = isSelected,
+                                        onClick = {
+                                            scope.launch { drawerState.close() }
+                                            sharedScreenModel.reset()
+                                            solfaScreenModel.loadFromFile(item.path)
+                                            onSongSelected(midi)
+                                        },
+                                        shape = RoundedCornerShape(5.dp),
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp),
+                                        colors = NavigationDrawerItemDefaults.colors(
+                                            selectedContainerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f),
+                                            selectedTextColor = MaterialTheme.colorScheme.onSecondary,
+                                        )
+                                    )
+                                }
+                            }
+                        }
+
+
+
+                        stickyHeader {
+                            DrawerHeaderSticky(
+                                title = "Favoris",
+                                icon = Icons.Default.FavoriteBorder,
+                                isExpanded = favoriteExpanded,
+                                onToggle = { favoriteExpanded = !favoriteExpanded },
+                                count = favoList.size
+                            )
+                        }
+                        if(favoriteExpanded) {
+                            itemsIndexed(favoList) { index, item ->
+                                if (item.path.isNotBlank()) {
+                                    val isSelected = item.path == activePath
+                                    NavigationDrawerItem(
+                                        icon = {
+                                            Text("\uD83D\uDDA4", fontSize = 22.sp)
+                                        },
+                                        label = {
+                                            DrawerItemLabel(item)
+                                        },
+                                        badge = {
+                                            IconButton(
+                                                onClick = { sharedScreenModel.toFavorite(item.path) },
+                                                modifier = Modifier.size(30.dp)
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Default.StarRate,
                                                     contentDescription = null,
                                                     tint = if (isSelected) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.tertiary
                                                 )
@@ -306,8 +358,8 @@ fun SimpleDrawerContent(
                                         shape = RoundedCornerShape(5.dp),
                                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp),
                                         colors = NavigationDrawerItemDefaults.colors(
-                                            selectedContainerColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f),
-                                            selectedTextColor = MaterialTheme.colorScheme.onTertiary,
+                                            selectedContainerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f),
+                                            selectedTextColor = MaterialTheme.colorScheme.onSecondary,
                                         )
                                     )
                                 }

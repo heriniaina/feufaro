@@ -126,7 +126,7 @@ class AndroidFileRepository(private val context: Context) : FileRepository {
                     val shortDisplayPath = longPathToShort(displayPath)
 
                     val message = if (shortDisplayPath.endsWith(".json", ignoreCase = true)) {
-                        "Playlist mise à jour"
+                        "${shortDisplayPath.substringBeforeLast(".").replaceFirstChar { it.uppercase() }} mis à jour"
                     } else {
                         "Sauvegarde réussie dans : $shortDisplayPath"
                     }

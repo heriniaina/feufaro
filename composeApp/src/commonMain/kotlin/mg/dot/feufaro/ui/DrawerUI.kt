@@ -3,6 +3,7 @@ package mg.dot.feufaro.ui
 import SharedScreenModel
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -15,6 +16,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -22,6 +24,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -46,6 +49,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.pdf.PrintSettings
 import mg.dot.feufaro.pdf.defaultPrintSettings
@@ -283,7 +287,8 @@ fun MainScreenWithDrawer(
         if (showAboutDialog) {
             AboutDialog(onDismiss = { showAboutDialog = false })
         }
-        val favoritePaths by sharedScreenModel.playlistItems.collectAsState()
+        val playlistPaths by sharedScreenModel.playlistItems.collectAsState()
+        val favoritePaths by sharedScreenModel.favItems.collectAsState()
 
         val keyboardController = LocalSoftwareKeyboardController.current
         var isNumericKeyboard by remember { mutableStateOf(true) }
@@ -1028,9 +1033,34 @@ fun MainScreenWithDrawer(
                                     modifier = Modifier.fillMaxHeight()
                                 ) {
                                     val sortedSongs = remember(filteredSongs) {
-                                        filteredSongs.sortedBy { item ->
-                                            item.path.startsWith("assets://")
-                                        }
+                                        filteredSongs.sortedWith(
+                                            compareBy<DrawerItem> { item ->
+                                                !item.path.startsWith("assets://")
+                                            }.thenComparing { a, b ->
+                                                val regex = Regex("(?<=\\D)(?=\\d)|(?<=\\d)(?=\\D)")
+                                                val chunksA = a.title.lowercase().split(regex)
+                                                val chunksB = b.title.lowercase().split(regex)
+                                                var result = 0
+                                                val size = minOf(chunksA.size, chunksB.size)
+                                                for (i in 0 until size) {
+                                                    val chunkA = chunksA[i]
+                                                    val chunkB = chunksB[i]
+                                                    val numA = chunkA.toLongOrNull()
+                                                    val numB = chunkB.toLongOrNull()
+                                                    result = if (numA != null && numB != null) {
+                                                        numA.compareTo(numB)
+                                                    } else {
+                                                        chunkA.compareTo(chunkB)
+                                                    }
+                                                    if (result != 0) break
+                                                }
+                                                if (result == 0) {
+                                                    chunksA.size.compareTo(chunksB.size)
+                                                } else {
+                                                    result
+                                                }
+                                            }
+                                        )
                                     }
                                     LazyColumn(Modifier.fillMaxSize()) {
                                         if (sortedSongs.isEmpty() && textInput.isNotEmpty()) {
@@ -1063,38 +1093,81 @@ fun MainScreenWithDrawer(
                                         }
                                         itemsIndexed(sortedSongs, key = { _, item -> item.path }) { index, item ->
                                             val isFavorite = favoritePaths.contains(item)
-                                            ListItem(
-                                                leadingContent = {
-                                                    Icon(
-                                                        imageVector = if (item.path.startsWith("assets://")) Icons.Default.ArrowDropDownCircle else Icons.Default.Folder,
-                                                        contentDescription = null,
-                                                        modifier = Modifier.size(30.dp)
+                                            val onPlaylist = playlistPaths.contains(item)
+                                            val dismissState = rememberSwipeToDismissBoxState(
+                                                confirmValueChange = { dismissValue ->
+                                                    if (dismissValue == SwipeToDismissBoxValue.StartToEnd || dismissValue == SwipeToDismissBoxValue.EndToStart) {
+                                                        sharedScreenModel.toFavorite(item.path)
+                                                        sharedScreenModel.updateSearchTxt("")
+                                                        sharedScreenModel.reset()
+                                                        solfaScreenModel.loadFromFile(item.path)
+                                                        sharedScreenModel.stopMidi()
+                                                        sharedScreenModel.seekTo(0f)
+                                                        sharedScreenModel.setTranspositionInterval(0)
+                                                        false
+                                                    } else {
+                                                        false
+                                                    }
+                                                }
+                                            )
+                                            SwipeToDismissBox(
+                                                state = dismissState,
+                                                backgroundContent = {
+                                                    val color = if (isFavorite) Color.Gray else MaterialTheme.colorScheme.tertiary
+                                                    val scale by animateFloatAsState(
+                                                        targetValue = if (dismissState.progress > 0.1f) 1.2f else 0.8f,
+                                                        label = "iconScale"
                                                     )
-                                                },
-                                                headlineContent = { Text(item.title) },
-                                                supportingContent = { Text(item.contentTitle, maxLines = 1) },
-                                                trailingContent = {
-                                                    IconButton(
-                                                        onClick = { sharedScreenModel.toggleFavorite(item.path) },
-                                                        modifier = Modifier.size(25.dp)
+                                                    Box(
+                                                        modifier = Modifier
+                                                            .fillMaxSize()
+                                                            .background(color)
+                                                            .padding(horizontal = 20.dp),
+                                                        contentAlignment = if (dismissState.dismissDirection == SwipeToDismissBoxValue.StartToEnd)
+                                                            Alignment.CenterStart else Alignment.CenterEnd
                                                     ) {
                                                         Icon(
-                                                            imageVector = Icons.Default.Star,
+                                                            imageVector = if (isFavorite) Icons.Default.FavoriteBorder else Icons.Default.Favorite,
                                                             contentDescription = null,
-                                                            tint = if (!isFavorite) Color.LightGray else Color(
-                                                                0xFFFFD700
-                                                            )
+                                                            modifier = Modifier.scale(scale),
+                                                            tint = MaterialTheme.colorScheme.onSecondary
                                                         )
                                                     }
-                                                },
-                                                modifier = Modifier.clickable {
-                                                    sharedScreenModel.updateSearchTxt("")
-                                                    sharedScreenModel.reset()
-                                                    solfaScreenModel.loadFromFile(item.path)
-                                                    sharedScreenModel.stopMidi()
-                                                    sharedScreenModel.seekTo(0f)
-                                                    sharedScreenModel.setTranspositionInterval(0)
-                                                })
+                                                }
+                                            ) {
+                                                ListItem(
+                                                    leadingContent = {
+                                                        Icon(
+                                                            imageVector = if (item.path.startsWith("assets://")) Icons.Default.ArrowDropDownCircle else Icons.Default.Folder,
+                                                            contentDescription = null,
+                                                            modifier = Modifier.size(30.dp)
+                                                        )
+                                                    },
+                                                    headlineContent = { Text(item.title) },
+                                                    supportingContent = { Text(item.contentTitle, maxLines = 1) },
+                                                    trailingContent = {
+                                                        IconButton(
+                                                            onClick = { sharedScreenModel.toPlaylist(item.path) },
+                                                            modifier = Modifier.size(35.dp)
+                                                        ) {
+                                                            Icon(
+                                                                imageVector = Icons.AutoMirrored.Default.PlaylistAdd,
+                                                                contentDescription = null,
+                                                                tint = if (!onPlaylist) Color.LightGray else Color(
+                                                                    0xFFFFD700
+                                                                )
+                                                            )
+                                                        }
+                                                    },
+                                                    modifier = Modifier.clickable {
+                                                        sharedScreenModel.updateSearchTxt("")
+                                                        sharedScreenModel.reset()
+                                                        solfaScreenModel.loadFromFile(item.path)
+                                                        sharedScreenModel.stopMidi()
+                                                        sharedScreenModel.seekTo(0f)
+                                                        sharedScreenModel.setTranspositionInterval(0)
+                                                    })
+                                            }
                                             HorizontalDivider()
                                         }
                                     }

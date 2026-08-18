@@ -1,7 +1,6 @@
 import androidx.compose.runtime.State
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
@@ -9,23 +8,16 @@ import com.russhwolf.settings.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.mapLatest
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import mg.dot.feufaro.FileRepository
 import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.data.getCombinedList
-import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.midi.FMediaPlayer
 import mg.dot.feufaro.provideSettings
 import mg.dot.feufaro.solfa.TUOEditState
+import mg.dot.feufaro.solfa.TimeUnitObject
 import mg.dot.feufaro.solfa.getAllMarker
 import mg.dot.feufaro.viewmodel.MidiMarkers
 import java.io.File
@@ -122,28 +114,33 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         paths.mapNotNull { path -> allItems.find { it.path == path } }
     }.stateIn(screenModelScope, SharingStarted.Lazily, emptyList())
 
-    fun savePlaylistToDisk(playlist: List<String>) {
+    private val favoriteFilename = "favoris.json"
+    private val _favoritePaths = MutableStateFlow<List<String>>(emptyList())
+    val favItems: StateFlow<List<DrawerItem>> = combine(_favoritePaths, _drawerItems) { paths, allItems ->
+        paths.mapNotNull { path -> allItems.find { it.path == path } }
+    }.stateIn(screenModelScope, SharingStarted.Lazily, emptyList())
+
+    fun saveItToDisk(list: List<String>, name: String) {
         screenModelScope.launch {
             try {
-                val itemsJson = playlist.joinToString(
+                val itemsJson = list.joinToString(
                     separator = "\",\"",
                     prefix = "[\"",
                     postfix = "\"]"
                 ).replace("[\"\"]", "[]")
 
-                val finalJson = "{\"playlist\": $itemsJson}"
-
+                val finalJson = "{\"$name\": $itemsJson}"
                 val data = finalJson.encodeToByteArray()
 
-                fileRepository.saveLocalFile(playlistFilename, data)
+                fileRepository.saveLocalFile("${name}.json", data)
 
-                println("Playlist sauvegardée avec succès !")
+                println("${name.replaceFirstChar { it.uppercaseChar() }} sauvegardée avec succès !")
             } catch (e: Exception) {
                 println("Erreur lors de la sauvegarde : ${e.message}")
             }
         }
     }
-    fun toggleFavorite(path: String) {
+    fun toPlaylist(path: String) {
         val current = _playlistPaths.value.toMutableList()
         if (current.contains(path)) {
             current.remove(path)
@@ -151,7 +148,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             current.add(path)
         }
         _playlistPaths.value = current
-        savePlaylistToDisk(current)
+        saveItToDisk(current, "playlist")
     }
 
     fun moveUp(index: Int) {
@@ -160,7 +157,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             val item = current.removeAt(index)
             current.add(index - 1, item)
             _playlistPaths.value = current
-            savePlaylistToDisk(current)
+            saveItToDisk(current, "playlist")
         }
     }
     fun moveToTop(index: Int) {
@@ -168,7 +165,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         val item = current.removeAt(index)
         current.add(0, item)
         _playlistPaths.value = current
-        savePlaylistToDisk(current)
+        saveItToDisk(current, "playlist")
     }
 
     fun moveDown(index: Int) {
@@ -177,13 +174,25 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             val item = current.removeAt(index)
             current.add(index + 1, item)
             _playlistPaths.value = current
-            savePlaylistToDisk(current)
+            saveItToDisk(current, "playlist")
         }
     }
 
     fun isInPlaylist(path: String): Boolean {
         return _playlistPaths.value.contains(path)
     }
+
+    fun toFavorite(path: String) {
+        val current = _favoritePaths.value.toMutableList()
+        if (current.contains(path)) {
+            current.remove(path)
+        } else {
+            current.add(path)
+        }
+        _favoritePaths.value = current
+        saveItToDisk(current, "favoris")
+    }
+
     init {
         loadItems()
     }
@@ -192,20 +201,20 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         screenModelScope.launch {
             _drawerItems.value = getCombinedList(fileRepository)
         }
-        loadPlaylistFromDisk()
+        loadPlaylistFromDisk("favoris")
+        loadPlaylistFromDisk("playlist")
     }
 
-    private fun loadPlaylistFromDisk() {
+    private fun loadPlaylistFromDisk(name: String) {
         screenModelScope.launch {
             try {
                 val publicFolder = fileRepository.getAppPublicFolder()
-                val playlistFilePath = "$publicFolder/$playlistFilename"
-
-                val jsonString = fileRepository.readFileContent(playlistFilePath)
+                val tFilePath = "$publicFolder/${name}.json"
+                val jsonString = fileRepository.readFileContent(tFilePath)
 
                 if (jsonString.isNotBlank()) {
                     val paths = jsonString
-                        .replace("{\"playlist\":", "")
+                        .replace("{\"$name\":", "")
                         .replace("}", "")
                         .replace("[", "")
                         .replace("]", "")
@@ -214,11 +223,16 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
                         .map { it.trim() }
                         .filter { it.isNotBlank() }
 
-                    _playlistPaths.value = paths
-                    println("Playlist chargée : ${paths.size} chants")
+                    when(name)  {
+                        "playlist" -> { _playlistPaths.value = paths }
+                        "favoris" -> { _favoritePaths.value = paths }
+                        else -> { }
+                    }
+
+                    println("${name.replaceFirstChar { it.uppercase() }} chargée : ${paths.size} chants")
                 }
             } catch (e: Exception) {
-                println("Erreur lors du chargement de la playlist : ${e.message}")
+                println("Erreur lors du chargement de la $name : ${e.message}")
             }
         }
     }
