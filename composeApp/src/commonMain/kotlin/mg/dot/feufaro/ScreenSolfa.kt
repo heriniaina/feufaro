@@ -9,6 +9,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Code
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
@@ -83,6 +85,41 @@ object ScreenSolfa : Screen {
             }
         }
 
+        val activeFilePath = sharedScreenModel.activeFilePath.value
+        val drawerItems by sharedScreenModel.drawerItems.collectAsState()
+        val altFiles = remember(activeFilePath, drawerItems) {
+            if (activeFilePath.isBlank()) {
+                emptyList()
+            } else {
+                val currentFileName = activeFilePath.substringAfterLast('/').substringAfterLast('\\')
+                val currentNameNoExt = currentFileName.substringBeforeLast('.')
+
+                val regex = Regex("""^([a-zA-Z0-9]+)-(\d+)(?:-(\d+))?$""")
+
+                fun parseFileInfo(fileNameWithoutExt: String): Pair<String, Int>? {
+                    val match = regex.matchEntire(fileNameWithoutExt) ?: return null
+                    val prefix = match.groupValues[1]
+                    val songNum = match.groupValues[2]
+                    val altNum = match.groupValues[3].toIntOrNull() ?: 0
+
+                    val songId = "$prefix-$songNum"
+                    return songId to altNum
+                }
+
+                val currentInfo = parseFileInfo(currentNameNoExt) ?: return@remember emptyList()
+
+                drawerItems.mapNotNull { item ->
+                    val fileName = item.path.substringAfterLast('/').substringAfterLast('\\').substringBeforeLast('.')
+                    val info = parseFileInfo(fileName) ?: return@mapNotNull null
+
+                    if (info.first.equals(currentInfo.first, ignoreCase = true)) {
+                        item to info.second
+                    } else null
+                }
+                .sortedBy { it.second }
+                .map { it.first }
+            }
+        }
         MainScreenWithDrawer(
             solfaScreenModel,
             sharedScreenModel,
@@ -188,11 +225,31 @@ object ScreenSolfa : Screen {
                                 val nextLabel: String by sharedScreenModel.nextLabel.collectAsState()
                                 Text(nextLabel)
                             }
-                            MGButton(onClick = {
-                                solfaScreenModel.loadCustomFile()
-                            }) {
-                                val loadFile: String by sharedScreenModel.loadFile.collectAsState()
-                                Text(loadFile)
+                            if (altFiles.size > 1) {
+                                altFiles.forEachIndexed { index, item ->
+                                    val isSelected = item.path == activeFilePath
+                                    val label = "Feu ${index + 1}"
+
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = {
+                                            if (!isSelected) {
+                                                sharedScreenModel.reset()
+                                                solfaScreenModel.loadFromFile(item.path)
+                                            }
+                                        },
+                                        label = {
+                                            Text(
+                                                text = label,
+                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+                                            )
+                                        },
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            selectedContainerColor = MaterialTheme.colorScheme.secondary,
+                                            selectedLabelColor = MaterialTheme.colorScheme.onSecondary
+                                        )
+                                    )
+                                }
                             }
                         }
                         FlowRow(

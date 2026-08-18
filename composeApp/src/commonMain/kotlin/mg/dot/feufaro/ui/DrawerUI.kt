@@ -1127,7 +1127,31 @@ fun MainScreenWithDrawer(
                                         sharedScreenModel.updateSearchTxt("")
                                     },
                                     onPrefixClick = { prefix ->
-                                        sharedScreenModel.updateSearchTxt(prefix)
+                                        val digits = textInput.trim()
+                                        val cleanPrefix = prefix.trim().lowercase()
+
+                                        if (digits.isNotEmpty() && digits.all { it.isDigit() }) {
+                                            val candidateSuffixes = listOf("", "-1", "-2")
+
+                                            val matchingItem = candidateSuffixes.firstNotNullOfOrNull { suffix ->
+                                                val targetFileName = "$cleanPrefix-$digits$suffix.txt"
+                                                sharedScreenModel.drawerItems.value.find { item ->
+                                                    item.path.endsWith(targetFileName, ignoreCase = true)
+                                                }
+                                            }
+                                            if (matchingItem != null) {
+                                                textInput = ""
+                                                sharedScreenModel.updateSearchTxt("")
+                                                sharedScreenModel.reset()
+                                                solfaScreenModel.loadFromFile(matchingItem.path)
+                                            } else {
+                                                textInput = prefix
+                                                sharedScreenModel.updateSearchTxt(prefix)
+                                            }
+                                        } else {
+                                            textInput = prefix
+                                            sharedScreenModel.updateSearchTxt(prefix)
+                                        }
                                     },
                                     isFullScreen = isFullScreenEnabled
                                 )

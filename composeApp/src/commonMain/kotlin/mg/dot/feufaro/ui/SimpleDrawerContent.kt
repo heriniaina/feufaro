@@ -23,7 +23,10 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import feufaro.composeapp.generated.resources.Res
@@ -154,7 +157,7 @@ fun SimpleDrawerContent(
                             items(internalList) { item ->
                                 val isSelected = item.path == activePath
                                 val isFavorite = favoriteLists.contains(item)
-                                
+
                                 NavigationDrawerItem(
                                     icon = {
                                         Text("\uD834\uDD1E", fontSize = 22.sp)
@@ -429,9 +432,20 @@ fun DrawerItemLabel(item: DrawerItem) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
+        val hasAlt = item.firstNotes.isNotBlank()
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = item.title, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleSmall)
-            Text(text = item.contentTitle, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+            if(!hasAlt) {
+                Text(text = item.title, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleSmall)
+                Text(text = item.contentTitle, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+            } else {
+                Text(text = item.contentTitle, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleSmall, maxLines = 1)
+                Text(text = item.firstNotes, maxLines = 1,
+                    fontStyle = FontStyle.Italic, style = MaterialTheme.typography.labelSmall.copy(
+                        letterSpacing = 4.sp,
+                        fontWeight = FontWeight.ExtraLight
+                    )
+                )
+            }
         }
     }
 }
