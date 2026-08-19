@@ -109,7 +109,11 @@ fun Settings(
             usePlatformDefaultWidth = false
         ),
         modifier = Modifier
-            .fillMaxWidth(if(isAndroid) 0.9f else 0.55f),
+            .widthIn(
+                min = 300.dp,
+                max = 600.dp
+            )
+            .fillMaxWidth(0.9f),
         onDismissRequest = onDismissRequest,
         title = {
             Text(

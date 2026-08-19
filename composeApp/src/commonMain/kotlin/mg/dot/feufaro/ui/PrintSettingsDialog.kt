@@ -34,8 +34,7 @@ import kotlin.math.roundToInt
 fun PrintSettingsDialog(
     initialSettings: PrintSettings = defaultPrintSettings(),
     onDismiss: () -> Unit,
-    onConfirm: (PrintSettings) -> Unit,
-    isAndroid: Boolean
+    onConfirm: (PrintSettings) -> Unit
 ) {
     // ── État local (copie mutable des paramètres) ─────────────────────────────
     var pageSize        by remember { mutableStateOf(initialSettings.pageSize) }
@@ -61,7 +60,11 @@ fun PrintSettingsDialog(
     ) {
         Surface(
             modifier = Modifier
-                .fillMaxWidth(if(isAndroid) 0.9f else 0.55f),
+                .widthIn(
+                min = 450.dp,
+                max = 725.dp
+            )
+            .fillMaxWidth(0.9f),
             shape = RoundedCornerShape(16.dp),
             tonalElevation = 8.dp,
             color = MaterialTheme.colorScheme.surface

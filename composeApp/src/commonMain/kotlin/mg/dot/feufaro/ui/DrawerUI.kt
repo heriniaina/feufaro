@@ -268,8 +268,7 @@ fun MainScreenWithDrawer(
                 onConfirm = { settings ->
                     showPrintSettings = false
                     pdfExportAction(settings)
-                },
-                isAndroid
+                }
             )
         }
 

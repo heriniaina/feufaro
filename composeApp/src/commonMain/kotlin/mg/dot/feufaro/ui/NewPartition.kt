@@ -83,7 +83,11 @@ fun NewPartition(
         Card(
             colors = CardDefaults.cardColors(containerColor = CardBg),
             modifier = Modifier
-                .fillMaxWidth(if(isAndroid) 0.9f else 0.55f)
+                .widthIn(
+                    min = 500.dp,
+                    max = 800.dp
+                )
+                .fillMaxWidth(0.9f)
                 .pointerInput(Unit) {
                     detectTapGestures {  }
                 },

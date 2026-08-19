@@ -32,7 +32,6 @@ import org.jetbrains.compose.resources.painterResource
 @Composable
 fun AboutDialog(onDismiss: () -> Unit) {
     val platform = getPlatform()
-    val isAndroid = platform.name.startsWith("Android")
     val appVersion = rememberAppVersion()
     Dialog(
         onDismissRequest = onDismiss,
@@ -42,7 +41,11 @@ fun AboutDialog(onDismiss: () -> Unit) {
     ) {
         ElevatedCard(
             modifier = Modifier
-                .fillMaxWidth(if(isAndroid) 0.9f else 0.3f)
+                .widthIn(
+                    min = 220.dp,
+                    max = 450.dp
+                )
+                .fillMaxWidth(0.9f)
                 .padding(16.dp),
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.elevatedCardColors(
