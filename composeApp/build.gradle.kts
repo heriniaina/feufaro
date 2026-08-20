@@ -14,6 +14,8 @@ plugins {
 
 val gitVersionCode = getGitCommitCount()
 val gitVersionName = getGVN()
+val windowsVersion = getWindowsVersion(gitVersionName)
+val debianVersion = getDebianVersion(gitVersionName)
 val desktopVersionName = getCleanDesktopVersion(gitVersionName)
 kotlin {
     /*linuxX64 {
@@ -145,15 +147,30 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Exe, TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "Feufaro"
-            packageVersion = desktopVersionName
-            jvmArgs("-Dapp.version=$gitVersionName")
+            packageVersion = windowsVersion/*desktopVersionName*/
+            description = "L'application pour lire, éditer et analyser vos partitions Solfa. Ecrivez et créez des harmonies, écoutez ses mélodies et organisez votre playlist en toute simplicité."
+            copyright = "© 2025 dot.mg"
+            vendor = "dotMG Feufarooo"
+            jvmArgs("-Dapp.version=$gitVersionName",
+                    "-Dapp.build=$gitVersionCode"
+            )
             modules("java.base", "java.desktop", "jdk.unsupported", "java.naming")
 
             windows {
+                packageVersion = windowsVersion
                 iconFile.set(project.file("icons/icon.ico"))
+                menuGroup = "Feufaro"
+                perUserInstall = true
+                dirChooser = true
+                shortcut = true
+                menu = true
             }
             linux {
+                packageVersion = debianVersion
                 iconFile.set(project.file("icons/icon-linux.png"))
+                shortcut = true
+                appCategory = "AudioVideo"
+                debMaintainer = "feufar.ooo"
             }
             buildTypes.release.proguard {
                 isEnabled.set(false)
@@ -262,4 +279,24 @@ fun getGVN(): String {
 fun getCleanDesktopVersion(versionName: String): String {
     val regex = Regex("""^\d+(\.\d+)*""")
     return regex.find(versionName)?.value ?: "1.0.0"
+}
+
+fun getWindowsVersion(rawVersion: String): String {
+    val cleanVersion = rawVersion.trimStart('v', 'V')
+    val numbers = Regex("""\d+""").findAll(cleanVersion).map { it.value.toLong() }.toList()
+    val major = numbers.getOrNull(0)?.coerceIn(0, 255) ?: 1
+    val minor = numbers.getOrNull(1)?.coerceIn(0, 255) ?: 0
+    val build = gitVersionCode.coerceIn(0, 65535)
+
+    return "$major.$minor.$build"
+}
+
+fun getDebianVersion(rawVersion: String): String {
+    var clean = rawVersion.trimStart('v', 'V')
+    clean = clean.replace(Regex("""[^a-zA-Z0-9.\+\-~]"""), "-")
+    if (clean.isEmpty() || !clean.first().isDigit()) {
+        clean = "0.$clean".trimEnd('.')
+    }
+
+    return clean
 }

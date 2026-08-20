@@ -16,17 +16,26 @@ actual fun rememberAppVersion(): String {
             val packageName = context.packageName
 
             val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pm.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+                pm.getPackageInfo(
+                    packageName,
+                    PackageManager.PackageInfoFlags.of(0)
+                )
             } else {
                 @Suppress("DEPRECATION")
                 pm.getPackageInfo(packageName, 0)
             }
 
-            packageInfo.versionName ?: "0.0.0"
+            val versionName = packageInfo.versionName ?: "0.0.0"
+            val build = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                packageInfo.longVersionCode
+            } else {
+                @Suppress("DEPRECATION")
+                packageInfo.versionCode.toLong()
+            }
+
+            "$versionName (build $build)"
         } catch (e: Exception) {
-            println("AppVersion Error: ${e.message}")
-            e.printStackTrace()
-            "0.0.0"
+            "v0.0.0 (build 0)"
         }
     }
 }

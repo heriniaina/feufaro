@@ -124,9 +124,9 @@ fun AboutDialog(onDismiss: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
-                    InfoIconItem(icon = Icons.Default.Language, label = "Site Web")
-                    InfoIconItem(icon = Icons.Default.Email, label = "Contact")
-                    InfoIconItem(icon = Icons.Default.Code, label = "Licence")
+                    InfoIconItem(icon = Icons.Default.Language, label = "Site Web", onClick = {  })
+                    InfoIconItem(icon = Icons.Default.Email, label = "Contact", onClick = {  })
+                    InfoIconItem(icon = Icons.Default.Code, label = "Licence", onClick = {  })
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -142,12 +142,10 @@ fun AboutDialog(onDismiss: () -> Unit) {
 }
 
 @Composable
-fun InfoIconItem(icon: ImageVector, label: String) {
+fun InfoIconItem(icon: ImageVector, label: String, onClick: () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         IconButton(
-            onClick = {
-
-            },
+            onClick = onClick,
             modifier = Modifier
                 .size(48.dp)
                 .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape)

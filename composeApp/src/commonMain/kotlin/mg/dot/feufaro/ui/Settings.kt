@@ -82,7 +82,11 @@ fun Settings(
         expandedAudio = (target == "Audio")
     }
 
-    val instruments = remember { player?.getAvalaibleInstruments() ?: emptyList() }
+    val instruments = remember {
+        (player?.getAvalaibleInstruments() ?: emptyList())
+            .distinctBy { it.program }
+            .sortedBy { it.program }
+    }
     var globalInstrumentProgram by remember {
         mutableStateOf(player?.getVoiceInstrument() ?: 1)
     }
