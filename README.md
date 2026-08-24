@@ -9,3 +9,11 @@ This is a Kotlin Multiplatform project targeting Android, Desktop.
 
 
 Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+
+## License
+
+This project is licensed under the GNU General Public License v3.0 (GPL-3.0).
+
+You are free to use, study, modify, and redistribute this software under the terms of the GPL-3.0 license.
+
+See the LICENSE file for the full license text.
