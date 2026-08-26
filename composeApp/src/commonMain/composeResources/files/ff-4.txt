@@ -1,0 +1,12 @@
+M0:|t:FF4 Ry Fanahy ô! Midìna|c:Eb|a:RANDRIANANDRAINY Falinirina|h:RANDRIANANDRAINY Falinirina|m:4/4
+U0:z0:622222 44/2222 42244 4/z222222 622222 44/2222 42244 G/ 44(22)22(2222)4/22 4422222z2/444/ 622222 442222 42244 G
+N1:mmmrmfssslsmrrmfsmmrlsfmmmrmfssslsmrrmft,dlfzld'ls---mmfs--mdmrsFfmmmrmfssslsmrrmft,d
+N2:#s, dddtdrmmmfmdttdrtddtfmrdddtdrmmmfmdttdrssfdzdfddmRrddtd--dddtmRrdddtdrmmmfmdttdrss
+N3:ssssssmsmfmsffmrssmfrmsssslsrmmmfmsffmrfmd'lzflfmsFfmssssssssszzzssslsrmmmfmsffmrfm
+N4:#m, dddsmsdddddmsssssddrsltdddsmsdddddmsssssdff'f-lfd---ddrm'm'm'dm'dszzzdddsmsdddddmsssssd
+O1:v34:samy tsy anananay _3
+O2:v34:samy te handavo\ anay _3
+O3:v34:samy manakivy\ anay _3
+Y1:Ry Fanahy ô midìna,/Manatre\ha ana_y anio Ianao/Mba hanoloranay,/Ny vavakay mangina/Vetsovetsom-po ‘zay atolotray/Vola sy ny harena/Samy ${O:1}tsy _2anananay/Fa indro indro vavaka mangina/Fanoloran-tena ho\ Anao tokoa.
+Y2:Ry Fanahy ô monena/Aza mba manda_o anay Ianao/Kolokoloy ‘zahay/Hitombo fahendrena/Ka tsy hahafoy hiarak’Aminao/Ota sy rendrarendra/Samy ${O:2}te _2handavo\ anay/Soa i\hany, soa fa eo Ianao Fanahy/Vonona hita\hy ny fi_ainanay.
+Y3:Ry Fanahy ô, meteza/Mba handray anay ho mpi_anatrao/Avi_a I_anao,/Avia mampahereza/Hahatonga\ anay mba ho irakao/Eso sy fitsapana/Samy ${O:3}ma_3nakivy\ anay/Ka taomy, taomy hanam-po mafana/Herim-po vaovao hiasa ho Anao.

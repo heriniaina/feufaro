@@ -1,0 +1,10 @@
+M0:|t:FF1 Hira faneva faha-30 taonan'ny FJKM|c:G|a:RANOARISOLO Andrianjakamanana W.|h:RANOARISOLO Andrianjakamanana W.|m:4/4
+U0:z0:6244 6244 yy44 Cz4/ 6244 6244 6244 Cz4/ 6244 6244 yy44 Cz4/ 6244 6244 yy 44Cz4/62yy 4y44 62yy Cz4/ ${x3}6244 6244 yy44 Cz4/ ${x0}
+N1:#s, s's's'fmrdtllSldfm rmfrmfs'mrdtls s's's'fmrdtllSll's'f ltdlsds'fmRmfmrd mmRmfmd--d-dtrdtlstdrsdrmdrrrdtlss's's'fmrdtllSll's'fltdlsds'fmRmfmrd
+N2:#f, dddrdtlsfffflrdtdttdtdlllsFsdddrdtlsfffflDrfslFssdlsFsddtsddddddsmf'sTlstlsfm,sltsstdlllllsFsdddlsslsfffflDrfslFssdlsFsddts
+N3:#t, mmmlsfmrddtdmlssmrssfmsFmrdtmmmlsfmrddtdfsldmRRmmmrddslsfmssFslsmdrmsfmffmrdrmfrmfsmFFFmrdtmmmlsfmrddtdfsldmRRmmmrddslsfm
+N4:#f, dddddddm,ffm,fltdssssdddlrrr,r,sdddddddm,fffflmrfsltdlm,fssssssdddddddd--(mm,)ffffffdssssdddlrrrrrrsdddddddm,ffm,flmrfsltdlm,fssssssd
+O1:v23:'lay maraina
+Y1:Mitsangàna\ ianao ry mino/Fa ilain’ny taninao/Ny finoanao ifikiro/Mivonòna\ ianao/Ny\ ady\ atrehanao tsy mora/Tena sarotra tokoa/Nefa toy ‘lay tao Edoma/‘Lay mahery momba\ anao./${R=}Mbola ho\ avy ny marai_${O:1}_na_/‘Zay mitondra hery vao/Ry mpi_ambina miarena/Ka ingao ny zovinao/Ambara_o fa ny aizina\ Indro efa lasa re/Efa tonga ny maraina/Hisy hazavana be.
+Y2:Raha sendra ady mafy/Mila\ handreraka ny fo/Dia tsarovy fa mihafy/Vao hahita soa/Ra\ha tafita i_ana_o/Hisy hazavana be/Ny\ aizin-kitroka ho la_o/Tapi-dàlana hale\ha.
+Y3:Fahafahana dori_a/Tsisy tambiny\ aminao/No omen’ny Tompo ti_a/Ra\ha tahiana\ ianao/Ho fanilo mandra-maty/Ho mpitantana ny dia/‘Lay finoana ao anaty/Homba\ anao doria doria.

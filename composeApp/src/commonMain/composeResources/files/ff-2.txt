@@ -1,0 +1,10 @@
+M0:|t:FF2 He manolo-tena|c:G|a:Daniel RANOASON|h:Daniel RANOASON|m:2/4
+U0:z4:y 62 2222 48/y 62 22y 48/y (82)222 2262 2(11) 2222 422 A2yy62 yy62 yyy 2222 A222 (22)22 2222 4622(11) 2222 4y G
+N1:#l, sfmrdtrdtl fmrdtdrffm sfm-mfssfl fmr-smdlfmrd dtdrs,s,fmrmdd dtdrs,s,s,s,ssl'm s,drm-mfsmdttl fmr-smdlfmrd
+N2:#m, trdtssssSl dtllsstrrd trdTTTTllf ldtlsssmltts sslsmfsdtdss   sslsssmfsdrd      sdtd-dtdssSSl  ldtlsssmltts
+N3:#t, rssfmttdrd lsfmrmflls rss-mrrddd rsf-mmdDrsfm mrdtdrrmfsmm   mrdtttdrrmfs      dmfs-sfmmmtrd  rsf-mmdDrsfm
+N4:#r, stdsmmmd,mfrmflssstdd,std-dsmfffrmf-md,lmrssd,dtlssssltd d,d,dtlssssssltd  d,msdsdr'm'm'mmmf  rmf-md,lmrssd,
+Y1:He manolo-tena ho Ana_o/Fa nandre ny feo sy antsona_o/‘Zato tenako izay mania/Ka raiso Tompo, raiso ry Jesoa Tia/${R=}Hanoa ny sitrakao/Hanao i\zay ti_anao/Ka ho mpanompo vonona/Sy sahy koa/Hitory\ hatrany ilay Fitiavana_o/Ambaram-pialam-pofon’aiko Jesoa.
+Y2:Eny Tompo tsy mba mendrika\ aho/Feno loto ny\ ao am-poko a_o/Nefa re ilay fitiavanao/No\ inoako\ handra_y ahy\ Ho Mpanomponao
+Y3:Eo anilanao no fifaliako/Ho Anao mandrakizay no tiako/Ny\ ho vavolombelonao Jesoa/No mamiko sy tena\ iriko tokoa
+Y4:Fantatro fa sarotra ny diako/Marobe ny zavatra\ ho sedraiko/Nefa ra\ha Ianao no momba a\hy/Dia tsy\ hanan-tahotra ny fo sy fana\hy
