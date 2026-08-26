@@ -444,6 +444,21 @@ fun MainScreenWithDrawer(
                                                     )
                                                 }
                                             )
+                                            if (isAndroid && isNumericKeyboard) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .height(38.dp)
+                                                        .clickable(
+                                                            interactionSource = remember { MutableInteractionSource() },
+                                                            indication = null
+                                                        ) {
+                                                            isNumericKeyboard = false
+                                                            focusRequester.requestFocus()
+                                                            keyboardController?.show()
+                                                        }
+                                                )
+                                            }
                                         }
                                     } else {
                                         Column(
