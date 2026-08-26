@@ -1,0 +1,11 @@
+M0:|t:FFPM FF5 Izaho no fananganana ny maty|m:4/4 Milantolanto|c:Bb|a:(Jaona 11: 25-36)|h:J. Andriantsilanihasy
+U0:z0:y(21)1 y211 y(21)1 8/ y(21)1y(21)1 y(21)18/ y(21)1y(21)1 y211 8/ y211y211 y2118/ y211y211 y211y211 y211y211 y211 y211 y211 8 ${Rall..........}y211y211${dolce......}y2118
+N1:#m sssmsdddtlssmfsf fffmfrrr#r dtsssmls sssmsdddtlssd#s rmr rrrmfmmsdmrrrdtd s#d md'tls--zr fmrlsm---- smd'tls---- #s rrrmfmmsdmrrrdtd rrrmfmmsdmrrrdtd
+N2:mmmdmsslsfmmdrmr rrrDrfffsfmmmdfm mmmdrmmlsfmmmfsf fffslsssmsfffmrm mdlsfm--z rrt,rfmd---- mdlsfm---- fffslssmmsfffmrm fffslssmmsfffmrm
+N3:#f ddd-ddddddssl-lt tttTtrtlssddd-dd ddd-tddlttddssTl ttsdrmddsTlllsss z5sm,dlts--z dsssm,ls-zzz sm,dltsstdrdddsTllssss z6 ddsTlllsss
+N4:dddsmdmfffddmrds sssmrssfmrddd-dd dddsmdmf-rddmrdf sssssd'smddfrsssd z5ddmffs--zss,s,s,ddd-zzz ddmffsssmfsssmdfrfssd z6 sdmdfrfssd
+O1:v12:_5Satria velona A\ho _3Ho velona hianareo _3/Aza matahotra
+O2:v12:_5Mino Anao tokoa _3ny foko Jesosiko _3/Feno to_ky a\ho
+Y1:Hoy Jesosy Tompo ‘zaho no fananganana/Fananganana ny maty sy fi_ainana/‘Zay rehetra mino Ahy na dia maty aza/Dia ho velon’indray, ho velon’indray, ho velon’indray/${O:1}Satria velona A\ho, _3Ho velona hianareo _3/Aza matahotra _4fa ho velon’indray, ho velon'indray, ho velon'indray/fa ho velon’indray, ho velon'indray, ho velon'indray
+Y2:Maharavo fo ny teniny henoy indray koa/‘Zay rehetra velona ka mino A\hy tokoa/Di_a tsy ho faty mandrakizay hatsangako/Ka ho velon’indray, ho velon’indray, ho velon’indray/${O:1}Satria velona A\ho, _3ho velona hianareo _3/Aza matahotra _4fa ho velon’indray, ho velon’indray, ho velon’indray/fa ho velon’indray, ho velon’indray, ho velon’indray
+Y3:Ô! Jesosy Tompoko indro re ampitomboy/Ny fino_ako Anao, ny herinao a\sehoy/Tompo i_antrao ny foko tsy finoako vonoy/Mba ho velon’indray, ho velon’indray, ho velon’indray/${O:2}Mino Anao tokoa _3ny foko Jesosiko _3/Feno to_ky a\ho, _4fa ho velon’indray, ho velon’indray, ho velon’indray/fa ho velon’indray, ho velon’indray, ho velon’indray

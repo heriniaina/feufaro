@@ -1,0 +1,10 @@
+M0:|t:FF3 Jesoa Vato Fehizoro|c:G|a:RAMAROLAHY Lioka N.|h:RAMAROLAHY Lioka N.|m:3/4
+U0:z0:y2222 48/ y2222 48/ y4(22) 2244/ y44y(22)(22)/ y2222 48/ y2222 48/ y44 y44/ y2222 4K/ y2222 6222 462 48/ y2222 6222 462 48/ y2222 y2222 y2222 (44)4/ y2222 y2222 y2222 48
+N1:#t, mmRmsffm rrrrmmff ttrd-ttdr ddmrdfmdr- mmRmsffm rrrrmmff ttdrmtdl, s,dddttdd sssfmfsslmsfmmrfffmrmffsrfmrrdl,ff-f-s,mm-m-frdtl,s,s-sl,ff-f-s,mm-m-frmmrrdd
+N2:#m, ssFstlls llllllll sstl-sslt ssdlsddslt ssFstlls llllllll ssltdslf  msFFssss m'm'm'rdrm'm'm'Dm'rddtrrrdlrrrttrdllTflltdrmsdtdlllssffsdTflltdrmsdtdlrlddltss
+N3:    dddddddd rrrrDDrr rrfm-rrmf mmsfmlsmf- dddddddd rrrrDDrr rrmfsmfr  dmRRrfmm ssssssssllllllsssssssssrslsffmdff-f-dmmfssffrrdt,dmmdff-f-dmmfsslfssffrm
+N4:#d, dddddddd #m,ffffllrr ssssr,sss tdddddlsm#d, rs dddddddd ffffllrr sslt #m, dmfr, ssllssdd ddddddddDDrrrssssssssssssdddddfffsltdddddDrrssffmsdfffsltdddddDrrssr,sd,d
+O1:v1:Jeso To\m_2po_ Jeso To\m_2po
+O1:v3:Jeso To\m_2po_
+Y1:Jeso vato fehizoro/Afa-tahotra ny fo_/Ra\ha Ianao no mampijoro/Sy iankinana toko_a./Vato fi_orenana_y/Jeso Zanaky ny Avo/Vato fi_alofana_y/Amin-dratsy te handavo./${R=}Vato azo itokiana/Sady tsy mba mivena/Afaka ny fahoriana/Ra\ha ianao no ekena./${O:1}Jesoa Tompo\ irery Jeso Tompo\ irery/No ‘lay vato tsy mifindra/${O:1}Jesoa Tompo\ irery Jesoa Tompo\ irery/No ‘lay fehizoro\ indrindra.
+Y2:Jeso vato fehizoro/Mampisinda ahi_ahy/Fa mandresy horohoro/Manatanjaka fanahy./O, ry vato tsara paika/’Zay mandray Anao am-po_/Dia mijoro tsy miraika/N’inon’inona manjo._
