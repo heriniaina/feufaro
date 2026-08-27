@@ -66,7 +66,7 @@ class TUNote (private val detailNote: MutableList<Note> = mutableListOf()){
             .replace(".", "\u2022")
             .replace("z", "")
         if ((fromKey != "") && (toKey != "")) {
-            result = ">" + Transpose.transposeToSolfa(result, fromKey, toKey) + ">" + result
+            result = ">" + Transpose.transposeToSolfa(result, toKey, fromKey) + ">" + result
         }
         return result
     }
