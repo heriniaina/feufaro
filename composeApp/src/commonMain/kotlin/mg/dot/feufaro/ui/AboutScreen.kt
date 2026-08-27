@@ -177,7 +177,7 @@ fun AboutDialog(onDismiss: () -> Unit) {
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = "Feufaro",
+                        text = "Feufar.ooo",
                         style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.primary
                     )

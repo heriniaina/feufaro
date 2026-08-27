@@ -378,7 +378,7 @@ fun SimpleDrawerContent(
             ) {
                 TooltipBox(
                     positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-                    tooltip = { PlainTooltip { Text("Feufaro") } },
+                    tooltip = { PlainTooltip { Text("Feufar.ooo") } },
                     state = rememberTooltipState()
                 ) {
                     Image(

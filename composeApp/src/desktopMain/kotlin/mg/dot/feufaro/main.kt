@@ -43,7 +43,7 @@ fun main() = application {
         onCloseRequest = {
             exitApplication();
         },
-        title = "Feufaro",
+        title = "Feufar.ooo",
         icon = painterResource(Res.drawable.icon)
     ) {
         KoinContext {

@@ -146,10 +146,11 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Exe, TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "Feufaro"
-            packageVersion = windowsVersion/*desktopVersionName*/
+            packageName = "Feufar.ooo"
+            packageVersion = windowsVersion
+            licenseFile.set(rootProject.file("LICENSE"))
             description = "L'application pour lire, éditer et analyser vos partitions Solfa. Ecrivez et créez des harmonies, écoutez ses mélodies et organisez votre playlist en toute simplicité."
-            copyright = "© 2025 dot.mg"
+            copyright = "© 2026 dot.mg"
             vendor = "dotMG Feufarooo"
             jvmArgs("-Dapp.version=$gitVersionName",
                     "-Dapp.build=$gitVersionCode"
