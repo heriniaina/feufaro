@@ -334,11 +334,8 @@ actual class FMediaPlayer actual constructor(
                     clockNano = System.nanoTime()
                     clockTick = currentTickPos
 
-                    val targetIdx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
+                    idx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
                         .takeIf { it >= 0 } ?: events.size
-                    if (targetIdx > idx) {
-                        idx = targetIdx
-                    }
 
                     needsClockSync = false
                 }
@@ -699,9 +696,8 @@ actual class FMediaPlayer actual constructor(
                 }.sortedBy { step ->
                     when {
                         step.isHold -> 0
-                        step.isTempoChange -> 1
-                        step.isFarany -> 1
-                        step.dynamic != null || step.hairPin != null -> 1
+                        step.newBpm != null || step.newKey != null || step.isFarany -> 1
+                        step.isTempoChange || step.hairPin != null || step.dynamic != null -> 2
                         else -> 3
                     }
                 }
@@ -808,6 +804,9 @@ actual class FMediaPlayer actual constructor(
                         allNotesOff()
 
                         seekToGrid(step.targetGrid)
+
+                        currentTickPos = step.targetGrid.toLong() * resolution
+                        needsClockSync = true
                         isHolding = false
                         for (ch in 0 until 4) controlChange(ch, 64, 0)
 

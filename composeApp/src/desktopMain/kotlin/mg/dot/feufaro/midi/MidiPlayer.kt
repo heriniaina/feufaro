@@ -558,6 +558,13 @@ actual class FMediaPlayer actual constructor(
 
                     val currentSteps = navigationSteps.filter {
                         it.gridIndex == currentIndex && !it.alreadyDone
+                    }.sortedBy { step ->
+                        when {
+                            step.isHold -> 0
+                            step.newBpm != null || step.newKey != null || step.isFin -> 1
+                            step.isTempoChange || step.hairPin != null || step.dynamic != null -> 2
+                            else -> 3
+                        }
                     }
                     for (step in currentSteps) {
                         if (Math.abs(sequencer!!.tempoInBPM - targetBpm) > 0.1 && !isInTempoChange) {
