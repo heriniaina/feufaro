@@ -48,9 +48,11 @@ class TUNote (private val detailNote: MutableList<Note> = mutableListOf()){
             .replace(Regex(",-$"), "")
             .replace(Regex("(- *,z|- *,-|0$)"), "-")
             .replace(Regex("([^\\.,])-"), "$1")
+            .replace(Regex("(?<=[drmfsltia]),,,,"), "₄")
             .replace(Regex("(?<=[drmfsltia]),,,"), "₃")
             .replace(Regex("(?<=[drmfsltia]),,"), "₂")
             .replace(Regex("(?<=[drmfsltia]),"), "₁")
+            .replace("''''", "⁴")
             .replace("'''", "³")
             .replace("''", "²")
             .replace("'", "¹")
@@ -60,13 +62,24 @@ class TUNote (private val detailNote: MutableList<Note> = mutableListOf()){
             .replace(Regex("^-.- *,"), "-. ,")
             .replace(Regex("(?<!,[drmfslt])\\.-\\s*$"), "")
             .replace(Regex(" ,-\\s*$"), "")
-            .replace(Regex("\\((-[\\.,;][a-zA-Z][ia]*[¹²³₁₂₃]?)\\)"), "$1")
+            .replace(Regex("\\((-[\\.,;][a-zA-Z][ia]*[₁₂₃₄¹²³⁴]?)\\)"), "$1")
             .replace(Regex("^-\\.z$"), "")
             .replace("-", "―")
             .replace(".", "\u2022")
             .replace("z", "")
         if ((fromKey != "") && (toKey != "")) {
-            result = ">" + Transpose.transposeToSolfa(result, toKey, fromKey) + ">" + result
+            val originalResult = result
+
+            val firstNoteMatch = Regex("([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)").find(originalResult)
+
+            if (firstNoteMatch != null) {
+                val firstNote = firstNoteMatch.value
+                val transposedFirst = Transpose.transposeToSolfa(firstNote, fromKey = fromKey, toKey = toKey)
+
+                result = ">$transposedFirst>$originalResult"
+            } else {
+                result = ""
+            }
         }
         return result
     }

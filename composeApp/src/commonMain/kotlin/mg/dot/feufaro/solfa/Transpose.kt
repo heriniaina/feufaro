@@ -49,7 +49,7 @@ class Transpose {
                         val oldIdx = noteToNumber.indexOf(oldNoteCore)
                         val newIdx = noteToNumber.indexOf(newNoteCore)
 
-                        currentModulationInterval = newIdx - oldIdx
+                        //currentModulationInterval = newIdx - oldIdx
 
                         val transposedOld = transpose(note = oldNoteCore + oldOctave, fromKey = "C", toKey = "C", alter = interval)
                         val transposedNew = transpose(note = newNoteCore + newOctave, fromKey = "C", toKey = "C", alter = interval)
@@ -66,7 +66,7 @@ class Transpose {
                         val calculatedToKey = keyToNumber[targetKeyIndex]
                         val transposedBody = NOTE_UNIT_REGEX.replace(remaining) { matchResult ->
                             val fullNote = matchResult.value
-                            transpose(note = fullNote, fromKey = "C", toKey = calculatedToKey)
+                            transpose(note = fullNote, fromKey = calculatedToKey, toKey = "C")
                         }
 
                         val result = separators + transposedBody
@@ -207,12 +207,7 @@ class Transpose {
             val newKey = keyToNumber.indexOf(toKey)
             if (oldKey == -1 || newKey == -1) return note
 
-            var keyShift = newKey - oldKey
-            if (keyShift > 6) {
-                keyShift -= 12
-            } else if (keyShift < -6) {
-                keyShift += 12
-            }
+            var keyShift = oldKey - newKey
 
             var newNoteNum = noteNum + keyShift + alter
             var octaveShift = 0
