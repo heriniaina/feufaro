@@ -1501,7 +1501,7 @@ fun EditSourceCompose(
                             Modifier.fillMaxWidth().background(Color(0xFFF5F5F5)).padding(2.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(Icons.Default.Description, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.Description, contentDescription = "new partition", modifier = Modifier.size(16.dp))
                             Text(
                                 text = sourceTitle.ifEmpty { "nouveau_feufaro.txt" },
                                 modifier = Modifier.padding(start = 8.dp).widthIn(max = 160.dp),

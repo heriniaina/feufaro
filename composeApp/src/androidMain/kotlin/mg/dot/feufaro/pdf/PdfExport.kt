@@ -3,8 +3,9 @@ package mg.dot.feufaro.pdf
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
-import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
 import com.tom_roush.pdfbox.pdmodel.font.PDType0Font
+import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
+import com.tom_roush.pdfbox.pdmodel.graphics.state.PDExtendedGraphicsState
 import com.tom_roush.pdfbox.util.Matrix
 import feufaro.composeapp.generated.resources.Res
 import kotlinx.coroutines.CoroutineScope
@@ -249,26 +250,49 @@ private fun drawNoteWithModulation(
 
 // ── drawNoteWithSubscript ─────────────────────────────────────────────────────
 private fun drawNoteWithSubscript(
-    cs: PDPageContentStream, font: PDType0Font, fontSize: Float,
+    cs: PDPageContentStream, font: PDType0Font,
+    boldFont: PDType0Font?,
+    fontSize: Float,
     text: String, x: Float, y: Float
 ) {
     var curX = x
     val superscriptOffset = fontSize * 0.35f
+    val subscriptOffset = fontSize * 0.2f
 
     for (char in text) {
         val str = char.toString().sanitize()
-        val isSuperscript = char in setOf('¹', '²', '³')
-        val isSubscript = char in setOf('₁', '₂', '₃')
+        val isSuperscript = char in setOf('¹', '²', '³', '⁴', '⁵')
+        val isSubscript = char in setOf('₁', '₂', '₃', '₄', '₅')
+        val isSpecialSymbol = char == '•' || char == ','
+        val isPunctuation = char in setOf('•', ',')
+
+        val activeFont = if (isSpecialSymbol && boldFont != null) boldFont else font
 
         val currentSize = if (isSuperscript || isSubscript) fontSize * 0.6f else fontSize
-        val currentY = if (isSuperscript) y + superscriptOffset else y
+        val currentY = when {
+            isSuperscript -> y + superscriptOffset
+            isSubscript -> y - subscriptOffset
+            else -> y
+        }
 
         cs.beginText()
-        cs.setFont(font, currentSize)
-        cs.newLineAtOffset(curX, currentY)
+        cs.setFont(activeFont, currentSize)
+
+        if (isSuperscript || isSubscript) {
+            cs.newLineAtOffset(curX - (currentSize * 0.2f), currentY)
+        } else {
+            cs.newLineAtOffset(curX, currentY)
+        }
+
         cs.showText(str)
         cs.endText()
-        curX += font.getStringWidth(str) / 1000f * currentSize + 0.5f
+
+        val charWidth = font.getStringWidth(str) / 1000f * currentSize
+        curX += when {
+            isSuperscript || isSubscript -> charWidth * 0.3f
+            isPunctuation -> charWidth
+            else -> charWidth + 0.5f
+        }
     }
 }
 
@@ -384,6 +408,33 @@ private fun drawHeader(
     cs.stroke()
 }
 
+private fun drawFooterLogo(
+    doc: PDDocument,
+    cs: PDPageContentStream,
+    logoBytes: ByteArray,
+    pageWidth: Float
+) {
+    try {
+        val pdImage = PDImageXObject.createFromByteArray(doc, logoBytes, "logo_footer")
+        val imgWidth = 100f
+        val imgHeight = 100f * (pdImage.height.toFloat() / pdImage.width.toFloat())
+
+        val x = (pageWidth - imgWidth) / 2f
+        val y = 40f
+        cs.saveGraphicsState()
+
+        val graphicsState = PDExtendedGraphicsState()
+        graphicsState.nonStrokingAlphaConstant = 0.15f
+        cs.setGraphicsStateParameters(graphicsState)
+
+        cs.drawImage(pdImage, x, y, imgWidth, imgHeight)
+
+        cs.restoreGraphicsState()
+    } catch (e: Exception) {
+        println("⚠️ Erreur lors du dessin du logo en bas de page : ${e.message}")
+    }
+}
+
 // ── actual fun ────────────────────────────────────────────────────────────────
 actual fun rememberPdfExportAction(
     scope: CoroutineScope,
@@ -452,11 +503,12 @@ private suspend fun generatePdfToBytes(
     val customNbGrid   = settings.nbGridOnMeasure
 
     // ── Polices ────────────────────────────────────────────────────────────────
-    val noteFontBytes            = Res.readBytes("font/PTSerif-Regular.ttf")
+    val noteFontBytes            = Res.readBytes("font/Lucida-Sans-Unicode.ttf")
     val lyricFontBytes           = Res.readBytes("font/LinLibertine_R.ttf")
     val markerItalicBoldFontBytes = Res.readBytes("font/PT_Serif_Bold_Italic.ttf")
     val markerBoldFontBytes      = Res.readBytes("font/PTSerif_Bold.ttf")
     val emmentalerFontBytes      = Res.readBytes("font/Emmentaler.ttf")
+    val logoBytes                = Res.readBytes("drawable/icon.png")
 
     PDDocument().use { doc ->
 
@@ -479,11 +531,34 @@ private suspend fun generatePdfToBytes(
             (1..nbStanza).maxOfOrNull { sz -> tuo.getSingleSyllable(sz).size } ?: 1
         } ?: 1
 
+
+        val hasOverrideLyrics = maxSylsSize >= 2
+        val allStanzas = (1..nbStanza).toList()
+        val selectedInSettings = settings.selectedStanzasInScore.filter { it in allStanzas }
+
+        val (stanzasRemaining, stanzasToShow) = when {
+            selectedInSettings.isNotEmpty() -> {
+                val bottom = if (!hasOverrideLyrics) {
+                    selectedInSettings
+                } else {
+                    listOf(selectedInSettings.first())
+                }
+                val score = allStanzas.filter { it !in bottom }
+                score to bottom
+            }
+            else -> {
+                emptyList<Int>() to emptyList<Int>()
+            }
+        }
+
         // ── Fonctions de dessin locales ────────────────────────────────────────
         fun newPage(): PDPageContentStream {
             val page = PDPage(settings.pdRectangle)
             doc.addPage(page)
-            return PDPageContentStream(doc, page)
+            val cs = PDPageContentStream(doc, page)
+            drawFooterLogo(doc, cs, logoBytes, pageWidth)
+
+            return cs
         }
 
         fun drawCurlyBrace(cs: PDPageContentStream, x: Float, top: Float, bottom: Float) {
@@ -837,7 +912,7 @@ private suspend fun generatePdfToBytes(
                     val currentY = notesStartY - (vLi * noteLineH)
                     if (line.isNotBlank()) {
                         if (line.contains(">")) drawNoteWithModulation(cs, customFont, noteFontSize, line, noteX, currentY)
-                        else                    drawNoteWithSubscript(cs, customFont, noteFontSize, line, noteX, currentY)
+                        else                    drawNoteWithSubscript(cs, customFont, markerBoldFont, noteFontSize, line, noteX, currentY)
                     }
                 }
 
@@ -850,7 +925,7 @@ private suspend fun generatePdfToBytes(
             val totalAreaSlots   = lastVirtualIndex + customSpacings[lastVoiceIndex]
             val finalBraceBottom = notesStartY - (totalAreaSlots * noteLineH)
 
-            val stanzasToShow = if (maxSylsSize >= 2) listOf(1) else if (nbStanza >= 2) listOf(1, 2) else listOf(1)
+            //val stanzasToShow = if (maxSylsSize >= 2) listOf(1) else if (nbStanza >= 2) listOf(1, 2) else listOf(1)
             var lowestYOfThisRow = finalBraceBottom
 
             stanzasToShow.forEachIndexed { stanzaIdx, currentStanza ->
@@ -1022,10 +1097,6 @@ private suspend fun generatePdfToBytes(
             y = lowestYOfThisRow - interRowGap
         }
 
-        // ── Stanzas restantes en texte ─────────────────────────────────────────
-        val stanzasDisplayed = if (maxSylsSize >= 2) listOf(1) else if (nbStanza >= 2) listOf(1, 2) else listOf(1)
-        val stanzasRemaining = (1..nbStanza).filter { it !in stanzasDisplayed }
-
         if (stanzasRemaining.isNotEmpty()) {
             val textFont   = lyricFont
             val textSize   = lyricFontSize
@@ -1059,7 +1130,7 @@ private suspend fun generatePdfToBytes(
                     val normal = syls.getOrNull(0)?.trim() ?: ""
                     val dcPart = syls.drop(1).joinToString(" ") { it.trim() }
                     if (normal.isNotEmpty()) result.append(normal).append(" ")
-                    if (dcPart.isNotEmpty()) result.append("[$dcPart] ")
+                    /*if (dcPart.isNotEmpty()) result.append("[$dcPart] ")*/
                     val marker = tuo.pTemplate.markerToString()
                     if (marker.contains("DC") && !inDcBlock && allDcLyrics.isNotEmpty()) {
                         result.append("(")

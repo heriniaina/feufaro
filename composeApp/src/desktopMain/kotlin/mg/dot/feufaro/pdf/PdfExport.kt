@@ -15,6 +15,8 @@ import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.PDPage
 import org.apache.pdfbox.pdmodel.PDPageContentStream
 import org.apache.pdfbox.pdmodel.font.PDType0Font
+import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject
+import org.apache.pdfbox.pdmodel.graphics.state.PDExtendedGraphicsState
 import org.apache.pdfbox.util.Matrix
 import java.awt.Color
 import java.awt.geom.GeneralPath
@@ -441,6 +443,7 @@ private fun drawNoteWithModulation(
 private fun drawNoteWithSubscript(
     cs: PDPageContentStream,
     font: PDType0Font,
+    boldFont: PDType0Font?,
     fontSize: Float,
     text: String,
     x: Float,
@@ -448,21 +451,41 @@ private fun drawNoteWithSubscript(
 ) {
     var curX = x
     val superscriptOffset = fontSize * 0.35f
+    val subscriptOffset = fontSize * 0.2f
 
     for (char in text) {
         val str = char.toString().sanitize()
-        val isSuperscript = char in setOf('¹', '²', '³')
-        val isSubscript = char in setOf('₁', '₂', '₃')
+        val isSuperscript = char in setOf('¹', '²', '³', '⁴', '⁵')
+        val isSubscript = char in setOf('₁', '₂', '₃', '₄', '₅')
+        val isSpecialSymbol = char == '•' || char == ','
+        val isPunctuation = char in setOf('•', ',')
+        val activeFont = if (isSpecialSymbol && boldFont != null) boldFont else font
 
         val currentSize = if (isSuperscript || isSubscript) fontSize * 0.6f else fontSize
-        val currentY = if (isSuperscript) y + superscriptOffset else y
+        val currentY = when {
+            isSuperscript -> y + superscriptOffset
+            isSubscript -> y - subscriptOffset
+            else -> y
+        }
 
         cs.beginText()
-        cs.setFont(font, currentSize)
-        cs.newLineAtOffset(curX, currentY)
+        cs.setFont(activeFont, currentSize)
+
+        if (isSuperscript || isSubscript) {
+            cs.newLineAtOffset(curX - (currentSize * 0.2f), currentY)
+        } else {
+            cs.newLineAtOffset(curX, currentY)
+        }
+
         cs.showText(str)
         cs.endText()
-        curX += font.getStringWidth(str) / 1000f * currentSize + 0.5f
+
+        val charWidth = font.getStringWidth(str) / 1000f * currentSize
+        curX += when {
+            isSuperscript || isSubscript -> charWidth * 0.3f
+            isPunctuation -> charWidth
+            else -> charWidth + 0.5f
+        }
     }
 }
 
@@ -578,6 +601,34 @@ private fun drawHeader(
     cs.stroke()
 }
 
+fun drawWatermark(
+    doc: PDDocument,
+    cs: PDPageContentStream,
+    logoBytes: ByteArray,
+    pageWidth: Float,
+    pageHeight: Float
+) {
+    try {
+        val pdImage = PDImageXObject.createFromByteArray(doc, logoBytes, "logo_footer")
+        val imgWidth = 100f
+        val imgHeight = 100f * (pdImage.height.toFloat() / pdImage.width.toFloat())
+
+        val x = (pageWidth - imgWidth) / 2f
+        val y = 40f
+
+        cs.saveGraphicsState()
+
+        val graphicsState = PDExtendedGraphicsState()
+        graphicsState.nonStrokingAlphaConstant = 0.15f
+        cs.setGraphicsStateParameters(graphicsState)
+
+        cs.drawImage(pdImage, x, y, imgWidth, imgHeight)
+
+        cs.restoreGraphicsState()
+    } catch (e: Exception) {
+        println("⚠️ Erreur lors du chargement du logo du bas de page : ${e.message}")
+    }
+}
 
 actual fun rememberPdfExportAction(
     scope: CoroutineScope,
@@ -650,11 +701,13 @@ private suspend fun generatePdfToBytes(
     val customNbGrid   = settings.nbGridOnMeasure
 
     // ── Polices ────────────────────────────────────────────────────
-    val noteFontBytes = Res.readBytes("font/PTSerif-Regular.ttf")
+    val noteFontBytes = Res.readBytes("font/Lucida-Sans-Unicode.ttf")
     val lyricFontBytes = Res.readBytes("font/LinLibertine_R.ttf")
     val markerItalicBoldFontBytes = Res.readBytes("font/PT_Serif_Bold_Italic.ttf")
     val markerBoldFontBytes = Res.readBytes("font/PTSerif_Bold.ttf")
     val emmentalerFontBytes = Res.readBytes("font/Emmentaler.ttf")
+    val logoBytes = Res.readBytes("drawable/icon.png")
+
 
     PDDocument().use { doc ->
 
@@ -692,11 +745,32 @@ private suspend fun generatePdfToBytes(
             } ?: 1
         } ?: 1
 
+        val hasOverrideLyrics = maxSylsSize >= 2
+        val allStanzas = (1..nbStanza).toList()
+        val selectedInSettings = settings.selectedStanzasInScore.filter { it in allStanzas }
+
+        val (stanzasRemaining, stanzasToShow) = when {
+            selectedInSettings.isNotEmpty() -> {
+                val bottom = if (!hasOverrideLyrics) {
+                    selectedInSettings
+                } else {
+                    listOf(selectedInSettings.first())
+                }
+                val score = allStanzas.filter { it !in bottom }
+                score to bottom
+            }
+            else -> {
+                emptyList<Int>() to emptyList<Int>()
+            }
+        }
+
         // ── Fonctions de dessin ────────────────────────────────────
         fun newPage(): PDPageContentStream {
             val page = PDPage(settings.pdRectangle)
             doc.addPage(page)
             val cs = PDPageContentStream(doc, page)
+
+            drawWatermark(doc, cs, logoBytes, pageWidth, pageHeight)
 
             return cs
         }
@@ -1225,7 +1299,7 @@ private suspend fun generatePdfToBytes(
                         if (line.contains(">")) {
                             drawNoteWithModulation(cs, customFont, noteFontSize, line, noteX, currentY)
                         } else {
-                            drawNoteWithSubscript(cs, customFont, noteFontSize, line, noteX, currentY)
+                            drawNoteWithSubscript(cs, customFont, markerBoldFont, noteFontSize, line, noteX, currentY)
                         }
                     }
                     // Pour écrire dans l'espace vide JUSTE en dessous de cette voix :
@@ -1262,7 +1336,7 @@ private suspend fun generatePdfToBytes(
             // La position Y réelle du bas de l'accolade
             val finalBraceBottom = notesStartY - (totalAreaSlots * noteLineH)
 
-            val stanzasToShow = if (maxSylsSize >= 2) listOf(1) else if (nbStanza >= 2) listOf(1, 2) else listOf(1)
+            //val stanzasToShow = if (maxSylsSize >= 2) listOf(1) else if (nbStanza >= 2) listOf(1, 2) else listOf(1)
 
             val verticalMargin = 25f // Espace de sécurité entre l'accolade et les paroles
     //                    val finalBraceBottom = braceBottom // On l'a calculé plus haut
@@ -1527,8 +1601,6 @@ private suspend fun generatePdfToBytes(
         } else {
             if (nbStanza >= 2) listOf(1, 2) else listOf(1)
         }
-        val stanzasRemaining = (1..nbStanza).filter { it !in stanzasDisplayed }
-
         if (stanzasRemaining.isNotEmpty()) {
             val textFont   = if (lyricFont is PDType0Font) lyricFont else customFont
             val textSize   = lyricFontSize
@@ -1588,7 +1660,7 @@ private suspend fun generatePdfToBytes(
                     // CROCHET DC (TOUJOURS, même si normal vide)
                     if (dcPart.isNotEmpty()) {
                         // dcPart
-                        result.append("[${cleanSyllable(dcPart)}] ")
+                        //result.append("[${cleanSyllable(dcPart)}] ")
                     }
 
                     // 3. DC MARQUEUR (parenthèses)

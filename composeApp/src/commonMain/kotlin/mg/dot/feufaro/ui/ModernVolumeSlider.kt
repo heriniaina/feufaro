@@ -44,7 +44,7 @@ fun ModernVolumeSlider(
                     volume < 0.5f -> Icons.AutoMirrored.Filled.VolumeDown
                     else -> Icons.AutoMirrored.Filled.VolumeUp
                 },
-                contentDescription = null,
+                contentDescription = "Volume slider",
                 tint = if (volume > 0) MaterialTheme.colorScheme.onSecondary else Color.Gray,
                 modifier = Modifier.size(20.dp)
             )

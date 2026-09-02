@@ -25,7 +25,8 @@ expect class PrintSettings(
     marginX         : Float,
     marginY         : Float,
     headerH         : Float,
-    nbGridOnMeasure : Int
+    nbGridOnMeasure : Int,
+    selectedStanzasInScore: List<Int> = listOf(1, 2)
 ) {
     val pageSize        : PageSize
     val orientation     : PageOrientation
@@ -43,6 +44,7 @@ expect class PrintSettings(
     val nbGridOnMeasure : Int
     val pageWidth       : Float
     val pageHeight      : Float
+    val selectedStanzasInScore: List<Int>
 }
 
 expect fun defaultPrintSettings(): PrintSettings

@@ -16,7 +16,8 @@ actual data class PrintSettings actual constructor(
     actual val marginX        : Float,
     actual val marginY        : Float,
     actual val headerH        : Float,
-    actual val nbGridOnMeasure: Int
+    actual val nbGridOnMeasure: Int,
+    actual val selectedStanzasInScore: List<Int>
 ) {
     val pdRectangle: PDRectangle
         get() {

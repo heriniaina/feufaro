@@ -30,7 +30,7 @@ fun GridActionMenu(
                 Icon(
                     modifier = Modifier.width(50.dp),
                     imageVector = Icons.Default.Add,
-                    contentDescription = null
+                    contentDescription = "Ajoute une grille"
                 )
             }
         }
@@ -47,7 +47,7 @@ fun GridActionMenu(
                 Icon(
                     modifier = Modifier.width(50.dp),
                     imageVector = Icons.Default.Delete,
-                    contentDescription = null
+                    contentDescription = "Enlèver une grille"
                 )
             }
         }

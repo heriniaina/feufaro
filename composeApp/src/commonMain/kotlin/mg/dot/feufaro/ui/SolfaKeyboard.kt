@@ -73,7 +73,7 @@ fun SolfaKeyboard(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Default.KeyboardTab,
-                            contentDescription = null,
+                            contentDescription = "Solfakey tab",
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(Modifier.width(2.dp))
@@ -181,7 +181,7 @@ fun SolfaKeyboard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = null,
+                        contentDescription = "Solfakey close",
                         tint = MaterialTheme.colorScheme.onErrorContainer
                     )
                 }
@@ -197,7 +197,7 @@ fun SolfaKeyboard(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Default.KeyboardBackspace,
-                        contentDescription = null,
+                        contentDescription = "Solfakey backspace",
                         tint = Color.White
                     )
                 }
@@ -213,7 +213,7 @@ fun SolfaKeyboard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Save,
-                        contentDescription = null,
+                        contentDescription = "Solfakey save",
                         tint = Color.White
                     )
                 }

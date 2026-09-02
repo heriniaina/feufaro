@@ -188,7 +188,7 @@ fun Settings(
                                 thumbContent = {
                                     Icon(
                                         imageVector = if (tempDarkMode) Icons.Default.DarkMode else Icons.Default.LightMode,
-                                        contentDescription = null,
+                                        contentDescription = "Btn dark mode",
                                         tint = MaterialTheme.colorScheme.onSecondary
                                     )
                                 },
@@ -411,7 +411,7 @@ fun Settings(
                                 ) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Default.Undo,
-                                        contentDescription = null,
+                                        contentDescription = "Btn reset dynamic volumes",
                                         tint = MaterialTheme.colorScheme.error
                                     )
                                 }
@@ -661,7 +661,7 @@ fun Settings(
                                                     if (isSelected) {
                                                         Icon(
                                                             imageVector = Icons.Default.Check,
-                                                            contentDescription = null,
+                                                            contentDescription = "Selected instru",
                                                             tint = MaterialTheme.colorScheme.primary,
                                                             modifier = Modifier.size(18.dp)
                                                         )
@@ -809,7 +809,7 @@ fun SettingsAccordion(
 
                 Icon(
                     imageVector = Icons.Default.KeyboardArrowDown,
-                    contentDescription = null,
+                    contentDescription = "Setting $title",
                     tint = if (isExpanded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.rotate(arrowRotationDegree)
                 )

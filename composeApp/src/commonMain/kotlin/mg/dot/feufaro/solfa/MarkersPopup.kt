@@ -221,7 +221,7 @@ private fun ExpandableGroup(
                     Icons.Default.RemoveCircleOutline
                 else
                     Icons.Default.AddCircleOutline,
-                contentDescription = null,
+                contentDescription = "Btn marker ${group.title}",
                 tint = MaterialTheme.colorScheme.primary
             )
         }

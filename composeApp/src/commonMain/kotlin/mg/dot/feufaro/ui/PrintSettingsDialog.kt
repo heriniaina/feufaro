@@ -33,6 +33,7 @@ import kotlin.math.roundToInt
 @Composable
 fun PrintSettingsDialog(
     initialSettings: PrintSettings = defaultPrintSettings(),
+    totalStanzas: Int = 4,
     onDismiss: () -> Unit,
     onConfirm: (PrintSettings) -> Unit
 ) {
@@ -51,6 +52,7 @@ fun PrintSettingsDialog(
     var marginY         by remember { mutableStateOf(initialSettings.marginY) }
     var headerH         by remember { mutableStateOf(initialSettings.headerH) }
     var nbGridOnMeasure by remember { mutableStateOf(initialSettings.nbGridOnMeasure) }
+    var selectedStanzasInScore by remember { mutableStateOf(initialSettings.selectedStanzasInScore) }
 
     Dialog(
         properties = DialogProperties(
@@ -134,8 +136,6 @@ fun PrintSettingsDialog(
                             }
                         }
 
-                        Spacer(Modifier.height(4.dp))
-
                         // Taille papier
                         LabelRow("Taille du papier")
                         SegmentedRow(
@@ -144,17 +144,76 @@ fun PrintSettingsDialog(
                             onSelect = { pageSize = PageSize.entries[it] }
                         )
 
-                        Spacer(Modifier.height(4.dp))
-
                         // Orientation
-                        LabelRow("Orientation")
-                        SegmentedRow(
-                            options = PageOrientation.entries.map { it.label },
-                            selected = orientation.ordinal,
-                            onSelect = { orientation = PageOrientation.entries[it] }
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                LabelRow("Orientation")
+                                Spacer(Modifier.height(4.dp))
+                                SegmentedRow(
+                                    options = PageOrientation.entries.map { it.label },
+                                    selected = orientation.ordinal,
+                                    onSelect = { orientation = PageOrientation.entries[it] }
+                                )
+                            }
 
-                        Spacer(Modifier.height(8.dp))
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                LabelRow("Versets sous les notes")
+                                Spacer(Modifier.height(12.dp))
+                                Row(
+                                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    (1..totalStanzas).forEach { stanza ->
+                                        val isSelected = stanza in selectedStanzasInScore
+
+                                        val backgroundColor = if (isSelected) {
+                                            MaterialTheme.colorScheme.primary
+                                        } else {
+                                            Color.DarkGray
+                                        }
+                                        val contentColor = if (isSelected) {
+                                            MaterialTheme.colorScheme.onPrimary
+                                        } else {
+                                            MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.6f)
+                                        }
+
+                                        Box(
+                                            contentAlignment = Alignment.Center,
+                                            modifier = Modifier
+                                                .size(22.dp)
+                                                .clip(RoundedCornerShape(4.dp))
+                                                .background(backgroundColor)
+                                                .clickable {
+                                                    selectedStanzasInScore = if (isSelected) {
+                                                        selectedStanzasInScore - stanza
+                                                    } else {
+                                                        if (selectedStanzasInScore.size >= 2) {
+                                                            (selectedStanzasInScore.drop(1) + stanza).sorted()
+                                                        } else {
+                                                            (selectedStanzasInScore + stanza).sorted()
+                                                        }
+                                                    }
+                                                }
+                                        ) {
+                                            Text(
+                                                text = "$stanza",
+                                                color = contentColor,
+                                                fontSize = 12.sp,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
 
                         // ── Preview miniature de la page ──────────────────────
                         SectionTitle("Aperçu")
@@ -306,10 +365,11 @@ fun PrintSettingsDialog(
                         marginX        = def.marginX
                         marginY        = def.marginY
                         headerH        = def.headerH
+                        selectedStanzasInScore = def.selectedStanzasInScore
                     }) {
                         Icon(
                             imageVector = Icons.Default.RestartAlt,
-                            contentDescription = null,
+                            contentDescription = "Réinitialiser paramètre impression",
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -319,7 +379,7 @@ fun PrintSettingsDialog(
                     OutlinedButton(onClick = onDismiss) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = null,
+                            contentDescription = "Fermer paramètre impression",
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -340,13 +400,14 @@ fun PrintSettingsDialog(
                                 marginX        = marginX,
                                 marginY        = marginY,
                                 headerH        = headerH,
-                                nbGridOnMeasure = nbGridOnMeasure
+                                nbGridOnMeasure = nbGridOnMeasure,
+                                selectedStanzasInScore = selectedStanzasInScore
                             )
                         )
                     }) {
                         Icon(
                             imageVector = Icons.Default.PictureAsPdf,
-                            contentDescription = null,
+                            contentDescription = "Enregistrer en pdf",
                             modifier = Modifier.size(18.dp)
                         )
                     }

@@ -398,7 +398,7 @@ fun MidiControlPanel(
 
                                 Icon(
                                     imageVector = Icons.Default.Loop,
-                                    contentDescription = null,
+                                    contentDescription = "AB Looping",
                                     tint = if (isLooping) Color.White else Color.Black,
                                     modifier = Modifier.size(16.dp)
                                 )

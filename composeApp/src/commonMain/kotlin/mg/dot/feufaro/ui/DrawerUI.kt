@@ -263,7 +263,7 @@ fun MainScreenWithDrawer(
         if (showPrintSettings) {
             PrintSettingsDialog(
                 initialSettings = defaultPrintSettings(),
-//                nbStanza = nbStanzas,
+                totalStanzas = nbStanzas,
                 onDismiss = { showPrintSettings = false },
                 onConfirm = { settings ->
                     showPrintSettings = false
@@ -389,7 +389,7 @@ fun MainScreenWithDrawer(
                                                         leadingIcon = {
                                                             Icon(
                                                                 imageVector = Icons.Default.Search,
-                                                                contentDescription = null,
+                                                                contentDescription = "Icon search on leading",
                                                                 tint = Color.White.copy(alpha = 0.8f),
                                                                 modifier = Modifier.size(20.dp)
                                                             )
@@ -408,7 +408,7 @@ fun MainScreenWithDrawer(
                                                                     ) {
                                                                         Icon(
                                                                             imageVector = if (isNumericKeyboard) Icons.Default.Abc else Icons.Filled._123,
-                                                                            contentDescription = null,
+                                                                            contentDescription = "Btn to switch abc 123",
                                                                             tint = MaterialTheme.colorScheme.tertiary,
                                                                             modifier = Modifier.size(22.dp)
                                                                         )
@@ -424,7 +424,7 @@ fun MainScreenWithDrawer(
                                                                 ) {
                                                                     Icon(
                                                                         imageVector = Icons.Default.Clear,
-                                                                        contentDescription = null,
+                                                                        contentDescription = "Annuler recherche",
                                                                         tint = Color.White.copy(alpha = 0.8f),
                                                                         modifier = Modifier.size(18.dp)
                                                                     )
@@ -483,7 +483,7 @@ fun MainScreenWithDrawer(
                                     IconButton(onClick = {
                                         scope.launch { drawerState.open() }
                                     }) {
-                                        Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu")
+                                        Icon(Icons.Filled.Menu, contentDescription = "Ouvrir Menu Latéral")
                                     }
                                 }
                             }, actions = {
@@ -566,7 +566,7 @@ fun MainScreenWithDrawer(
                                                     ) {
                                                         Icon(
                                                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                                                            contentDescription = null,
+                                                            contentDescription = "Transposer de moins",
                                                             tint = Color.White
                                                         )
                                                     }
@@ -609,7 +609,7 @@ fun MainScreenWithDrawer(
                                                     ) {
                                                         Icon(
                                                             imageVector = centralIcon,
-                                                            contentDescription = null,
+                                                            contentDescription = "Valider transpose",
                                                             tint = centralTint
                                                         )
                                                     }
@@ -633,7 +633,7 @@ fun MainScreenWithDrawer(
                                                     ) {
                                                         Icon(
                                                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                                            contentDescription = null,
+                                                            contentDescription = "Transposer de plus",
                                                             tint = Color.White
                                                         )
                                                     }
@@ -1024,7 +1024,7 @@ fun MainScreenWithDrawer(
                                 ) {
                                     Icon(
                                         imageVector = if (isSearchActive) Icons.Default.Close else Icons.Default.Search,
-                                        contentDescription = null,
+                                        contentDescription = "Btn search",
                                         tint = MaterialTheme.colorScheme.onTertiary
                                     )
                                 }
@@ -1098,7 +1098,7 @@ fun MainScreenWithDrawer(
                                                     leadingContent = {
                                                         Icon(
                                                             imageVector = Icons.Default.SearchOff,
-                                                            contentDescription = null,
+                                                            contentDescription = "Not result search",
                                                             tint = MaterialTheme.colorScheme.error
                                                         )
                                                     }
@@ -1142,7 +1142,7 @@ fun MainScreenWithDrawer(
                                                     ) {
                                                         Icon(
                                                             imageVector = if (isFavorite) Icons.Default.FavoriteBorder else Icons.Default.Favorite,
-                                                            contentDescription = null,
+                                                            contentDescription = "Favorite btn",
                                                             modifier = Modifier.scale(scale),
                                                             tint = MaterialTheme.colorScheme.onSecondary
                                                         )
@@ -1153,7 +1153,7 @@ fun MainScreenWithDrawer(
                                                     leadingContent = {
                                                         Icon(
                                                             imageVector = if (item.path.startsWith("assets://")) Icons.Default.ArrowDropDownCircle else Icons.Default.Folder,
-                                                            contentDescription = null,
+                                                            contentDescription = "Part interne ou personnel",
                                                             modifier = Modifier.size(30.dp)
                                                         )
                                                     },
@@ -1166,7 +1166,7 @@ fun MainScreenWithDrawer(
                                                         ) {
                                                             Icon(
                                                                 imageVector = Icons.AutoMirrored.Default.PlaylistAdd,
-                                                                contentDescription = null,
+                                                                contentDescription = "Btn add playlist",
                                                                 tint = if (!onPlaylist) Color.LightGray else Color(
                                                                     0xFFFFD700
                                                                 )
@@ -1295,7 +1295,7 @@ private fun getIntervalToC(key: String): Int {
 @Composable
 private fun MyFAB(
     onClick: () -> Unit,
-    size: Dp ?= 55.dp,
+    size: Dp = 55.dp,
     icon: ImageVector
 ) {
     FloatingActionButton(
@@ -1306,7 +1306,7 @@ private fun MyFAB(
     ) {
         Icon(
             imageVector = icon,
-            contentDescription = null,
+            contentDescription = "FAB ${icon.name}",
             tint = MaterialTheme.colorScheme.primary
         )
     }

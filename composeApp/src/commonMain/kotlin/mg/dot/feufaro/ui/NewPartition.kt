@@ -110,7 +110,7 @@ fun NewPartition(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.MusicNote,
-                            contentDescription = null,
+                            contentDescription = "music note title",
                             tint = AccentBlue
                         )
                     }
@@ -373,7 +373,7 @@ fun NewPartition(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Add,
-                            contentDescription = null,
+                            contentDescription = "Btn create part",
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(Modifier.width(6.dp))

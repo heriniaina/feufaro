@@ -114,7 +114,7 @@ fun SimpleDrawerContent(
                             )
                         ) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Default.NoteAdd, contentDescription = null, tint = MaterialTheme.colorScheme.error
+                                imageVector = Icons.AutoMirrored.Default.NoteAdd, contentDescription = "Btn create partition", tint = MaterialTheme.colorScheme.error
                             )
                         }
 
@@ -172,7 +172,7 @@ fun SimpleDrawerContent(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.PlaylistAddCircle,
-                                                contentDescription = null,
+                                                contentDescription = "Btn add playlist drawer intern",
                                                 tint = if (!onPlaylist) Color.LightGray else Color(0xFFFFD700),
                                                 modifier = Modifier.size(18.dp)
                                             )
@@ -225,7 +225,7 @@ fun SimpleDrawerContent(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.PlaylistAddCircle,
-                                                    contentDescription = null,
+                                                    contentDescription = "Btn add playlist drawer perso",
                                                     tint = if (!onPlaylist) Color.LightGray else Color(0xFFFFD700),
                                                     modifier = Modifier.size(18.dp)
                                                 )
@@ -279,7 +279,7 @@ fun SimpleDrawerContent(
                                                 ) {
                                                     Icon(
                                                         imageVector = Icons.Default.VerticalAlignTop,
-                                                        contentDescription = null,
+                                                        contentDescription = "Btn align playlist drawer",
                                                         modifier = Modifier.size(16.dp),
                                                         tint = MaterialTheme.colorScheme.onSecondary
                                                     )
@@ -291,7 +291,7 @@ fun SimpleDrawerContent(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.PlaylistRemove,
-                                                    contentDescription = null,
+                                                    contentDescription = "Btn remove playlist drawer",
                                                     tint = if (isSelected) Color.LightGray else Color(0xFFFFD700)
                                                 )
                                             }
@@ -343,7 +343,7 @@ fun SimpleDrawerContent(
                                             ) {
                                                 Icon(
                                                     imageVector = Icons.Default.StarRate,
-                                                    contentDescription = null,
+                                                    contentDescription = "Btn add favorite",
                                                     tint = if (isSelected) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.tertiary
                                                 )
                                             }
@@ -383,7 +383,7 @@ fun SimpleDrawerContent(
                 ) {
                     Image(
                         painter = painterResource(Res.drawable.icon),
-                        contentDescription = null,
+                        contentDescription = "Icon feufarooo",
                         modifier = Modifier.size(45.dp)
                     )
                 }
@@ -397,7 +397,7 @@ fun SimpleDrawerContent(
                         solfaScreenModel.loadCustomFile()
                         scope.launch { drawerState.close() }
                     }) {
-                        Icon(Icons.Default.FolderOpen, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondary)
+                        Icon(Icons.Default.FolderOpen, contentDescription = "Btn to load custom file", tint = MaterialTheme.colorScheme.onSecondary)
                     }
                 }
 
@@ -410,7 +410,7 @@ fun SimpleDrawerContent(
                         onSettingsCheck()
                         scope.launch { drawerState.close() }
                     }) {
-                        Icon(Icons.Default.Settings, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondary)
+                        Icon(Icons.Default.Settings, contentDescription = "Btn to settings", tint = MaterialTheme.colorScheme.onSecondary)
                     }
                 }
 
@@ -423,7 +423,7 @@ fun SimpleDrawerContent(
                         onAboutCheck()
                         scope.launch { drawerState.close() }
                     }) {
-                        Icon(Icons.Default.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondary)
+                        Icon(Icons.Default.Info, contentDescription = "Btn to about", tint = MaterialTheme.colorScheme.onSecondary)
                     }
                 }
             }
@@ -449,7 +449,7 @@ fun DrawerHeaderSticky(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = "Title $title", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(12.dp))
             Text(
                 text = title.uppercase(),
@@ -470,7 +470,7 @@ fun DrawerHeaderSticky(
             }
             Icon(
                 imageVector = Icons.Default.KeyboardArrowDown,
-                contentDescription = null,
+                contentDescription = "Title $title arrow",
                 modifier = Modifier.rotate(rotation)
             )
         }
@@ -526,7 +526,7 @@ fun CustomSwitchItem(
             thumbContent = {
                 Icon(
                     imageVector = if (checked) thumbIcon else Icons.Default.Visibility,
-                    contentDescription = null,
+                    contentDescription = "Toggle $label",
                     modifier = Modifier.size(SwitchDefaults.IconSize)
                 )
             }

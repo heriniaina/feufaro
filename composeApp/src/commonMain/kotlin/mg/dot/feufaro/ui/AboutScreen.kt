@@ -233,14 +233,14 @@ fun AboutDialog(onDismiss: () -> Unit) {
                                         leadingIcon = {
                                             Icon(
                                                 imageVector = Icons.Default.Code,
-                                                contentDescription = null,
+                                                contentDescription = "Developpers",
                                                 modifier = Modifier.size(16.dp)
                                             )
                                         },
                                         trailingIcon = {
                                             Icon(
                                                 imageVector = Icons.AutoMirrored.Default.OpenInNew,
-                                                contentDescription = null,
+                                                contentDescription = "Open in tab",
                                                 modifier = Modifier.size(14.dp),
                                                 tint = MaterialTheme.colorScheme.primary
                                             )

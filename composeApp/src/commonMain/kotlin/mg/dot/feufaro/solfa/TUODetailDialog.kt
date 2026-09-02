@@ -263,7 +263,7 @@ fun TUODetailDialog(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.KeyboardDoubleArrowLeft,
-                                    contentDescription = "Diminuer",
+                                    contentDescription = "Diminuer z time",
                                     tint = if (silentDurationOrder.indexOf(editState.silentDuration) > 0) Color.LightGray else Color.DarkGray
                                 )
                             }
@@ -297,7 +297,7 @@ fun TUODetailDialog(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.KeyboardDoubleArrowRight,
-                                    contentDescription = "Augmenter",
+                                    contentDescription = "Augmenter z time",
                                     tint = if (silentDurationOrder.indexOf(editState.silentDuration) < silentDurationOrder.lastIndex) Color.LightGray else Color.DarkGray
                                 )
                             }
@@ -313,7 +313,7 @@ fun TUODetailDialog(
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Précédent",
+                                contentDescription = "Précédent grid",
                                 tint = Color.White
                             )
                         }
@@ -335,7 +335,7 @@ fun TUODetailDialog(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = "Suivant",
+                            contentDescription = "Suivant grid",
                             tint = Color.White
                         )
                     }
@@ -418,7 +418,7 @@ fun TUODetailDialog(
                                             Icon(
                                                 imageVector = Icons.Default.Add,
                                                 tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
-                                                contentDescription = null
+                                                contentDescription = "btn add barre mesure"
                                             )
                                         }
                                     }
@@ -479,7 +479,7 @@ fun TUODetailDialog(
                                             Icon(
                                                 imageVector = Icons.Sharp.Delete,
                                                 tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
-                                                contentDescription = "Enlever"
+                                                contentDescription = "Enlever marker"
                                             )
                                         }
                                     }
@@ -512,7 +512,7 @@ fun TUODetailDialog(
                                             Icon(
                                                 imageVector = Icons.Default.Check,
                                                 tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
-                                                contentDescription = null
+                                                contentDescription = "Complete marker"
                                             )
                                         }
                                     }
@@ -541,7 +541,7 @@ fun TUODetailDialog(
                                             Icon(
                                                 imageVector = Icons.Default.Edit,
                                                 tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f),
-                                                contentDescription = null
+                                                contentDescription = "Btn add marker"
                                             )
                                         }
                                     }
@@ -748,7 +748,7 @@ fun TUODetailDialog(
                                             tint = if (index == 0) MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f) else MaterialTheme.colorScheme.tertiary.copy(
                                                 alpha = 1.5f
                                             ),
-                                            contentDescription = null
+                                            contentDescription = "Ajouter enlever ligne lyrics"
                                         )
                                     }
                                 }
@@ -766,7 +766,7 @@ fun TUODetailDialog(
                         IconButton(onClick = onDismiss, modifier = Modifier.size(20.dp)) {
                             Icon(
                                 Icons.Default.Clear,
-                                contentDescription = null,
+                                contentDescription = "Btn cancel edit",
                                 tint = Color.LightGray
                             )
                         }
@@ -795,7 +795,7 @@ fun TUODetailDialog(
                             ) {
                                 Icon(
                                     Icons.Default.Build,
-                                    contentDescription = null,
+                                    contentDescription = "Btn save edit",
                                     tint = MaterialTheme.colorScheme.secondary.copy(alpha = 1.5f)
                                 )
                             }
