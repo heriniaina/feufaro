@@ -32,7 +32,7 @@ data class MidiPitch (
         metaType = type
     }
     fun setNote(note: String, theDuration: Int) {
-        val midiPitch = Transpose.transposeToMidi(note, "C", key)
+        val midiPitch = Transpose.transposeToMidi(note, toKey = "C", fromKey = key)
         velocity = if (midiPitch < 0) {
             0
         } else {
