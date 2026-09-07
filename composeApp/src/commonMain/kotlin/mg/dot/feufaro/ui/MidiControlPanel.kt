@@ -368,8 +368,8 @@ fun MidiControlPanel(
                         OutlinedButton(
                             onClick = {
                                 when {
-                                    isAtStart -> mediaPlayer.setPointA()
-                                    isWaitingForB -> mediaPlayer.setPointB()
+                                    isAtStart -> mediaPlayer.setPointA(sharedScreenModel.activeIndex.value)
+                                    isWaitingForB -> mediaPlayer.setPointB(sharedScreenModel.activeIndex.value)
                                     isLooping -> {
                                         mediaPlayer.clearLoop()
                                     }

@@ -444,6 +444,36 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             _activeIndex.value = clamped
         }
     }
+
+    private val _loopingState = MutableStateFlow(Pair(-1, -1))
+    val loopingState: StateFlow<Pair<Int, Int>> = _loopingState.asStateFlow()
+
+    fun updateLoopingState(a: Int, b: Int) {
+        _loopingState.value = Pair(a, b)
+    }
+
+    fun calculateSmartPointB(rawPointB: Int, isZeroIndexed: Boolean = false): Int {
+        val currentMeasure = _measure.value
+        val numerator = currentMeasure.substringBefore("/").toIntOrNull() ?: 4
+
+        val multiple = when (numerator) {
+            2, 4, 8, 10 -> 4
+            3, 6, 9, 12 -> 3
+            else -> 2
+        }
+
+        val remainder = rawPointB % multiple
+        var finalPointB = if (remainder == 0) {
+            rawPointB
+        } else {
+            rawPointB + (multiple - remainder)
+        }
+        if (isZeroIndexed) {
+            finalPointB -= 1
+        }
+
+        return finalPointB
+    }
     private val _gridCount = MutableStateFlow(0)
     val gridCount: StateFlow<Int> = _gridCount.asStateFlow()
 
@@ -681,7 +711,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
                 _isPos.value = false
                 player.play()
                 player.setVolume(_volumeLevel.value)
-                if(currentPos.value == 0f) {
+                if (currentPos.value == 0f && _loopingState.value.first == -1) {
                     player.seekTo(0)
                 }
             }
@@ -749,6 +779,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         setTranspositionInterval(0)
         setTranspToC(0)
         setSilentDurBefr(0)
+        updateLoopingState(0, 0)
         _midiMarkersList.value = emptyList()
         _tuoTimestamps.value   = emptyList()
         _searchTitle.value = ""

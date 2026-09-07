@@ -639,7 +639,7 @@ actual class FMediaPlayer actual constructor(
 
                             //Soufflet
                             step.hairPin != null -> {
-                                val resolution = sequencer?.sequence?.resolution?.toLong() ?: 480L
+                                val resolution = sequencer?.sequence?.resolution?.toLong() ?: 60L
                                 val gridDistance = (step.hairPinEndGrid - step.gridIndex).coerceAtLeast(1)
                                 val beatDurationMs = (60_000L / targetBpm).toLong()
                                 val durationMs = (gridDistance * beatDurationMs).coerceIn(200L, 5000L)
@@ -717,8 +717,8 @@ actual class FMediaPlayer actual constructor(
         syncJob = playerScope.launch(Dispatchers.Default) {
             while (isActive) {
                 if (sequencer?.isRunning == true) {
-                    val resolution = sequencer?.sequence?.resolution?.toLong() ?: 480L
-                    val gridIndex = (sequencer!!.tickPosition / resolution).toInt()
+                    val gridStep = 60L
+                    val gridIndex = (sequencer!!.tickPosition / gridStep).toInt()
                     sharedScreenModel.updateActiveIndexByIndex(gridIndex)
                 }
                 delay(20)
@@ -726,8 +726,8 @@ actual class FMediaPlayer actual constructor(
         }
     }
     actual fun seekToGrid(gridIndex: Int) {
-        val resolution = sequencer?.sequence?.resolution?.toDouble() ?: 480.0
-        val tick = (gridIndex.toDouble() * resolution).toLong()
+        val gridStep = 60.0
+        val tick = (gridIndex.toDouble() * gridStep).toLong()
         sequencer?.tickPosition = tick
 
         applyBpm()
@@ -746,7 +746,17 @@ actual class FMediaPlayer actual constructor(
     }
     actual fun play(){
         if (sequencer?.isOpen == true) {
-            val currentTick = sequencer?.tickPosition ?: 0L
+            var currentTick = sequencer?.tickPosition ?: 0L
+
+            if (isLoopingAB && pointA != -1L) {
+                if (currentTick < pointA || currentTick >= pointB) {
+                    val gridStep = 60.0
+                    val gridIndexA = (pointA / gridStep).toInt()
+                    seekToGrid(gridIndexA)
+                    currentTick = sequencer?.tickPosition ?: pointA
+                }
+            }
+
             if (currentTick == 0L) {
                 resetNavigationFlags()
                 /*targetBpm = initialBpm
@@ -754,7 +764,11 @@ actual class FMediaPlayer actual constructor(
                 boundModel?.setBpmFlow(initialBpm)*/
             }
             val countInEnable = prefs.getBoolean("isCountIn", true)
-            if (currentTick == 0L && countInEnable) {
+
+            val isStartingFromBeginning = (currentTick == 0L)
+            val isStartingFromLoopA = (isLoopingAB && currentTick == pointA)
+
+            if ((isStartingFromBeginning || isStartingFromLoopA) && countInEnable) {
                 playCountIn()
             } else {
                 startMidiPlayback()
@@ -928,12 +942,24 @@ actual class FMediaPlayer actual constructor(
 //        println("la volume $level")
     }
 
-    actual fun setPointA() {
-        pointA = sequencer?.tickPosition ?: 0L
-    }
+    actual fun setPointA(grid: Int) {
+        val gridStep = 60.0
+        val tick = (grid.toDouble() * gridStep).toLong()
+        pointA = tick
 
-    actual fun setPointB() {
-        pointB = sequencer?.tickPosition ?: 0L
+        val currentB = sharedScreenModel.loopingState.value.second
+        sharedScreenModel.updateLoopingState(grid, currentB)
+   }
+
+    actual fun setPointB(grid: Int) {
+        val gridStep = 60.0
+        val tick = (((grid + 1).toDouble() * gridStep) - 1.0).toLong()
+        pointB = tick.coerceAtLeast(0L)
+
+        val currentA = sharedScreenModel.loopingState.value.first
+        sharedScreenModel.updateLoopingState(currentA, grid)
+        seekToGrid(currentA)
+
         if (pointB > pointA && pointA != -1L) {
             isLoopingAB = true
             startABMonitor()
@@ -942,6 +968,8 @@ actual class FMediaPlayer actual constructor(
 
     actual fun clearLoop() {
         isLoopingAB = false
+        abJob?.cancel()
+        sharedScreenModel.updateLoopingState(-1, -1)
         pointA = -1L
         pointB = -1L
     }

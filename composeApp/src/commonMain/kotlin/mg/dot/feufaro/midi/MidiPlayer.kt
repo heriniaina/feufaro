@@ -17,8 +17,8 @@ expect class FMediaPlayer(filename: String, sharedScreenModel: SharedScreenModel
     fun seekTo(position: Long)
     fun seekToGrid(gridIndex: Int)
     fun setVolume(level: Float)
-    fun setPointA()
-    fun setPointB()
+    fun setPointA(grid: Int)
+    fun setPointB(grid: Int)
     fun clearLoop()
     fun setTempo(bpm: Float)
     fun getCurrentBPM(): Float

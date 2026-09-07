@@ -51,6 +51,7 @@ fun Settings(
 ) {
     val prefs: Settings = provideSettings()
     var hasCountIn by remember { mutableStateOf(prefs.getBoolean("isCountIn", true)) }
+    var isSmartPointBLoop by remember { mutableStateOf(prefs.getBoolean("smartBpoint", true)) }
     var isDynamicEnabled by remember { mutableStateOf(Dynamic.isGloballyEnabled) }
     var refreshTrigger by remember { mutableStateOf(0) }
     val isFullScreenEnabled by sharedScreenModel.isFullScreen.collectAsState()
@@ -698,46 +699,94 @@ fun Settings(
                             color = MaterialTheme.colorScheme.surfaceContainerLow,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = "Décompte avant la lecture ",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Normal,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.padding(bottom = 8.dp)
-                                )
+                            Column {
                                 Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    if(!isAndroid) {
-                                        val countInStat = if (hasCountIn) "Désactiver" else "Activer"
-                                        Text(
-                                            text = countInStat,
-                                            style = MaterialTheme.typography.bodyMedium
+                                    Text(
+                                        text = "Décompte avant la lecture ",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.Normal,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(bottom = 8.dp)
+                                    )
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        if (!isAndroid) {
+                                            val countInStat = if (hasCountIn) "Désactiver" else "Activer"
+                                            Text(
+                                                text = countInStat,
+                                                style = MaterialTheme.typography.bodyMedium
+                                            )
+                                        }
+                                        Switch(
+                                            checked = hasCountIn,
+                                            onCheckedChange = { enabled ->
+                                                hasCountIn = enabled
+                                                prefs.putBoolean("isCountIn", enabled)
+                                            },
+                                            colors = SwitchDefaults.colors(
+                                                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                                                checkedTrackColor = MaterialTheme.colorScheme.primary,
+                                                uncheckedThumbColor = MaterialTheme.colorScheme.outline,
+                                                uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                                uncheckedBorderColor = MaterialTheme.colorScheme.outline
+                                            ),
+                                            modifier = Modifier.size(45.dp)
                                         )
                                     }
-                                    Switch(
-                                        checked = hasCountIn,
-                                        onCheckedChange = { enabled ->
-                                            hasCountIn = enabled
-                                            prefs.putBoolean("isCountIn", enabled)
-                                        },
-                                        colors = SwitchDefaults.colors(
-                                            checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                                            checkedTrackColor = MaterialTheme.colorScheme.primary,
-                                            uncheckedThumbColor = MaterialTheme.colorScheme.outline,
-                                            uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                                            uncheckedBorderColor = MaterialTheme.colorScheme.outline
-                                        ),
-                                        modifier = Modifier.size(45.dp)
+                                }
+                                HorizontalDivider(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
+                                    modifier = Modifier.padding(vertical = 4.dp)
+                                )
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = "A-B lopping intelligent",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.Normal,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(bottom = 8.dp)
                                     )
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        if(!isAndroid) {
+                                            val stat = if (isSmartPointBLoop) "Désactiver" else "Activer"
+                                            Text(
+                                                text = stat,
+                                                style = MaterialTheme.typography.bodyMedium
+                                            )
+                                        }
+                                        Switch(
+                                            checked = isSmartPointBLoop,
+                                            onCheckedChange = { enabled ->
+                                                isSmartPointBLoop = enabled
+                                                prefs.putBoolean("smartBpoint", enabled)
+                                            },
+                                            colors = SwitchDefaults.colors(
+                                                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                                                checkedTrackColor = MaterialTheme.colorScheme.primary,
+                                                uncheckedThumbColor = MaterialTheme.colorScheme.outline,
+                                                uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                                uncheckedBorderColor = MaterialTheme.colorScheme.outline
+                                            ),
+                                            modifier = Modifier.size(45.dp)
+                                        )
+                                    }
                                 }
                             }
                         }
