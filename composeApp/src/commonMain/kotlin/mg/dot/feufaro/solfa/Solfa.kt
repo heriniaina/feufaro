@@ -2770,7 +2770,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         } else if(partitionMetadata.language == "Malagasy") {
             'Y'
         } else {
-            'Y'
+            'L'
         }
         val partUrl = if (partitionMetadata.url.isNotBlank() && partitionMetadata.url != "https://") {
             "|u:${partitionMetadata.url}"
