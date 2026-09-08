@@ -639,7 +639,6 @@ fun LazyVerticalGridTUO(
 
     val platform = getPlatform()
     val isAndroid = platform.name.startsWith("Android")
-    val loopingState by sharedScreenModel.loopingState.collectAsState()
     val activeIndex by sharedScreenModel.activeIndex.collectAsState()
     val loopState by produceState(Triple(-1L, -1L, false), sharedScreenModel.mediaPlayer) {
         while (true) {
@@ -1011,7 +1010,8 @@ fun LazyVerticalGridTUO(
                     Row(modifier = Modifier.fillMaxWidth()) {
                         measureTUOs.forEachIndexed { indexInMeasure, oneTUO ->
                             val globalIndex = (measureIndex * gridColumnCount) + indexInMeasure
-                            val pointA =  loopingState.first
+                            val loopingState by sharedScreenModel.loopingState.collectAsState()
+                            val pointA = loopingState.first
                             val pointB = loopingState.second
 
                             val isInABrange = if (pointA != -1 && pointB != -1) {

@@ -391,10 +391,9 @@ actual class FMediaPlayer actual constructor(
                 lastEventNano = System.nanoTime()
 
                 // A-B loop
-                if (isLoopingAB && pointA >= 0 && pointB > pointA &&
-                    ticksToMs(currentTickPos) >= pointB) {
+                if (isLoopingAB && pointA >= 0L && pointB > pointA && currentTickPos >= pointB) {
                     allNotesOff()
-                    currentTickPos = msToTicks(pointA)
+                    currentTickPos = pointA
                     clockNano = System.nanoTime()
                     clockTick = currentTickPos
                     idx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
@@ -992,13 +991,38 @@ actual class FMediaPlayer actual constructor(
         startNavigationMonitor(sharedScreenModel)
         startSyncLoop(sharedScreenModel)
     }
-    actual fun setPointA() { pointA = getCurrentPosition() }
-    actual fun setPointB() {
-        pointB = getCurrentPosition()
-        if (pointB > pointA && pointA != -1L) isLoopingAB = true
+    actual fun setPointA(grid: Int) {
+        val tick = grid.toLong() * resolution
+        pointA = tick
+
+        val currentB = sharedScreenModel.loopingState.value.second
+        sharedScreenModel.updateLoopingState(grid, currentB)
     }
-    actual fun clearLoop() { isLoopingAB = false; pointA = -1L; pointB = -1L }
-    actual fun getLoopState() = Triple(pointA, pointB, isLoopingAB)
+
+    actual fun setPointB(grid: Int) {
+        val tick = (((grid + 1).toDouble() * resolution) - 1.0).toLong()
+        pointB = tick.coerceAtLeast(0L)
+
+        val currentA = sharedScreenModel.loopingState.value.first
+        sharedScreenModel.updateLoopingState(currentA, grid)
+
+        if (currentA != -1) {
+            seekToGrid(currentA)
+        }
+
+        if (pointB > pointA && pointA != -1L) {
+            isLoopingAB = true
+        }
+    }
+
+    actual fun clearLoop() {
+        isLoopingAB = false
+        pointA = -1
+        pointB = -1
+    }
+
+    actual fun getLoopState() = Triple(pointA.toLong(), pointB.toLong(), isLoopingAB)
+
     actual fun toggleVoice(index: Int) { applyVoiceStates() }
     private fun saveVoicesVolumes() {
         val data = voiceVolumes.joinToString(",")

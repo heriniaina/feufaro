@@ -445,11 +445,13 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         }
     }
 
-    private val _loopingState = MutableStateFlow(Pair(-1, -1))
-    val loopingState: StateFlow<Pair<Int, Int>> = _loopingState.asStateFlow()
+    data class LoopRange(val first: Int = -1, val second: Int = -1)
+
+    private val _loopingState = MutableStateFlow(LoopRange())
+    val loopingState: StateFlow<LoopRange> = _loopingState.asStateFlow()
 
     fun updateLoopingState(a: Int, b: Int) {
-        _loopingState.value = Pair(a, b)
+        _loopingState.value = LoopRange(a, b)
     }
 
     fun calculateSmartPointB(rawPointB: Int, isZeroIndexed: Boolean = false): Int {
