@@ -531,7 +531,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
         val tempoRegex = Regex("""^(♩\s*=\s*\d+)""", RegexOption.IGNORE_CASE)
         val modulaRegex = Regex("""^(D(?:ô|o)?\s*dia\s*(?:C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B))""", RegexOption.IGNORE_CASE)
-
+        val measureRegex = Regex("""^\d+\s*/\s*\d+""")
         //  Lexer
         while (remaining.isNotEmpty()) {
             remaining = remaining.trimStart()
@@ -548,6 +548,14 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             if (modulaMatch != null) {
                 tokens.add(modulaMatch.value)
                 remaining = remaining.substring(modulaMatch.value.length)
+                continue
+            }
+
+            val measureMatch = measureRegex.find(remaining)
+            if (measureMatch != null) {
+                val cleanMeasure = measureMatch.value.replace(" ", "")
+                tokens.add(cleanMeasure)
+                remaining = remaining.substring(measureMatch.value.length)
                 continue
             }
 
@@ -593,6 +601,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
                 val isDSFin = markerText.trim().contains(Regex("""D\.?S\.?""", RegexOption.IGNORE_CASE)) && markerText.trim().contains(Regex("""(fine|fin|farany|end)""", RegexOption.IGNORE_CASE))
                 val isRit = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
                 val isRall = Regex("""rall\.?|rallent\.?|rallentando""", RegexOption.IGNORE_CASE)
+                val isMeasure = markerText.trim().matches(Regex("""^(\d+/\d+)""", RegexOption.IGNORE_CASE))
 
                 var searchIndex = index + 1
                 var lastValidIndex = index
@@ -632,6 +641,10 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
                     isRall.containsMatchIn(markerText) -> {
                         currentMarker = currentMarker.copy(lastCallerMarker = targetIndex)
                         newMarkerList.add("Rallentando")
+                    }
+                    isMeasure -> {
+                        newGridIndex = targetIndex
+                        newMarkerList.add("${markerText.trim()}")
                     }
                     else -> {
                         newMarkerList.add(markerText)

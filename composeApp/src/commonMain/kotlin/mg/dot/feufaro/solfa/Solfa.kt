@@ -1770,7 +1770,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
             val finalLines = (prefix + cleanedBlocks.joinToString(""))
                 .replace("2z11", "y")
-                .replace("/", "/ ")
+                .replace(Regex("""\$\{.*?\}|/""")) { match ->
+                    if (match.value == "/") "/ " else match.value
+                }
                 .replace(Regex("\\s+"), " ")
                 .trim()
 

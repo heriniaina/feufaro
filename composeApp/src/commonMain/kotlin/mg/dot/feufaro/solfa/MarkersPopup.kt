@@ -22,9 +22,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
+import mg.dot.feufaro.viewmodel.measureOptions
 
 data class Marker(
     val abbr: String,
@@ -137,6 +137,14 @@ private val markerGroups = listOf(
         title = "Tonalité",
         markers = listOf(
             Marker("Dô dia", "Modulation", canEditValue = true, defaultValue = "C", options = Transpose.keyToNumber)
+        )
+    ),
+
+
+    MarkerGroup(
+        title = "Mesure",
+        markers = listOf(
+            Marker("m:", measureOptions.firstOrNull { it.first == "4/4" } ?.second ?: "", canEditValue = true, defaultValue = "4/4", options = measureOptions.map { it.first })
         )
     )
 )
