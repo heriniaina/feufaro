@@ -1,8 +1,10 @@
 M0:|c:E|m:6/4|r:Faingana|t:FFPM 539 - Faly dia faly izahay mpanomponao|n:15|l:11|a:J.A. Houlder 1844-192|h:(Plaistow, 67)
-S0:/|:! 
-T0:{|M:-:M!(F:M):F|(S:-:D)!D:-:-|D:-:D!(R:D):R|(M:F):M!R:-:-/M:-:M!(F:M):F|(S:-:D)!D:-:-|M:-:M!(R:D):R|D:-:-!${Farany}-:-/S|S:-:F!(R:M):F|S:-:M!D:-:S|S:-:F!(R:M):F|S:-:M!D:-/S|L:-:F!D:-:L|S:-:M!D:-:S|(S:L):S!(S:F):M|(M:-:-!${DC}R):-:-/
+U0:z0:84(44)4 (84)C 84(44)4 (44)4C/ 84(44)4 (84)C 84(44)4 K/4 84(44)4 8484 84(44)4 848/4 8484 8484 (44)4(44)4 (C${DC}C)
 N1:mmfmfsd'd'ddrdrmfmr/mmfmfsd'd'mmrdrd/ssfrmfsmdssfrmfsmd/slfd'lsmdsslssfmmr
-N2:ddrdrm-mddt,l,t,drdt,/ddrdrm-mddt,l,t,d/dt,t,t,drmds,dt,t,t,drms,s,/dddl,ddddmmfmr-ddt,
+N2:#s, ddrdrm-mddtltdrdt/ddrdrm-mddtltd/dtttdrmdsdtttdrmss/dddlddddmmfmr-ddt
 N3:sss-sd'ssmms-ss-ss/sss-sd'sssss-fm/mrrfmrdsmmrrfmrdsm/mflffmsmsd'-ss-ss-
-N4:ddd-dd-ddds,-s,d-ds,/ddd-dd-ds,s,s,-s,d/ds,s,s,-s,dddds,s,s,-s,ddd/dddddddddd-dt,-ds,-
-L1:Fa_ly _di_a _fa_ly _i_za_hay _mpa_no_mpo _nao,/Izay _mi_hi_ra _e_to _a_na_tre_ha_nao. _Fa/be _fi_a_ntra _Hi_a_nao, _ry _Je_so _To_mpo _ti_a_nay!/Ka_ fe_no _ha_ra_vo_a_na _to_ko_a _i_za_hay;
+N4:#s, ddd-dd-ddds-sd-ds/ddd-dd-dsss-sd/dsss-sddddsss-sddd/dddddddddd-dt-ds-
+Y1:Faly di_a faly izahay mpanomponao,/I\zay mihira eto anatrehanao./Fa be fi_antra Hi_anao,/ry Jeso Tompo ti_anay!/Ka feno haravo_ana toko_a izahay;/${R=}${D:Faly di_a faly izahay mpanomponao/I\zay mihira eto anatrehanao.}
+Y2:Ela di_a ela,/No nandavanay Anao;/Be ny zava-dratsy,/Efa vitanay./Na diso aza izahay,/Anefa faly aminao;/Fa afakao ny helokay,/Ry Tompo ti_anay!
+Y3:Sarotra toko_a,/Ny alehanay izao;/Be ny alahelo,/i_aretanay./Na ory aza izahay,/dia mbola faly aminao,/Fa levonao ny tahotray,/Ry Tompo ti_anay!
+Y4:Manantena tsara,/Izahay mpanomponao,/Mba handray ny zara,/Tehirizinao./Rehefa maty izahay,/Ka entinao an-danitra;/Ho azonay ny lova soa,/Hatolotrao anay;
