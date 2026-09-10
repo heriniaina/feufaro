@@ -1019,6 +1019,7 @@ actual class FMediaPlayer actual constructor(
         isLoopingAB = false
         pointA = -1
         pointB = -1
+        sharedScreenModel.updateLoopingState(-1, -1)
     }
 
     actual fun getLoopState() = Triple(pointA.toLong(), pointB.toLong(), isLoopingAB)
