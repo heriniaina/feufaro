@@ -1,6 +1,7 @@
 package mg.dot.feufaro.ui
 
 import SharedScreenModel
+import SharedScreenModel.ABModeState
 import androidx.compose.animation.*
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -361,19 +362,20 @@ fun MidiControlPanel(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column {
+                        val abModeState by sharedScreenModel.abModeState.collectAsState()
                         val isAtStart = loopState.first == -1L
-                        val isWaitingForB = loopState.first != -1L && !loopState.third
-                        val isLooping = loopState.third
+                        val isWaitingForB = abModeState == ABModeState.WAITING_FOR_B
+                        val isLooping = abModeState == ABModeState.LOOP_ACTIVE
 
+
+                        val abButtonText = when (abModeState) {
+                            ABModeState.WAITING_FOR_A -> "A ?"
+                            ABModeState.WAITING_FOR_B -> "B ?"
+                            ABModeState.IDLE, ABModeState.LOOP_ACTIVE -> "A B"
+                        }
                         OutlinedButton(
                             onClick = {
-                                when {
-                                    isAtStart -> mediaPlayer.setPointA(sharedScreenModel.activeIndex.value)
-                                    isWaitingForB -> mediaPlayer.setPointB(sharedScreenModel.activeIndex.value)
-                                    isLooping -> {
-                                        mediaPlayer.clearLoop()
-                                    }
-                                }
+                                sharedScreenModel.toggleABSelectionMode()
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = when {
@@ -391,7 +393,7 @@ fun MidiControlPanel(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(
-                                    text = "A",
+                                    text = abButtonText,
                                     color = if (isWaitingForB || isLooping) Color.White else Color.Black,
                                     fontSize = MaterialTheme.typography.titleLarge.fontSize
                                 )
@@ -401,12 +403,6 @@ fun MidiControlPanel(
                                     contentDescription = "AB Looping",
                                     tint = if (isLooping) Color.White else Color.Black,
                                     modifier = Modifier.size(16.dp)
-                                )
-
-                                Text(
-                                    text = "B",
-                                    color = if (isLooping) Color.White else Color.Black,
-                                    fontSize = MaterialTheme.typography.titleLarge.fontSize
                                 )
                             }
                         }

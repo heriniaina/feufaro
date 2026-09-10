@@ -451,9 +451,37 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     val loopingState: StateFlow<LoopRange> = _loopingState.asStateFlow()
 
     fun updateLoopingState(a: Int, b: Int) {
+        updateActiveIndexByIndex(a)
         _loopingState.value = LoopRange(a, b)
     }
 
+    enum class ABModeState {
+        IDLE,
+        WAITING_FOR_A,
+        WAITING_FOR_B,
+        LOOP_ACTIVE
+    }
+
+    private val _abModeState = MutableStateFlow(ABModeState.IDLE)
+    val abModeState: StateFlow<ABModeState> = _abModeState.asStateFlow()
+
+    fun toggleABSelectionMode() {
+        if(_isPlay.value) {
+            togglePlayPause()
+        }
+        _abModeState.value = when (_abModeState.value) {
+            ABModeState.IDLE -> ABModeState.WAITING_FOR_A
+            ABModeState.WAITING_FOR_A, ABModeState.WAITING_FOR_B -> ABModeState.IDLE
+            ABModeState.LOOP_ACTIVE -> {
+                mediaPlayer?.clearLoop()
+                ABModeState.IDLE
+            }
+        }
+    }
+
+    fun setABModeState(state: ABModeState) {
+        _abModeState.value = state
+    }
     fun calculateSmartPointB(rawPointB: Int, isZeroIndexed: Boolean = false): Int {
         val currentMeasure = _measure.value
         val numerator = currentMeasure.substringBefore("/").toIntOrNull() ?: 4

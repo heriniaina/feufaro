@@ -1,6 +1,7 @@
 package mg.dot.feufaro.solfa
 
 import SharedScreenModel
+import SharedScreenModel.ABModeState
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
@@ -286,19 +287,21 @@ fun TimeUnitComposable(
     parentFocusRequester: FocusRequester? = null,
     transpositionInterval: Int,
     hairpinRange: HairpinRange? = null,
-    isInABrange: Boolean = false
+    isInABrange: Boolean = false,
+    abModeState: ABModeState,
 ) {
     val col = if (tuo.getNum() % 2 == 0) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.05f) else MaterialTheme.colorScheme.error.copy(alpha = 0.05f)
     val currentDensity = LocalDensity.current
     val colorUnderline = MaterialTheme.colorScheme.onSecondary
-    val animatedColor = when {
-        gridActive -> animateColorAsState(
-            targetValue = MaterialTheme.colorScheme.secondary.copy(alpha = 1f),
-            animationSpec = tween(durationMillis = 100)
-        ).value
+    val targetColor = when {
+        gridActive && abModeState != ABModeState.WAITING_FOR_A -> MaterialTheme.colorScheme.secondary
         isInABrange -> MaterialTheme.colorScheme.tertiary.copy(alpha = 0.25f)
         else -> col
     }
+    val animatedColor by animateColorAsState(
+        targetValue = targetColor,
+        animationSpec = tween(durationMillis = 100)
+    )
 
     val focusRequesters = remember { List(4) { FocusRequester() } }
 
@@ -694,6 +697,7 @@ fun LazyVerticalGridTUO(
         val tuoTimestamps by sharedScreenModel.tuoTimestamps.collectAsState()
         val activeRowIndex by sharedScreenModel.activeIndex.collectAsStateWithLifecycle()
 
+        val abModeState by sharedScreenModel.abModeState.collectAsState()
         val measures = remember(tuoList, gridColumnCount) {
             tuoList.drop(1).chunked(gridColumnCount)
         }
@@ -1107,20 +1111,26 @@ fun LazyVerticalGridTUO(
                                                     selectedIndex = globalIndex
                                                     showEditDialog = true
                                                 } else {
-                                                    val isAtStart = loopState.first == -1L
-                                                    val isWaitingForB = loopState.first != -1L && !loopState.third
-
-                                                    if (isWaitingForB) {
-                                                        val enableSmartB = prefs.getBoolean("smartBpoint", true)
-                                                        val smartIndex = if (enableSmartB) {
-                                                            sharedScreenModel.calculateSmartPointB(globalIndex, isZeroIndexed = true)
-                                                        } else {
-                                                            globalIndex
+                                                    when (abModeState) {
+                                                        ABModeState.WAITING_FOR_A -> {
+                                                            sharedScreenModel.mediaPlayer?.setPointA(globalIndex)
+                                                            sharedScreenModel.setABModeState(ABModeState.WAITING_FOR_B)
                                                         }
-                                                        sharedScreenModel.mediaPlayer?.setPointB(smartIndex)
-                                                    } else {
-                                                        sharedScreenModel.seekToGrid(globalIndex)
-                                                        sharedScreenModel.updateActiveIndexByIndex(globalIndex)
+                                                        ABModeState.WAITING_FOR_B -> {
+                                                            val enableSmartB = prefs.getBoolean("smartBpoint", true)
+                                                            val smartIndex = if (enableSmartB) {
+                                                                sharedScreenModel.calculateSmartPointB(globalIndex, isZeroIndexed = true)
+                                                            } else {
+                                                                globalIndex
+                                                            }
+                                                            sharedScreenModel.mediaPlayer?.setPointB(smartIndex)
+
+                                                            sharedScreenModel.setABModeState(ABModeState.LOOP_ACTIVE)
+                                                        }
+                                                        ABModeState.IDLE, ABModeState.LOOP_ACTIVE -> {
+                                                            sharedScreenModel.seekToGrid(globalIndex)
+                                                            sharedScreenModel.updateActiveIndexByIndex(globalIndex)
+                                                        }
                                                     }
                                                 }
                                             },
@@ -1146,7 +1156,8 @@ fun LazyVerticalGridTUO(
                                         parentFocusRequester = focusRequester,
                                         transpositionInterval = currentInterval,
                                         hairpinRange = hairpinByEndBlock[oneTUO.numBlock],
-                                        isInABrange = isInABrange
+                                        isInABrange = isInABrange,
+                                        abModeState = abModeState
                                     )
 
                                     if (showContextualMenu && selectedIndex == globalIndex) {

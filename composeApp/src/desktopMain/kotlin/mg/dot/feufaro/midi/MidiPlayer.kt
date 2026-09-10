@@ -93,6 +93,15 @@ actual class FMediaPlayer actual constructor(
             loadSavedInstrumentsToPlayer(this)
             sequencer?.addMetaEventListener { meta ->
                 if(meta.type == 47){
+                    if (isLoopingAB) {
+                        val resolution = sequencer?.sequence?.resolution?.toDouble() ?: 60.0
+                        val gridA = (pointA / resolution).toInt()
+                        seekToGrid(gridA)
+                        if (sequencer?.isRunning == false) {
+                            sequencer?.start()
+                        }
+                        return@addMetaEventListener
+                    }
                     val totalGrids = (sequencer!!.sequence.tickLength / sequencer!!.sequence.resolution).toInt()
                     val currentGrid = (sequencer!!.tickPosition / sequencer!!.sequence.resolution).toInt()
                     val pendingDc = getPendingDcStep()
@@ -979,7 +988,12 @@ actual class FMediaPlayer actual constructor(
             while(isLoopingAB) {
                 val currentTick = sequencer?.tickPosition?: 0L
                 if (currentTick >= pointB) {
-                    sequencer?.tickPosition = pointA
+                    val resolution = sequencer?.sequence?.resolution?.toDouble() ?: 60.0
+                    val gridA = (pointA / resolution).toInt()
+                    seekToGrid(gridA)
+                    if (sequencer?.isRunning == false) {
+                        sequencer?.start()
+                    }
                 }
                 delay(50)
             }
