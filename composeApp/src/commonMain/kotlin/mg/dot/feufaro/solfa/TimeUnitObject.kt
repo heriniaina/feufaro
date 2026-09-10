@@ -909,20 +909,24 @@ fun LazyVerticalGridTUO(
                                                     selectedIndex = globalIndex
                                                     showEditDialog = true
                                                 } else {
+                                                    val enableSmartP = prefs.getBoolean("smartBpoint", true)
                                                     when (abModeState) {
                                                         ABModeState.WAITING_FOR_A -> {
-                                                            sharedScreenModel.mediaPlayer?.setPointA(globalIndex)
-                                                            sharedScreenModel.setABModeState(ABModeState.WAITING_FOR_B)
-                                                        }
-                                                        ABModeState.WAITING_FOR_B -> {
-                                                            val enableSmartB = prefs.getBoolean("smartBpoint", true)
-                                                            val smartIndex = if (enableSmartB) {
-                                                                sharedScreenModel.calculateSmartPointB(globalIndex, isZeroIndexed = true)
+                                                            val smartIndexA = if (enableSmartP) {
+                                                                sharedScreenModel.calculateSmartPointA(globalIndex)
                                                             } else {
                                                                 globalIndex
                                                             }
-                                                            sharedScreenModel.mediaPlayer?.setPointB(smartIndex)
-
+                                                            sharedScreenModel.mediaPlayer?.setPointA(smartIndexA)
+                                                            sharedScreenModel.setABModeState(ABModeState.WAITING_FOR_B)
+                                                        }
+                                                        ABModeState.WAITING_FOR_B -> {
+                                                            val smartIndexB = if (enableSmartP) {
+                                                                sharedScreenModel.calculateSmartPointB(globalIndex)
+                                                            } else {
+                                                                globalIndex
+                                                            }
+                                                            sharedScreenModel.mediaPlayer?.setPointB(smartIndexB)
                                                             sharedScreenModel.setABModeState(ABModeState.LOOP_ACTIVE)
                                                         }
                                                         ABModeState.IDLE, ABModeState.LOOP_ACTIVE -> {

@@ -482,7 +482,8 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun setABModeState(state: ABModeState) {
         _abModeState.value = state
     }
-    fun calculateSmartPointB(rawPointB: Int, isZeroIndexed: Boolean = false): Int {
+
+    fun calculateSmartPointA(rawPointA: Int): Int {
         val currentMeasure = _measure.value
         val numerator = currentMeasure.substringBefore("/").toIntOrNull() ?: 4
 
@@ -492,18 +493,31 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             else -> 2
         }
 
-        val remainder = rawPointB % multiple
-        var finalPointB = if (remainder == 0) {
-            rawPointB
-        } else {
-            rawPointB + (multiple - remainder)
-        }
-        if (isZeroIndexed) {
-            finalPointB -= 1
+        val remainder = rawPointA % multiple
+        return rawPointA - remainder
+    }
+
+    fun calculateSmartPointB(rawPointB: Int): Int {
+        val currentMeasure = _measure.value
+        val numerator = currentMeasure.substringBefore("/").toIntOrNull() ?: 4
+
+        val multiple = when (numerator) {
+            2, 4, 8, 10 -> 4
+            3, 6, 9, 12 -> 3
+            else -> 2
         }
 
-        return finalPointB
+        val offset = rawPointB % multiple
+        val distToPrev = offset + 1
+        val distToCurr = multiple - 1 - offset
+
+        return if (distToPrev <= distToCurr) {
+            (rawPointB - offset - 1).coerceAtLeast(0)
+        } else {
+            rawPointB + (multiple - 1 - offset)
+        }
     }
+
     private val _gridCount = MutableStateFlow(0)
     val gridCount: StateFlow<Int> = _gridCount.asStateFlow()
 
@@ -823,6 +837,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         setTranspToC(0)
         setSilentDurBefr(0)
         updateLoopingState(0, 0)
+        _abModeState.value = ABModeState.IDLE
         _midiMarkersList.value = emptyList()
         _tuoTimestamps.value   = emptyList()
         _searchTitle.value = ""
