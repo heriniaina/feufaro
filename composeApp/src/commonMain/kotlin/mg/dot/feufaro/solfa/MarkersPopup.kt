@@ -124,7 +124,7 @@ private val markerGroups = listOf(
             Marker("Fine", "Fin"),
             Marker("Fiverenana", "Réfrain"),
             Marker("Isan\'andininy", "Réfrain"),
-            Marker("Fine", "Fin"),
+            Marker("Fin", "Fin"),
             Marker("𝄌", "Coda"),
             Marker("To_Coda", "Aller à la Coda"),
             Marker("||:", "Début de reprise"),
