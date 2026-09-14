@@ -754,7 +754,7 @@ fun Settings(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        text = "A-B lopping intelligent",
+                                        text = "A-B looping intelligent",
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = FontWeight.Normal,
                                         color = MaterialTheme.colorScheme.onSurface,
