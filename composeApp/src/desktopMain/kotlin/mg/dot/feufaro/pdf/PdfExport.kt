@@ -555,8 +555,8 @@ private fun drawHeader(
 
     val keyW = tw(boldFont, sz3, keyTxt+keyTxt2) + 10f
     val sz32 = 14f
-    val splitMeaRgx = """(\d+/\d+)\s+(.*)""".toRegex()
-    val matchRes = splitMeaRgx.matchEntire(measure)
+    val splitMeaRgx = """(\d+/\d+)(?:\s+(.*))?""".toRegex()
+    val matchRes = splitMeaRgx.find(measure)
     var timeSignature = ""
     var titleSignature = ""
     if(matchRes != null) {
