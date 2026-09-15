@@ -78,7 +78,15 @@ class PTemplate (val template: String, val separatorAfter: String, private val m
                 continue
             }
 
-            val matchedMarker = allStaticMarkers.find { remaining.startsWith(it, ignoreCase = true) }
+            val matchedMarker = allStaticMarkers
+                .sortedByDescending { it.length }
+                .find { marker ->
+                    remaining.startsWith(marker, ignoreCase = true) &&
+                            (remaining.length == marker.length ||
+                                    !remaining[marker.length].isLetter())
+                }
+
+
             if (matchedMarker != null) {
                 tokens.add(matchedMarker)
                 remaining = remaining.substring(matchedMarker.length)
