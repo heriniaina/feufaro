@@ -499,7 +499,7 @@ actual class FMediaPlayer actual constructor(
         val finReg    = Regex("""(fine|fin|farany|end)""", RegexOption.IGNORE_CASE)
 
         val modulaRegex = Regex("""D(ô|o)?\s*dia\s*(C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B)""", RegexOption.IGNORE_CASE)
-        val tempoRegex = Regex("""^♩\s*=\s*(\d+)""", RegexOption.IGNORE_CASE)
+        val tempoRegex = Regex("""^(?:♩|P)\s*[:=]\s*(\d+)""", RegexOption.IGNORE_CASE)
         metadataList.forEach { midiMarker ->
             val ci        = midiMarker.gridIndex ?: 0
             val last_grid = sharedScreenModel.getTotalGridCount()

@@ -43,7 +43,7 @@ fun getAllMarker(): List<String> {
     return markerGroups
         .flatMap { group -> group.markers }
         .map { marker -> marker.abbr }
-        .filter { it != "♩=" && it != "Dô dia" }
+        .filter { it != "♩:" && it != "Dô dia" }
         .sortedByDescending { it.length }
 }
 private val markerGroups = listOf(
@@ -100,7 +100,7 @@ private val markerGroups = listOf(
             Marker("rall.", "Ralentir"),
             Marker("riten.", "Retenir le tempo"),
             Marker("string.", "Presser le tempo"),
-            Marker("♩=", "Changement tempo", canEditValue = true, defaultValue = "60"),
+            Marker("♩:", "Changement tempo", canEditValue = true, defaultValue = "60"),
             Marker("allarg.", "Élargir le tempo"),
             Marker("a_tempo", "Retour au tempo initial"),
             Marker("Tempo I", "Retour au premier tempo"),

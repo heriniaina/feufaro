@@ -908,18 +908,18 @@ private suspend fun generatePdfToBytes(
                 )
             }
 
-            if (markerText.contains("♩")) {
-                val textPart = markerText.replace("♩", "BPM")
+            if (markerText.contains("P:")) {
+                val textPart = markerText
                 cs.beginText()
                 cs.setFont(italicBoldFont, fontSize)
                 cs.newLineAtOffset(colX, markerY)
-                cs.setFont(boldFont, fontSize-3f)
+                cs.setFont(boldFont, fontSize)
                 cs.showText(textPart)
                 cs.endText()
             }
 
             // marqueur
-            if (markerText.isNotBlank() && !markerText.contains("𝄐") && !markerText.contains("♩")) {
+            if (markerText.isNotBlank() && !markerText.contains("𝄐") && !markerText.contains("P:")) {
                 val dsRegex = Regex("""D\.?S\.?""")
                 val dcRegex = Regex("""D\.?C\.?""")
 

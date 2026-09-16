@@ -482,9 +482,13 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             "\${c:$lettre}"
         } else {
             markerClean.split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ") { part ->
-                when (part) {
-                    "𝄐" -> "\$Q"
-                    else -> "\${$part}"
+                val trimmed = part.trim()
+                when {
+                    trimmed == "𝄐" -> "\$Q"
+                    else -> {
+                        val formattedPart = trimmed.replace("♩", "P")
+                        "\${$formattedPart}"
+                    }
                 }
             }
         }
