@@ -557,64 +557,8 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         return _tuoList.value.drop(1).size - 1
     }
 
-    fun parseMarkers(rawText: String): MutableList<String> {
-        val tokens = mutableListOf<String>()
-        if (rawText.isBlank()) return tokens
+    fun parseMarkers(rawText: String): List<String> = mg.dot.feufaro.solfa.parseMarkers(rawText)
 
-        var remaining = rawText.replace(",", " ")
-            .replace(Regex("""\b(DC)\b""", RegexOption.IGNORE_CASE), "D.C.")
-            .replace(Regex("""\b(DS)\b""", RegexOption.IGNORE_CASE), "D.S.")
-            .replace(Regex("""(D\.?C\.?)\s*(Fin)""", RegexOption.IGNORE_CASE), "D.C.Fin")
-            .replace(Regex("""(D\.?S\.?)\s*(Fin)""", RegexOption.IGNORE_CASE), "D.S.Fin")
-            .replace(Regex("""(D\.?C\.?)\s*(al\s*Coda)""", RegexOption.IGNORE_CASE), "D.C.alCoda")
-            .replace(Regex("""(D\.?S\.?)\s*(al\s*Coda)""", RegexOption.IGNORE_CASE), "D.S.alCoda")
-
-        val allStaticMarkers = getAllMarker().sortedByDescending { it.length }
-
-        val tempoRegex = Regex("""^(♩\s*=\s*\d+)""", RegexOption.IGNORE_CASE)
-        val modulaRegex = Regex("""^(D(?:ô|o)?\s*dia\s*(?:C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B))""", RegexOption.IGNORE_CASE)
-        val measureRegex = Regex("""^\d+\s*/\s*\d+""")
-        //  Lexer
-        while (remaining.isNotEmpty()) {
-            remaining = remaining.trimStart()
-            if (remaining.isEmpty()) break
-
-            val tempoMatch = tempoRegex.find(remaining)
-            if (tempoMatch != null) {
-                tokens.add(tempoMatch.value)
-                remaining = remaining.substring(tempoMatch.value.length)
-                continue
-            }
-
-            val modulaMatch = modulaRegex.find(remaining)
-            if (modulaMatch != null) {
-                tokens.add(modulaMatch.value)
-                remaining = remaining.substring(modulaMatch.value.length)
-                continue
-            }
-
-            val measureMatch = measureRegex.find(remaining)
-            if (measureMatch != null) {
-                val cleanMeasure = measureMatch.value.replace(" ", "")
-                tokens.add(cleanMeasure)
-                remaining = remaining.substring(measureMatch.value.length)
-                continue
-            }
-
-            val matchedMarker = allStaticMarkers.find { remaining.startsWith(it, ignoreCase = true) }
-            if (matchedMarker != null) {
-                tokens.add(matchedMarker)
-                remaining = remaining.substring(matchedMarker.length)
-            } else {
-                val unknownChunk = remaining.takeWhile { !it.isWhitespace() }
-                tokens.add(unknownChunk)
-                remaining = remaining.substring(unknownChunk.length)
-            }
-        }
-
-//        println("Sortie: ${tokens.joinToString(" | ")}")
-        return tokens
-    }
 
     fun updateAndFinalizeMidiData(rawList: List<MidiMarkers>) {
 //        val timestamps = _tuoTimestamps.value

@@ -272,7 +272,12 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
 
 private val REGEX_CLEAN_PREFIX = Regex("(\\d+\\.)+")
 private val musicForPtSerifBIRegex = Regex("""^(Largh\.|Grave|Largo|Lento|Adagio|And\.|Andantino|Mod\.|Moderato|Alleg\.|All\.|Viv\.|Vivacissimo|Presto|Prestiss\.|accel\.|rit\.|rall\.|riten\.|string\.|allarg\.|a tempo|Tempo I|rubato|meno mosso|più mosso|cres\.|<|decresc\.|dim\.|>|rfz|fp|pf|sub\.p|sub\.f)""",RegexOption.IGNORE_CASE)
-private val musicForEmmentRegex = Regex("""^(ppp|pp|mp|mf|fff|ff|p|f|sfz|sf|fz|rfz|fp|pf)\b""",RegexOption.IGNORE_CASE)
+private val musicForEmmentRegex = Regex(
+    """^(?:[mfp]+|sfz|sf|fz|rfz)$""",
+    RegexOption.IGNORE_CASE
+)
+
+
 private val blankPrefixRegex =Regex("""z([0-9A-Z])[:]""")
 private val noteRegex = Regex("([drmfsltDRFSTw][ia]?|―)[0-9'¹²³⁴₁₂₃₄,]*")
 private val inclusionRegex = Regex("^I([0-9]):(.*)")
@@ -628,7 +633,7 @@ fun LazyVerticalGridTUO(
             tuoList.drop(1).mapIndexedNotNull { globalIndex, oneTUO ->
                 val rawMarker = oneTUO.pTemplate.markerToString()
                 val hairPin = oneTUO.hasHairPin()
-                val markerList = sharedScreenModel.parseMarkers(rawMarker)
+                val markerList = sharedScreenModel.parseMarkers(rawMarker).toMutableList()
                 /*val finalMarker = when {
                     hairPin != null && markerText.isBlank()    -> hairPin.toString()
                     hairPin != null && markerText.isNotBlank() -> "${markerText.trim()}$hairPin"
@@ -1271,7 +1276,7 @@ private fun TuoHeaderDecorations(
                         markerFontFamily = ptSerifBoldItalic
                     }
 
-                    musicForEmmentRegex.matches(marker) -> {
+                    musicForEmmentRegex.containsMatchIn(marker) -> {
                         markerFontSize = MaterialTheme.typography.titleMedium.fontSize.value + 11
                         markerFontFamily = emmentaler
                     }

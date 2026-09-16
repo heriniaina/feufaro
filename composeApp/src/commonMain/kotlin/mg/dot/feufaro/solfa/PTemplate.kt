@@ -37,68 +37,9 @@ class PTemplate (val template: String, val separatorAfter: String, private val m
         }
     }
     fun markerToList(): List<String> {
-        if (markers.isEmpty()) {
-            return emptyList()
-        }
-        val mString = markerToString()
-        return parseMarkers(mString)
+        if (markers.isEmpty()) return emptyList()
+        return parseMarkers(markerToString())
     }
-    fun parseMarkers(rawText: String): List<String> {
-        val tokens = mutableListOf<String>()
-        if (rawText.isBlank()) return tokens
-
-        var remaining = rawText.replace(",", " ")
-            .replace(Regex("""\b(DC)\b""", RegexOption.IGNORE_CASE), "D.C.")
-            .replace(Regex("""\b(DS)\b""", RegexOption.IGNORE_CASE), "D.S.")
-            .replace(Regex("""(D\.?C\.?)\s*(Fin)""", RegexOption.IGNORE_CASE), "D.C.Fin")
-            .replace(Regex("""(D\.?S\.?)\s*(Fin)""", RegexOption.IGNORE_CASE), "D.S.Fin")
-            .replace(Regex("""(D\.?C\.?)\s*(al\s*Coda)""", RegexOption.IGNORE_CASE), "D.C.alCoda")
-            .replace(Regex("""(D\.?S\.?)\s*(al\s*Coda)""", RegexOption.IGNORE_CASE), "D.S.alCoda")
-
-        val allStaticMarkers = getAllMarker()
-        val tempoRegex = Regex("""^(♩\s*=\s*\d+)""", RegexOption.IGNORE_CASE)
-        val modulaRegex = Regex("""^(D(?:ô|o)?\s*dia\s*(?:C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B))""", RegexOption.IGNORE_CASE)
-
-        //  Lexer
-        while (remaining.isNotEmpty()) {
-            remaining = remaining.trimStart()
-            if (remaining.isEmpty()) break
-
-            val tempoMatch = tempoRegex.find(remaining)
-            if (tempoMatch != null) {
-                tokens.add(tempoMatch.value)
-                remaining = remaining.substring(tempoMatch.value.length)
-                continue
-            }
-
-            val modulaMatch = modulaRegex.find(remaining)
-            if (modulaMatch != null) {
-                tokens.add(modulaMatch.value)
-                remaining = remaining.substring(modulaMatch.value.length)
-                continue
-            }
-
-            val matchedMarker = allStaticMarkers
-                .sortedByDescending { it.length }
-                .find { marker ->
-                    remaining.startsWith(marker, ignoreCase = true) &&
-                            (remaining.length == marker.length ||
-                                    !remaining[marker.length].isLetter())
-                }
-
-
-            if (matchedMarker != null) {
-                tokens.add(matchedMarker)
-                remaining = remaining.substring(matchedMarker.length)
-            } else {
-                val unknownChunk = remaining.takeWhile { !it.isWhitespace() }
-                tokens.add(unknownChunk)
-                remaining = remaining.substring(unknownChunk.length)
-            }
-        }
-        return tokens
-    }
-
     fun hasKeyChange(): String {
         var returnFun = ""
         markers.map {
@@ -111,4 +52,77 @@ class PTemplate (val template: String, val separatorAfter: String, private val m
         return returnFun
     }
 
+}
+
+fun parseMarkers(rawText: String): List<String> {
+    val tokens = mutableListOf<String>()
+    if (rawText.isBlank()) return tokens
+
+    var remaining = rawText.trim()
+        .replace(",", " ")
+        .replace(Regex("""\b(DC)\b""", RegexOption.IGNORE_CASE), "D.C.")
+        .replace(Regex("""\b(DS)\b""", RegexOption.IGNORE_CASE), "D.S.")
+        .replace(Regex("""(D\.?C\.?)\s*(Fin)""", RegexOption.IGNORE_CASE), "D.C.Fin")
+        .replace(Regex("""(D\.?S\.?)\s*(Fin)""", RegexOption.IGNORE_CASE), "D.S.Fin")
+        .replace(Regex("""(D\.?C\.?)\s*(al\s*Coda)""", RegexOption.IGNORE_CASE), "D.C.alCoda")
+        .replace(Regex("""(D\.?S\.?)\s*(al\s*Coda)""", RegexOption.IGNORE_CASE), "D.S.alCoda")
+
+    val allStaticMarkers = getAllMarker().sortedByDescending { it.length }
+    val tempoRegex = Regex("""^(♩\s*=\s*\d+)""", RegexOption.IGNORE_CASE)
+    val modulaRegex = Regex("""^(D(?:ô|o)?\s*dia\s*(?:C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B))""", RegexOption.IGNORE_CASE)
+    val measureRegex = Regex("""^\d+\s*/\s*\d+""")
+
+    while (remaining.isNotEmpty()) {
+        remaining = remaining.trimStart()
+        if (remaining.isEmpty()) break
+
+        val tempoMatch = tempoRegex.find(remaining)
+        if (tempoMatch != null) {
+            tokens.add(tempoMatch.value)
+            remaining = remaining.substring(tempoMatch.value.length)
+            continue
+        }
+
+        val modulaMatch = modulaRegex.find(remaining)
+        if (modulaMatch != null) {
+            tokens.add(modulaMatch.value)
+            remaining = remaining.substring(modulaMatch.value.length)
+            continue
+        }
+
+        val measureMatch = measureRegex.find(remaining)
+        if (measureMatch != null) {
+            tokens.add(measureMatch.value)
+            remaining = remaining.substring(measureMatch.value.length)
+            continue
+        }
+
+        var matchedMarker: String? = null
+        for (marker in allStaticMarkers) {
+            if (remaining.startsWith(marker, ignoreCase = true)) {
+                val nextCharIndex = marker.length
+                val endsWithWordChar = marker.last().isLetterOrDigit()
+
+                if (endsWithWordChar && nextCharIndex < remaining.length) {
+                    val nextChar = remaining[nextCharIndex]
+                    if (nextChar.isLetterOrDigit() || nextChar == ':' || nextChar == '=') {
+                        continue
+                    }
+                }
+                matchedMarker = marker
+                break
+            }
+        }
+
+        if (matchedMarker != null) {
+            tokens.add(matchedMarker)
+            remaining = remaining.substring(matchedMarker.length)
+        } else {
+            val unknownChunk = remaining.takeWhile { !it.isWhitespace() }
+            tokens.add(unknownChunk)
+            remaining = remaining.substring(unknownChunk.length)
+        }
+    }
+
+    return tokens.distinct()
 }
