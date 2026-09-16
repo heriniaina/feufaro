@@ -68,7 +68,7 @@ fun parseMarkers(rawText: String): List<String> {
         .replace(Regex("""(D\.?S\.?)\s*(al\s*Coda)""", RegexOption.IGNORE_CASE), "D.S.alCoda")
 
     val allStaticMarkers = getAllMarker().sortedByDescending { it.length }
-    val tempoRegex = Regex("""^(♩\s*=\s*\d+)""", RegexOption.IGNORE_CASE)
+    val tempoRegex = Regex("""^(?:♩|P)\s*[:=]\s*(\d+)""", RegexOption.IGNORE_CASE)
     val modulaRegex = Regex("""^(D(?:ô|o)?\s*dia\s*(?:C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B))""", RegexOption.IGNORE_CASE)
     val measureRegex = Regex("""^\d+\s*/\s*\d+""")
 
@@ -78,7 +78,8 @@ fun parseMarkers(rawText: String): List<String> {
 
         val tempoMatch = tempoRegex.find(remaining)
         if (tempoMatch != null) {
-            tokens.add(tempoMatch.value)
+            val bpm = tempoMatch.groupValues[1]
+            tokens.add("♩=$bpm")
             remaining = remaining.substring(tempoMatch.value.length)
             continue
         }

@@ -692,12 +692,12 @@ private suspend fun generatePdfToBytes(
                 drawFermata(cs, colX + colWidth / 2 - 5f, markerY - 2f, 0.3f)
             }
 
-            if (markerText.contains("♩")) {
-                val textPart = markerText.replace("♩", "BPM")
+            if (markerText.contains("P:")) {
+                val textPart = markerText
                 cs.beginText()
                 cs.setFont(italicBoldFont, fontSize)
                 cs.newLineAtOffset(colX, markerY)
-                cs.setFont(boldFont, fontSize-3f)
+                cs.setFont(boldFont, fontSize)
                 cs.showText(textPart)
                 cs.endText()
             }

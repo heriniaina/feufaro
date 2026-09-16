@@ -94,7 +94,7 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         var pendingHairpinStartTick: Long? = null
 
         val modulaRegex = Regex("""D(ô|o)?\s*dia\s*(C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B)""", RegexOption.IGNORE_CASE)
-        val tempoRegex = Regex("""^♩\s*=\s*(\d+)""", RegexOption.IGNORE_CASE)
+        val tempoRegex = Regex("""^(?:♩|P)\s*[:=]\s*(\d+)""", RegexOption.IGNORE_CASE)
 
         markers.forEach { midiMarker ->
             val gridIdx = (midiMarker.gridIndex ?: 0) * 480L
