@@ -446,7 +446,7 @@ actual class FMediaPlayer actual constructor(
         } else {
             navigationSteps
                 .filter { it.newBpm != null && it.gridIndex <= gridIndex }
-                .maxByOrNull { it.gridIndex }?.newBpm ?: initialBpm
+                .maxByOrNull { it.gridIndex }?.newBpm ?: targetBpm
         }
 
         targetBpm = initialOrPreviousBpm
