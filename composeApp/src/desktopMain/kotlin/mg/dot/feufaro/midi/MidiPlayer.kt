@@ -35,8 +35,8 @@ actual class FMediaPlayer actual constructor(
     private var currentDynamicVelocity: Int = Dynamic.MF.velocity
     private var currentDynamicFactor: Float = Dynamic.MF.factor
 
-    private var targetBpm: Float = 120f
-    private var initialBpm: Float = 120f
+    private var targetBpm: Float = sharedScreenModel.currentBpmFlow.value
+    private var initialBpm: Float = sharedScreenModel.currentBpmFlow.value
     private val playerScope = CoroutineScope(Dispatchers.Default + SupervisorJob())
     private var abJob: Job? = null
 

@@ -132,8 +132,8 @@ actual class FMediaPlayer actual constructor(
     @Volatile private var isHolding = false
     private var currentTickPos: Long = 0L
     private var lastEventNano: Long = System.nanoTime()
-    private var targetBpm: Float = 120f
-    private var initialBpm: Float = 120f
+    private var targetBpm: Float = sharedScreenModel.currentBpmFlow.value
+    private var initialBpm: Float = sharedScreenModel.currentBpmFlow.value
 
     @Volatile private var currentPlaybackBpm: Float = 120f
     @Volatile private var isInTempoChange: Boolean = false

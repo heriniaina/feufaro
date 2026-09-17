@@ -242,6 +242,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     parseOneLine(line)
                 }
             }
+            val songBpm = meta["p"]?.toFloatOrNull() ?: 120f
+            sharedScreenModel.setBpmFlow(songBpm)
             unparsedNote.forEach {
                 preloadN(it)
             }
@@ -278,10 +280,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             )
             val originalKey = sharedScreenModel.songKey.value
             val transposedKey = Transpose.transposeKey(baseKey = originalKey, interval = transpI)
+            val initialSongBpm = meta["p"]?.toFloatOrNull() ?: bpm
             midiWriter.process(
                 pitchesSorted,
                 sharedScreenModel.getFullMarkers(),
-                initialBpm = bpm,
+                initialBpm = initialSongBpm,
                 instruments,
                 initialKey = transposedKey
             )
