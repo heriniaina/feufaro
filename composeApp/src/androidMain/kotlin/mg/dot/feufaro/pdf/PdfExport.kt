@@ -88,8 +88,8 @@ private fun bestColWidthPt(
                 }
             }
         //lyrics
-        (1..2).forEach { index ->
-            tuo.lyricsAsMultiString(index)
+        //(1..2).forEach { index ->
+            tuo.lyricsAsMultiString(1)
                 .split("\n")
                 .forEach { line ->
                     val trimmedLine = cleanSyllable(line)
@@ -98,7 +98,7 @@ private fun bestColWidthPt(
                         maxLyrW = x
                     }
                 }
-        }
+        //}
     }
     val minRequiredByLyrics = maxLyrW * 0.65f
 
@@ -453,7 +453,8 @@ actual fun rememberPdfExportAction(
         scope.launch(Dispatchers.IO) {
             val (pdfBytes, computedFileName) = generatePdfToBytes(
                 gridData, songTitle, measure, stanza,
-                nbStanza, songKey, songAut, songComp, songRythm
+                nbStanza, songKey, songAut, songComp, songRythm,
+                settings
             )
             val chosenPath = withContext(Dispatchers.Main) {
                 fileRepository.pickSavePath(computedFileName, "Exporter en PDF")
@@ -520,8 +521,16 @@ private suspend fun generatePdfToBytes(
 
         // ── Largeur optimale de colonne ────────────────────────────────────────
         val bestColW  = bestColWidthPt(tuoList, customFont, noteFontSize, lyricFont, lyricFontSize)
+        val numerator = measure.substringBefore("/").trim().toIntOrNull() ?: 4
+        val multiple = when (numerator) {
+            2, 4, 8, 10 -> 4
+            3, 6, 9, 12 -> 3
+            else -> 4
+        }
         val colCount = if (customNbGrid == 0) {
-            ((usableWidth / bestColW).toInt()).coerceAtLeast(1)
+            val rawColsInt = (usableWidth / bestColW).toInt()
+            val roundedToMultiple = (rawColsInt / multiple) * multiple
+            roundedToMultiple.coerceAtLeast(multiple)
         } else {
             customNbGrid
         }
@@ -757,7 +766,19 @@ private suspend fun generatePdfToBytes(
             nbStanza     = nbStanza
         )
 
-        val rows = tuoList.chunked(colCount)
+        val pitchPattern = "\\b(d|di|r|ri|m|mi|f|fi|s|si|l|la|t|ta)\\b".toRegex()
+        fun isRowEmptyOrSeparatorOnly(rowTuos: List<TimeUnitObject>): Boolean {
+            return rowTuos.all { tuo ->
+                val noteContent = tuo.noteAsMultiString()
+                !pitchPattern.containsMatchIn(noteContent)
+            }
+        }
+        val allRows = tuoList.chunked(colCount)
+        val rows = if (allRows.size > 1 && isRowEmptyOrSeparatorOnly(allRows.last())) {
+            allRows.dropLastWhile { isRowEmptyOrSeparatorOnly(it) }
+        } else {
+            allRows
+        }
 
         rows.forEachIndexed { rowIdx, rowTuos ->
             val maxNoteLines  = (rowTuos.maxOfOrNull { it.noteAsMultiString().split("\n").size } ?: 1) + 1
@@ -776,7 +797,6 @@ private suspend fun generatePdfToBytes(
 
             val notesStartY = if (rowHasMarkers) y - markerHeight else y
 
-            val pitchPattern = "\\b(d|di|r|ri|m|mi|f|fi|s|si|l|la|t|ta)\\b".toRegex()
 
             fun singingVoiceIndices(tuo: TimeUnitObject): List<Int> =
                 tuo.noteAsMultiString().split("\n").mapIndexedNotNull { li, line ->
@@ -1139,7 +1159,7 @@ private suspend fun generatePdfToBytes(
                             if (dcIdx > tuoIdx) break
                             result.append(dcText).append(" "); dcIndex++
                         }
-                        result.append(")"); inDcBlock = false
+                        result.append(") "); inDcBlock = false
                     }
                 }
                 return listOf(result.toString().trim())
