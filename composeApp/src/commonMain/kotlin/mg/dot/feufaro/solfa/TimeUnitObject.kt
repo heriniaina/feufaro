@@ -496,7 +496,7 @@ fun bestTUOWidth(
             }
         }
 
-        maxWidth = max
+        maxWidth = max + 5.dp //marge
         isReady = true
 //        println("=== [DEBUG TUO] Largeur retenue (maxWidth finale) : $maxWidth ===")
     }
@@ -669,7 +669,7 @@ fun LazyVerticalGridTUO(
 
         val gridCount by sharedScreenModel.gridCount.collectAsState()
 
-        var gridColumnCount: Int = remember(gridWidthDp, tuoWidthMeasure.isReady, tuoWidthMeasure.width, multiple) {
+        var baseGridColumnCount: Int = remember(gridWidthDp, tuoWidthMeasure.isReady, tuoWidthMeasure.width, multiple) {
             if (!tuoWidthMeasure.isReady || gridWidthDp <= 0.dp || tuoWidthMeasure.width <= 0.dp) {
                 return@remember multiple
             }
@@ -690,7 +690,7 @@ fun LazyVerticalGridTUO(
             finalCols
         }
 
-        gridColumnCount += gridCount
+        val gridColumnCount = (baseGridColumnCount + gridCount).coerceAtLeast(multiple)
         val flowRowSize: Float = 0.98f / gridColumnCount
 
         val currentStanza = viewModel.stanza

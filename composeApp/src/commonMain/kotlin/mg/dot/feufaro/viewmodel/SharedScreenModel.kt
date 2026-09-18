@@ -525,9 +525,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _gridCount.value += nbGrid
     }
     fun descGridCount(nbGrid: Int) {
-        if(_gridCount.value > 0) {
-            _gridCount.value -= nbGrid
-        }
+        _gridCount.value -= nbGrid
     }
     fun resetGridCount() {
         _gridCount.value = 0
