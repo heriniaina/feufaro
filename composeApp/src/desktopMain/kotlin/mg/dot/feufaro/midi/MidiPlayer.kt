@@ -102,20 +102,7 @@ actual class FMediaPlayer actual constructor(
                         }
                         return@addMetaEventListener
                     }
-                    val totalGrids = (sequencer!!.sequence.tickLength / sequencer!!.sequence.resolution).toInt()
-                    val currentGrid = (sequencer!!.tickPosition / sequencer!!.sequence.resolution).toInt()
-                    val pendingDc = getPendingDcStep()
-
-                    val isDcNearEnd = pendingDc != null && (totalGrids - pendingDc.gridIndex) <= 2
-
-                    if (isDcNearEnd) {
-                        println("onFinished : DC pending → saut direct vers ${pendingDc.targetGrid}")
-                        pendingDc.alreadyDone = true
-                        seekToGrid(pendingDc.targetGrid)
-                        play()
-                    } else {
-                        onFinished()
-                    }
+                    onFinished()
                 }
             }
         } else {
@@ -540,15 +527,6 @@ actual class FMediaPlayer actual constructor(
             }
         }
     }
-    private fun getPendingDcStep(): NavigationStep? {
-        return navigationSteps.firstOrNull { step ->
-            !step.alreadyDone &&
-                    step.hairPin == null &&
-                    step.dynamic == null &&
-                    !step.isHold
-                    && !step.isFin
-        }
-    }
     private fun startNavigationMonitor(sharedScreenModel: SharedScreenModel) {
         var dcDone = sharedScreenModel.getDcDone()
         val dsDone = sharedScreenModel.getDsDone()
@@ -582,7 +560,6 @@ actual class FMediaPlayer actual constructor(
                         when {
                             //♩
                             step.newBpm != null -> {
-                                step.alreadyDone = true
                                 println("Exécution changement de tempo : ${step.newBpm} BPM à la grille $currentIndex")
                                 targetBpm = step.newBpm
                                 forceTempo(targetBpm.toDouble())
@@ -591,7 +568,6 @@ actual class FMediaPlayer actual constructor(
 
                             // Modulation
                             step.newKey != null -> {
-                                step.alreadyDone = true
                                 //println("Exécution modulation vers tonalité ${step.newKey} à la grille $currentIndex")
                                 val baseKeyIdx = Transpose.keyToNumber.indexOf("C").coerceAtLeast(0)
                                 val targetKeyIdx = Transpose.keyToNumber.indexOf(step.newKey).coerceAtLeast(0)
@@ -747,6 +723,8 @@ actual class FMediaPlayer actual constructor(
             ?.dynamic ?: Dynamic.MF
         currentDynamicFactor = lastDynamic.factor
         applyVoiceStates()
+        sharedScreenModel.updateActiveIndexByIndex(-1)
+        sharedScreenModel.updateActiveIndexByIndex(gridIndex)
     }
 
     private fun getCountInBeats(measureStr: String): Int {
@@ -860,6 +838,8 @@ actual class FMediaPlayer actual constructor(
             sequencer?.start()
             println("La sequence vient d etre lancé ${sequencer?.isRunning}")
 //            sequencer!!.open()
+            val currentGrid = ((sequencer?.tickPosition ?: 0L) / 60L).toInt()
+            sharedScreenModel.updateActiveIndexByIndex(currentGrid)
         }
     }
     actual fun pause(){

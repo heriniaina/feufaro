@@ -439,7 +439,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         }
     }
     fun updateActiveIndexByIndex(index: Int) {
-        val clamped = index.coerceAtLeast(0)
+        val clamped = index.coerceAtLeast(-1)
         if (_activeIndex.value != clamped) {
             _activeIndex.value = clamped
         }
@@ -676,6 +676,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _dcDone.value = false
         _dsDone.value = false
         _sourceModeState.value = false
+        updateActiveIndexByIndex(-1)
         try {
             val midiFileName = fileRepository.getFileName(newMidiFile)
             println("Opening xx129 $midiFileName")
@@ -786,6 +787,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _tuoTimestamps.value   = emptyList()
         _searchTitle.value = ""
         _isPendingHairPinOnEdit.value = HairPinEditState(false, 0)
+        _activeIndex.value = -1
         tempTimeUnitObjectList.clear()
         resetGridCount()
     }

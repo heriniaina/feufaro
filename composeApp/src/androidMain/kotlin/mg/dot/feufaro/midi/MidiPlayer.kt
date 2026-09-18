@@ -348,22 +348,11 @@ actual class FMediaPlayer actual constructor(
                 }
 
                 if (idx >= events.size) {
-                    val dc = getPendingDcStep()
-                    if (dc != null) {
-                        allNotesOff()
-                        seekToGrid(dc.targetGrid)
-                        clockNano = System.nanoTime()
-                        clockTick = currentTickPos
-                        idx = events.indexOfFirst { it.tickAbsolute >= currentTickPos }
-                            .takeIf { it >= 0 } ?: events.size
-                        continue
-                    } else {
-                        isRunning = false
-                        allNotesOff()
-                        resetTempoToNormal()
-                        onFinished()
-                        break
-                    }
+                    isRunning = false
+                    allNotesOff()
+                    resetTempoToNormal()
+                    onFinished()
+                    break
                 }
 
                 val ev = events[idx]
@@ -465,18 +454,12 @@ actual class FMediaPlayer actual constructor(
         applyVoiceStates()
 
         needsClockSync = true
+        sharedScreenModel.updateActiveIndexByIndex(-1)
+        sharedScreenModel.updateActiveIndexByIndex(gridIndex)
     }
     private fun ticksToMs(ticks: Long) = (ticks * usPerTick / 1000.0).toLong()
     private fun msToTicks(ms: Long)    = (ms * 1000.0 / usPerTick).toLong()
 
-    private fun getPendingDcStep(): NavigationStep? =
-        navigationSteps.firstOrNull {
-            !it.alreadyDone &&
-                    it.hairPin == null &&
-                    it.dynamic == null &&
-                    !it.isHold &&
-                    !it.isFarany
-        }
 
     private fun resetNavigationFlags() {
         navigationSteps.forEach {
@@ -703,7 +686,6 @@ actual class FMediaPlayer actual constructor(
                     when {
                         //♩
                         step.newBpm != null -> {
-                            step.alreadyDone = true
                             if (step.gridIndex == 0 && userCustomTempo) {
 
                             }
@@ -717,7 +699,6 @@ actual class FMediaPlayer actual constructor(
 
                         // Modulation
                         step.newKey != null -> {
-                            step.alreadyDone = true
                             val baseKeyIdx = Transpose.keyToNumber.indexOf("C").coerceAtLeast(0)
                             val targetKeyIdx = Transpose.keyToNumber.indexOf(step.newKey).coerceAtLeast(0)
                             transpositionSemitones = targetKeyIdx - baseKeyIdx
