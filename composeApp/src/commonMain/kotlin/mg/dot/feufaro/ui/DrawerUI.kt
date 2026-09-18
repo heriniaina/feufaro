@@ -1177,9 +1177,7 @@ fun MainScreenWithDrawer(
                                                         sharedScreenModel.updateSearchTxt("")
                                                         sharedScreenModel.reset()
                                                         solfaScreenModel.loadFromFile(item.path)
-                                                        sharedScreenModel.stopMidi()
-                                                        sharedScreenModel.seekTo(0f)
-                                                        sharedScreenModel.setTranspositionInterval(0)
+                                                        sharedScreenModel.loadNewSong(midiFile)
                                                     })
                                             }
                                             HorizontalDivider()
