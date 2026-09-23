@@ -679,8 +679,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             val midiFileName = fileRepository.getFileName(newMidiFile)
             println("Opening xx129 $midiFileName")
             _mediaPlayer = FMediaPlayer(filename = midiFileName, sharedScreenModel = this, onFinished = {
-//            _isPos.value = true
-//            _isPlay.value = false
+                togglePlayPause()
                 _currentPos.value = 0f
                 seekToGrid(0)
                 _mediaPlayer?.stop()
