@@ -45,7 +45,7 @@ fun QRDisplay(sharedScreenModel: SharedScreenModel, fileRepository: FileReposito
 
     val content by sharedScreenModel.fileContent
     val path by sharedScreenModel.activeFilePath
-    val fileName = path.substringAfterLast('/').substringAfterLast(':')
+    val fileName = path.substringAfterLast('/').substringAfterLast(':').replace(' ','_')
 
     val qrCodeImage by produceState<ImageBitmap?>(initialValue = null, content, path) {
         val expandedSource = expandInclusions(
