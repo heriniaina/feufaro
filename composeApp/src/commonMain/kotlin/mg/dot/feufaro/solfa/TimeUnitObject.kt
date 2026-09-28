@@ -662,32 +662,61 @@ fun LazyVerticalGridTUO(
             noteStyle = MaterialTheme.typography.bodyLarge
         )
         val itemMinBaseWidth = tuoWidthMeasure.width
+        val optimColGrid by sharedScreenModel.getOptimColGrid().collectAsState()
         val gridWidthDp = with(density) { gridWidthPx.toDp() }
+        var initialWidthPx by remember { mutableStateOf<Int?>(null) }
+        var hasResized by remember { mutableStateOf(false) }
 
-        // on affiche un loader pour éviter le "saut" visuel
-        val isLayoutReady = tuoWidthMeasure.isReady && gridWidthDp > 0.dp
+        LaunchedEffect(gridWidthPx) {
+            if (gridWidthPx > 0) {
+                if (initialWidthPx == null) {
+                    initialWidthPx = gridWidthPx
+                } else if (gridWidthPx != initialWidthPx) {
+                    hasResized = true
+                }
+            }
+        }
+
+        LaunchedEffect(optimColGrid, tuoList) {
+            hasResized = false
+            initialWidthPx = null
+        }
+
+        val isLayoutReady = if (optimColGrid > 0 && !hasResized) {
+            true
+        } else {
+            tuoWidthMeasure.isReady && gridWidthDp > 0.dp
+        }
 
         val gridCount by sharedScreenModel.gridCount.collectAsState()
 
-        var baseGridColumnCount: Int = remember(gridWidthDp, tuoWidthMeasure.isReady, tuoWidthMeasure.width, multiple) {
-            if (!tuoWidthMeasure.isReady || gridWidthDp <= 0.dp || tuoWidthMeasure.width <= 0.dp) {
-                return@remember multiple
+        val baseGridColumnCount: Int = remember(
+            gridWidthDp,
+            tuoWidthMeasure.isReady,
+            tuoWidthMeasure.width,
+            multiple,
+            optimColGrid,
+            hasResized
+        ) {
+            if (optimColGrid > 0 && !hasResized) {
+                optimColGrid
+            } else {
+                if (!tuoWidthMeasure.isReady || gridWidthDp <= 0.dp || tuoWidthMeasure.width <= 0.dp) {
+                    multiple
+                } else {
+                    val rawCapacity = (gridWidthDp + 9.dp) / tuoWidthMeasure.width
+                    val rawColsInt = rawCapacity.toInt()
+                    val roundedToMultiple = (rawColsInt / multiple) * multiple
+    //            println("Largeur écran/grille : $gridWidthDp")
+    //            println("Largeur bloc TUO max : ${tuoWidthMeasure.width}")
+    //            println("Signature temps (multiple) : $multiple")
+    //            println("Capacité brute d'accueil : $rawCapacity blocs ($rawColsInt entiers)")
+    //            println("Arrondi au multiple inférieur : $roundedToMultiple colonnes")
+    //            println("Nombre final retenu (min $multiple) : $finalCols colonnes")
+    //            println("=========================")
+                    roundedToMultiple.coerceAtLeast(multiple)
+                }
             }
-
-            val rawCapacity = (gridWidthDp + 9.dp) / tuoWidthMeasure.width
-            val rawColsInt = rawCapacity.toInt()
-            val roundedToMultiple = (rawColsInt / multiple) * multiple
-            val finalCols = roundedToMultiple.coerceAtLeast(multiple)
-
-//            println("Largeur écran/grille : $gridWidthDp")
-//            println("Largeur bloc TUO max : ${tuoWidthMeasure.width}")
-//            println("Signature temps (multiple) : $multiple")
-//            println("Capacité brute d'accueil : $rawCapacity blocs ($rawColsInt entiers)")
-//            println("Arrondi au multiple inférieur : $roundedToMultiple colonnes")
-//            println("Nombre final retenu (min $multiple) : $finalCols colonnes")
-//            println("=========================")
-
-            finalCols
         }
 
         val gridColumnCount = (baseGridColumnCount + gridCount).coerceAtLeast(multiple)

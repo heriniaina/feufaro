@@ -78,6 +78,16 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun getBpmFlow(): StateFlow<Float> {
         return currentBpmFlow
     }
+
+    private val _optimColGrid = MutableStateFlow(0)
+    val optimColNbGrid: StateFlow<Int> = _optimColGrid.asStateFlow()
+
+    fun setOptimColGrid(nbGrid: Int) {
+        _optimColGrid.value = nbGrid
+    }
+    fun getOptimColGrid(): StateFlow<Int> {
+        return optimColNbGrid
+    }
     val internalItems: StateFlow<List<DrawerItem>> = _drawerItems
         .map { list -> list.filter { it.path.startsWith("assets://") } }
         .stateIn(screenModelScope, SharingStarted.Lazily, emptyList())

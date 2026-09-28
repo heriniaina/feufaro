@@ -2050,6 +2050,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         sharedScreenModel.setSongComposer(meta["h"] ?: "")
         sharedScreenModel.setSongRhythm(meta["r"] ?: "")
         sharedScreenModel.setBpmFlow(meta["p"]?.toFloat() ?: 120.0f)
+        sharedScreenModel.setOptimColGrid(meta["k"]?.toIntOrNull() ?: 0)
     }
 
     private fun loadN(voiceNumber: Int, line: String, templateComments: MutableList<String>) {
