@@ -1,4 +1,4 @@
-M0:|h:ARIZONA Robert Henry Earnshaw (1856-1929)|c:F|m:3/4|t:FFPM 20 Tsaroanay tooka izao|a:Daniel Owen Jones 1880-1951|r:LM
+M0:|h:ARIZONA Robert Henry Earnshaw (1856-1929)|c:F|m:3/4|t:FFPM 20 Tsaroanay tokoa izao|a:Daniel Owen Jones 1880-1951|r:LM
 I0:ews-33.txt:^(E|M|N4)
 N4:dddl,l,t,-s,dfmrd-df,l,s,ddt,l,ddfmrs,dt,d(f,)-s,-s,d
 Y1:Tsaro_anay tokoa izao/Ny so_a be noraisinay/Tsy tapaka\ avy Taminao,/Ry Andriananaharinay!
