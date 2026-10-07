@@ -248,15 +248,12 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    val filteredSongs: StateFlow<List<DrawerItem>> = searchTitle
-        .mapLatest { currentTitle ->
-            val searchTxt = if (currentTitle == "") "" else currentTitle.trim()
-            return@mapLatest if(searchTxt.isEmpty()) {
-                emptyList()
+    val filteredSongs: StateFlow<List<DrawerItem>> = combine(drawerItems, searchTitle) { items, query ->
+        if (query.isBlank()) {
+            items
             } else {
-                drawerItems.value.filter { item ->
-                    item.contentTitle.contains(searchTxt, ignoreCase = true)
-                }
+                items.filter { item -> item.matchesQuery(query) }
+                    .sortedByDescending { item -> item.getSearchScore(query) }
             }
         }.stateIn (
             scope = CoroutineScope(Dispatchers.Default),

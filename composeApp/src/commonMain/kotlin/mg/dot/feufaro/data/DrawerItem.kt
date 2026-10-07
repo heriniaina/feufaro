@@ -7,13 +7,49 @@ import kotlinx.serialization.json.Json
 import mg.dot.feufaro.FileRepository
 import java.io.File
 
+fun String.normalizeForSearch(): String {
+    return this.lowercase().filter { it.isLetterOrDigit() }
+}
 data class DrawerItem(
     val id: Int,
     val title: String,
     val contentTitle: String,
     val firstNotes: String = "",
     val path: String
-)
+) {
+    fun matchesQuery(query: String): Boolean {
+        if (query.isBlank()) return true
+        val cleanQuery = query.normalizeForSearch()
+        val cleanTitle = title.normalizeForSearch()
+        val cleanContent = contentTitle.normalizeForSearch()
+        return (cleanTitle + cleanContent).contains(cleanQuery)
+    }
+
+    fun getSearchScore(query: String): Int {
+        if (query.isBlank()) return 0
+
+        val cleanQuery = query.normalizeForSearch()
+        val cleanTitle = title.normalizeForSearch()
+        val cleanContent = contentTitle.normalizeForSearch()
+
+        if (cleanTitle == cleanQuery) return 1000
+        if (cleanTitle.startsWith(cleanQuery)) {
+            val nextCharIndex = cleanQuery.length
+
+            val isNextCharDigit = nextCharIndex < cleanTitle.length && cleanTitle[nextCharIndex].isDigit()
+
+            return if (isNextCharDigit) {
+                100
+            } else {
+                800
+            }
+        }
+        if (cleanTitle.contains(cleanQuery)) return 50
+        if (cleanContent.contains(cleanQuery)) return 10
+
+        return 0
+    }
+}
 
 @Serializable
 data class FeuIndex(
