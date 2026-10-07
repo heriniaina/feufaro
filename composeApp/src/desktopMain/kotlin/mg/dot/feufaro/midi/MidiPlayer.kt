@@ -32,8 +32,8 @@ actual class FMediaPlayer actual constructor(
 
     private val voiceVolumes = FloatArray(4) { 127f }
     private var currentGlobalVolume: Float = 0.8f
-    private var currentDynamicVelocity: Int = Dynamic.MF.velocity
-    private var currentDynamicFactor: Float = Dynamic.MF.factor
+    private var currentDynamicVelocity: Int = Dynamic.ZERO.velocity
+    private var currentDynamicFactor: Float = Dynamic.ZERO.factor
 
     private var targetBpm: Float = sharedScreenModel.currentBpmFlow.value
     private var initialBpm: Float = sharedScreenModel.currentBpmFlow.value
@@ -159,10 +159,7 @@ actual class FMediaPlayer actual constructor(
         }
     }
     private fun applyDynamic(dynamic: Dynamic) {
-        val targetFactor = when (dynamic) {
-            Dynamic.MF -> 1.0f
-            else       -> dynamic.factor
-        }
+        val targetFactor = dynamic.factor
         println("applyDynamic → ${dynamic.label} | ${currentDynamicFactor} → $targetFactor")
         applyDynamicSmooth(targetFactor, durationMs = 300L)
     }
@@ -170,7 +167,7 @@ actual class FMediaPlayer actual constructor(
         val clean = marker.trim().removeSuffix("=").trim()
         return Dynamic.entries.firstOrNull { it.label == clean }
     }
-    fun factorToDynamic(factor: Float): Dynamic = Dynamic.entries.minByOrNull { kotlin.math.abs(it.factor - factor) } ?: Dynamic.MF
+    fun factorToDynamic(factor: Float): Dynamic = Dynamic.entries.minByOrNull { kotlin.math.abs(it.factor - factor) } ?: Dynamic.ZERO
     fun nextDynamic(currentFactor: Float, symbol: Char): Float {
         val current = factorToDynamic(currentFactor)
         val index   = Dynamic.entries.indexOf(current)
@@ -243,7 +240,7 @@ actual class FMediaPlayer actual constructor(
         val metadataList = sharedScreenModel.getFullMarkers()
         navigationSteps.clear()
         var lastSegno = 0
-        var lastFactor = Dynamic.MF.factor
+        var lastFactor = Dynamic.ZERO.factor
         val ritRegex = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
         val rallRegex = Regex("""rall\.?|rallent\.?|rallentando""", RegexOption.IGNORE_CASE)
         val modulaRegex = Regex("""D(ô|o)?\s*dia\s*(C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B)""", RegexOption.IGNORE_CASE)
@@ -446,7 +443,7 @@ actual class FMediaPlayer actual constructor(
                     extractDynamic(marker) != null && mTrim != "=" -> {
                         val dyn = extractDynamic(marker) ?: return@forEach
                         lastFactor = when (dyn) {
-                            Dynamic.MF -> 1.0f
+                            Dynamic.ZERO -> 1.0f
                             else -> dyn.factor
                         }
                         navigationSteps.add(
@@ -473,7 +470,7 @@ actual class FMediaPlayer actual constructor(
 
                         val dynBefore = navigationSteps
                             .filter { it.dynamic != null && it.gridIndex <= currentIndex }
-                            .maxByOrNull { it.gridIndex }?.dynamic ?: Dynamic.MF
+                            .maxByOrNull { it.gridIndex }?.dynamic ?: Dynamic.ZERO
 
                         val dynAfter = metadataList
                             .filter { m -> (m.gridIndex ?: 0) >= pair.endGrid }
@@ -720,7 +717,7 @@ actual class FMediaPlayer actual constructor(
         val lastDynamic = navigationSteps
             .filter { it.dynamic != null && it.gridIndex <= gridIndex }
             .maxByOrNull { it.gridIndex }
-            ?.dynamic ?: Dynamic.MF
+            ?.dynamic ?: Dynamic.ZERO
         currentDynamicFactor = lastDynamic.factor
         applyVoiceStates()
         sharedScreenModel.updateActiveIndexByIndex(-1)
@@ -891,7 +888,7 @@ actual class FMediaPlayer actual constructor(
         sequencer?.tempoInBPM = initialBpm
         boundModel?.setBpmFlow(initialBpm)
         clearLoop()
-        currentDynamicFactor = Dynamic.MF.factor
+        currentDynamicFactor = Dynamic.ZERO.factor
         resetTempoToNormal()
 //        release()
     }

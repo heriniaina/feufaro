@@ -467,10 +467,10 @@ fun Settings(
 
                                 key(refreshTrigger) {
                                     val dynamicEntries = Dynamic.entries
-                                    val minF = 0.20f
-                                    val maxF = 1.59f
+                                    val minF = 0.10f
+                                    val maxF = 2.50f
                                     val gapStep = 0.01f
-                                    val mfIndex = dynamicEntries.indexOfFirst { it == Dynamic.MF }.let { if (it == -1) 4 else it }
+                                    val zeroIndex = dynamicEntries.indexOfFirst { it == Dynamic.ZERO }.let { if (it == -1) 4 else it }
 
                                     Box(
                                         modifier = Modifier
@@ -497,7 +497,7 @@ fun Settings(
                                                                 if (isDynamicEnabled) {
                                                                     val deltaGap = gapStep
                                                                     val projected = dynamicEntries.mapIndexed { i, item ->
-                                                                        item.savedFactor + ((i - mfIndex) * deltaGap)
+                                                                        item.savedFactor + ((i - zeroIndex) * deltaGap)
                                                                     }
                                                                     val insideBounds = projected.all { it in minF..maxF }
                                                                     val maintainsOrder = projected.zipWithNext().all { (a, b) -> a < b }
@@ -537,14 +537,14 @@ fun Settings(
                                                     Slider(
                                                         value = dynamicItem.savedFactor,
                                                         onValueChange = { newValue ->
-                                                            if (isDynamicEnabled) {
+                                                            if (isDynamicEnabled && dynamicItem != Dynamic.ZERO) {
                                                                 val oldValue = dynamicItem.savedFactor
                                                                 val delta = newValue - oldValue
 
                                                                 if (delta != 0f) {
                                                                     val deltaGap = delta
                                                                     val projected = dynamicEntries.mapIndexed { i, item ->
-                                                                        item.savedFactor + ((i - mfIndex) * deltaGap)
+                                                                        item.savedFactor + ((i - zeroIndex) * deltaGap)
                                                                     }
                                                                     val insideBounds = projected.all { it in minF..maxF }
                                                                     val maintainsOrder = projected.zipWithNext().all { (a, b) -> a < b }
@@ -559,13 +559,13 @@ fun Settings(
                                                             }
                                                         },
                                                         valueRange = minF..maxF,
-                                                        enabled = isDynamicEnabled,
+                                                        enabled = isDynamicEnabled && dynamicItem != Dynamic.ZERO,
                                                         track = { sliderState ->
                                                             SliderDefaults.Track(
                                                                 sliderState = sliderState,
-                                                                enabled = isDynamicEnabled,
+                                                                enabled = isDynamicEnabled && dynamicItem != Dynamic.ZERO,
                                                                 colors = SliderDefaults.colors(
-                                                                    activeTrackColor = if (isDynamicEnabled) Color.Blue else Color.Gray,
+                                                                    activeTrackColor = if (isDynamicEnabled && dynamicItem != Dynamic.ZERO) Color.Blue else Color.Gray,
                                                                     inactiveTrackColor = Color.LightGray
                                                                 ),
                                                                 modifier = Modifier.height(6.dp)
@@ -575,7 +575,7 @@ fun Settings(
                                                             SliderDefaults.Thumb(
                                                                 interactionSource = remember { MutableInteractionSource() },
                                                                 colors = SliderDefaults.colors(
-                                                                    thumbColor = if (isDynamicEnabled) Color(0xFFFF4081) else Color.LightGray
+                                                                    thumbColor = if (isDynamicEnabled && dynamicItem != Dynamic.ZERO) Color(0xFFFF4081) else Color.LightGray
                                                                 ),
                                                                 modifier = Modifier.size(12.dp),
                                                             )
@@ -609,7 +609,7 @@ fun Settings(
                                                                 if (isDynamicEnabled) {
                                                                     val deltaGap = -gapStep
                                                                     val projected = dynamicEntries.mapIndexed { i, item ->
-                                                                        item.savedFactor + ((i - mfIndex) * deltaGap)
+                                                                        item.savedFactor + ((i - zeroIndex) * deltaGap)
                                                                     }
                                                                     val insideBounds = projected.all { it in minF..maxF }
                                                                     val maintainsOrder = projected.zipWithNext().all { (a, b) -> a < b }

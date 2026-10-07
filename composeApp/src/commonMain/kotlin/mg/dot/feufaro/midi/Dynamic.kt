@@ -5,14 +5,15 @@ import mg.dot.feufaro.provideSettings
 import java.util.prefs.Preferences
 
 enum class Dynamic(val velocity: Int, val label: String, val defaultFactor: Float) {
-    PPP(16,  "ppp", 0.80f),
-    PP (32,  "pp",  0.85f),
-    P  (48,  "p",   0.90f),
-    MP (64,  "mp",  0.95f),
-    MF (80,  "mf",  1.00f),
-    F  (96,  "f",   1.05f),
-    FF (112, "ff",  1.10f),
-    FFF(127, "fff", 1.15f);
+    PPP(16,  "ppp", 0.60f),
+    PP (32,  "pp",  0.70f),
+    P  (48,  "p",   0.80f),
+    MP (64,  "mp",  0.90f),
+    ZERO(72,  "z",  1.00f),
+    MF (80,  "mf",  1.10f),
+    F  (96,  "f",   1.20f),
+    FF (112, "ff",  1.30f),
+    FFF(127, "fff", 1.40f);
     private val prefs: Settings = provideSettings()
     var savedFactor: Float = prefs.getFloat("dynamic_${name.lowercase()}", defaultFactor)
         set(value) {
