@@ -9,6 +9,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -1093,37 +1094,52 @@ fun MainScreenWithDrawer(
                                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                                     modifier = Modifier.fillMaxHeight()
                                 ) {
-                                    val sortedSongs = remember(filteredSongs) {
-                                        filteredSongs.sortedWith(
-                                            compareBy<DrawerItem> { item ->
-                                                !item.path.startsWith("assets://")
-                                            }.thenComparing { a, b ->
-                                                val regex = Regex("(?<=\\D)(?=\\d)|(?<=\\d)(?=\\D)")
-                                                val chunksA = a.title.lowercase().split(regex)
-                                                val chunksB = b.title.lowercase().split(regex)
-                                                var result = 0
-                                                val size = minOf(chunksA.size, chunksB.size)
-                                                for (i in 0 until size) {
-                                                    val chunkA = chunksA[i]
-                                                    val chunkB = chunksB[i]
-                                                    val numA = chunkA.toLongOrNull()
-                                                    val numB = chunkB.toLongOrNull()
-                                                    result = if (numA != null && numB != null) {
-                                                        numA.compareTo(numB)
-                                                    } else {
-                                                        chunkA.compareTo(chunkB)
-                                                    }
-                                                    if (result != 0) break
-                                                }
-                                                if (result == 0) {
-                                                    chunksA.size.compareTo(chunksB.size)
+                                    val sortedSongs = remember(filteredSongs, textInput) {
+                                        val naturalComparator = Comparator<DrawerItem> { a, b ->
+                                            val regex = Regex("(?<=\\D)(?=\\d)|(?<=\\d)(?=\\D)")
+                                            val chunksA = a.title.lowercase().split(regex)
+                                            val chunksB = b.title.lowercase().split(regex)
+                                            var result = 0
+                                            val size = minOf(chunksA.size, chunksB.size)
+                                            for (i in 0 until size) {
+                                                val chunkA = chunksA[i]
+                                                val chunkB = chunksB[i]
+                                                val numA = chunkA.toLongOrNull()
+                                                val numB = chunkB.toLongOrNull()
+                                                result = if (numA != null && numB != null) {
+                                                    numA.compareTo(numB)
                                                 } else {
-                                                    result
+                                                    chunkA.compareTo(chunkB)
                                                 }
+                                                if (result != 0) break
                                             }
-                                        )
+                                            if (result == 0) chunksA.size.compareTo(chunksB.size) else result
+                                        }
+
+                                        if (textInput.isBlank()) {
+                                            filteredSongs.sortedWith(
+                                                compareBy<DrawerItem> { item -> !item.path.startsWith("assets://") }
+                                                    .thenComparing(naturalComparator)
+                                            )
+                                        } else {
+                                            filteredSongs.sortedWith(
+                                                compareByDescending<DrawerItem> { item -> item.getSearchScore(textInput) }
+                                                    .thenBy { item -> !item.path.startsWith("assets://") }
+                                                    .thenComparing(naturalComparator)
+                                            )
+                                        }
                                     }
-                                    LazyColumn(Modifier.fillMaxSize()) {
+                                    val searchListState = rememberLazyListState()
+
+                                    LaunchedEffect(textInput) {
+                                        if (sortedSongs.isNotEmpty()) {
+                                            searchListState.scrollToItem(0)
+                                        }
+                                    }
+                                    LazyColumn(
+                                        state = searchListState,
+                                        modifier = Modifier.fillMaxSize()
+                                    ) {
                                         if (sortedSongs.isEmpty() && textInput.isNotEmpty()) {
                                             item {
                                                 ListItem(
