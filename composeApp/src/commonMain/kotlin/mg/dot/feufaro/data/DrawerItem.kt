@@ -15,7 +15,8 @@ data class DrawerItem(
     val title: String,
     val contentTitle: String,
     val firstNotes: String = "",
-    val path: String
+    val path: String,
+    val totalStanzas: Int = 1
 ) {
     private data class TitleComponents(
         val prefix: String,
@@ -32,7 +33,6 @@ data class DrawerItem(
         val version = match.groupValues[3].ifEmpty { null }
         return TitleComponents(prefix, number, version)
     }
-
     fun matchesQuery(query: String): Boolean {
         if (query.isBlank()) return true
         val cleanQuery = query.normalizeForSearch()
@@ -47,7 +47,9 @@ data class DrawerItem(
         val titleComponents = parseComponents(title)
         if (queryComponents != null && titleComponents != null) {
             if (queryComponents.prefix == titleComponents.prefix) {
-                return true
+                if (queryComponents.number == titleComponents.number || titleComponents.number.startsWith(queryComponents.number)) {
+                    return true
+                }
             }
         }
 
@@ -176,13 +178,15 @@ suspend fun getCombinedList(fileRepository: FileRepository): List<DrawerItem> {
                 resolveContent = resolveInternalContent
             )
 
+            val totalStanzas = extractTotalStanzas(content)
             finalList.add(
                 DrawerItem(
                     id = item.id,
                     title = item.fileName.removeSuffix(".txt"),
                     contentTitle = item.title,
                     firstNotes = notes,
-                    path = item.path
+                    path = item.path,
+                    totalStanzas = totalStanzas
                 )
             )
         }
@@ -207,7 +211,8 @@ suspend fun getCombinedList(fileRepository: FileRepository): List<DrawerItem> {
                         title = file.nameWithoutExtension,
                         contentTitle = extractTitle(file),
                         firstNotes = extractFirstNotes(file, localBaseKeysWithAlt),
-                        path = file.absolutePath
+                        path = file.absolutePath,
+                        totalStanzas = extractTotalStanzas(file)
                     )
                 )
             }
@@ -219,6 +224,28 @@ suspend fun getCombinedList(fileRepository: FileRepository): List<DrawerItem> {
     return finalList
 }
 
+private val stanzaRegex = Regex("""^[EY](\d+):""")
+
+private fun extractTotalStanzas(content: String): Int {
+    if (content.isBlank()) return 1
+    val numbers = content.lines().mapNotNull { line ->
+        stanzaRegex.find(line.trim())?.groupValues?.get(1)?.toIntOrNull()
+    }
+    return numbers.maxOrNull() ?: 1
+}
+
+private fun extractTotalStanzas(file: File): Int {
+    return try {
+        val numbers = file.useLines { lines ->
+            lines.mapNotNull { line ->
+                stanzaRegex.find(line.trim())?.groupValues?.get(1)?.toIntOrNull()
+            }.toList()
+        }
+        numbers.maxOrNull() ?: 1
+    } catch (e: Exception) {
+        1
+    }
+}
 private fun extractTitle(content: String): String? {
     val regex = Regex("""\|t:([^|]+)""")
     return regex.find(content)?.groupValues?.get(1)?.trim()

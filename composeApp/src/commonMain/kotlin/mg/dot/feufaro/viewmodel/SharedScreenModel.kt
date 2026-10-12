@@ -5,26 +5,26 @@ import androidx.compose.runtime.setValue
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import com.russhwolf.settings.Settings
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
-import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
 import mg.dot.feufaro.FileRepository
-import mg.dot.feufaro.data.DrawerItem
-import mg.dot.feufaro.data.GridTUOData
-import mg.dot.feufaro.data.getCombinedList
+import mg.dot.feufaro.data.*
 import mg.dot.feufaro.midi.FMediaPlayer
 import mg.dot.feufaro.provideSettings
 import mg.dot.feufaro.solfa.TUOEditState
 import mg.dot.feufaro.solfa.TimeUnitObject
-import mg.dot.feufaro.solfa.getAllMarker
+import mg.dot.feufaro.ui.findMatchingSong
+import mg.dot.feufaro.ui.parseRawTextToEntries
+import mg.dot.feufaro.ui.parseVerses
 import mg.dot.feufaro.viewmodel.MidiMarkers
 import java.io.File
 
 class SharedScreenModel(private val fileRepository: FileRepository) : ScreenModel {
     private val _nextLabel = MutableStateFlow<String>("Next ...")
     val nextLabel: StateFlow<String> = _nextLabel.asStateFlow()
+    private val _prevLabel = MutableStateFlow<String>("Prev ...")
+    val prevLabel: StateFlow<String> = _prevLabel.asStateFlow()
 
     private val _loadFile = MutableStateFlow<String>("Load ...")
 
@@ -118,7 +118,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _silentDurationBefore.value = silent
     }
 
-    private val playlistFilename = "playlist.json"
+    private val playlistFilename = "playlists.json"
     private val _playlistPaths = MutableStateFlow<List<String>>(emptyList())
     val playlistItems: StateFlow<List<DrawerItem>> = combine(_playlistPaths, _drawerItems) { paths, allItems ->
         paths.mapNotNull { path -> allItems.find { it.path == path } }
@@ -130,6 +130,355 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         paths.mapNotNull { path -> allItems.find { it.path == path } }
     }.stateIn(screenModelScope, SharingStarted.Lazily, emptyList())
 
+
+    val playlistNames = MutableStateFlow<List<String>>(emptyList())
+    val selectedPlaylist = MutableStateFlow<String>("Dimanche Matin")
+    val currentPlaylistRawText = MutableStateFlow<String>("")
+
+    val playlistSectionExpanded = MutableStateFlow(false)
+    val expandedPlaylistNames = MutableStateFlow<Set<String>>(emptySet())
+    fun togglePlaylistSection() {
+        playlistSectionExpanded.value = !playlistSectionExpanded.value
+    }
+    fun togglePlaylistExpanded(name: String) {
+        val current = expandedPlaylistNames.value
+        expandedPlaylistNames.value = if (name in current) current - name else current + name
+    }
+
+    private val _playlistsRaw = MutableStateFlow<List<PlaylistWithSongs>>(emptyList())
+    val playlistsUi: StateFlow<List<PlaylistUi>> = combine(_playlistsRaw, _drawerItems) { raw, all ->
+        raw.map { p ->
+            PlaylistUi(
+                name = p.name,
+                songs = p.entries.map { e ->
+                    val item = all.find { it.path == e.path }
+                        ?: all.find { it.title.normalizeForSearch() == e.chant.normalizeForSearch() }
+                    PlaylistSongUi(entry = e, item = item)
+                }
+            )
+        }
+    }.stateIn(screenModelScope, SharingStarted.Lazily, emptyList())
+
+    private suspend fun refreshAllPlaylists() = withContext(Dispatchers.IO) {
+        try {
+            val folder = fileRepository.getAppPublicFolder()
+            val file = File(folder, playlistFilename)
+            if (!file.exists() || file.readText().isBlank()) {
+                _playlistsRaw.value = emptyList()
+                return@withContext
+            }
+            val data = jsonFormat.decodeFromString<PlaylistsFile>(file.readText())
+            _playlistsRaw.value = data.playlist.flatMap { map ->
+                map.map { (name, songs) -> PlaylistWithSongs(name, songs) }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    private val _activePlaylist = MutableStateFlow<List<ActivePlaylistSong>>(emptyList())
+    private val _activeFilePathFlow = MutableStateFlow("")
+
+    fun startPlaylist(songs: List<ActivePlaylistSong>): String? {
+        val valid = songs.filter { it.path.isNotBlank() }
+        _activePlaylist.value = valid
+
+        val first = valid.firstOrNull()
+        if (first != null) {
+            if (first.stanzas.isNotEmpty()) {
+                _stanza.value = first.stanzas.sorted().first()
+            } else {
+                _stanza.value = 1
+            }
+        }
+
+        return first?.path
+    }
+
+    fun clearActivePlaylist() {
+        _activePlaylist.value = emptyList()
+    }
+
+    private fun samePath(a: String, b: String): Boolean =
+        a.isNotBlank() && b.isNotBlank() && (a == b || a.endsWith(b) || b.endsWith(a))
+    val playlistStanzas: StateFlow<List<Int>> =
+        combine(_activePlaylist, _activeFilePathFlow, _nbStanzas) { active, path, nb ->
+            val entry = active.find { samePath(it.path, path) }
+            entry?.stanzas?.filter { it in 1..nb }?.distinct()?.sorted().orEmpty()
+        }.stateIn(screenModelScope, SharingStarted.Eagerly, emptyList())
+
+    val allowedStanzas: StateFlow<List<Int>> =
+        combine(playlistStanzas, _nbStanzas) { restricted, nb ->
+            if (restricted.isEmpty()) (1..nb).toList() else restricted
+        }.stateIn(screenModelScope, SharingStarted.Eagerly, emptyList())
+
+    fun nextAllowedStanza(current: Int): Int? = allowedStanzas.value.firstOrNull { it > current }
+    fun prevAllowedStanza(current: Int): Int? = allowedStanzas.value.lastOrNull { it < current }
+
+    private val jsonFormat = Json { prettyPrint = true; ignoreUnknownKeys = true }
+    suspend fun loadPlaylists() {
+        try {
+            val folder = fileRepository.getAppPublicFolder()
+            val file = File(folder, playlistFilename)
+
+            if (!file.exists() || file.readText().isNotBlank() == false) {
+                val defaultData = PlaylistsFile(
+                    playlist = listOf(
+                        mapOf(
+                            "Dimanche Matin" to listOf(
+                                PlaylistSongEntry(1, "ews77", "assets://ews-77.txt", emptyList()),
+                                PlaylistSongEntry(2, "ffpm77", "assets://ffpm-77.txt", listOf(1, 2, 3, 4)),
+                                PlaylistSongEntry(2, "ffpm78", "assets://ffpm-78.txt", listOf(2))
+                            )
+                        )
+                    )
+                )
+                file.writeText(jsonFormat.encodeToString(defaultData))
+            }
+
+            val jsonString = file.readText()
+            if (jsonString.isNotBlank()) {
+                val playlistsFile = jsonFormat.decodeFromString<PlaylistsFile>(jsonString)
+
+                val names = playlistsFile.playlist.flatMap { it.keys }
+                playlistNames.value = names
+                refreshAllPlaylists()
+
+                if (names.isNotEmpty()) {
+                    val currentSel = if (selectedPlaylist.value in names) selectedPlaylist.value else names.first()
+                    selectPlaylist(currentSel)
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    suspend fun selectPlaylist(name: String) {
+        selectedPlaylist.value = name
+        try {
+            val folder = fileRepository.getAppPublicFolder()
+            val file = File(folder, playlistFilename)
+            if (file.exists()) {
+                val playlistsFile = jsonFormat.decodeFromString<PlaylistsFile>(file.readText())
+                val playlistMap = playlistsFile.playlist.find { it.containsKey(name) }
+                val songs = playlistMap?.get(name) ?: emptyList()
+
+                currentPlaylistRawText.value = songs.joinToString("; ") { song ->
+                    val stanzasStr = if (song.stanzas.isNotEmpty()) song.stanzas.joinToString(",") else ""
+                    if (stanzasStr.isNotBlank()) "${song.chant}:$stanzasStr" else song.chant
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+    suspend fun createPlaylist(newName: String) {
+        try {
+            val folder = fileRepository.getAppPublicFolder()
+            val file = File(folder, playlistFilename)
+            val currentData = if (file.exists() && file.readText().isNotBlank()) {
+                jsonFormat.decodeFromString<PlaylistsFile>(file.readText())
+            } else {
+                PlaylistsFile(emptyList())
+            }
+
+            if (currentData.playlist.any { it.containsKey(newName) }) return
+
+            val updatedList = currentData.playlist + mapOf(newName to emptyList<PlaylistSongEntry>())
+            file.writeText(jsonFormat.encodeToString(PlaylistsFile(updatedList)))
+
+            loadPlaylists()
+            selectPlaylist(newName)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    fun deletePlaylist(playlistName: String) {
+        screenModelScope.launch(Dispatchers.IO) {
+            try {
+                val folder = fileRepository.getAppPublicFolder()
+                val file = File(folder, playlistFilename)
+
+                if (file.exists() && file.readText().isNotBlank()) {
+                    val currentData = jsonFormat.decodeFromString<PlaylistsFile>(file.readText())
+                    val updatedList = currentData.playlist.filterNot { it.containsKey(playlistName) }
+
+                    file.writeText(jsonFormat.encodeToString(PlaylistsFile(updatedList)))
+                    expandedPlaylistNames.value = expandedPlaylistNames.value - playlistName
+
+                    if (updatedList.isEmpty()) {
+                        playlistNames.value = emptyList()
+                        selectedPlaylist.value = ""
+                        currentPlaylistRawText.value = ""
+                        refreshAllPlaylists()
+                    } else {
+                        loadPlaylists()
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    suspend fun renamePlaylist(oldName: String, newName: String) {
+        try {
+            val folder = fileRepository.getAppPublicFolder()
+            val file = File(folder, playlistFilename)
+            if (!file.exists() || file.readText().isBlank()) return
+
+            val currentData = jsonFormat.decodeFromString<PlaylistsFile>(file.readText())
+            val updatedList = currentData.playlist.map { map ->
+                if (map.containsKey(oldName)) {
+                    mapOf(newName to (map[oldName] ?: emptyList()))
+                } else {
+                    map
+                }
+            }
+
+            file.writeText(jsonFormat.encodeToString(PlaylistsFile(updatedList)))
+            expandedPlaylistNames.value = expandedPlaylistNames.value
+                .map { if (it == oldName) newName else it }.toSet()
+            loadPlaylists()
+            selectPlaylist(newName)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    suspend fun savePlaylist(playlistName: String, rawText: String) {
+        try {
+
+            val entries = parseRawTextToEntries(rawText)
+            val songEntries = entries.mapIndexed { index, entry ->
+                val stanzas = parseVerses(entry.verseStr)?.toList() ?: emptyList()
+
+                val matchedItem = findMatchingSong(entry.query, drawerItems.value)
+
+                PlaylistSongEntry(
+                    id = index + 1,
+                    chant = entry.query,
+                    path = matchedItem?.path ?: "assets://${entry.query}.txt",
+                    stanzas = stanzas
+                )
+            }
+
+            val folder = fileRepository.getAppPublicFolder()
+            val file = File(folder, playlistFilename)
+            val currentData = if (file.exists() && file.readText().isNotBlank()) {
+                jsonFormat.decodeFromString<PlaylistsFile>(file.readText())
+            } else {
+                PlaylistsFile(emptyList())
+            }
+
+            val updatedList = currentData.playlist.map { map ->
+                if (map.containsKey(playlistName)) {
+                    mapOf(playlistName to songEntries)
+                } else {
+                    map
+                }
+            }
+
+            file.writeText(jsonFormat.encodeToString(PlaylistsFile(updatedList)))
+            refreshAllPlaylists()
+            currentPlaylistRawText.value = rawText
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    data class AddToPlaylistResult(val playlistName: String, val alreadyPresent: Boolean)
+
+    suspend fun addSongToPlaylist(
+        songTitle: String,
+        path: String,
+        stanzas: List<Int> = emptyList(),
+    ): AddToPlaylistResult? = withContext(Dispatchers.IO) {
+        try {
+            val folder = fileRepository.getAppPublicFolder()
+            val file = File(folder, playlistFilename)
+            val currentData = if (file.exists() && file.readText().isNotBlank()) {
+                jsonFormat.decodeFromString<PlaylistsFile>(file.readText())
+            } else {
+                PlaylistsFile(emptyList())
+            }
+
+            // CORRECTION : Utiliser la playlist actuellement sélectionnée au lieu de la dernière du fichier
+            val targetName = selectedPlaylist.value.ifBlank {
+                currentData.playlist.firstNotNullOfOrNull { it.keys.firstOrNull() } ?: "Ma playlist"
+            }
+
+            // Rechercher l'index de la playlist ciblée dans la liste
+            val mapIndex = currentData.playlist.indexOfFirst { it.containsKey(targetName) }
+            val songs = if (mapIndex != -1) {
+                currentData.playlist[mapIndex][targetName] ?: emptyList()
+            } else {
+                emptyList()
+            }
+
+            // Vérifier si le chant est déjà présent dans cette playlist
+            if (songs.any { it.path == path }) {
+                return@withContext AddToPlaylistResult(targetName, alreadyPresent = true)
+            }
+
+            val chantKey = drawerItems.value.find { it.path == path }?.title ?: songTitle
+
+            val newSongs = songs + PlaylistSongEntry(
+                id = songs.size + 1,
+                chant = chantKey,
+                path = path,
+                stanzas = stanzas
+            )
+
+            val updatedMap = mapOf(targetName to newSongs)
+            val updatedList = if (mapIndex >= 0) {
+                currentData.playlist.toMutableList().also { it[mapIndex] = updatedMap }
+            } else {
+                currentData.playlist.toMutableList() + updatedMap
+            }
+
+            file.writeText(jsonFormat.encodeToString(PlaylistsFile(updatedList)))
+            playlistNames.value = updatedList.flatMap { it.keys }
+            selectPlaylist(targetName)
+
+            refreshAllPlaylists()
+            AddToPlaylistResult(targetName, alreadyPresent = false)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
+    }
+
+    fun isSongInSelectedPlaylist(path: String): Boolean {
+        val currentName = selectedPlaylist.value
+        val pl = playlistsUi.value.find { it.name == currentName }
+        return pl?.songs?.any { it.entry.path == path || it.item?.path == path } == true
+    }
+
+    suspend fun removeSongFromPlaylist(playlistName: String, path: String) = withContext(Dispatchers.IO) {
+        try {
+            val folder = fileRepository.getAppPublicFolder()
+            val file = File(folder, playlistFilename)
+            if (!file.exists()) return@withContext
+            val currentData = jsonFormat.decodeFromString<PlaylistsFile>(file.readText())
+            val updatedList = currentData.playlist.map { map ->
+                if (map.containsKey(playlistName)) {
+                    val songs = map[playlistName] ?: emptyList()
+                    val filteredSongs = songs.filterNot { it.path == path }
+                    mapOf(playlistName to filteredSongs)
+                } else {
+                    map
+                }
+            }
+            file.writeText(jsonFormat.encodeToString(PlaylistsFile(updatedList)))
+            refreshAllPlaylists()
+            selectPlaylist(playlistName)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
     fun saveItToDisk(list: List<String>, name: String) {
         screenModelScope.launch {
             try {
@@ -347,6 +696,15 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun setFileContent(content: String?, path: String) {
         _fileContent.value = content
         _activeFilePath.value = path
+        _activeFilePathFlow.value = path
+
+        val active = _activePlaylist.value
+        val entry = active.find { samePath(it.path, path) }
+        if (entry != null && entry.stanzas.isNotEmpty()) {
+            _stanza.value = entry.stanzas.sorted().first()
+        } else if (_stanza.value == 0) {
+            _stanza.value = 1
+        }
     }
     fun toggleQRCodeVisibility() {
         _isQRCodeVisible.value = !_isQRCodeVisible.value
@@ -425,6 +783,38 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
     fun seekToTimestamp(micros: Long) {
         _mediaPlayer?.seekTo(micros / 1000)
+    }
+
+    fun getPlaylistItemByOffset(offset: Int): DrawerItem? {
+        val active = _activePlaylist.value
+        val all = _drawerItems.value
+        val items = if (active.isNotEmpty()) {
+            active.mapNotNull { s -> all.find { it.path == s.path } }
+        } else {
+            playlistItems.value
+        }
+        val currentPath = _activeFilePathFlow.value
+
+        if (items.isEmpty()) return null
+
+        val currentIndex = items.indexOfFirst { item ->
+            item.path == currentPath || (currentPath.isNotBlank() && (item.path.endsWith(currentPath) || currentPath.endsWith(item.path)))
+        }
+
+        return if (currentIndex != -1) {
+            val targetIndex = (currentIndex + offset).mod(items.size)
+            items[targetIndex]
+        } else {
+            items.firstOrNull()
+        }
+    }
+
+    fun getNextPlaylistItemPath(): String? {
+        return getPlaylistItemByOffset(1)?.path
+    }
+
+    fun getPrevPlaylistItemPath(): String? {
+        return getPlaylistItemByOffset(-1)?.path
     }
 
     private val _midiMarkersList = MutableStateFlow<List<MidiMarkers>>(emptyList())

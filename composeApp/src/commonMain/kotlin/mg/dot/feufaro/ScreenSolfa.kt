@@ -1,6 +1,7 @@
 package mg.dot.feufaro
 
 import SharedScreenModel
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -8,14 +9,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Code
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.PlaylistRemove
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -26,12 +26,14 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.solfa.ColorPrefixB
@@ -88,6 +90,16 @@ object ScreenSolfa : Screen {
         }
 
         val activeFilePath = sharedScreenModel.activeFilePath.value
+        val allowedStanzas by sharedScreenModel.allowedStanzas.collectAsState()
+        val playlistStanzas by sharedScreenModel.playlistStanzas.collectAsState()
+
+        LaunchedEffect(playlistStanzas, activeFilePath) {
+            if (playlistStanzas.isNotEmpty() && stanza !in playlistStanzas) {
+                sharedScreenModel.setStanza(playlistStanzas.first())
+                scrollState.scrollTo(0)
+            }
+        }
+
         val drawerItems by sharedScreenModel.drawerItems.collectAsState()
         val altFiles = remember(activeFilePath, drawerItems) {
             if (activeFilePath.isBlank()) {
@@ -149,37 +161,88 @@ object ScreenSolfa : Screen {
                                 }
                             )
                         }
-                        .pointerInput(stanza, nbStanzas) {
-                            var totalDragX = 0f
-                            detectHorizontalDragGestures(
-                                onDragStart = { totalDragX = 0f },
-                                onDragEnd = {
-                                    val currentStanza = stanza.toString().toIntOrNull() ?: 1
-                                    val threshold = 70f
+                        .pointerInput(stanza, allowedStanzas, activeFilePath) {
+                            awaitPointerEventScope {
+                                while (true) {
+                                    val event = awaitPointerEvent()
+                                    val pressed = event.changes.filter { it.pressed }
+                                    if (pressed.isEmpty()) continue
 
-                                    if (totalDragX < -threshold) {
-                                        // Droite -> Gauche
-                                        if (currentStanza < nbStanzas) {
-                                            sharedScreenModel.setStanza(currentStanza + 1)
-                                            coroutineScope.launch {
-                                                scrollState.animateScrollTo(0)
+                                    val isTwoFingers = pressed.size >= 2
+                                    val startX = if (isTwoFingers) (pressed[0].position.x + pressed[1].position.x) / 2f else pressed[0].position.x
+                                    val startY = if (isTwoFingers) (pressed[0].position.y + pressed[1].position.y) / 2f else pressed[0].position.y
+
+                                    var currentX = startX
+                                    var isHorizontalDrag = false
+
+                                    try {
+                                        if (isTwoFingers) pressed.forEach { it.consume() }
+
+                                        while (true) {
+                                            val moveEvent = awaitPointerEvent()
+                                            val movePressed = moveEvent.changes.filter { it.pressed }
+
+                                            if (isTwoFingers && movePressed.size < 2) break
+                                            if (!isTwoFingers && movePressed.size != 1) break
+
+                                            currentX = if (isTwoFingers) {
+                                                (movePressed[0].position.x + movePressed[1].position.x) / 2f
+                                            } else {
+                                                movePressed.first().position.x
+                                            }
+
+                                            val currentY = if (isTwoFingers) {
+                                                (movePressed[0].position.y + movePressed[1].position.y) / 2f
+                                            } else {
+                                                movePressed.first().position.y
+                                            }
+
+                                            val diffX = kotlin.math.abs(currentX - startX)
+                                            val diffY = kotlin.math.abs(currentY - startY)
+
+                                            if (diffX > 15f || diffY > 15f) {
+                                                if (diffX > diffY) {
+                                                    isHorizontalDrag = true
+                                                    if (isTwoFingers) movePressed.forEach { it.consume() }
+                                                    else movePressed.first().consume()
+                                                } else {
+                                                    break
+                                                }
                                             }
                                         }
-                                    } else if (totalDragX > threshold) {
-                                        // Gauche -> Droite
-                                        if (currentStanza > 1) {
-                                            sharedScreenModel.setStanza(currentStanza - 1)
-                                            coroutineScope.launch {
-                                                scrollState.animateScrollTo(0)
+                                    } catch (e: Exception) {}
+
+                                    if (isHorizontalDrag) {
+                                        val totalDragX = currentX - startX
+                                        val threshold = 70f
+
+                                        if (isTwoFingers) {
+                                            val path = when {
+                                                totalDragX < -threshold -> sharedScreenModel.getNextPlaylistItemPath()
+                                                totalDragX > threshold -> sharedScreenModel.getPrevPlaylistItemPath()
+                                                else -> null
+                                            }
+                                            if (!path.isNullOrBlank()) {
+                                                sharedScreenModel.reset()
+                                                solfaScreenModel.loadFromFile(path)
+                                            }
+                                        } else {
+                                            val currentStanza = stanza.toString().toIntOrNull() ?: 1
+                                            val target = when {
+                                                totalDragX < -threshold -> sharedScreenModel.nextAllowedStanza(currentStanza)
+                                                totalDragX > threshold -> sharedScreenModel.prevAllowedStanza(currentStanza)
+                                                else -> null
+                                            }
+                                            if (target != null) {
+                                                sharedScreenModel.setStanza(target)
+                                                coroutineScope.launch {
+                                                    scrollState.animateScrollTo(0)
+                                                }
                                             }
                                         }
                                     }
-                                },
-                                onHorizontalDrag = { change, dragAmount ->
-                                    change.consume()
-                                    totalDragX += dragAmount
                                 }
-                            )
+                            }
                         }
                         .onGloballyPositioned { coordinates ->
                             viewportHeight = coordinates.size.height
@@ -206,28 +269,134 @@ object ScreenSolfa : Screen {
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                    ) {
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth()
-                                //.windowInsetsPadding(WindowInsets.safeDrawing)
-                                .padding(start = 8.dp, end = 8.dp, top = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    val measureString: String by sharedScreenModel.measure.collectAsState()
+                    val songTitle: String by sharedScreenModel.songTitle.collectAsState()
+                    val songKey: String by sharedScreenModel.songKey.collectAsState()
+                    val favItems by sharedScreenModel.favItems.collectAsState()
+                    val isFavorite = favItems.any { it.path == activeFilePath }
+                    val isAndroid = remember { getPlatform().name.startsWith("Android") }
+
+                    var playlistMessage by remember { mutableStateOf<String?>(null) }
+                    LaunchedEffect(playlistMessage) {
+                        if (playlistMessage != null) {
+                            delay(2500)
+                            playlistMessage = null
+                        }
+                    }
+                        val selectedPlaylist by sharedScreenModel.selectedPlaylist.collectAsState()
+                        val playlistsUi by sharedScreenModel.playlistsUi.collectAsState()
+                        val isInPlaylist = remember(activeFilePath, selectedPlaylist, playlistsUi) {
+                            sharedScreenModel.isSongInSelectedPlaylist(activeFilePath)
+                        }
+
+                        val onFavorite = { sharedScreenModel.toFavorite(activeFilePath) }
+                        val onTogglePlaylist: () -> Unit = {
+                            coroutineScope.launch {
+                                if (isInPlaylist) {
+                                    sharedScreenModel.removeSongFromPlaylist(selectedPlaylist, activeFilePath)
+                                    playlistMessage = "Retiré de « $selectedPlaylist »"
+                                } else {
+                                    val r = sharedScreenModel.addSongToPlaylist(
+                                        songTitle = songTitle,
+                                        path = activeFilePath,
+                                    )
+                                    playlistMessage = when {
+                                        r == null -> "Erreur : ajout impossible"
+                                        r.alreadyPresent -> "Déjà dans « ${r.playlistName} »"
+                                        else -> "Ajouté à « ${r.playlistName} »"
+                                    }
+                                }
+                            }
+                        }
+
+                    if (isAndroid) {
+                        // ANDROID
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 8.dp, end = 8.dp, top = 8.dp)
                         ) {
-                            val measureString: String by sharedScreenModel.measure.collectAsState()
-                            val songTitle: String by sharedScreenModel.songTitle.collectAsState()
-                            val songKey: String by sharedScreenModel.songKey.collectAsState()
-                            Text(text = songTitle, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+                            val sTitlewStz = if(playlistStanzas.isNotEmpty()) "$songTitle: ${playlistStanzas.joinToString(", ")}" else songTitle
+                            Text(
+                                text = sTitlewStz,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(16.dp)
+                            ) {
+                                Text(
+                                    text = songKey,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    modifier = Modifier
+                                        .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.1f))
+                                        .padding(horizontal = 4.dp)
+                                )
+                                Text(text = measureString, style = MaterialTheme.typography.bodyLarge)
+                                Text(text = "Stanza: $stanza", style = MaterialTheme.typography.bodyLarge)
+                                Spacer(Modifier.weight(1f))
+                                SongActionButtons(
+                                    isFavorite = isFavorite,
+                                    isInPlaylist = isInPlaylist,
+                                    enabled = activeFilePath.isNotBlank(),
+                                    onFavorite = onFavorite,
+                                    onTogglePlaylist = onTogglePlaylist,
+                                    modifier = Modifier.padding(end = 44.dp)
+                                )
+                            }
+                        }
+                    } else {
+                        // DESKTOP
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 8.dp, end = 8.dp, top = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            val sTitlewStz = if(playlistStanzas.isNotEmpty()) "$songTitle: ${playlistStanzas.joinToString(", ")}" else songTitle
+                            Text(
+                                text = sTitlewStz,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
                             Text(
                                 text = songKey,
                                 style = MaterialTheme.typography.bodyLarge,
-                                modifier = Modifier.background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.1f))
+                                modifier = Modifier
+                                    .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.1f))
                                     .padding(horizontal = 4.dp)
                             )
                             Text(text = measureString, style = MaterialTheme.typography.bodyLarge)
                             Text(text = "Stanza: $stanza", style = MaterialTheme.typography.bodyLarge)
-                            //ScreenTranspose.Content()
+                            Spacer(Modifier.weight(1f))
+                            SongActionButtons(
+                                isFavorite = isFavorite,
+                                isInPlaylist = isInPlaylist,
+                                enabled = activeFilePath.isNotBlank(),
+                                onFavorite = onFavorite,
+                                onTogglePlaylist = onTogglePlaylist,
+                                modifier = Modifier.padding(end = 44.dp)
+                            )
                         }
+                    }
+
+                    playlistMessage?.let {
+                        Text(
+                            text = it,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(start = 8.dp, top = 2.dp)
+                        )
+                    }
                         LazyVerticalGridTUO(
                             gridTUOData,
                             gridWidthPx = gridWidthPx,
@@ -316,16 +485,32 @@ object ScreenSolfa : Screen {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             val nextLabel: String by sharedScreenModel.nextLabel.collectAsState()
+                            val prevLabel: String by sharedScreenModel.prevLabel.collectAsState()
 
-                            if (nextLabel.isNotBlank()) {
-                                MGButton(
-                                    onClick = {
-                                        solfaScreenModel.loadNextInPlaylist()
-                                    },
-                                    modifier = Modifier.height(40.dp)
-                                ) {
-                                    Text(nextLabel)
-                                }
+                            MGButton(
+                                onClick = {
+                                    val prevPath = sharedScreenModel.getPrevPlaylistItemPath()
+                                    if (!prevPath.isNullOrBlank()) {
+                                        sharedScreenModel.reset()
+                                        solfaScreenModel.loadFromFile(prevPath)
+                                    }
+                                },
+                                modifier = Modifier.height(40.dp)
+                            ) {
+                                Text(prevLabel)
+                            }
+
+                            MGButton(
+                                onClick = {
+                                    val nextPath = sharedScreenModel.getNextPlaylistItemPath()
+                                    if (!nextPath.isNullOrBlank()) {
+                                        sharedScreenModel.reset()
+                                        solfaScreenModel.loadFromFile(nextPath)
+                                    }
+                                },
+                                modifier = Modifier.height(40.dp)
+                            ) {
+                                Text(nextLabel)
                             }
                         }
                     }
@@ -334,6 +519,49 @@ object ScreenSolfa : Screen {
                     scrollState = scrollState,
                     modifier = Modifier.align(Alignment.CenterEnd)
                 ) {}
+            }
+        }
+    }
+
+    @Composable
+    private fun SongActionButtons(
+        isFavorite: Boolean,
+        isInPlaylist: Boolean,
+        enabled: Boolean,
+        onFavorite: () -> Unit,
+        onTogglePlaylist: () -> Unit,
+        modifier: Modifier = Modifier,
+    ) {
+        Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedIconButton(
+                onClick = onFavorite,
+                enabled = enabled,
+                modifier = Modifier.size(36.dp),
+                border = BorderStroke(
+                    1.dp,
+                    if (isFavorite) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+                )
+            ) {
+                Icon(
+                    imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                    contentDescription = if (isFavorite) "Retirer des favoris" else "Ajouter aux favoris",
+                    tint = if (isFavorite) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            OutlinedIconButton(
+                onClick = onTogglePlaylist,
+                enabled = enabled,
+                modifier = Modifier.size(36.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+            ) {
+                Icon(
+                    imageVector = if (isInPlaylist) Icons.Default.PlaylistRemove else Icons.AutoMirrored.Filled.PlaylistAdd,
+                    contentDescription = if (isInPlaylist) "Retirer de la playlist" else "Ajouter à la playlist",
+                    tint = if (isInPlaylist) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
             }
         }
     }

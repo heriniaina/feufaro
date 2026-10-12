@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.FeaturedPlayList
 import androidx.compose.material.icons.automirrored.filled.ListAlt
 import androidx.compose.material.icons.automirrored.filled.NoteAdd
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
@@ -25,12 +26,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import feufaro.composeapp.generated.resources.Res
 import feufaro.composeapp.generated.resources.icon
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import mg.dot.feufaro.data.ActivePlaylistSong
 import mg.dot.feufaro.data.DrawerItem
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.solfa.Solfa
@@ -48,6 +51,7 @@ fun SimpleDrawerContent(
     scope: CoroutineScope,
     onSongSelected: (String) -> Unit,
     onSettingsCheck: () -> Unit,
+    onPlaylistSreen: () -> Unit,
     onAboutCheck: () -> Unit,
 ) {
     var searchTxt by remember { mutableStateOf("") }
@@ -59,16 +63,40 @@ fun SimpleDrawerContent(
     val internalList by sharedScreenModel.internalItems.collectAsState()
     val externalList by sharedScreenModel.externalItems.collectAsState()
     val playList by sharedScreenModel.playlistItems.collectAsState()
+    val playlists by sharedScreenModel.playlistsUi.collectAsState()
     val favoList by sharedScreenModel.favItems.collectAsState()
     val listState = rememberLazyListState()
 
     var internalExpanded by remember { mutableStateOf(false) }
     var externalExpanded by remember { mutableStateOf(false) }
-    var playListExpanded by remember { mutableStateOf(false) }
     var favoriteExpanded by remember { mutableStateOf(false) }
-
+    val playListExpanded by sharedScreenModel.playlistSectionExpanded.collectAsState()
+    val expandedPlaylists by sharedScreenModel.expandedPlaylistNames.collectAsState()
+    var playlistToDelete by remember { mutableStateOf<String?>(null) }
     val editMode by sharedScreenModel.modeEditor.collectAsState()
     val chordView by sharedScreenModel.harmonyView.collectAsState()
+    playlistToDelete?.let { name ->
+        AlertDialog(
+            onDismissRequest = { playlistToDelete = null },
+            title = {
+                Text("Supprimer la playlist \"$name\" ?", fontWeight = FontWeight.Bold)
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        sharedScreenModel.deletePlaylist(name)
+                        playlistToDelete = null
+                    }
+                ) {
+                    Text("Supprimer", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { playlistToDelete = null }) { Text("Annuler") }
+            }
+        )
+    }
+
     ModalDrawerSheet(
         modifier = Modifier.width(300.dp)
     ) {
@@ -155,7 +183,7 @@ fun SimpleDrawerContent(
                         if (internalExpanded) {
                             items(internalList) { item ->
                                 val isSelected = item.path == activePath
-                                val onPlaylist = playList.contains(item)
+                                val onPlaylist = playlists.any { pl -> pl.songs.any { it.entry.path == item.path } }
                                 val isCurrentFavorite = favoList.contains(item)
 
                                 NavigationDrawerItem(
@@ -166,7 +194,9 @@ fun SimpleDrawerContent(
                                     badge = {
                                         IconButton(
                                             onClick = {
-                                                sharedScreenModel.toPlaylist(item.path)
+                                                scope.launch {
+                                                    sharedScreenModel.addSongToPlaylist(songTitle = item.title, path = item.path)
+                                                }
                                             },
                                             modifier = Modifier.size(32.dp)
                                         ) {
@@ -208,7 +238,7 @@ fun SimpleDrawerContent(
                         if (externalExpanded) {
                             items(externalList) { item ->
                                 val isSelected = item.path == activePath
-                                val onPlaylist = playList.contains(item)
+                                val onPlaylist = playlists.any { pl -> pl.songs.any { it.entry.path == item.path } }
 
                                 if (item.path != "") {
                                     NavigationDrawerItem(
@@ -219,7 +249,9 @@ fun SimpleDrawerContent(
                                         badge = {
                                             IconButton(
                                                 onClick = {
-                                                    sharedScreenModel.toPlaylist(item.path)
+                                                    scope.launch {
+                                                        sharedScreenModel.addSongToPlaylist(songTitle = item.title, path = item.path)
+                                                    }
                                                 },
                                                 modifier = Modifier.size(32.dp)
                                             ) {
@@ -254,62 +286,68 @@ fun SimpleDrawerContent(
                                 title = "Playlist",
                                 icon = Icons.AutoMirrored.Filled.PlaylistPlay,
                                 isExpanded = playListExpanded,
-                                onToggle = { playListExpanded = !playListExpanded },
-                                count = playList.size
+                                onToggle = { sharedScreenModel.togglePlaylistSection() },
+                                count = playlists.size
                             )
                         }
 
                         if (playListExpanded) {
-                            itemsIndexed(playList) { index, item ->
-                                if (item.path.isNotBlank()) {
-                                    val isSelected = item.path == activePath
+                            playlists.forEach { pl ->
+                                val isOpen = pl.name in expandedPlaylists
+                                val activeSongs = pl.songs.mapNotNull { s ->
+                                    s.item?.let { ActivePlaylistSong(path = it.path, stanzas = s.entry.stanzas) }
+                                }
 
-                                    NavigationDrawerItem(
-                                        icon = {
-                                            Text("♯", fontSize = 22.sp)
-                                        },
-                                        label = {
-                                            DrawerItemLabel(item)
-                                        },
-                                        badge = {
-                                            if (index > 0) {
-                                                IconButton(
-                                                    onClick = { sharedScreenModel.moveToTop(index) },
-                                                    modifier = Modifier.size(30.dp)
-                                                ) {
-                                                    Icon(
-                                                        imageVector = Icons.Default.VerticalAlignTop,
-                                                        contentDescription = "Btn align playlist drawer",
-                                                        modifier = Modifier.size(16.dp),
-                                                        tint = MaterialTheme.colorScheme.onSecondary
-                                                    )
+                                item(key = "pl_${pl.name}") {
+                                    DrawerPlaylistRow(
+                                        name = pl.name,
+                                        songCount = pl.songs.size,
+                                        expanded = isOpen,
+                                        onToggle = {
+                                            sharedScreenModel.togglePlaylistExpanded(pl.name)
+                                            scope.launch {
+                                                sharedScreenModel.selectPlaylist(pl.name)
+                                            }
+                                       },
+                                        onDelete = { playlistToDelete = pl.name },
+                                        onPlay = {
+                                            scope.launch {
+                                                sharedScreenModel.selectPlaylist(pl.name)
+                                                val firstPath = sharedScreenModel.startPlaylist(activeSongs)
+                                                if (firstPath != null) {
+                                                    scope.launch { drawerState.close() }
+                                                    sharedScreenModel.reset()
+                                                    solfaScreenModel.loadFromFile(firstPath)
+                                                    onSongSelected(midi)
                                                 }
                                             }
-                                            IconButton(
-                                                onClick = { sharedScreenModel.toPlaylist(item.path) },
-                                                modifier = Modifier.size(30.dp)
-                                            ) {
-                                                Icon(
-                                                    imageVector = Icons.Default.PlaylistRemove,
-                                                    contentDescription = "Btn remove playlist drawer",
-                                                    tint = if (isSelected) Color.LightGray else Color(0xFFFFD700)
-                                                )
-                                            }
-                                        },
-                                        selected = isSelected,
-                                        onClick = {
-                                            scope.launch { drawerState.close() }
-                                            sharedScreenModel.reset()
-                                            solfaScreenModel.loadFromFile(item.path)
-                                            onSongSelected(midi)
-                                        },
-                                        shape = RoundedCornerShape(5.dp),
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp),
-                                        colors = NavigationDrawerItemDefaults.colors(
-                                            selectedContainerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f),
-                                            selectedTextColor = MaterialTheme.colorScheme.onSecondary,
-                                        )
+                                        }
                                     )
+                                }
+
+                                if (isOpen) {
+                                    itemsIndexed(pl.songs, key = { index, _ -> "pls_${pl.name}_$index" }) { _, song ->
+                                        val di = song.item
+                                        DrawerPlaylistSongRow(
+                                            title = di?.title ?: song.entry.chant,
+                                            contentTitle = di?.contentTitle ?: "chant introuvable",
+                                            selected = di != null && di.path == activePath,
+                                            enabled = di != null,
+                                            stz = song.entry.stanzas,
+                                            onClick = {
+                                                if (di != null) {
+                                                    scope.launch {
+                                                        sharedScreenModel.selectPlaylist(pl.name)
+                                                        sharedScreenModel.startPlaylist(activeSongs)
+                                                        scope.launch { drawerState.close() }
+                                                        sharedScreenModel.reset()
+                                                        solfaScreenModel.loadFromFile(di.path)
+                                                        onSongSelected(midi)
+                                                    }
+                                                }
+                                            }
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -398,6 +436,19 @@ fun SimpleDrawerContent(
                         scope.launch { drawerState.close() }
                     }) {
                         Icon(Icons.Default.FolderOpen, contentDescription = "Btn to load custom file", tint = MaterialTheme.colorScheme.onSecondary)
+                    }
+                }
+
+                TooltipBox(
+                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                    tooltip = { PlainTooltip { Text("Gèrer la playlist") } },
+                    state = rememberTooltipState()
+                ) {
+                    IconButton(onClick = {
+                        onPlaylistSreen()
+                        scope.launch { drawerState.close() }
+                    }) {
+                        Icon(Icons.AutoMirrored.Default.FeaturedPlayList, contentDescription = "Btn to manage playlist", tint = MaterialTheme.colorScheme.onSecondary)
                     }
                 }
 
@@ -537,4 +588,114 @@ fun CustomSwitchItem(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
+}
+@Composable
+fun DrawerPlaylistRow(
+    name: String,
+    songCount: Int,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    onPlay: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    val rotation by animateFloatAsState(if (expanded) 180f else 0f)
+
+    Surface(
+        shape = RoundedCornerShape(5.dp),
+        color = Color.Transparent,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 2.dp)
+            .clickable(onClick = onToggle)
+    ) {
+        Row(
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .padding(start = 8.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Default.KeyboardArrowDown,
+                contentDescription = if (expanded) "Replier $name" else "Déplier $name",
+                modifier = Modifier.rotate(rotation).size(20.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.width(8.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = name,
+                    fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = if (songCount <= 1) "$songCount partition" else "$songCount partitions",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            IconButton(
+                onClick = onPlay,
+                enabled = songCount > 0,
+                modifier = Modifier.size(36.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.PlayArrow,
+                    contentDescription = "Lancer la playlist $name",
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            IconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = "Supprimer la playlist $name",
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun DrawerPlaylistSongRow(
+    title: String,
+    contentTitle: String,
+    selected: Boolean,
+    enabled: Boolean,
+    stz: List<Int>,
+    onClick: () -> Unit,
+) {
+    val verses = if(stz.isEmpty()) "" else ": ${stz.joinToString(", ")}"
+    NavigationDrawerItem(
+        icon = {
+            Text("♪", fontSize = 20.sp)
+        },
+        label = {
+            Column {
+                Text(
+                    text = "$title$verses",
+                    fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = contentTitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        },
+        selected = selected,
+        onClick = { if (enabled) onClick() },
+        shape = RoundedCornerShape(5.dp),
+        modifier = Modifier.padding(start = 28.dp, end = 12.dp, top = 2.dp, bottom = 2.dp),
+        colors = NavigationDrawerItemDefaults.colors(
+            selectedContainerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f),
+            selectedTextColor = MaterialTheme.colorScheme.onSecondary
+        )
+    )
 }

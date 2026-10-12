@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import mg.dot.feufaro.data.ActivePlaylistSong
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -73,6 +74,7 @@ fun MainScreenWithDrawer(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     var showSettingsDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
+    var showPlaylistDialog by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     val items by sharedScreenModel.drawerItems.collectAsState()
@@ -233,6 +235,9 @@ fun MainScreenWithDrawer(
             onSongSelected = { newSong ->
                 sharedScreenModel.loadNewSong("$midiFile")
             },
+            onPlaylistSreen = {
+                showPlaylistDialog = true
+            },
             onSettingsCheck = {
                 showSettingsDialog = true
             },
@@ -287,7 +292,77 @@ fun MainScreenWithDrawer(
         if (showAboutDialog) {
             AboutDialog(onDismiss = { showAboutDialog = false })
         }
-        val playlistPaths by sharedScreenModel.playlistItems.collectAsState()
+
+        LaunchedEffect(Unit) {
+            sharedScreenModel.loadPlaylists()
+        }
+
+        val playlistNames by sharedScreenModel.playlistNames.collectAsState()
+        val selectedPlaylist by sharedScreenModel.selectedPlaylist.collectAsState()
+        val currentPlaylistRawText by sharedScreenModel.currentPlaylistRawText.collectAsState()
+
+        if (showPlaylistDialog) {
+            PlaylistDialog(
+                playlistNames = playlistNames,
+                selectedPlaylist = selectedPlaylist,
+                onSelectPlaylist = { selected ->
+                    scope.launch { sharedScreenModel.selectPlaylist(selected) }
+                },
+                onNewPlaylist = { newName ->
+                    scope.launch { sharedScreenModel.createPlaylist(newName) }
+                },
+                onRenamePlaylist = { oldName, newName ->
+                    scope.launch { sharedScreenModel.renamePlaylist(oldName, newName) }
+                },
+                onDeletePlaylist = { playlistName ->
+                    scope.launch {
+                        sharedScreenModel.deletePlaylist(playlistName)
+                    }
+                },
+                initialRawText = currentPlaylistRawText,
+                drawerItems = items,
+                onAddFromLibrary = { },
+                onSave = { updatedRawText ->
+                    scope.launch {
+                        sharedScreenModel.savePlaylist(selectedPlaylist, updatedRawText)
+                        showPlaylistDialog = false
+                    }
+                },
+                onPlay = { updatedRawText ->
+                    scope.launch {
+                        sharedScreenModel.savePlaylist(selectedPlaylist, updatedRawText)
+                        sharedScreenModel.selectPlaylist(selectedPlaylist)
+
+                        val songs = parseRawTextToEntries(updatedRawText).mapNotNull { entry ->
+                            val song = findMatchingSong(entry.query, items) ?: return@mapNotNull null
+                            ActivePlaylistSong(
+                                path = song.path,
+                                stanzas = parseVerses(entry.verseStr)?.sorted() ?: emptyList()
+                            )
+                        }
+                        val firstPath = sharedScreenModel.startPlaylist(songs)
+
+                        showPlaylistDialog = false
+
+                        if (firstPath != null) {
+                            sharedScreenModel.reset()
+                            solfaScreenModel.loadFromFile(firstPath)
+                            sharedScreenModel.loadNewSong(midiFile)
+                        }
+                    }
+                },
+                onDismiss = { showPlaylistDialog = false }
+            )
+        }
+
+        val playlists by sharedScreenModel.playlistsUi.collectAsState()
+        val lastPlaylistPaths = remember(playlists) {
+            playlists.lastOrNull()
+                ?.songs
+                ?.flatMap { listOfNotNull(it.entry.path, it.item?.path) }
+                ?.toSet()
+                ?: emptySet()
+        }
         val favoritePaths by sharedScreenModel.favItems.collectAsState()
 
         val keyboardController = LocalSoftwareKeyboardController.current
@@ -1170,7 +1245,7 @@ fun MainScreenWithDrawer(
                                         }
                                         itemsIndexed(sortedSongs, key = { _, item -> item.path }) { index, item ->
                                             val isFavorite = favoritePaths.contains(item)
-                                            val onPlaylist = playlistPaths.contains(item)
+                                            val onPlaylist = item.path in lastPlaylistPaths
                                             val dismissState = rememberSwipeToDismissBoxState(
                                                 confirmValueChange = { dismissValue ->
                                                     if (dismissValue == SwipeToDismissBoxValue.StartToEnd || dismissValue == SwipeToDismissBoxValue.EndToStart) {
@@ -1224,12 +1299,16 @@ fun MainScreenWithDrawer(
                                                     supportingContent = { Text(item.contentTitle, maxLines = 1) },
                                                     trailingContent = {
                                                         IconButton(
-                                                            onClick = { sharedScreenModel.toPlaylist(item.path) },
+                                                            onClick = {
+                                                                scope.launch {
+                                                                    sharedScreenModel.addSongToPlaylist(songTitle = item.title, path = item.path)
+                                                                }
+                                                            },
                                                             modifier = Modifier.size(35.dp)
                                                         ) {
                                                             Icon(
                                                                 imageVector = Icons.AutoMirrored.Default.PlaylistAdd,
-                                                                contentDescription = "Btn add playlist",
+                                                                contentDescription = if (onPlaylist) "Déjà dans la playlist" else "Btn add playlist",
                                                                 tint = if (!onPlaylist) Color.LightGray else Color(
                                                                     0xFFFFD700
                                                                 )

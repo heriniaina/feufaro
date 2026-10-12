@@ -274,7 +274,13 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             val midiWriter = MidiWriterKotlin(fileRepository)
             midiWriter.process(pitches)
             midiWriter.save("whawyd3.mid")
-            sharedScreenModel.setStanza(1)
+            val allowed = sharedScreenModel.allowedStanzas.value
+            val currentStz = sharedScreenModel.stanza.value
+            if (currentStz !in allowed && allowed.isNotEmpty()) {
+                sharedScreenModel.setStanza(allowed.first())
+            } else if (currentStz == 0) {
+                sharedScreenModel.setStanza(1)
+            }
         }
     }
 
