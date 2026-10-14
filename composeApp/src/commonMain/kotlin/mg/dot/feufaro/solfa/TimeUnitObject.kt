@@ -1124,7 +1124,7 @@ fun LazyVerticalGridTUO(
                                                 selectedIndex = newIndex
                                                 selectedGridIndex = newIndex
                                                 val globalList = sharedScreenModel.tuoList.value
-                                                val nextTUO = globalList.getOrNull(newIndex)
+                                                val nextTUO = globalList.getOrNull(newIndex+1)
 
                                                 if (nextTUO != null) {
                                                     selectedTUO = nextTUO
