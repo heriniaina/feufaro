@@ -302,8 +302,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             val midiWriter = MidiWriterforEXport(fileRepository)
             val totalGridsInStanza = currentTuoList.size
 
-            var currentTickOffset = 0L
-            var currentGridOffset = 0
+            val initialBlankTicks = 60L // un noire
+            var currentTickOffset = initialBlankTicks
+            var currentGridOffset = (initialBlankTicks / 60).toInt()
 
             for (stanza in 1..nbStanzas) {
                 attachLyricsToPitches(tuoList = currentTuoList, stanzaNumber = stanza)
@@ -371,6 +372,15 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 3 to prefs.getInt("voice_instrument", 0),
                 4 to prefs.getInt("voice_instrument", 0),
             )
+            val voicesVols = prefs.getString("voices_volumes", "127,127,127,127")
+            val volumesArray = voicesVols.split(",")
+
+            val voiceVolumes = mapOf(
+                1 to (volumesArray.getOrNull(0)?.toFloatOrNull()?.toInt()?.coerceIn(0, 127) ?: 127),
+                2 to (volumesArray.getOrNull(1)?.toFloatOrNull()?.toInt()?.coerceIn(0, 127) ?: 127),
+                3 to (volumesArray.getOrNull(2)?.toFloatOrNull()?.toInt()?.coerceIn(0, 127) ?: 127),
+                4 to (volumesArray.getOrNull(3)?.toFloatOrNull()?.toInt()?.coerceIn(0, 127) ?: 127)
+            )
             val originalKey = sharedScreenModel.songKey.value
             val transposedKey = Transpose.transposeKey(baseKey = originalKey, interval = transpI)
             val initialSongBpm = meta["p"]?.toFloatOrNull() ?: bpm
@@ -380,6 +390,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 loopedMarkers,
                 initialBpm = initialSongBpm,
                 instruments,
+                voiceVolumes = voiceVolumes,
                 initialKey = transposedKey
             )
             midiWriter.save(outputPath)

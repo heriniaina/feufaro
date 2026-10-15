@@ -173,7 +173,9 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         markers: List<MidiMarkers> = emptyList(),
         initialBpm: Float = 120.0f,
         voiceInstruments: Map<Int, Int> = mapOf(1 to 0, 2 to 0, 3 to 0, 4 to 0),
-        initialKey: String = "C"
+        voiceVolumes: Map<Int, Int> = mapOf(1 to 127, 2 to 127, 3 to 127, 4 to 127),
+        initialKey: String = "C",
+        initialOffsetTicks: Long = 480L
     ) {
         val (effectivePitches, effectiveMarkers) = expandDaCapoAndSegno(pitches, markers)
         val lastTick = 0
@@ -184,7 +186,10 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         voiceInstruments.forEach { (voiceIndex, programNumber) ->
             setProgramChange(voiceNumber = voiceIndex, instrumentProgram = programNumber, tickPosition = 0L)
         }
-
+        voiceVolumes.forEach { (voiceIndex, volumeValue) ->
+            addControlChange(voiceNumber = voiceIndex, controller = 7, value = volumeValue, tickPosition = 0L)
+        }
+        var timeOffset = initialOffsetTicks
         val nuanceMap = mutableMapOf<Long, Int>()
         val fermataTicks = mutableSetOf<Long>()
         val textMetaMap = mutableMapOf<Long, MutableList<String>>()
@@ -253,7 +258,6 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
 
 
 
-        var timeOffset = 0L
         val holdDuration = 480L *3 // 480L:2noire *2:3noir *4:ronde
 
         if (pendingHairpinStartTick != null && pendingHairpinType != null) {
