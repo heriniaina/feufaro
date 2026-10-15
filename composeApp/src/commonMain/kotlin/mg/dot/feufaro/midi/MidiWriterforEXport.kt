@@ -68,6 +68,106 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         sequence.addControlChange(channel, ctrl, valByte, tickPosition)
     }
 
+//val dcGridIndex = (dcMarker.gridIndex ?: 0)+1
+    //val endRepeatGridIndex = (fineMarker?.gridIndex ?: dcGridIndex)+1
+    /**
+     * Déplie séquentiellement tous les sauts (D.C. et D.S. / DSFin) dans l'ordre chronologique.
+     */
+    fun expandDaCapoAndSegno(
+        initialPitches: List<MidiPitch>,
+        initialMarkers: List<MidiMarkers>
+    ): Pair<List<MidiPitch>, List<MidiMarkers>> {
+        val isDC = Regex("""D\.?C\.?""", RegexOption.IGNORE_CASE)
+        val isDS = Regex("""D\.?S\.?""", RegexOption.IGNORE_CASE)
+        val isFine = Regex("""\b(fine|fin|farany|end)\b""", RegexOption.IGNORE_CASE)
+
+        var currentPitches = initialPitches
+        var currentMarkers = initialMarkers
+
+        var maxIterations = 20
+
+        while (maxIterations > 0) {
+            maxIterations--
+
+            val sortedMarkers = currentMarkers.sortedBy { it.gridIndex ?: 0 }
+            val candidateJumpMarker = sortedMarkers.firstOrNull { m ->
+                m.marker.any { text ->
+                    val clean = text.trim()
+                    isDC.containsMatchIn(clean) || isDS.containsMatchIn(clean)
+                }
+            } ?: break
+
+            val candidateGridIdx = candidateJumpMarker.gridIndex ?: 0
+            val jumpGridIndex = candidateGridIdx + 1
+            val jumpRawTick = jumpGridIndex * 480L
+            val isDsJump = candidateJumpMarker.marker.any { text -> isDS.containsMatchIn(text.trim()) }
+
+            currentMarkers = currentMarkers.map { m ->
+                if (m === candidateJumpMarker || (m.gridIndex == candidateGridIdx && m.marker == candidateJumpMarker.marker)) {
+                    m.copy(marker = m.marker.map { text ->
+                        text.replace(Regex("""D\.?C\.?""", RegexOption.IGNORE_CASE), "")
+                            .replace(Regex("""D\.?S\.?""", RegexOption.IGNORE_CASE), "")
+                    })
+                } else {
+                    m
+                }
+            }
+
+            val startRepeatGridIndex = if (isDsJump) {
+                val segnoMarker = currentMarkers.lastOrNull { m ->
+                    (m.gridIndex ?: 0) <= jumpGridIndex && m.marker.any { it.contains("$") }
+                }
+                segnoMarker?.gridIndex ?: 0
+            } else {
+                0
+            }
+            val startRepeatRawTick = startRepeatGridIndex * 480L
+            val fineMarker = currentMarkers.firstOrNull { m ->
+                val gIdx = m.gridIndex ?: 0
+                gIdx >= startRepeatGridIndex && gIdx <= jumpGridIndex && m.marker.any { text -> isFine.containsMatchIn(text.trim()) }
+            }
+
+            val hasFine = fineMarker != null
+            val endRepeatGridIndex = (fineMarker?.gridIndex ?: candidateGridIdx)
+            val endRepeatRawTick = endRepeatGridIndex * 480L
+            val shiftGridIndex = jumpGridIndex - startRepeatGridIndex
+            val shiftInPitchTick: Int = shiftGridIndex * 60
+            val pitchesBeforeJump = currentPitches.filter { (it.tick * 8L) <= jumpRawTick }
+
+            val pitchesToRepeat = currentPitches.filter {
+                val raw = it.tick * 8L
+                raw >= startRepeatRawTick && raw <= endRepeatRawTick
+            }
+            val duplicatedPitches = pitchesToRepeat.map { pitch ->
+                pitch.copy(tick = pitch.tick + shiftInPitchTick)
+            }
+
+            val repeatDurationGridIndex = endRepeatGridIndex - startRepeatGridIndex
+            val durationShiftInPitchTick: Int = repeatDurationGridIndex * 60
+            val shiftedPitchesAfterJump = currentPitches.filter { (it.tick * 8L) > jumpRawTick }.map { pitch ->
+                pitch.copy(tick = pitch.tick + durationShiftInPitchTick)
+            }
+
+            currentPitches = pitchesBeforeJump + duplicatedPitches + shiftedPitchesAfterJump
+
+            val markersBeforeJump = currentMarkers.filter { (it.gridIndex ?: 0) <= jumpGridIndex }
+            val markersToRepeat = currentMarkers.filter {
+                val gIdx = it.gridIndex ?: 0
+                gIdx >= startRepeatGridIndex && gIdx <= endRepeatGridIndex
+            }
+            val duplicatedMarkers = markersToRepeat.map { m ->
+                m.copy(gridIndex = (m.gridIndex ?: 0) + shiftGridIndex)
+            }
+            val shiftedMarkersAfterJump = currentMarkers.filter { (it.gridIndex ?: 0) > jumpGridIndex }.map { m ->
+                m.copy(gridIndex = (m.gridIndex ?: 0) + repeatDurationGridIndex)
+            }
+
+            currentMarkers = markersBeforeJump + duplicatedMarkers + shiftedMarkersAfterJump
+        }
+
+        return Pair(currentPitches, currentMarkers)
+    }
+
     fun process(
         pitches: List<MidiPitch>,
         markers: List<MidiMarkers> = emptyList(),
@@ -75,6 +175,7 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         voiceInstruments: Map<Int, Int> = mapOf(1 to 0, 2 to 0, 3 to 0, 4 to 0),
         initialKey: String = "C"
     ) {
+        val (effectivePitches, effectiveMarkers) = expandDaCapoAndSegno(pitches, markers)
         val lastTick = 0
         nextTick.clear()
         // addMetaMessage(0x59, 4, 2, 2,0)
@@ -96,7 +197,7 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         val modulaRegex = Regex("""D(ô|o)?\s*dia\s*(C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B)""", RegexOption.IGNORE_CASE)
         val tempoRegex = Regex("""^(?:♩|P)\s*[:=]\s*(\d+)""", RegexOption.IGNORE_CASE)
 
-        markers.forEach { midiMarker ->
+        effectiveMarkers.forEach { midiMarker ->
             val gridIdx = (midiMarker.gridIndex ?: 0) * 480L
             midiMarker.marker.forEach { text ->
                 val cleanText = text.trim()
@@ -168,7 +269,7 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         val stepDelta = 20
         val processedHairpins = mutableSetOf<Long>()
 
-        val pitchesByTick = pitches.groupBy { (it.tick) * 8L }.toSortedMap()
+        val pitchesByTick = effectivePitches.groupBy { (it.tick) * 8L }.toSortedMap()
         pitchesByTick.forEach { (rawTick, eventsAtTick) ->
 
             /* Fermata CC*/
@@ -202,8 +303,7 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
                 baseVelocity = nuanceMap[rawTick] ?: Dynamic.MF.velocity
             }
 
-            val adjustedTick = rawTick/* + timeOffset*/
-
+            val adjustedTick = rawTick + timeOffset
 
 
             // hairpin
@@ -243,40 +343,35 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
                 }
             }
 
-
-            // Tempo Meta 0x51
             val pendingTempoTicks = tempoChangeMap.keys.filter { it <= rawTick }.sorted()
             pendingTempoTicks.forEach { tempoRawTick ->
                 val newBpm = tempoChangeMap[tempoRawTick] ?: initialBpm
-                val tempoAdjustedTick = tempoRawTick/* + timeOffset*/
+                val tempoAdjustedTick = tempoRawTick + timeOffset
 
                 setTempoMeta(newBpm, tempoAdjustedTick.toInt())
                 tempoChangeMap.remove(tempoRawTick)
             }
 
-            // Modulation Meta 0x59
             val pendingKeyTicks = keyChangeMap.keys.filter { it <= rawTick }.sorted()
             pendingKeyTicks.forEach { keyRawTick ->
                 val targetKey = keyChangeMap[keyRawTick] ?: initialKey
                 currentKey = targetKey
 
-                val keyAdjustedTick = keyRawTick/* + timeOffset*/
+                val keyAdjustedTick = keyRawTick + timeOffset
                 val keyIdx = Transpose.keyToNumber.indexOf(targetKey)
 
                 if (keyIdx != -1) {
                     val sf = Transpose.keyToArmature[keyIdx]
-                    val keyBytes = byteArrayOf(sf.toByte(), 0.toByte()) // 0 = Majeur
+                    val keyBytes = byteArrayOf(sf.toByte(), 0.toByte())
 
                     addMetaMessage(0x59, keyAdjustedTick.toInt(), 2, keyBytes)
                 }
                 keyChangeMap.remove(keyRawTick)
             }
 
-
-            /* Tetxe; marker */
             val pendingTextTicks = textMetaMap.keys.filter { it <= rawTick }.sorted()
             pendingTextTicks.forEach { textRawTick ->
-                val textAdjustedTick = textRawTick/* + timeOffset*/
+                val textAdjustedTick = textRawTick + timeOffset
 
                 textMetaMap[textRawTick]?.forEach { annotationText ->
                     addTextMeta(text = annotationText, tickPosition = textAdjustedTick, metaType = 0x06)
@@ -285,7 +380,6 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
             }
 
             eventsAtTick.forEach { noteEvent ->
-                // Note + transpose
                 val currentKeyIdx = Transpose.keyToNumber.indexOf(currentKey).coerceAtLeast(0)
                 val transpositionSemitones = currentKeyIdx - baseKeyIdx
 
@@ -303,7 +397,7 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         }
 
         tempoChangeMap.forEach { (tempoRawTick, bpm) ->
-            val tempoAdjustedTick = tempoRawTick/* + timeOffset*/
+            val tempoAdjustedTick = tempoRawTick + timeOffset
             setTempoMeta(bpm, tempoAdjustedTick.toInt())
         }
         tempoChangeMap.clear()
@@ -322,9 +416,6 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         }
         return -1
     }
-    /**
-     * (Type 0x01 = Text, 0x06 = Marker, 0x05 = Lyric).
-     */
     fun addTextMeta(text: String, tickPosition: Long, metaType: Int = 0x01) {
         val bytes = text.toByteArray(Charsets.UTF_8)
         addMetaMessage(

@@ -11,6 +11,7 @@ import mg.dot.feufaro.midi.MidiPitch
 import mg.dot.feufaro.midi.MidiWriterKotlin
 import mg.dot.feufaro.midi.MidiWriterforEXport
 import mg.dot.feufaro.provideSettings
+import mg.dot.feufaro.viewmodel.MidiMarkers
 import mg.dot.feufaro.viewmodel.PartitionMetadata
 import java.io.File
 import kotlin.math.min
@@ -261,8 +262,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             unparsedNote.forEach {
                 preloadN(it)
             }
+            val localAccumulator = mutableListOf<TimeUnitObject>()
             try {
-                val localAccumulator = mutableListOf<TimeUnitObject>()
                 withContext(Dispatchers.Main) {
                     sharedScreenModel.updateFullTUOList(emptyList())
                 }
@@ -270,6 +271,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             } catch (e: Exception) {
                 println("Erreur parseScope Solfa:150 : ${e.message} iter: ${TimeUnitObject.nbBlock}")
             }
+            attachLyricsToPitches(localAccumulator)
             val pitches = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
             val midiWriter = MidiWriterKotlin(fileRepository)
             midiWriter.process(pitches)
@@ -289,8 +291,79 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     fun generateMidiFile(bpm: Float, outputPath: String = "whawyd3.mid", transpI: Int = 0) {
         val parseScope = CoroutineScope(Dispatchers.Default)
         parseScope.launch {
-            val pitchesSorted = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
+            val nbStanzas = sharedScreenModel.nbStanzas.value.takeIf { it > 0 } ?: 1
+            val currentTuoList = sharedScreenModel.tuoList.value
+            val basePitches = pitches.filter { it.metaType != 0x05 }.map { it.copy() }
+            val baseMarkers = sharedScreenModel.getFullMarkers()
+
+            val loopedPitches = mutableListOf<MidiPitch>()
+            val loopedMarkers = mutableListOf<MidiMarkers>()
+
             val midiWriter = MidiWriterforEXport(fileRepository)
+            val totalGridsInStanza = currentTuoList.size
+
+            var currentTickOffset = 0L
+            var currentGridOffset = 0
+
+            for (stanza in 1..nbStanzas) {
+                attachLyricsToPitches(tuoList = currentTuoList, stanzaNumber = stanza)
+                val stanzaLyrics = pitches.filter { it.metaType == 0x05 }.map { it.copy() }
+
+                val stanzaPitches = basePitches.map { it.copy() } + stanzaLyrics
+
+                val (expandedPitches, expandedMarkers) = midiWriter.expandDaCapoAndSegno(stanzaPitches, baseMarkers)
+
+                expandedPitches.forEach { pitch ->
+                    loopedPitches.add(pitch.copy().apply {
+                        tick += currentTickOffset.toInt()
+                        metaBytes = metaBytes.copyOf()
+                    })
+                }
+
+                expandedMarkers.forEach { marker ->
+                    loopedMarkers.add(
+                        marker.copy(
+                            timestamp = marker.timestamp + currentTickOffset,
+                            gridIndex = (marker.gridIndex ?: 0) + currentGridOffset
+                        )
+                    )
+                }
+
+                val lastNoteGrid = expandedPitches
+                    .filter { it.metaType <= 0 && it.pitch.isNotEmpty() }
+                    .maxOfOrNull { it.tick / 60 }
+
+                val maxGridFromMarkers = expandedMarkers.maxOfOrNull { it.gridIndex ?: 0 }
+                val maxGridFromPitches = expandedPitches.maxOfOrNull { it.tick / 60 }
+                val maxStanzaGrid = maxOf(maxGridFromMarkers ?: 0, maxGridFromPitches ?: 0, totalGridsInStanza - 1)
+                val stanzaGridCount = maxStanzaGrid + 1
+
+                val totalGridWithGap = if (stanza < nbStanzas && lastNoteGrid != null) {
+                    val measureInt = sharedScreenModel.measureInt.value.takeIf { it > 0 } ?: 4
+                    val gapNoires = when (measureInt) {
+                        2, 4, 8, 10 -> 4
+                        3, 6, 9, 12 -> 3
+                        else -> 4
+                    }
+                    lastNoteGrid + gapNoires
+                } else {
+                    stanzaGridCount
+                }
+
+                val stanzaTickDuration = totalGridWithGap * 60L
+
+                currentGridOffset += totalGridWithGap
+                currentTickOffset += stanzaTickDuration
+            }
+
+            pitches.clear()
+            pitches.addAll(basePitches)
+            attachLyricsToPitches(
+                tuoList = currentTuoList,
+                stanzaNumber = sharedScreenModel.stanza.value.takeIf { it > 0 } ?: 1
+            )
+
+            val pitchesSorted = loopedPitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
 
             val instruments = mapOf(
                 1 to prefs.getInt("voice_instrument", 0),
@@ -301,9 +374,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             val originalKey = sharedScreenModel.songKey.value
             val transposedKey = Transpose.transposeKey(baseKey = originalKey, interval = transpI)
             val initialSongBpm = meta["p"]?.toFloatOrNull() ?: bpm
+
             midiWriter.process(
                 pitchesSorted,
-                sharedScreenModel.getFullMarkers(),
+                loopedMarkers,
                 initialBpm = initialSongBpm,
                 instruments,
                 initialKey = transposedKey
@@ -311,6 +385,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             midiWriter.save(outputPath)
         }
     }
+
     fun justBuild(sourceFile: String, sourceContent: String)  {
         currentFile = sourceFile
         val parseScope = CoroutineScope(Dispatchers.Default)
@@ -349,8 +424,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             unparsedNote.forEach {
                 preloadN(it)
             }
+            val localAccumulator = mutableListOf<TimeUnitObject>()
             try {
-                val localAccumulator = mutableListOf<TimeUnitObject>()
                 withContext(Dispatchers.Main) {
                     sharedScreenModel.updateFullTUOList(emptyList())
                 }
@@ -358,6 +433,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             } catch (e: Exception) {
                 println("Erreur parseScope Solfa:150 : ${e.message} iter: ${TimeUnitObject.nbBlock}")
             }
+            attachLyricsToPitches(localAccumulator)
             val pitches = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
             val midiWriter = MidiWriterKotlin(fileRepository)
             midiWriter.process(pitches)
@@ -2110,6 +2186,48 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val fallbackBpm = getBpmFromMeasure(meta["m"])
         val bpm = meta["p"]?.toFloatOrNull() ?: fallbackBpm
         sharedScreenModel.setBpmFlow(bpm)
+    }
+
+    private fun attachLyricsToPitches(
+        tuoList: List<TimeUnitObject> = sharedScreenModel.tuoList.value,
+        stanzaNumber: Int = sharedScreenModel.stanza.value.takeIf { it > 0 } ?: 1,
+        stepTicks: Int = 60,
+    ) {
+        pitches.removeAll { it.metaType == 0x05 }
+
+        val cleanRegex = Regex("(\\d+\\.)+")
+        val validTuos = if (tuoList.size > 1 && tuoList.first().pTemplate.template.isEmpty()) {
+            tuoList.drop(1)
+        } else {
+            tuoList
+        }
+        var lyricsAttachedCount = 0
+
+        validTuos.forEachIndexed { i, tuo ->
+            val calculatedTick = i * stepTicks
+
+            val rawLines = tuo.getSingleSyllable(stanzaNumber)
+            val cleanText = rawLines.firstOrNull()
+                ?.replace(cleanRegex, "")
+                ?.trim() ?: ""
+
+//            println("Voici ${tuo.lyricsAsMultiString(stanzaNumber)}")
+            if (cleanText.isNotBlank()) {
+                val bytes = cleanText.toByteArray(Charsets.UTF_8)
+                val lyricMeta = MidiPitch(
+                    voiceNumber = 1,
+                    tick = calculatedTick,
+                    metaType = 0x05,
+                    metaBytes = bytes,
+                    metaByteSize = bytes.size
+                )
+                pitches.add(lyricMeta)
+                lyricsAttachedCount++
+
+//                println(String.format("TUO #%-3d | Tick: %-5d | Syllable: [%s] -> ATTACHÉ",
+//                    i, calculatedTick, cleanText))
+            }
+        }
     }
 
     private fun loadN(voiceNumber: Int, line: String, templateComments: MutableList<String>) {

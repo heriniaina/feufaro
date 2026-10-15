@@ -532,7 +532,20 @@ actual class FMediaPlayer actual constructor(
         navigationJob = playerScope.launch(Dispatchers.Default) {
             sharedScreenModel.activeIndex.collect { currentIndex ->
 //                println("bpm:$targetBpm _ ${sequencer?.tempoInBPM}| Index en mémoire : $availableIndices")
-//                println("i $currentIndex  ")
+                //println("i $currentIndex  ${sequencer!!.tickPosition}")
+                if (currentIndex < 0) return@collect
+                val tick = currentIndex * 60L
+                val tuoList = sharedScreenModel.tuoList.value
+                val validTuos = if (tuoList.size > 1 && tuoList.first().pTemplate.template.isEmpty()) {
+                    tuoList.drop(1)
+                } else {
+                    tuoList
+                }
+                val currentTuo = validTuos.getOrNull(currentIndex)
+                val currentStanza = sharedScreenModel.stanza.value.coerceAtLeast(1)
+                val lyrics = currentTuo?.getSingleSyllable(currentStanza)?.joinToString(" ") ?: ""
+
+                println("Grille #%-3d | Tick: %-5d | Parole: [%s]".format(currentIndex, tick, lyrics))
 
                 if (sequencer?.isRunning == true) {
                     if (Math.abs(sequencer!!.tempoInBPM - targetBpm) > 0.1) {
