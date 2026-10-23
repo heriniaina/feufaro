@@ -348,7 +348,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         }
     }
 
-    suspend fun savePlaylist(playlistName: String, rawText: String) {
+    suspend fun savePlaylist(playlistName: String, rawText: String)= withContext(Dispatchers.IO) {
         try {
 
             val entries = parseRawTextToEntries(rawText)
@@ -373,15 +373,21 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
                 PlaylistsFile(emptyList())
             }
 
-            val updatedList = currentData.playlist.map { map ->
-                if (map.containsKey(playlistName)) {
-                    mapOf(playlistName to songEntries)
-                } else {
-                    map
+            val exists = currentData.playlist.any { it.containsKey(playlistName) }
+            val updatedList = if (exists) {
+                currentData.playlist.map { map ->
+                    if (map.containsKey(playlistName)) {
+                        mapOf(playlistName to songEntries)
+                    } else {
+                        map
+                    }
                 }
+            } else {
+                currentData.playlist + mapOf(playlistName to songEntries)
             }
 
             file.writeText(jsonFormat.encodeToString(PlaylistsFile(updatedList)))
+            playlistNames.value = updatedList.flatMap { it.keys }
             refreshAllPlaylists()
             currentPlaylistRawText.value = rawText
         } catch (e: Exception) {
@@ -596,6 +602,32 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         }
     }
 
+    suspend fun loadPlaylistFromQrCode(playlistName: String, rawText: String): Pair<Boolean, String?> = withContext(Dispatchers.IO) {
+        try {
+            val alreadyExists = playlistNames.value.any { it.equals(playlistName, ignoreCase = true) }
+
+            if (alreadyExists) {
+                return@withContext Pair(true, null)
+            }
+            savePlaylist(playlistName, rawText)
+
+            selectPlaylist(playlistName)
+
+            val songs = parseRawTextToEntries(rawText).mapNotNull { entry ->
+                val song = findMatchingSong(entry.query, drawerItems.value) ?: return@mapNotNull null
+                ActivePlaylistSong(
+                    path = song.path,
+                    stanzas = parseVerses(entry.verseStr)?.sorted() ?: emptyList()
+                )
+            }
+
+            val firstPath = startPlaylist(songs)
+            Pair(false, firstPath)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Pair(false, null)
+        }
+    }
     @OptIn(ExperimentalCoroutinesApi::class)
     val filteredSongs: StateFlow<List<DrawerItem>> = combine(drawerItems, searchTitle) { items, query ->
         if (query.isBlank()) {
@@ -614,6 +646,29 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
     private val _isQRCodeVisible = mutableStateOf(false)
     val isQRCodeVisible: State<Boolean> = _isQRCodeVisible
+
+    data class QRData(val playlistName: String? = null, val rawText: String? = null)
+
+    private val _qrData = mutableStateOf<QRData?>(null)
+    val qrData: State<QRData?> = _qrData
+
+    fun toggleQRCodeVisibility() {
+        _isQRCodeVisible.value = !_isQRCodeVisible.value
+        if (!_isQRCodeVisible.value) {
+            _qrData.value = null
+        }
+    }
+
+    fun showPlaylistQRCode(playlistName: String, rawText: String) {
+        _qrData.value = QRData(playlistName = playlistName, rawText = rawText)
+        _isQRCodeVisible.value = true
+        _showMidiCtrl.value = false
+    }
+
+    fun hideQRCode() {
+        _isQRCodeVisible.value = false
+        _qrData.value = null
+    }
 
     private val _sourceModeState = mutableStateOf(false)
     val sourceModeState: State<Boolean> = _sourceModeState
@@ -705,9 +760,6 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         } else if (_stanza.value == 0) {
             _stanza.value = 1
         }
-    }
-    fun toggleQRCodeVisibility() {
-        _isQRCodeVisible.value = !_isQRCodeVisible.value
     }
     fun toggleSourceMode() {
         _sourceModeState.value = !_sourceModeState.value

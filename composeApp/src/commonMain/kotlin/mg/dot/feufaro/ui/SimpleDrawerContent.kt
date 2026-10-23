@@ -33,8 +33,10 @@ import feufaro.composeapp.generated.resources.Res
 import feufaro.composeapp.generated.resources.icon
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import mg.dot.feufaro.DeepLinkHandler
 import mg.dot.feufaro.data.ActivePlaylistSong
 import mg.dot.feufaro.data.DrawerItem
+import mg.dot.feufaro.data.openQRCodeScanner
 import mg.dot.feufaro.getPlatform
 import mg.dot.feufaro.solfa.Solfa
 import mg.dot.feufaro.viewmodel.SolfaScreenModel
@@ -321,7 +323,15 @@ fun SimpleDrawerContent(
                                                     onSongSelected(midi)
                                                 }
                                             }
-                                        }
+                                        },
+                                        onShare = {
+                                            scope.launch {
+                                                sharedScreenModel.selectPlaylist(pl.name)
+                                                val rawText = sharedScreenModel.currentPlaylistRawText.value
+                                                sharedScreenModel.showPlaylistQRCode(pl.name, rawText)
+                                                drawerState.close()
+                                            }
+                                        },
                                     )
                                 }
 
@@ -436,6 +446,33 @@ fun SimpleDrawerContent(
                         scope.launch { drawerState.close() }
                     }) {
                         Icon(Icons.Default.FolderOpen, contentDescription = "Btn to load custom file", tint = MaterialTheme.colorScheme.onSecondary)
+                    }
+                }
+
+                if (getPlatform().name.contains("Android", ignoreCase = true)) {
+                    TooltipBox(
+                        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+                        tooltip = { PlainTooltip { Text("Scanner un QR Code") } },
+                        state = rememberTooltipState()
+                    ) {
+                        IconButton(onClick = {
+                            scope.launch {
+                                drawerState.close()
+                                openQRCodeScanner { scannedUri ->
+                                    if (scannedUri.startsWith("feufaro://")) {
+                                        scope.launch {
+                                            DeepLinkHandler.processDeeplinkData(
+                                                uriString = scannedUri,
+                                                sharedScreenModel = sharedScreenModel,
+                                                solfaScreenModel = solfaScreenModel
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }) {
+                            Icon(Icons.Default.QrCodeScanner, contentDescription = "Btn to scan QR code", tint = MaterialTheme.colorScheme.onSecondary)
+                        }
                     }
                 }
 
@@ -597,6 +634,7 @@ fun DrawerPlaylistRow(
     onToggle: () -> Unit,
     onPlay: () -> Unit,
     onDelete: () -> Unit,
+    onShare: () -> Unit,
 ) {
     val rotation by animateFloatAsState(if (expanded) 180f else 0f)
 
@@ -633,6 +671,14 @@ fun DrawerPlaylistRow(
                     text = if (songCount <= 1) "$songCount partition" else "$songCount partitions",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            IconButton(onClick = onShare, modifier = Modifier.size(36.dp)) {
+                Icon(
+                    imageVector = Icons.Default.QrCode2,
+                    contentDescription = "Partager la playlist $name",
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
                 )
             }
             IconButton(

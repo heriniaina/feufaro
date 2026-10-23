@@ -240,6 +240,7 @@ fun PlaylistDialog(
     onAddFromLibrary: () -> Unit = {},
     onSave: (rawText: String) -> Unit,
     onPlay: (rawText: String) -> Unit,
+    onShare: (playlistName: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var rawText by rememberSaveable(initialRawText) { mutableStateOf(initialRawText) }
@@ -404,17 +405,43 @@ fun PlaylistDialog(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
                     )
-                    OutlinedButton(
-                        onClick = { playlistToDelete = selectedPlaylist },
-                        modifier = Modifier.height(36.dp),
-                        shape = RoundedCornerShape(50),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.7f)),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                        contentPadding = PaddingValues(horizontal = 12.dp)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Supprimer", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                        OutlinedButton(
+                            onClick = {
+                                onSave(rawText)
+                                onDismiss()
+                                onShare(selectedPlaylist)
+                            },
+                            modifier = Modifier.height(36.dp),
+                            shape = RoundedCornerShape(50),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+                            contentPadding = PaddingValues(horizontal = 12.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.QrCode2,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text("Partager", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                        }
+
+                        OutlinedButton(
+                            onClick = { playlistToDelete = selectedPlaylist },
+                            modifier = Modifier.height(36.dp),
+                            shape = RoundedCornerShape(50),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.7f)),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                            contentPadding = PaddingValues(horizontal = 12.dp)
+                        ) {
+                            Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Supprimer", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }
@@ -439,7 +466,12 @@ fun PlaylistDialog(
                                 playlistToRename = selectedPlaylist
                                 renameText = selectedPlaylist
                             },
-                            onDelete = { playlistToDelete = selectedPlaylist }
+                            onDelete = { playlistToDelete = selectedPlaylist },
+                            onShare = {
+                                onSave(rawText)
+                                onDismiss()
+                                onShare(selectedPlaylist)
+                            }
                         )
                         PlaylistEditor(
                             isAndroid = true,
@@ -659,6 +691,7 @@ private fun PlaylistSelector(
     onNew: () -> Unit,
     onRename: () -> Unit,
     onDelete: () -> Unit,
+    onShare: () -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
     Box(modifier = Modifier.fillMaxWidth()) {
@@ -694,6 +727,20 @@ private fun PlaylistSelector(
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
+            }
+
+            OutlinedIconButton(
+                onClick = onShare,
+                modifier = Modifier.size(44.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+            ) {
+                Icon(
+                    Icons.Default.QrCode2,
+                    contentDescription = "Partager la playlist via QR Code",
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
             }
 
             OutlinedIconButton(

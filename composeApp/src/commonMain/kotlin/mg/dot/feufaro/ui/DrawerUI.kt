@@ -197,6 +197,7 @@ fun MainScreenWithDrawer(
     }
 
     val isQrVisible = sharedScreenModel.isQRCodeVisible.value
+    val qrData = sharedScreenModel.qrData.value
 
     val sharedInteractionSource = remember { MutableInteractionSource() }
 
@@ -216,6 +217,7 @@ fun MainScreenWithDrawer(
     }
     BackHandler(enabled = isQrVisible) {
         sharedScreenModel.toggleQRCodeVisibility()
+        sharedScreenModel.hideQRCode()
     }
     BackHandler(enabled = (!showMidiCtrl && isExpanded)) {
         sharedScreenModel.setExpandedFAB(!isExpanded)
@@ -349,6 +351,14 @@ fun MainScreenWithDrawer(
                             solfaScreenModel.loadFromFile(firstPath)
                             sharedScreenModel.loadNewSong(midiFile)
                         }
+                    }
+                },
+                onShare = {
+                    scope.launch {
+                        sharedScreenModel.selectPlaylist(selectedPlaylist)
+                        val rawText = sharedScreenModel.currentPlaylistRawText.value
+                        sharedScreenModel.showPlaylistQRCode(selectedPlaylist, rawText)
+                        drawerState.close()
                     }
                 },
                 onDismiss = { showPlaylistDialog = false }
@@ -1081,7 +1091,10 @@ fun MainScreenWithDrawer(
                             ) {
                                 QRDisplay(
                                     sharedScreenModel = sharedScreenModel,
-                                    fileRepository = solfaScreenModel.fileRepository
+                                    fileRepository = solfaScreenModel.fileRepository,
+                                    playlistName = qrData?.playlistName,
+                                    playlistRawText = qrData?.rawText,
+                                    onClose = { sharedScreenModel.hideQRCode() }
                                 )
                             }
 

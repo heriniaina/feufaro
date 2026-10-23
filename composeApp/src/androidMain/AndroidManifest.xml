@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
                      android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.CAMERA" />
     <application
         android:name=".AndroidApp"
         android:allowBackup="true"
@@ -26,9 +27,13 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="feufaro" android:host="song" />
+                <data android:scheme="feufaro" />
             </intent-filter>
         </activity>
+        <activity
+                android:name=".ui.QRScannerActivity"
+                android:exported="false"
+                android:theme="@android:style/Theme.Material.Light.NoActionBar" />
         <provider
                 android:name="androidx.core.content.FileProvider"
                 android:authorities="mg.dot.feufaro.fileprovider"

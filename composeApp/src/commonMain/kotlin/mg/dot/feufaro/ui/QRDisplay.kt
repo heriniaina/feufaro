@@ -37,31 +37,48 @@ import mg.dot.feufaro.solfa.ColorPrefixB
 import mg.dot.feufaro.solfa.ColorValue
 import org.jetbrains.compose.resources.painterResource
 import java.io.ByteArrayOutputStream
+import java.net.URLEncoder
 import java.util.zip.GZIPOutputStream
 import kotlin.io.encoding.Base64
 
 @Composable
-fun QRDisplay(sharedScreenModel: SharedScreenModel, fileRepository: FileRepository) {
-
+fun QRDisplay(
+    sharedScreenModel: SharedScreenModel,
+    fileRepository: FileRepository,
+    playlistName: String? = null,
+    playlistRawText: String? = null,
+    onClose: () -> Unit = { sharedScreenModel.toggleQRCodeVisibility() }
+) {
     val content by sharedScreenModel.fileContent
     val path by sharedScreenModel.activeFilePath
-    val fileName = path.substringAfterLast('/').substringAfterLast(':').replace(' ','_')
+    val fileName = path.substringAfterLast('/').substringAfterLast(':')
 
-    val qrCodeImage by produceState<ImageBitmap?>(initialValue = null, content, path) {
-        val expandedSource = expandInclusions(
-            content = content,
-            currentFilePath = path,
-            fileRepository = fileRepository
-        )
-        if(expandedSource.isNotEmpty()) {
+    val qrCodeImage by produceState<ImageBitmap?>(initialValue = null, content, path, playlistName, playlistRawText) {
+        if (!playlistName.isNullOrEmpty() && !playlistRawText.isNullOrEmpty()) {
             val bos = ByteArrayOutputStream()
-            GZIPOutputStream(bos).use { it.write(expandedSource.toByteArray(Charsets.UTF_8)) }
-            val compressedBytes = bos.toByteArray()
+            GZIPOutputStream(bos).use { it.write(playlistRawText.toByteArray(Charsets.UTF_8)) }
+            val compressedData = Base64.UrlSafe.encode(bos.toByteArray()).trim('=')
+            val encodedName = URLEncoder.encode(playlistName, "UTF-8")
 
-            val compressedData = Base64.UrlSafe.encode(compressedBytes).trim('=')
-
-            val uri = "feufaro://song?file=${compressedData}&name=$fileName"
+            val uri = "feufaro://playlist?name=${encodedName}&data=$compressedData"
             value = generateQRCode(uri, size = 1200)
+        } else {
+            val expandedSource = expandInclusions(
+                content = content,
+                currentFilePath = path,
+                fileRepository = fileRepository
+            )
+            if (expandedSource.isNotEmpty()) {
+                val bos = ByteArrayOutputStream()
+                GZIPOutputStream(bos).use { it.write(expandedSource.toByteArray(Charsets.UTF_8)) }
+                val compressedBytes = bos.toByteArray()
+
+                val compressedData = Base64.UrlSafe.encode(compressedBytes).trim('=')
+                val encodedFName = URLEncoder.encode(fileName, "UTF-8")
+
+                val uri = "feufaro://song?file=${compressedData}&name=$encodedFName"
+                value = generateQRCode(uri, size = 1200)
+            }
         }
     }
 
@@ -103,7 +120,7 @@ fun QRDisplay(sharedScreenModel: SharedScreenModel, fileRepository: FileReposito
 
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "Scanner ce QR Code",
+                        text = if (!playlistName.isNullOrEmpty()) "Playlist : $playlistName" else "Scanner ce QR Code",
                         style = MaterialTheme.typography.titleLarge.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 22.sp
@@ -170,7 +187,7 @@ fun QRDisplay(sharedScreenModel: SharedScreenModel, fileRepository: FileReposito
                     Spacer(modifier = Modifier.height(2.dp))
 
                     Text(
-                        text = "Partager et charger rapidement cette partition",
+                        text = if (!playlistName.isNullOrEmpty()) "Partager la playlist complète" else "Partager et charger rapidement cette partition",
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                             letterSpacing = 0.2.sp
