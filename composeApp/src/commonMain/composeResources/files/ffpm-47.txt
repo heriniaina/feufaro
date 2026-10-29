@@ -1,6 +1,6 @@
 M0:|c:C|m:4/4|h:WACHET AUF Philipp Nicolai 1556-1608|r:89889866488|a:Philipp Nicolai 1556-1608 Nad. M.J. Meeg 1851-1924|t:FFPM 47 Ry Ziona, mihainoa
 U0:z8:44 4444 88 z4/444 4444 88 z4/444 4444 ${DC}8z4/4 6244 8z4/4 6244 844 (44)8 z4/444 8z44 448 z4/444 4444 8
-N1:#m d,mssssls sdtdm'rdrs sdslmfrd ssfmr,d, ssfmr,d, rmf-m sltddm'rd sdslmfr,d,
+N1:#m d,mssssls sdtdm'rdrs sdslmfr,d, ssfmr,d, ssfmr,d, r,mf-m sltddm'rd sdslmfr,d,
 N2:#l, d3td4 tdrms3Fs 3d4ts, rdddtl rdddtd tddtd 3fl'fsfm mffmmrtd
 N3:#r msmfsmfm fs3dtdlt td4lsm smfsfm rmfssm sslss mffmldtd ddr'dTlfm
 N4:#s, d3rmdf,d rmfmdrmrs' fmmfl'rsd tdf,ssl tdlssd sm,r,-d, dfrlfs'sl dltdDrsd

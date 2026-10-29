@@ -2,6 +2,8 @@ import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.io.ByteArrayOutputStream
+import java.util.Properties
+import java.io.FileInputStream
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -115,9 +117,23 @@ compose.resources {
     publicResClass = true
 }
 android {
+val localProperties = Properties().apply {
+    val localPropertiesFile = File(rootDir, "local.properties")
+    if (localPropertiesFile.exists()) {
+        FileInputStream(localPropertiesFile).use { load(it) }
+    }
+}
     namespace = "mg.dot.feufaro"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
+    signingConfigs {
+        create("release") {
+            storeFile = file(localProperties.getProperty("signing.storeFile") ?: "fallback.jks")
+            storePassword = localProperties.getProperty("signing.storePassword")
+            keyAlias = localProperties.getProperty("signing.keyAlias")
+            keyPassword = localProperties.getProperty("signing.keyPassword")
+        }
+    }
     defaultConfig {
         applicationId = "mg.dot.feufaro"
         minSdk = libs.versions.android.minSdk.get().toInt()
@@ -137,6 +153,8 @@ android {
         getByName("release") {
             isMinifyEnabled = true
             isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
@@ -239,6 +257,97 @@ tasks.configureEach {
     if (name.startsWith("copyNonXmlValueResources") ||
         name.startsWith("generateComposeResClass")) {
         dependsOn(generateFilesIndex)
+    }
+}
+tasks.register("finalizeApk") {
+    dependsOn("assembleRelease")
+
+        val apkUnsignedDir = layout.buildDirectory.dir("outputs/apk/release").get().asFile
+        val buildToolsVersion = android.buildToolsVersion
+        val sdkDir = android.sdkDirectory
+
+        val alignmentTool = sdkDir.resolve("build-tools/$buildToolsVersion/zipalign").absolutePath
+        val apksignerTool = sdkDir.resolve("build-tools/$buildToolsVersion/apksigner").absolutePath
+        val adbTool = sdkDir.resolve("platform-tools/adb").absolutePath
+
+        val inputApk = File(apkUnsignedDir, "composeApp-release.apk")
+        val alignedApk = File(apkUnsignedDir, "app-release-aligned.apk")
+        val finalApk = File(apkUnsignedDir, "app-release-signed.apk")
+
+    doLast {
+        println("=== Début de la finalisation de l'APK (Alignement & Signature) ===")
+
+        if (!inputApk.exists()) {
+            println("Erreur : L'APK non signé est introuvable à l'emplacement : ${inputApk.absolutePath}")
+            return@doLast
+        }
+
+        // Étape 1 : Zipalign
+        println("1. Exécution de zipalign...")
+        val alignResult = exec {
+            commandLine(alignmentTool, "-f", "4", inputApk.absolutePath, alignedApk.absolutePath)
+        }
+
+        if (alignResult.exitValue != 0) {
+            println("Erreur lors de l'alignement zipalign.")
+            return@doLast
+        }
+        println("-> Zipalign réussi.")
+
+        // Étape 2 : Signature
+        println("2. Signature de l'APK...")
+        val releaseConfig = android.signingConfigs.getByName("release")
+        val storeFile = releaseConfig.storeFile?.absolutePath ?: ""
+        val storePassword = releaseConfig.storePassword ?: ""
+        val keyAlias = releaseConfig.keyAlias ?: ""
+        val keyPassword = releaseConfig.keyPassword ?: ""
+
+        val signResult = exec {
+            commandLine(
+                apksignerTool, "sign",
+                "--ks", storeFile,
+                "--ks-pass", "pass:$storePassword",
+                "--key-pass", "pass:$keyPassword",
+                "--ks-key-alias", keyAlias,
+                "--out", finalApk.absolutePath,
+                alignedApk.absolutePath
+            )
+        }
+
+        if (signResult.exitValue != 0) {
+            println("Erreur lors de la signature de l'APK.")
+            return@doLast
+        }
+        println("-> APK signé avec succès : ${finalApk.absolutePath}")
+
+        // Étape 3 : Vérification et installation via ADB
+        println("3. Vérification des appareils connectés...")
+        val stdout = ByteArrayOutputStream()
+        exec {
+            commandLine(adbTool, "devices")
+            standardOutput = stdout
+        }
+
+        val deviceOutput = stdout.toString()
+        // Analyse des lignes de la sortie 'adb devices' (on ignore l'en-tête et les lignes vides)
+        val connectedDevices = deviceOutput.lines()
+            .drop(1)
+            .filter { it.isNotBlank() && it.contains("device") && !it.contains("offline") }
+
+        if (connectedDevices.isNotEmpty()) {
+            println("-> Appareil(s) détecté(s). Installation de l'APK en cours...")
+            val installResult = exec {
+                commandLine(adbTool, "install", "-r", finalApk.absolutePath)
+            }
+            if (installResult.exitValue == 0) {
+                println("-> Application installée avec succès sur le téléphone !")
+            } else {
+                println("Avertissement : Échec de l'installation via adb.")
+            }
+        } else {
+            println("-> Aucun appareil connecté. Installation ignorée.")
+        }
+        println("=== Processus terminé ===")
     }
 }
 tasks.register<Copy>("exportLibs") {

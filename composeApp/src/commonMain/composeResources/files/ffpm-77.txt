@@ -1,5 +1,5 @@
 M0:|c:G|m:4/4|t:FFPM 77 Tonga indray re ny noely|h:William Stevenson ~1830-|a:J. Andrianaivoravelona Z. 1877-1961|r:8787D
-U0:zC:y 44(22)(22) 48/${<}y 4444 C/y 44(22)(22) 48/y 4444 C/y 42z11 22y 42z1122/y 4444 C/y 42z11 22y 42z11 22/y 4444 C
+U0:zC:y 44(22)(22) 48/${<}y ${=}4444 C/y 44(22)(22) 48/y 4444 C/y 42z11 22y 42z1122/y 4444 C/y 42z11 22y 42z11 22/y 4444 C
 N1:drmmmfslsm rmfrmdr drmmmfslsm sfmdmrd sfmm---rmff--- mrmlsFs mfss---fmff--- mrdmst,d
 N2:#s, ssddd-d-dd tdrtddt ssddd-d-dd trdsdtd mrdd---tdrr--- dtddtlt drmm---rdll--- llsdtss
 N3:mfssslmfms 6Fs mfssslmfms 4msfm z3s4z3s7 mr3 z3s4z3d4 ffmsrfm

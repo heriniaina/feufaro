@@ -1,6 +1,6 @@
 I0:ffpm-408-2.txt:^(U|N|M)
 M0:|c:Eb|m:3/4|t:FFPM 408 (1) Jehovah Ray mahari-po|r:8888|i:ROCKINGHAM|a:J.A. Houlder (1844-1932)|h:Edward Miller 1731-1807
-U0:z0:4(44)484848/4(44)4(44)4(44)4(4$Q4)/4(44)484(44)48/4(44)4(44)4(2z114)48
+U0:z8:4(44)484848/4(44)4(44)4(44)4(4$Q4)/4(44)484(44)48/4(44)4(44)4(2z114)48
 N1:dmfrdmslssd'-tl-ssfmmrrs-ltsd'mFsdf-mr-d(dr)mrd
 N2:dd-t,ddddd/dd-ddrmr-ddt,/t,r-rrt,d-dt,/s,l,t,dt,-d(d)--t,d
 N3:mslfmdmfm/mmfsltd's-ss-/st-Fssslls/sf-ssfml-sfm
