@@ -739,39 +739,6 @@ fun LazyVerticalGridTUO(
         val measures = remember(tuoList, gridColumnCount) {
             tuoList.drop(1).chunked(gridColumnCount)
         }
-        // Avant column affichage:
-        val metadataList = remember(tuoList) {
-            tuoList.drop(1).mapIndexedNotNull { globalIndex, oneTUO ->
-                val rawMarker = oneTUO.pTemplate.markerToString()
-                val hairPin = oneTUO.hasHairPin()
-                val markerList = sharedScreenModel.parseMarkers(rawMarker).toMutableList()
-                /*val finalMarker = when {
-                    hairPin != null && markerText.isBlank()    -> hairPin.toString()
-                    hairPin != null && markerText.isNotBlank() -> "${markerText.trim()}$hairPin"
-                    markerText.isNotBlank()                    -> markerText
-                    else                                       -> null
-                }*/
-                if (hairPin != null) {
-                    markerList.add(hairPin.toString())
-                }
-
-                if (markerList.isNotEmpty()) {
-                    val myTimestamp = sharedScreenModel.tuoTimestamps.value.getOrElse(globalIndex) { 0L }
-//                    println("MetaData[$globalIndex] marker='${markerList.joinToString(", ")}' hairpin=$hairPin")
-                    MidiMarkers(
-                        myTimestamp,
-                        globalIndex,
-                        oneTUO.pTemplate.template,
-                        oneTUO.pTemplate.lastCalledMarker,
-                        markerList,
-                        oneTUO.prevTUO?.pTemplate?.template ?: "",
-                        oneTUO.sep0,
-                        oneTUO.tuNotes.getOrNull(1).toString()
-                    )
-
-                } else null
-            }.distinctBy { it.gridIndex }
-        }
 
        val hairpinByEndBlock: Map<Int, HairpinRange> = remember(tuoList) {
             val map = mutableMapOf<Int, HairpinRange>()
@@ -798,14 +765,6 @@ fun LazyVerticalGridTUO(
             map
         }
 
-
-    // Envoyer les données au ViewModel une seule fois
-    LaunchedEffect(metadataList) {
-        if (metadataList.isNotEmpty()) {
-            println("Mise à jour MidiData avec ${metadataList.size}")
-            sharedScreenModel.updateAndFinalizeMidiData(metadataList)
-        }
-    }
     LaunchedEffect(measures, sharedScreenModel.stanza.value) {
         sharedScreenModel.updateSyllablesFromList(
             measures = measures,

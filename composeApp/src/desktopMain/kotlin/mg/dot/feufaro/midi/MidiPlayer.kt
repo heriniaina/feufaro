@@ -64,8 +64,7 @@ actual class FMediaPlayer actual constructor(
         val tempoType: String = "",
         val endGridForTempo: Int = -1,
         val targetTempoMultiplier: Float = 0.6f,
-        val newBpm: Float? = null,
-        val newKey: String? = null
+        val newBpm: Float? = null
 
     )
     private val navigationSteps = mutableListOf<NavigationStep>()
@@ -243,7 +242,6 @@ actual class FMediaPlayer actual constructor(
         var lastFactor = Dynamic.ZERO.factor
         val ritRegex = Regex("""rit\.?|ritard\.?|ritenuto\.?|ritardando""", RegexOption.IGNORE_CASE)
         val rallRegex = Regex("""rall\.?|rallent\.?|rallentando""", RegexOption.IGNORE_CASE)
-        val modulaRegex = Regex("""D(ô|o)?\s*dia\s*(C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B)""", RegexOption.IGNORE_CASE)
         val tempoRegex = Regex("""^(?:♩|P)\s*[:=]\s*(\d+)""", RegexOption.IGNORE_CASE)
 
         metadataList.forEach { midiMarker ->
@@ -284,20 +282,6 @@ actual class FMediaPlayer actual constructor(
                         )
                         println("Changement de BPM mémorisé à la grille $currentIndex -> $bpmVal BPM")
                     }
-                }
-
-                // ModulationDo dia C
-                val modMatch = modulaRegex.find(mTrim)
-                if (modMatch != null) {
-                    val targetKey = modMatch.groupValues[2]
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker = mTrim,
-                            gridIndex = currentIndex,
-                            newKey = targetKey
-                        )
-                    )
-                    println("Modulation mémorisée à la grille $currentIndex -> $targetKey")
                 }
 
                 when {
@@ -545,7 +529,7 @@ actual class FMediaPlayer actual constructor(
                 val currentStanza = sharedScreenModel.stanza.value.coerceAtLeast(1)
                 val lyrics = currentTuo?.getSingleSyllable(currentStanza)?.joinToString(" ") ?: ""
 
-                println("Grille #%-3d | Tick: %-5d | Parole: [%s]".format(currentIndex, tick, lyrics))
+                //println("Grille #%-3d | Tick: %-5d | Parole: [%s]".format(currentIndex, tick, lyrics))
 
                 if (sequencer?.isRunning == true) {
                     if (Math.abs(sequencer!!.tempoInBPM - targetBpm) > 0.1) {
@@ -558,7 +542,7 @@ actual class FMediaPlayer actual constructor(
                     }.sortedBy { step ->
                         when {
                             step.isHold -> 0
-                            step.newBpm != null || step.newKey != null || step.isFin -> 1
+                            step.newBpm != null || step.isFin -> 1
                             step.isTempoChange || step.hairPin != null || step.dynamic != null -> 2
                             else -> 3
                         }
@@ -576,31 +560,6 @@ actual class FMediaPlayer actual constructor(
                                 sharedScreenModel.setBpmFlow(step.newBpm)
                             }
 
-                            // Modulation
-                            step.newKey != null -> {
-                                //println("Exécution modulation vers tonalité ${step.newKey} à la grille $currentIndex")
-                                val baseKeyIdx = Transpose.keyToNumber.indexOf("C").coerceAtLeast(0)
-                                val targetKeyIdx = Transpose.keyToNumber.indexOf(step.newKey).coerceAtLeast(0)
-                                val semitonesShift = targetKeyIdx - baseKeyIdx
-
-                                val pitchBendValue = (8192 + (semitonesShift * 2048)).coerceIn(0, 16383)
-
-                                try {
-                                    val synth = synthetizer
-                                    if (synth != null) {
-                                        val channels = synth.channels
-                                        if (channels != null) {
-                                            val count = if (channels.size < 4) channels.size else 4
-                                            for (i in 0 until count) {
-                                                val channel: MidiChannel? = channels[i]
-                                                channel?.setPitchBend(pitchBendValue)
-                                            }
-                                        }
-                                    }
-                                } catch (e: Exception) {
-                                    e.printStackTrace()
-                                }
-                            }
                             step.isFin -> {
                                 if(step.finActive) {
                                     step.alreadyDone = true

@@ -274,7 +274,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             attachLyricsToPitches(localAccumulator)
             val pitches = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
             val midiWriter = MidiWriterKotlin(fileRepository)
-            midiWriter.process(pitches)
+            val markers = finalizeMarkers(localAccumulator, sharedScreenModel)
+            val originalKey = sharedScreenModel.songKey.value.ifEmpty { meta["C"] ?: "C" }
+
+            midiWriter.process(pitches, markers, originalKey)
             midiWriter.save("whawyd3.mid")
             val allowed = sharedScreenModel.allowedStanzas.value
             val currentStz = sharedScreenModel.stanza.value
@@ -447,7 +450,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             attachLyricsToPitches(localAccumulator)
             val pitches = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
             val midiWriter = MidiWriterKotlin(fileRepository)
-            midiWriter.process(pitches)
+            val markers = sharedScreenModel.getFullMarkers()
+            val originalKey = sharedScreenModel.songKey.value.ifEmpty { meta["C"] ?: "C" }
+
+            midiWriter.process(pitches, markers, originalKey)
             midiWriter.save("whawyd3.mid")
         }
     }
@@ -3191,4 +3197,32 @@ private fun getBpmFromMeasure(measure: String?): Float {
 
         else -> 120.0f
     }
+}
+
+private fun finalizeMarkers(listTuos: List<TimeUnitObject>, sharedScreenModel: SharedScreenModel): List<MidiMarkers> {
+    val rawMarkers = listTuos.drop(1).mapIndexedNotNull { globalIndex, oneTUO ->
+        val rawMarker = oneTUO.pTemplate.markerToString()
+        val hairPin = oneTUO.hasHairPin()
+        val markerList = sharedScreenModel.parseMarkers(rawMarker).toMutableList()
+        if (hairPin != null) {
+            markerList.add(hairPin.toString())
+        }
+
+        if (markerList.isNotEmpty()) {
+            val myTimestamp = sharedScreenModel.tuoTimestamps.value.getOrElse(globalIndex) { 0L }
+            MidiMarkers(
+                timestamp = myTimestamp,
+                gridIndex = globalIndex,
+                template = oneTUO.pTemplate.template,
+                lastCallerMarker = oneTUO.pTemplate.lastCalledMarker,
+                marker = markerList,
+                noteBefore = oneTUO.prevTUO?.pTemplate?.template ?: "",
+                separat = oneTUO.sep0,
+                note = oneTUO.tuNotes.getOrNull(1).toString()
+            )
+        } else null
+    }.distinctBy { it.gridIndex }
+
+    sharedScreenModel.updateAndFinalizeMidiData(rawMarkers)
+    return sharedScreenModel.getFullMarkers()
 }

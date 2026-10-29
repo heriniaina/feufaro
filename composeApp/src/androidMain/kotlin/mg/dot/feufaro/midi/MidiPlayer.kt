@@ -175,8 +175,7 @@ actual class FMediaPlayer actual constructor(
         val tempoType: String = "",
         val endGridForTempo: Int = -1,
         val targetTempoMultiplier: Float = 0.6f,
-        val newBpm: Float? = null,
-        val newKey: String? = null
+        val newBpm: Float? = null
     )
     private val navigationSteps = mutableListOf<NavigationStep>()
     private val prefs: Settings = provideSettings()
@@ -573,7 +572,6 @@ actual class FMediaPlayer actual constructor(
         val dcG       = Regex("""D\.?C\.?_GROUP_PART""")*/
         val finReg    = Regex("""(fine|fin|farany|end)""", RegexOption.IGNORE_CASE)
 
-        val modulaRegex = Regex("""D(ô|o)?\s*dia\s*(C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B)""", RegexOption.IGNORE_CASE)
         val tempoRegex = Regex("""^(?:♩|P)\s*[:=]\s*(\d+)""", RegexOption.IGNORE_CASE)
         metadataList.forEach { midiMarker ->
             val ci        = midiMarker.gridIndex ?: 0
@@ -609,20 +607,6 @@ actual class FMediaPlayer actual constructor(
                         )
                         println("Changement de BPM mémorisé à la grille $ci -> $bpmVal BPM")
                     }
-                }
-
-                // Modulation Do dia ..
-                val modMatch = modulaRegex.find(mTrim)
-                if (modMatch != null) {
-                    val targetKey = modMatch.groupValues[2]
-                    navigationSteps.add(
-                        NavigationStep(
-                            marker = mTrim,
-                            gridIndex = ci,
-                            newKey = targetKey
-                        )
-                    )
-                    println("Modulation mémorisée à la grille $ci -> $targetKey")
                 }
 
                 when {
@@ -769,7 +753,7 @@ actual class FMediaPlayer actual constructor(
                 }.sortedBy { step ->
                     when {
                         step.isHold -> 0
-                        step.newBpm != null || step.newKey != null || step.isFarany -> 1
+                        step.newBpm != null || step.isFarany -> 1
                         step.isTempoChange || step.hairPin != null || step.dynamic != null -> 2
                         else -> 3
                     }
@@ -787,13 +771,6 @@ actual class FMediaPlayer actual constructor(
                                 sharedScreenModel.setBpmFlow(step.newBpm)
                                 setTempo(step.newBpm)
                             }
-                        }
-
-                        // Modulation
-                        step.newKey != null -> {
-                            val baseKeyIdx = Transpose.keyToNumber.indexOf("C").coerceAtLeast(0)
-                            val targetKeyIdx = Transpose.keyToNumber.indexOf(step.newKey).coerceAtLeast(0)
-                            transpositionSemitones = targetKeyIdx - baseKeyIdx
                         }
 
                         // ── Point d'orgue ─────────────────────
