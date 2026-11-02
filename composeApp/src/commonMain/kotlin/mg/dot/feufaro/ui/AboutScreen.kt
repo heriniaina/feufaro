@@ -50,8 +50,8 @@ fun AboutDialog(onDismiss: () -> Unit) {
     val appVersion = rememberAppVersion()
     val uriHandler = LocalUriHandler.current
     val developers = listOf(
+        "RAKOTOARIMALALA Hasinjato Mickaël" to "https://github.com/Hasinjato",
         "RANDIMBISOA Mahefa"                to "https://github.com/DotMG",
-        "RAKOTOARIMALALA Hasinjato M."      to "https://github.com/Hasinjato",
         "RAMANAHADRAY Tsinjo Anjaratahina"  to "https://github.com/Tiji-Tahina"
     )
 
