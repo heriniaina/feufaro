@@ -42,4 +42,6 @@ actual class SaveSettings actual constructor() {
             state.y
         )
     }
+
+    actual fun setScreenOrientation(key: String) { }
 }

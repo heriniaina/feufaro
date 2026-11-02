@@ -4,6 +4,7 @@ import SharedScreenModel
 import android.Manifest
 import android.app.ComponentCaller
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -32,6 +33,16 @@ class MainActivity : ComponentActivity() {
     private val solfaScreenModel: SolfaScreenModel by inject()
     private var lastBackTime = 0L
     override fun onCreate(savedInstanceState: Bundle?) {
+        ActivityProvider.currentActivity = this
+
+        val prefs = provideSettings()
+        val rotationMode = prefs.getString("screen_rotation_mode", "LANDSCAPE")
+        requestedOrientation = when (rotationMode) {
+            "PORTRAIT" -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            "AUTO" -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            else -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+        }
+
         ActivityCompat.requestPermissions(
             this,
             arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
@@ -88,6 +99,14 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (ActivityProvider.currentActivity == this) {
+            ActivityProvider.currentActivity = null
+        }
+    }
+
     fun updateSystemBarsVisibility(isFullScreen: Boolean) {
         val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
 

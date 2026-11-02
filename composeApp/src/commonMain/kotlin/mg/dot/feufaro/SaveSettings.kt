@@ -15,4 +15,5 @@ expect class SaveSettings() {
 
     fun loadWindowState(): WindowState
     fun saveWindowState(state: WindowState)
+    fun setScreenOrientation(key: String)
 }
