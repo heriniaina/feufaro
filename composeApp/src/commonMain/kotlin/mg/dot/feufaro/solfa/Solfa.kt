@@ -2893,6 +2893,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         for (i in refrainBeginsAt..refrainMax) {
             L[i].setLyrics(stanzaNumber, L[i].getLyrics(1))
             L[i].copyAlternativeLyrics(1, stanzaNumber)
+            L[i].copyLitany(1, stanzaNumber)
         }
     }
 

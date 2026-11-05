@@ -143,6 +143,11 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
     }
     fun isLitany(): Boolean = pTemplate.hasMarker($$"${L}")
 
+    fun litanyText(stanzaNumber: Int): String? {
+        if (!isLitany()) return null
+        return lyrics.firstNotNullOfOrNull { it.getLitany(stanzaNumber) }?.takeIf { it.isNotBlank() }
+    }
+
     fun addLyrics(lyricsIn: POneStanzaLyrics) {
         lyrics.add(lyricsIn)
     }
@@ -812,6 +817,17 @@ fun LazyVerticalGridTUO(
         }
     }
 
+    val litanyLabels: Map<Int, Pair<String, String>> = remember(tuoList, currentStanza) {
+        val map = LinkedHashMap<Int, Pair<String, String>>()
+        tuoList.drop(1).forEach { litanyTuo ->
+            val text = litanyTuo.litanyText(currentStanza)
+            if (text != null) {
+                map[litanyTuo.numBlock] = "⋆".repeat(map.size + 1) to text.trim()
+            }
+        }
+        map
+    }
+
     if (!isLayoutReady) {
         Box(
             modifier = Modifier
@@ -1114,7 +1130,7 @@ fun LazyVerticalGridTUO(
                                         )
                                     }
                                 }
-                                }
+                            }
                                 if (showTooltipWarn) {
                                     TooltipBox(
                                         state = tooltipState,
@@ -1135,11 +1151,20 @@ fun LazyVerticalGridTUO(
                         }
                     }
 
-                    val allTemps = measureTUOs.map { it.getSingleSyllable(currentStanza) }
-                    val maxLines = allTemps.maxOfOrNull { it.size } ?: 0
-
 
                     val textMeasurer = rememberTextMeasurer()
+                    val litanyStyle = MaterialTheme.typography.titleMedium
+                    val litanyMaxWidthPx = with(density) { ((gridWidthDp / gridColumnCount) - 4.dp).toPx() }
+                    val allTemps = measureTUOs.map { oneTUO ->
+                        val litany = litanyLabels[oneTUO.numBlock]
+                        if (litany != null) {
+                            listOf(fitLitanyLabel(litany.first, litany.second, textMeasurer, litanyStyle, litanyMaxWidthPx))
+                        } else {
+                            oneTUO.getSingleSyllable(currentStanza)
+                        }
+                    }
+                    val maxLines = allTemps.maxOfOrNull { it.size } ?: 0
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Start
@@ -1188,6 +1213,7 @@ fun LazyVerticalGridTUO(
                                         overflow = TextOverflow.Visible,
                                         style = TextStyle(
                                             color = when {
+                                                litanyLabels.containsKey(measureTUOs[syls_i].numBlock) -> MaterialTheme.colorScheme.onBackground.copy(0.7f)
                                                 (isTooLong) -> MaterialTheme.colorScheme.onBackground
                                                 (index == 0) -> MaterialTheme.colorScheme.onBackground
                                                 else -> MaterialTheme.colorScheme.onBackground
@@ -1206,7 +1232,22 @@ fun LazyVerticalGridTUO(
                     }
                 }
             }
+        }
+        if (litanyLabels.isNotEmpty()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 8.dp)
+            ) {
+                litanyLabels.values.forEach { (stars, fullText) ->
+                    Text(
+                        text = "$stars$fullText",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onBackground.copy(0.7f)
+                    )
+                }
             }
+        }
         }
     }
     }
@@ -1462,6 +1503,27 @@ private fun TuoEditDialogWrapper(
         },
         onIndexChanged = onIndexChanged
     )
+}
+
+fun fitLitanyLabel(
+    stars: String,
+    text: String,
+    textMeasurer: TextMeasurer,
+    style: TextStyle,
+    maxWidthPx: Float
+): String {
+    fun widthOf(s: String): Int =
+        textMeasurer.measure(text = s, style = style, maxLines = 1, softWrap = false).size.width
+
+    val full = stars + text
+    if (widthOf(full) <= maxWidthPx) return full
+    var end = text.length
+    while (end > 0) {
+        val candidate = stars + text.substring(0, end).trimEnd() + "..."
+        if (widthOf(candidate) <= maxWidthPx) return candidate
+        end--
+    }
+    return stars
 }
 
 @Composable

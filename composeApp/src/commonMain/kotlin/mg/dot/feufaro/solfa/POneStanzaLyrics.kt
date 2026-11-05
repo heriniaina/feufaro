@@ -3,12 +3,28 @@ package mg.dot.feufaro.solfa
 class POneStanzaLyrics {
     private val lyrics: MutableList<String> = mutableListOf("")
     private val alternativeLyrics: MutableMap<Int, MutableMap<Int, String>> = mutableMapOf()
+
+    private val litany: MutableMap<Int, String> = mutableMapOf()
+    companion object {
+        private val REGEX_LITANY = Regex("\\$\\{L[:=]([^\\}]*)\\}")
+    }
+    fun getLitany(stanzaNumber: Int): String? = litany[stanzaNumber]
+    fun copyLitany(fromStanzaNumber: Int, toStanzaNumber: Int) {
+        litany[fromStanzaNumber]?.let { litany.putIfAbsent(toStanzaNumber, it) }
+    }
     fun getLyrics(stanzaNumber: Int) : String {
         return this.lyrics[stanzaNumber]
     }
     fun setLyrics(stanzaNumber: Int, lyrics: String) {
         while (this.lyrics.size <= stanzaNumber) {
             this.lyrics.add("")
+        }
+        val litanyText = REGEX_LITANY.findAll(lyrics)
+            .map { it.groupValues[1].trim() }
+            .filter { it.isNotEmpty() }
+            .joinToString(" ")
+        if (litanyText.isNotEmpty()) {
+            litany[stanzaNumber] = litanyText
         }
         this.lyrics[stanzaNumber] = lyrics.replace(Regex("\\$\\{[^\\}]*\\}-?"), "")
     }
