@@ -28,7 +28,9 @@ fun CustomKeyboard(
     onDeleteClick: () -> Unit,
     onClearClick: () -> Unit,
     onPrefixClick: (String) -> Unit,
+    onToggleKeyboardClick: () -> Unit,
     isFullScreen: Boolean,
+    isAndroidLandscape: Boolean,
     modifier: Modifier = Modifier
 ) {
     Surface(
@@ -46,6 +48,7 @@ fun CustomKeyboard(
                ),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            val keyboardButtonHeight = if (isAndroidLandscape) 35.dp else 44.dp
             val prefixes = listOf("EWS", "FFPM", "FF", "Antema", "Tsanta", "Salamo")
             LazyRow(
                 modifier = Modifier.fillMaxWidth(),
@@ -55,7 +58,7 @@ fun CustomKeyboard(
                 items(prefixes) { prefix ->
                     Button(
                         onClick = { onPrefixClick("$prefix ") },
-                        modifier = Modifier.height(38.dp),
+                        modifier = Modifier.height(keyboardButtonHeight-6.dp),
                         shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.15f),
@@ -85,35 +88,83 @@ fun CustomKeyboard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     for (key in row) {
-                        val isActionKey = key == "⌫" || key == "↓"
-                        Button(
-                            onClick = {
-                                when (key) {
-                                    "⌫" -> onDeleteClick()
-                                    "↓" -> onClearClick()
-                                    else -> onDigitClick(key)
+                        if (key == "⌫") {
+                            Row(
+                                modifier = Modifier.weight(1f),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Button(
+                                    onClick = onDeleteClick,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(keyboardButtonHeight),
+                                    shape = RoundedCornerShape(10.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f),
+                                        contentColor = MaterialTheme.colorScheme.onErrorContainer
+                                    ),
+                                    contentPadding = PaddingValues(0.dp)
+                                ) {
+                                    Text(
+                                        text = "⌫",
+                                        fontSize = MaterialTheme.typography.headlineMedium.fontSize,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        softWrap = false
+                                    )
                                 }
-                            },
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(44.dp),
-                            shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (isActionKey)
-                                    MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f)
-                                else
-                                    MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.2f),
-                                contentColor = if (isActionKey)
-                                    MaterialTheme.colorScheme.onErrorContainer
-                                else
-                                    Color.White
-                            )
-                        ) {
-                            Text(
-                                text = key,
-                                fontSize = MaterialTheme.typography.headlineLarge.fontSize,
-                                fontWeight = FontWeight.Bold
-                            )
+                                Button(
+                                    onClick = onToggleKeyboardClick,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(keyboardButtonHeight),
+                                    shape = RoundedCornerShape(10.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.tertiary,
+                                        contentColor = MaterialTheme.colorScheme.onTertiary
+                                    ),
+                                    contentPadding = PaddingValues(0.dp)
+                                ) {
+                                    Text(
+                                        text = "ABC",
+                                        fontSize = MaterialTheme.typography.titleMedium.fontSize,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        softWrap = false
+                                    )
+                                }
+                            }
+                        } else {
+                            val isActionKey = key == "↓"
+                            Button(
+                                onClick = {
+                                    when (key) {
+                                        "⌫" -> onDeleteClick()
+                                        "↓" -> onClearClick()
+                                        else -> onDigitClick(key)
+                                    }
+                                },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(keyboardButtonHeight),
+                                shape = RoundedCornerShape(10.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (isActionKey)
+                                        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f)
+                                    else
+                                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.2f),
+                                    contentColor = if (isActionKey)
+                                        MaterialTheme.colorScheme.onErrorContainer
+                                    else
+                                        Color.White
+                                )
+                            ) {
+                                Text(
+                                    text = key,
+                                    fontSize = if(isAndroidLandscape) MaterialTheme.typography.labelLarge.fontSize else  MaterialTheme.typography.headlineLarge.fontSize,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
                     }
                 }

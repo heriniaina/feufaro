@@ -66,6 +66,7 @@ fun TUODetailDialog(
 
     DisposableEffect(Unit) {
         keyboardState.isDialogActive = true
+        keyboardState.dialogPosition = menuPosition
         onDispose {
             keyboardState.hide()
             keyboardState.isDialogActive = false
@@ -201,6 +202,12 @@ fun TUODetailDialog(
         }
     }
 
+    val isEditMode by sharedScreenModel.modeEditor.collectAsState()
+    LaunchedEffect(isEditMode) {
+        if (!isEditMode) {
+            onDismiss()
+        }
+    }
 
     Popup(
         offset = menuPosition,
