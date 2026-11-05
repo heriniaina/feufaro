@@ -925,7 +925,7 @@ fun MainScreenWithDrawer(
                                     focusRequester = focusRequester,
                                     scope = scope,
                                     onSearchOpened = { isCustomKeyboardVisible = true },
-                                    modifier = if (isAndroid) Modifier.align(Alignment.TopEnd) else Modifier
+                                    modifier = Modifier.align(Alignment.TopEnd)
                                 )
                                 CustomKeyboardSection(
                                     isSearchActive = isSearchActive,
