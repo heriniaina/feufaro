@@ -141,6 +141,8 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
     fun isTriolet(): Boolean {
         return pTemplate.hasMarker($$"$T")
     }
+    fun isLitany(): Boolean = pTemplate.hasMarker($$"${L}")
+
     fun addLyrics(lyricsIn: POneStanzaLyrics) {
         lyrics.add(lyricsIn)
     }
@@ -311,11 +313,15 @@ fun TimeUnitComposable(
     )
 
     val focusRequesters = remember { List(4) { FocusRequester() } }
+    val isLitany = tuo.isLitany()
 
     // Mettre en cache les annotations et les chaînes transposées
-    val multiLineText = remember(tuo, transpositionInterval) {
-        val notes = tuo.noteAsMultiString()
-        Transpose.transposeText(text = notes, interval = transpositionInterval)
+    val rawText = remember(tuo, transpositionInterval) {
+        Transpose.transposeText(text = tuo.noteAsMultiString(), interval = transpositionInterval)
+    }
+    val rawLines = remember(rawText) { rawText.lines() }
+    val multiLineText = remember(rawText, isLitany) {
+        if (isLitany) SolfaLabels.toLabels(rawText) else rawText
     }
 
     val annotationsCache = remember(tuo, transpositionInterval) {
@@ -368,9 +374,11 @@ fun TimeUnitComposable(
                             val leftMarginUnderline = with(currentDensity) {
                                 leftMarginUnderlineDp.toPx()
                             }
+                            val rawLine = rawLines.getOrNull(ta.voiceNumber - 1).orEmpty()
+                            fun shifted(idx: Int) = if (isLitany) idx + SolfaLabels.extraChars(rawLine, idx) else idx
                             if (us.x > -1) {
                                 val lineGlobalStartOffset = textLayoutResult?.getLineStart(ta.voiceNumber - 1) ?: 0
-                                val globalStartIndex = lineGlobalStartOffset + us.x
+                                val globalStartIndex = lineGlobalStartOffset + shifted(us.x)
                                 xStart = textLayoutResult?.getCursorRect(globalStartIndex)?.left ?: 0f
                                 if (us.isNewParen) {
                                     xStart += leftMarginUnderline
@@ -380,7 +388,7 @@ fun TimeUnitComposable(
                             if (us.y > -1 ) {
                                 val lineGlobalStartOffset = textLayoutResult?.getLineStart(ta.voiceNumber - 1) ?: 0
                                 // don't ask me why + 1 here makes it work, but it works.
-                                val globalEndIndex = min(lineGlobalStartOffset + us.y + separatorLength + 1, multiLineText.length)
+                                val globalEndIndex = min(lineGlobalStartOffset + shifted(us.y + separatorLength + 1), multiLineText.length)
 
                                 xEnd = textLayoutResult?.getCursorRect(globalEndIndex)?.right ?: size.width
                             }
@@ -470,8 +478,10 @@ fun bestTUOWidth(
 //        println("=== [DEBUG TUO] Début mesure de ${items.size} blocs TUO ===")
 
         items.forEach { tuo ->
-            val rawNotes = tuo.noteAsMultiString()
-            val transposedNotes = Transpose.transposeText(text = rawNotes, interval = transpositionInterval)
+            val rawNotes = Transpose.transposeText(
+                text = tuo.noteAsMultiString(), interval = transpositionInterval
+            )
+            val transposedNotes = if (tuo.isLitany()) SolfaLabels.toLabels(rawNotes) else rawNotes
             val noteLines = transposedNotes.lines()
             var maxNoteWidthPx = 0
 

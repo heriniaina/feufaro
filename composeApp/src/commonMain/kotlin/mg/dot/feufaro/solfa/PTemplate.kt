@@ -32,6 +32,7 @@ class PTemplate (val template: String, val separatorAfter: String, private val m
             prefix + it.code.replace(Regex("^\\$\\{([abd-z]:)?(.*)\\}"), "$2")
                 .replace("\$Q", "\uD834\uDD10")
                 .replace(Regex("^[<=>]$"), "")
+                .replace(Regex("^L$"), "")
                 .replace($$"$T", "")
                 .replace(Regex("^c:(.*)"), "Do dia $1")
         }

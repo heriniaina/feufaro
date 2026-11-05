@@ -63,6 +63,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_NOTE_TODROP = Regex("([drmfsltz][ia]?|[―])([₄₃₂₁¹²³⁴',]*)<")
         val REGEX_NOTE_SPLIT = Regex("\\$\\{[Ss]:([^\\}]+)\\}([drmfsltDRFSTz][,']*)")
         val REGEX_DC_REFRAIN = Regex("""\$\{R=\}\$\{D:(.*?)\}""")
+        val KEEP_MARKERS = listOf("\${L}", "\$T")
     }
 
     fun parseNoteSplit(input: String): String {
@@ -1166,7 +1167,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
                     /* On ne ré-insere pas la même marker*/
                     val markerRegex = Regex("""\$\{.*?\}|\$.""")
-                    val blockWithoutOldMarkers = rawBlockText.replace(markerRegex, "")
+                    val blockWithoutOldMarkers = if (anyNoteModified) {
+                        rawBlockText.replace(markerRegex, "")
+                    } else {
+                        rawBlockText.replace(markerRegex) { if (it.value in KEEP_MARKERS) it.value else "" }
+                    }
 
                     val leadingCloseParentheses = blockWithoutOldMarkers.takeWhile { it == ')' }
                     val oldCleaned = blockWithoutOldMarkers.substring(leadingCloseParentheses.length)
@@ -1192,7 +1197,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     } else {
                         oldCleaned
                     }
-                    val rawProcessed = separat + leadingCloseParentheses + newMarkerValue + bodyContent
+
+                    val keepMarkers = if (anyNoteModified) {
+                        KEEP_MARKERS
+                            .filter { rawBlockText.contains(it) && !newMarkerValue.contains(it) && !bodyContent.contains(it) }
+                            .joinToString("")
+                    } else ""
+
+                    val rawProcessed = separat + leadingCloseParentheses + newMarkerValue + keepMarkers + bodyContent
 
                     var cleanedProcessed = rawProcessed
                     while (cleanedProcessed.contains("((") || cleanedProcessed.contains("))")) {
