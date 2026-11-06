@@ -42,10 +42,7 @@ fun CustomKeyboard(
     ) {
         Column(
             modifier = Modifier
-                .padding(horizontal = 12.dp, vertical = 10.dp)
-               .then(
-                    if (isFullScreen) Modifier.navigationBarsPadding() else Modifier
-               ),
+                .padding(horizontal = 12.dp, vertical = 10.dp)  ,
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             val keyboardButtonHeight = if (isAndroidLandscape) 35.dp else 44.dp
