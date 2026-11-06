@@ -127,8 +127,25 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     nextMarker = '0'
                 }
 
-                '.', ',' ->
-                    unitObject.addMarker(it)
+                '.', ',' -> {
+                    fun isSilent(note: String?): Boolean {
+                        val v = note?.trim()?.lowercase().orEmpty()
+                        return v.isEmpty() || v.startsWith("z")
+                    }
+                    fun noteAt(voice: Int, idx: Int): String? = N.getOrNull(voice)?.oneVoiceNote?.getOrNull(idx)?.note
+
+                    val allPrevSilent = N.indices.all { v -> isSilent(noteAt(v, nextNIndex)) }
+                    if (!allPrevSilent) {
+                        if (unitObject.tuNotes.isEmpty()) {
+                            unitObject.addMarker(it)
+                        } else {
+                            N.indices.forEach { voiceNumber ->
+                                val keep = voiceNumber == 0 || !isSilent(noteAt(voiceNumber, nextNIndex)) || !isSilent(noteAt(voiceNumber, nextNIndex + 1))
+                                if (keep) unitObject.addMarkerForVoice(it, voiceNumber)
+                            }
+                        }
+                    }
+                }
 
                 '-' -> {
                     val prevChar = templateCharArray.getOrNull(index - 1)
@@ -141,7 +158,15 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     }
 
                     N.indices.forEach { voiceNumber ->
-                        unitObject.addBlank(voiceNumber, charToInsert)
+                        val targetVoiceNoteObj = N.getOrNull(voiceNumber)?.oneVoiceNote?.getOrNull(nextNIndex)
+                        val voiceNote = targetVoiceNoteObj?.note?.trim()?.lowercase()
+                        val silent = voiceNumber != 0 && (voiceNote.isNullOrEmpty() || voiceNote.startsWith("z"))
+
+                        if (silent) {
+                            unitObject.addBlank(voiceNumber, 'z')
+                        } else {
+                            unitObject.addBlank(voiceNumber, charToInsert)
+                        }
                     }
                 }
 

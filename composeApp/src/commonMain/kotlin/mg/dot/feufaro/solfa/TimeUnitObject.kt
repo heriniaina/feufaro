@@ -188,6 +188,9 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
     fun markBefore(newMarker: Char) {
         markerBefore += newMarker
     }
+    fun addMarkerForVoice(newMarker: Char, voiceNumber: Int) {
+        tuNotes.getOrNull(voiceNumber)?.addMarker(newMarker)
+    }
     fun addMarker(newMarker: Char) {
         if (tuNotes.isEmpty()) {
             markBefore(newMarker)
