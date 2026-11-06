@@ -1,0 +1,10 @@
+M0:|t:FF42 Moa misy va?|c:Ab|m:6/4|h:Jonson RAKOTONIRAINY|a:Jonson RAKOTONIRAINY
+U0:zK:4 8484 K/4 8484 K/4 8484 8484 84(44)4 K/4 8484 K/4 8484 K/4 848484848484 K
+N1:#s, smdsF,s sfmrsm mmtddrlttdmm-rd srDrmd dddtls sldtrdrmfmddtd
+N2:#r, msmmRm  ssssss sSSlsFFsssssFfm sfmfsm Tllsfm mfFssssslsssfm
+N3:#s, ddsdld  mrdtrd dtmmmrrrrddd-ts sttttd dddddd ddrrtdtdddmmrd
+N4:#d, dddddd dssstd' dmmllrrsfmdslsd sssssl mffffd dfrsfmsd'fssssd
+Y1:Moa misy va etỳ, iriko toa Anao?/Ry Tompo be fitia, Mpanao izao rehetra\ izao/Ny foko lasanao, ry Ray Malala ô!/Jereo 'tỳ zanakao izao miantoraka\ Aminao
+Y2:Moa misy va etỳ, iriko toa Anao?/Jeso sakaiza,\ avia Hianao hi_ara-dia izao/Ny foko tia Anao, oneno, anjakao/Tsy hatakaloko Hianao, «Ry fiainako vaovao»
+Y3:Moa misy va etỳ, iriko toa Anao?/Fanahy hendry\ erỳ, Mpanoro\ izay rehetra\ atao/Ny foko, he! Anao, Fanahy Masina\ ô!/Ny fiainako ovay ho vao, ka hamasinonao
+Y4:Moa misy va etỳ, iriko no\ho Ilay/Nesoina tany Kalvary, ‘Lay Indrafon’ny Ray/Jeso Malala ô! Endrey ‘ty vitanao/Hianao no hetahetako sy hasambarako
