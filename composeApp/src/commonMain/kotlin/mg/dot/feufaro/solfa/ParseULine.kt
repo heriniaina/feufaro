@@ -35,15 +35,13 @@ class ParseULine (var line: String, var measure: Int) {
     }
 
     fun parsed() : String {
-        val matchResult = Regex("^z([048CEKO]):(.+)$").find(line)
+        val matchResult = Regex("^z(.):(.+)$").find(line)
         if (matchResult != null) {
-            val capturedChar = matchResult.groups[1]!!.value
+            val capturedChar = matchResult.groups[1]!!.value.single()
             cursorX = when (capturedChar) {
-                "E" -> 14
-                "C" -> 12
-                "K" -> 20
-                "O" -> 24
-                else -> capturedChar.toInt()
+                in 'A'..'Z' -> capturedChar - 'A' + 10
+                in '0'..'9' -> capturedChar.digitToInt()
+                else -> 0
             }
             blankDuration = cursorX
             line = matchResult.groups[2]!!.value
@@ -94,7 +92,22 @@ class ParseULine (var line: String, var measure: Int) {
             if (charX != 'z') {
                 charX = 'D'
             }
+            val itNum = it - 'A' + 10
             when (it) {
+                in '0'..'9', in 'A'..'Z' -> {
+                    var itNum = it - 'A' + 10
+                    if (it < 'A') {
+                        itNum = it.digitToInt()
+                    }
+                    val count4 = itNum / 4
+                    val itReste = itNum % 4
+                    if (count4 > 0) {
+                        repeat (count4) { parseUStage2('4')}
+                    }
+                    if (itReste > 0) {
+                        parseUStage2(itReste.digitToChar())
+                    }
+                }
                 '$' -> run {
                     afterDollar = !afterDollar
                     parsedString += "$"
@@ -109,32 +122,7 @@ class ParseULine (var line: String, var measure: Int) {
                     charX = 'D'
                     parseUStage2('1')
                 }
-                'W' -> repeat(8) { parseUStage2('4')}
-                'S' -> repeat(7) { parseUStage2('4')}
-                'O' -> repeat(6) { parseUStage2('4')}
-                'K' -> repeat(5) { parseUStage2('4')}
-                'G' -> repeat(4) { parseUStage2('4')  }
-                'E' -> run {
-                    parseUStage2('4')
-                    parseUStage2('4')
-                    parseUStage2('4')
-                    parseUStage2('2')
-                }
-                'C' -> repeat(3) { parseUStage2('4') }
-                'B' -> run {
-                    parseUStage2('4')
-                    parseUStage2('4')
-                    parseUStage2('3')
-                }
-                '8' -> repeat(2) { parseUStage2('4') }
-                '4', '3', '2', '1', 't' -> parseUStage2(it)
-                '6' -> repeat(2) { parseUStage2('3')}
-                '9' -> repeat(3) { parseUStage2('3')}
-                'A' -> run {
-                    parseUStage2('4')
-                    parseUStage2('4')
-                    parseUStage2('2')
-                }
+
                 '(', ')', '/' -> parsedString += it
             }
             if (it != 'z') {

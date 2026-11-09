@@ -151,8 +151,9 @@ val localProperties = Properties().apply {
     }
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            val enableR8 = project.hasProperty("enableR8") && project.property("enableR8") == "true"
+            isMinifyEnabled = enableR8
+            isShrinkResources = enableR8
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
         }
