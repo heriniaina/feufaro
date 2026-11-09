@@ -108,6 +108,7 @@ class ParseULine (var line: String, var measure: Int) {
                         parseUStage2(itReste.digitToChar())
                     }
                 }
+                't' -> parseUStage2(it)
                 '$' -> run {
                     afterDollar = !afterDollar
                     parsedString += "$"
