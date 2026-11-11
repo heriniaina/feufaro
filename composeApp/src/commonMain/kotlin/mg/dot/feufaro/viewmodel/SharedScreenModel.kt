@@ -1,7 +1,17 @@
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import com.russhwolf.settings.Settings
@@ -14,10 +24,13 @@ import mg.dot.feufaro.midi.FMediaPlayer
 import mg.dot.feufaro.provideSettings
 import mg.dot.feufaro.solfa.TUOEditState
 import mg.dot.feufaro.solfa.TimeUnitObject
+import mg.dot.feufaro.ui.ThemeDefaults
 import mg.dot.feufaro.ui.findMatchingSong
 import mg.dot.feufaro.ui.parseRawTextToEntries
 import mg.dot.feufaro.ui.parseVerses
+import mg.dot.feufaro.ui.toColorOrDefault
 import mg.dot.feufaro.viewmodel.MidiMarkers
+import mg.dot.feufaro.viewmodel.SolfaScreenModel
 import java.io.File
 
 class SharedScreenModel(private val fileRepository: FileRepository) : ScreenModel {
@@ -60,6 +73,25 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     private val tempTimeUnitObjectList = mutableListOf<TimeUnitObject>()
     var _hasMarker = MutableStateFlow<Boolean>(false)
     val hasMarker: StateFlow<Boolean> = _hasMarker.asStateFlow()
+
+    private val _songBorderColor = MutableStateFlow<Color>(Color.Transparent)
+    val songBorderColor: StateFlow<Color> = _songBorderColor.asStateFlow()
+
+    private val _hasSongBorder = MutableStateFlow(false)
+    val hasSongBorder: StateFlow<Boolean> = _hasSongBorder.asStateFlow()
+
+
+    private val _playlistActive = MutableStateFlow<String?>(null)
+    val playlistActive: StateFlow<String?> = _playlistActive.asStateFlow()
+
+    fun setPlaylistActive(playlistName: String?) {
+        _playlistActive.value = playlistName
+        if (playlistName != null) {
+            _hasSongBorder.value = true
+        } else {
+            _hasSongBorder.value = false
+        }
+    }
 
     private val _searchTitle = MutableStateFlow<String>("")
     val searchTitle: StateFlow<String> = _searchTitle.asStateFlow()
@@ -760,6 +792,20 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         } else if (_stanza.value == 0) {
             _stanza.value = 1
         }
+
+        val availableColors = ThemeDefaults.availableColors
+
+        availableColors.forEach { colorHex ->
+            colorHex.toColorOrDefault(Color.Gray)
+        }
+
+        if (_playlistActive.value != null && active.any { samePath(it.path, path) }) {
+            val playlistColors = ThemeDefaults.availableColors.map { hex ->
+                hex.toColorOrDefault(Color.Gray)
+            }
+            _songBorderColor.value = playlistColors.random().copy(alpha = 0.6f)
+            _hasSongBorder.value = true
+        }
     }
     fun toggleSourceMode() {
         _sourceModeState.value = !_sourceModeState.value
@@ -790,8 +836,12 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
 
     private val _showSearchMenu = MutableStateFlow<Boolean>(false)
     val showSearchMenu: StateFlow<Boolean> = _showSearchMenu.asStateFlow()
+    // --- Remplacer la fonction showSearchMenu ---
     fun showSearchMenu(value: Boolean) {
         _showSearchMenu.value = value
+        if (value) {
+            setPlaylistActive(null) // Réinitialise la playlist active et la bordure lors de l'ouverture de la recherche
+        }
     }
 
     private var _mediaPlayer by mutableStateOf<FMediaPlayer?>(null)
@@ -1367,5 +1417,66 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     fun saveVoiceInstrument(program: Int) {
         prefs.putInt("voice_instrument", program)
         _mediaPlayer?.changeInstru(program)
+    }
+
+    data class PlaylistPage(
+        val path: String,
+        val songTitle: String = "",
+        val stanzas: List<Int> = emptyList()
+    )
+
+    val playlistPages: StateFlow<List<PlaylistPage>> = combine(_activePlaylist, _drawerItems) { activeSongs, allItems ->
+        activeSongs.map { activeSong ->
+            val matchedItem = allItems.find { samePath(it.path, activeSong.path) }
+            val title = matchedItem?.title ?: activeSong.path
+            val stzs = if (activeSong.stanzas.isEmpty()) {
+                val nb = _nbStanzas.value.takeIf { it > 0 } ?: 1
+                (1..nb).toList()
+            } else {
+                activeSong.stanzas.sorted()
+            }
+            PlaylistPage(path = activeSong.path, songTitle = title, stanzas = stzs)
+        }
+    }.stateIn(screenModelScope, SharingStarted.Eagerly, emptyList())
+
+    private val _activePageIndex = MutableStateFlow(0)
+    val activePageIndex: StateFlow<Int> = _activePageIndex.asStateFlow()
+
+    fun setActivePageIndex(index: Int) {
+        _activePageIndex.value = index
+    }
+
+    fun nextStanzaOrSong(solfaScreenModel: SolfaScreenModel, coroutineScope: CoroutineScope, scrollState: androidx.compose.foundation.ScrollState?) {
+        val currentStanza = stanza.value
+        val nextStz = nextAllowedStanza(currentStanza)
+        if (nextStz != null) {
+            setStanza(nextStz)
+            coroutineScope.launch {
+                scrollState?.animateScrollTo(0)
+            }
+        } else {
+            val nextPath = getNextPlaylistItemPath()
+            if (!nextPath.isNullOrBlank()) {
+                reset()
+                solfaScreenModel.loadFromFile(nextPath)
+            }
+        }
+    }
+
+    fun prevStanzaOrSong(solfaScreenModel: SolfaScreenModel, coroutineScope: CoroutineScope, scrollState: androidx.compose.foundation.ScrollState?) {
+        val currentStanza = stanza.value
+        val prevStz = prevAllowedStanza(currentStanza)
+        if (prevStz != null) {
+            setStanza(prevStz)
+            coroutineScope.launch {
+                scrollState?.animateScrollTo(0)
+            }
+        } else {
+            val prevPath = getPrevPlaylistItemPath()
+            if (!prevPath.isNullOrBlank()) {
+                reset()
+                solfaScreenModel.loadFromFile(prevPath)
+            }
+        }
     }
 }

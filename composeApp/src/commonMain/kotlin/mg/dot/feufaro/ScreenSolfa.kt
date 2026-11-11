@@ -1,12 +1,15 @@
 package mg.dot.feufaro
 
 import SharedScreenModel
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
@@ -17,8 +20,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.font.FontStyle
@@ -59,6 +65,9 @@ object ScreenSolfa : Screen {
         var showContextualMenu = false
         var  viewportHeight by remember { mutableStateOf(0) }
 
+        var trailPoints by remember { mutableStateOf<List<Offset>>(emptyList()) }
+        val trailAlpha = remember { androidx.compose.animation.core.Animatable(1f) }
+
         var qrCodeResult by remember { mutableStateOf("Aucun code scanné") }
         LaunchedEffect(Unit) {
             DeepLinkHandler.onSongReceived = { content, filePath ->
@@ -89,6 +98,10 @@ object ScreenSolfa : Screen {
         val activeFilePath = sharedScreenModel.activeFilePath.value
         val allowedStanzas by sharedScreenModel.allowedStanzas.collectAsState()
         val playlistStanzas by sharedScreenModel.playlistStanzas.collectAsState()
+
+        val songBorderColor by sharedScreenModel.songBorderColor.collectAsState()
+        val hasSongBorder by sharedScreenModel.hasSongBorder.collectAsState()
+        val playlistActive by sharedScreenModel.playlistActive.collectAsState()
 
         LaunchedEffect(playlistStanzas, activeFilePath) {
             if (playlistStanzas.isNotEmpty() && stanza !in playlistStanzas) {
@@ -143,6 +156,34 @@ object ScreenSolfa : Screen {
                     .fillMaxSize()
                     .padding(paddingValues)
                     .padding(horizontal = 16.dp)
+                    .drawBehind {
+                        if (hasSongBorder) {
+                            val strokeWidth = 4.dp.toPx()
+                            val cornerLength = 150.dp.toPx()
+                            val colorToDraw = songBorderColor
+
+                            drawLine(
+                                color = colorToDraw,
+                                start = Offset(0f, 0f),
+                                end = Offset(cornerLength, 0f),
+                                strokeWidth = strokeWidth
+                            )
+
+                            drawLine(
+                                color = colorToDraw,
+                                start = Offset(0f, 0f),
+                                end = Offset(0f, size.height),
+                                strokeWidth = strokeWidth
+                            )
+
+                            drawLine(
+                                color = colorToDraw,
+                                start = Offset(0f, size.height),
+                                end = Offset(cornerLength, size.height),
+                                strokeWidth = strokeWidth
+                            )
+                        }
+                    }
                     .onGloballyPositioned { coordinates ->
                         screenWidthPx = coordinates.size.width
                     }
@@ -154,6 +195,21 @@ object ScreenSolfa : Screen {
                             if (isFullScreenEnabled) WindowInsets(0)
                             else WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
                         )
+                        .drawBehind {
+                            if (playlistActive != null && trailPoints.size > 1 && trailAlpha.value > 0f) {
+                                val baseColor = if (hasSongBorder) songBorderColor else Color.Blue
+                                for (i in 0 until trailPoints.size - 1) {
+                                    drawLine(
+                                        color = baseColor.copy(alpha = 0.5f * trailAlpha.value),
+                                        start = trailPoints[i],
+                                        end = trailPoints[i + 1],
+                                        strokeWidth = 6.dp.toPx(),
+                                        cap = StrokeCap.Round,
+                                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(15f, 15f), 0f)
+                                    )
+                                }
+                            }
+                        }
                         .pointerInput(Unit) {
                             detectTapGestures(
                                 onDoubleTap = { offset ->
@@ -184,6 +240,10 @@ object ScreenSolfa : Screen {
                                     var isHorizontalDrag = false
                                     var isVerticalDrag = false
 
+                                    coroutineScope.launch { trailAlpha.snapTo(1f) }
+                                    val gesturePoints = mutableListOf(startPos)
+                                    trailPoints = gesturePoints.toList()
+
                                     try {
                                         while (true) {
                                             val moveEvent = awaitPointerEvent()
@@ -193,6 +253,9 @@ object ScreenSolfa : Screen {
                                             val primaryMove = movePressed.firstOrNull { it.id == primaryChange.id } ?: movePressed.first()
                                             currentX = primaryMove.position.x
                                             currentY = primaryMove.position.y
+
+                                            gesturePoints.add(Offset(currentX, currentY))
+                                            trailPoints = gesturePoints.toList()
 
                                             val diffX = kotlin.math.abs(currentX - startPos.x)
                                             val diffY = kotlin.math.abs(currentY - startPos.y)
@@ -214,9 +277,19 @@ object ScreenSolfa : Screen {
 //                                            println("DEBUG GESTURE -> VERTICAL dragging : libération totale, attente de la levée du doigt...")
                                             while (true) {
                                                 val releaseEvent = awaitPointerEvent()
-                                                if (releaseEvent.changes.all { !it.pressed }) {
+                                                val releasePressed = releaseEvent.changes.filter { it.pressed }
+                                                if (releasePressed.isEmpty()) {
                                                     break
                                                 }
+                                                releaseEvent.changes.firstOrNull { it.id == primaryChange.id }?.let { p ->
+                                                    gesturePoints.add(p.position)
+                                                    trailPoints = gesturePoints.toList()
+                                                }
+                                            }
+
+                                            coroutineScope.launch {
+                                                trailAlpha.animateTo(0f, animationSpec = tween(1500))
+                                                trailPoints = emptyList()
                                             }
                                             continue
                                         }
@@ -228,6 +301,14 @@ object ScreenSolfa : Screen {
                                             while (true) {
                                                 val dragEvent = awaitPointerEvent()
                                                 val dragPressed = dragEvent.changes.filter { it.pressed }
+
+                                                dragPressed.firstOrNull { it.id == primaryChange.id }?.let { p ->
+                                                    currentX = p.position.x
+                                                    currentY = p.position.y
+                                                    gesturePoints.add(Offset(currentX, currentY))
+                                                    trailPoints = gesturePoints.toList()
+                                                }
+
                                                 if (dragPressed.isEmpty()) {
                                                     val totalDragX = currentX - startPos.x
                                                     val threshold = screenWidthPx * 0.30f
@@ -247,22 +328,12 @@ object ScreenSolfa : Screen {
                                                                 solfaScreenModel.loadFromFile(path)
                                                             }
                                                         } else {
-//                                                            println("ACTION -> Changement de stanza (1 doigt)")
-                                                            val currentStanza = stanza.toString().toIntOrNull() ?: 1
-                                                            val target = if (totalDragX < 0) {
-                                                                sharedScreenModel.nextAllowedStanza(currentStanza)
+                                                            if (totalDragX < 0) {
+                                                                sharedScreenModel.nextStanzaOrSong(solfaScreenModel, coroutineScope, scrollState)
                                                             } else {
-                                                                sharedScreenModel.prevAllowedStanza(currentStanza)
-                                                            }
-                                                            if (target != null) {
-                                                                sharedScreenModel.setStanza(target)
-                                                                coroutineScope.launch {
-                                                                    scrollState.animateScrollTo(0)
-                                                                }
+                                                                sharedScreenModel.prevStanzaOrSong(solfaScreenModel, coroutineScope, scrollState)
                                                             }
                                                         }
-                                                    } else {
-//                                                        println("ACTION IGNORÉE -> Le drag n'a pas atteint les 30% de l'écran.")
                                                     }
                                                     break
                                                 }
@@ -270,6 +341,16 @@ object ScreenSolfa : Screen {
                                                 val primaryDrag = dragPressed.firstOrNull { it.id == primaryChange.id } ?: dragPressed.first()
                                                 currentX = primaryDrag.position.x
                                                 primaryDrag.consume()
+                                            }
+
+                                            coroutineScope.launch {
+                                                trailAlpha.animateTo(0f, animationSpec = tween(1500))
+                                                trailPoints = emptyList()
+                                            }
+                                        } else {
+                                            coroutineScope.launch {
+                                                trailAlpha.animateTo(0f, animationSpec = tween(300))
+                                                trailPoints = emptyList()
                                             }
                                         }
                                     } catch (e: Exception) {

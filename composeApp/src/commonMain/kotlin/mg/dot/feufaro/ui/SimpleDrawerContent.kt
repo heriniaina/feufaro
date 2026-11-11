@@ -312,10 +312,12 @@ fun SimpleDrawerContent(
                                             }
                                        },
                                         onDelete = { playlistToDelete = pl.name },
+                                        // --- Dans DrawerPlaylistRow (lors du clic sur le bouton Play de la playlist) ---
                                         onPlay = {
                                             scope.launch {
                                                 sharedScreenModel.selectPlaylist(pl.name)
                                                 val firstPath = sharedScreenModel.startPlaylist(activeSongs)
+                                                sharedScreenModel.setPlaylistActive(pl.name) // Activation explicite ici uniquement
                                                 if (firstPath != null) {
                                                     scope.launch { drawerState.close() }
                                                     sharedScreenModel.reset()
@@ -344,11 +346,13 @@ fun SimpleDrawerContent(
                                             selected = di != null && di.path == activePath,
                                             enabled = di != null,
                                             stzS = song.entry.stanzas.toSet(),
+                                            // --- Dans DrawerPlaylistSongRow (lors du clic sur un chant spécifique de la playlist) ---
                                             onClick = {
                                                 if (di != null) {
                                                     scope.launch {
                                                         sharedScreenModel.selectPlaylist(pl.name)
                                                         sharedScreenModel.startPlaylist(activeSongs)
+                                                        sharedScreenModel.setPlaylistActive(pl.name) // Activation explicite ici uniquement
                                                         scope.launch { drawerState.close() }
                                                         sharedScreenModel.reset()
                                                         solfaScreenModel.loadFromFile(di.path)
