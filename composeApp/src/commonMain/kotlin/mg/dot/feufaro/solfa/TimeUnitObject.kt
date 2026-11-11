@@ -280,6 +280,40 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
 
                 return finalLines
             }
+    fun getCumulativeModulationInterval(): Int {
+        val notes = noteAsMultiString()
+        val MODULATION_REGEX = Regex(">([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)>([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)")
+        val tokens = notes.split(Regex("(?<=[:|•\\s])|(?=[:|•\\s])"))
+        var modDelta = 0
+
+        for (token in tokens) {
+            val trimmed = token.trim()
+            val modMatch = MODULATION_REGEX.matchEntire(trimmed)
+            if (modMatch != null) {
+                val oldNoteCore = modMatch.groupValues[1]
+                val oldOctaveStr = modMatch.groupValues[2]
+                val newNoteCore = modMatch.groupValues[3]
+                val newOctaveStr = modMatch.groupValues[4]
+
+                val oldIdx = Transpose.noteToNumber.indexOf(oldNoteCore)
+                val newIdx = Transpose.noteToNumber.indexOf(newNoteCore)
+
+                if (oldIdx != -1 && newIdx != -1) {
+                    val oldOctaveVal = Transpose.octaveToInt(oldOctaveStr)
+                    val newOctaveVal = Transpose.octaveToInt(newOctaveStr)
+
+                    val oldTotalSemitones = oldIdx + (oldOctaveVal * 12)
+                    val newTotalSemitones = newIdx + (newOctaveVal * 12)
+
+                    modDelta = oldTotalSemitones - newTotalSemitones
+                    break
+                }
+            }
+        }
+
+        val prevDelta = prevTUO?.getCumulativeModulationInterval() ?: 0
+        return prevDelta + modDelta
+    }
 }
 
 private val REGEX_CLEAN_PREFIX = Regex("(\\d+\\.)+")
@@ -322,13 +356,17 @@ fun TimeUnitComposable(
 
     val focusRequesters = remember { List(4) { FocusRequester() } }
     val isLitany = tuo.isLitany()
-
+    val notes = tuo.noteAsMultiString()
+    val initialMod = tuo.prevTUO?.getCumulativeModulationInterval() ?: 0
     // Mettre en cache les annotations et les chaînes transposées
     val rawText = remember(tuo, transpositionInterval) {
-        Transpose.transposeText(text = tuo.noteAsMultiString(), interval = transpositionInterval)
+        Transpose.transposeText(
+            text = notes, interval = transpositionInterval,
+            initialModulationInterval = initialMod
+        )
     }
     val rawLines = remember(rawText) { rawText.lines() }
-    val multiLineText = remember(rawText, isLitany) {
+    val multiLineText = remember(tuo, transpositionInterval, isLitany) {
         if (isLitany) SolfaLabels.toLabels(rawText) else rawText
     }
 
@@ -486,8 +524,11 @@ fun bestTUOWidth(
 //        println("=== [DEBUG TUO] Début mesure de ${items.size} blocs TUO ===")
 
         items.forEach { tuo ->
-            val rawNotes = Transpose.transposeText(
-                text = tuo.noteAsMultiString(), interval = transpositionInterval
+            val prevMod = tuo.prevTUO?.getCumulativeModulationInterval() ?: 0
+            val rawNotes =  Transpose.transposeText(
+                text = tuo.noteAsMultiString(),
+                interval = transpositionInterval,
+                initialModulationInterval = prevMod
             )
             val transposedNotes = if (tuo.isLitany()) SolfaLabels.toLabels(rawNotes) else rawNotes
             val noteLines = transposedNotes.lines()

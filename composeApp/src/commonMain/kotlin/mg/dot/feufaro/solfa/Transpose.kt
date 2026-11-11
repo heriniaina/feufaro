@@ -25,10 +25,10 @@ class Transpose {
         val noteToNumber = listOf("d", "di", "r", "ri", "m", "f", "fi", "s", "si", "l", "ta", "t")
         val keyToNumber = listOf("C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B" )
         val keyToArmature = listOf(0,   -5,   2,  -3,   4,   -1,  -6,   1,    -4,  3,   -2,   5  )
-        fun transposeText(text: String, interval: Int): String {
+        fun transposeText(text: String, interval: Int, initialModulationInterval: Int = 0): String {
             if (text.isEmpty()) return text
 
-            var currentModulationInterval = 0
+            var currentModulationInterval = initialModulationInterval
             val MODULATION_REGEX = Regex(">([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)>([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)")
             val NOTE_UNIT_REGEX = Regex("([drmfslt][ia]?)([₄₃₂₁¹²³⁴]*)")
             val tokens = text.split(Regex("(?<=[:|•\\s])|(?=[:|•\\s])"))
@@ -49,7 +49,16 @@ class Transpose {
                         val oldIdx = noteToNumber.indexOf(oldNoteCore)
                         val newIdx = noteToNumber.indexOf(newNoteCore)
 
-                        //currentModulationInterval = newIdx - oldIdx
+                        val oldOctaveVal = octaveToInt(oldOctave)
+                        val newOctaveVal = octaveToInt(newOctave)
+
+                        val oldTotal = if (oldIdx != -1) oldIdx + (oldOctaveVal * 12) else 0
+                        val newTotal = if (newIdx != -1) newIdx + (newOctaveVal * 12) else 0
+
+                        if (oldIdx != -1 && newIdx != -1) {
+                            val modDelta = oldTotal - newTotal
+                            currentModulationInterval += modDelta
+                        }
 
                         val transposedOld = transpose(note = oldNoteCore + oldOctave, fromKey = "C", toKey = "C", alter = interval)
                         val transposedNew = transpose(note = newNoteCore + newOctave, fromKey = "C", toKey = "C", alter = interval)
@@ -74,6 +83,7 @@ class Transpose {
                     }
                 }
             }
+//                println("--- [DEBUG transposeText] Résultat final : \"$finalResult\" (Modulation finale : $currentModulationInterval) ---")
             return finalResult
         }
 
