@@ -127,7 +127,6 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
                 gIdx >= startRepeatGridIndex && gIdx <= jumpGridIndex && m.marker.any { text -> isFine.containsMatchIn(text.trim()) }
             }
 
-            val hasFine = fineMarker != null
             val endRepeatGridIndex = (fineMarker?.gridIndex ?: candidateGridIdx)
             val endRepeatRawTick = endRepeatGridIndex * 480L
             val shiftGridIndex = jumpGridIndex - startRepeatGridIndex
@@ -198,6 +197,12 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         val hairpinMap = mutableMapOf<Long, Pair<String, Long>>()
         var pendingHairpinType: String? = null
         var pendingHairpinStartTick: Long? = null
+
+        val markersByGrid = mutableMapOf<Long, MidiMarkers>()
+        effectiveMarkers.forEach { m ->
+            val gIdx = (m.gridIndex ?: 0) * 480L
+            markersByGrid[gIdx] = m
+        }
 
         val modulaRegex = Regex("""D(ô|o)?\s*dia\s*(C|Db|D|Eb|E|F|Gb|G|Ab|A|Bb|B)""", RegexOption.IGNORE_CASE)
         val tempoRegex = Regex("""^(?:♩|P)\s*[:=]\s*(\d+)""", RegexOption.IGNORE_CASE)
@@ -274,10 +279,13 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
         val processedHairpins = mutableSetOf<Long>()
 
         val pitchesByTick = effectivePitches.groupBy { (it.tick) * 8L }.toSortedMap()
+        var applyFermataOnNextTick = false
+
         pitchesByTick.forEach { (rawTick, eventsAtTick) ->
 
             /* Fermata CC*/
             val adjustedTickForRelease = rawTick + timeOffset
+            var fermataStartTick: Long? = null
             val iterator = pendingSustainOff.iterator()
             while (iterator.hasNext()) {
                 val (offTick, voiceNum) = iterator.next()
@@ -287,17 +295,22 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
                 }
             }
 
-            var isFermataAtThisTick = false
-            if (fermataTicks.contains(rawTick) && !processedFermataTicks.contains(rawTick)) {
-                processedFermataTicks.add(rawTick)
-                isFermataAtThisTick = true
+            // Gestion du point d'orgue "D.D"
+            var isFermataAtThisTick = (fermataTicks.contains(rawTick) && !processedFermataTicks.contains(rawTick)) || applyFermataOnNextTick
 
-                val fermataStartTick = rawTick + timeOffset
-                val offTickTarget = fermataStartTick + holdDuration
+            if (isFermataAtThisTick) {
+                if (applyFermataOnNextTick) {
+                    applyFermataOnNextTick = false
+                } else {
+                    processedFermataTicks.add(rawTick)
+                    val gridIndexApprox = rawTick / 480L
+                    val matchedMarker = markersByGrid[gridIndexApprox * 480L]
+                    val templateInfo = matchedMarker?.template ?: ""
 
-                (1..4).forEach { v ->
-                    addControlChange(voiceNumber = v, controller = 64, value = 127, tickPosition = fermataStartTick)
-                    pendingSustainOff.add(Pair(offTickTarget, v))
+                    if (templateInfo.equals("D.D", ignoreCase = true)) {
+                        applyFermataOnNextTick = true
+                        isFermataAtThisTick = false
+                    }
                 }
             }
 
@@ -387,6 +400,16 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
                 val currentKeyIdx = Transpose.keyToNumber.indexOf(currentKey).coerceAtLeast(0)
                 val transpositionSemitones = currentKeyIdx - baseKeyIdx
 
+                /*if (noteEvent.voiceNumber == 1) {
+                    val gridIndexApprox = rawTick / 480L
+                    val matchedMarker = markersByGrid[gridIndexApprox * 480L]
+                    val templateInfo = matchedMarker?.template ?: "N/A"
+                    val markersInfo = matchedMarker?.marker?.joinToString(", ") ?: "Aucun"
+
+                    println(String.format("RawTick: %-6d | AdjTick: %-6d | Note(MIDI): %-4s | Template: %-10s | Markers: [%s]",
+                        rawTick, adjustedTick, noteEvent.pitch, templateInfo, markersInfo))
+                }*/
+
                 if (noteEvent.metaType > 0) {
                     addMetaMessage(noteEvent.metaType, adjustedTick.toInt(), noteEvent.metaByteSize, noteEvent.metaBytes)
                 } else if (noteEvent.pitch != "") {
@@ -395,7 +418,12 @@ class MidiWriterforEXport  constructor(private val fileRepository: FileRepositor
                 }
             }
 
-            if (fermataTicks.contains(rawTick)) {
+            fermataStartTick?.let { startTick ->
+                val offTickTarget = startTick + holdDuration
+                (1..4).forEach { v ->
+                    addControlChange(voiceNumber = v, controller = 64, value = 127, tickPosition = startTick)
+                    pendingSustainOff.add(Pair(offTickTarget, v))
+                }
                 timeOffset += holdDuration
             }
         }
