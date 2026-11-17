@@ -2757,9 +2757,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     positionDS.add(i)
                 }
                 val originalLyrics = REGEX_STRIP_DC.replace(lyricsItem, "")
-                val REGEX_OVERRIDE = Regex(".*\\$\\{O:(\\d+)\\}.*")
-                if (REGEX_OVERRIDE.matches(lyricsItem)) {
-                    val overrideNumber = lyricsItem.replace(REGEX_OVERRIDE, "$1").toInt()
+                val REGEX_OVERRIDE = Regex("\\$\\{O:(\\d+)\\}")
+                REGEX_OVERRIDE.findAll(lyricsItem).forEach { matchResult ->
+                    val overrideNumber = matchResult.groupValues[1].toInt()
                     val override = O.getOrElse(overrideNumber) { null }
                     override?.forEachIndexed { index, value ->
                         val matchResult = Regex("v(\\d+):(.*)").find(value)
