@@ -64,8 +64,8 @@ actual class FMediaPlayer actual constructor(
         val tempoType: String = "",
         val endGridForTempo: Int = -1,
         val targetTempoMultiplier: Float = 0.6f,
-        val newBpm: Float? = null
-
+        val newBpm: Float? = null,
+        val template: String = ""
     )
     private val navigationSteps = mutableListOf<NavigationStep>()
 
@@ -315,7 +315,8 @@ actual class FMediaPlayer actual constructor(
                                 marker,
                                 currentIndex,
                                 isHold = true,
-                                beatInDC = beat
+                                beatInDC = beat,
+                                template = midiMarker.template
                             )
                         )
                         println("Point d'orgue (\uD834\uDD10) mémorisée au grille n° ${midiMarker.gridIndex}")
@@ -577,9 +578,13 @@ actual class FMediaPlayer actual constructor(
                             step.isHold -> {
                                 val currentBpm = sequencer?.tempoInBPM ?: targetBpm
                                 val beatMs = (60_000 / currentBpm).toLong()
-                                val holdDuration = if (step.beatInDC == 2) beatMs / 2 else beatMs * 2
+                                val holdDuration = if (step.beatInDC == 2) beatMs / 1 else beatMs * 2
 
-                                println("POINT D'ORGUE sur Grille $currentIndex | Durée: ${holdDuration}ms")
+                                val qIndex = step.template.count { it == 'D' }
+                                if (qIndex > 1) {
+                                    val firstPartDelay = beatMs / qIndex
+                                    delay(firstPartDelay)
+                                }
 
                                 synthetizer?.channels?.forEach { it?.controlChange(64, 127) }
                                 val previousFactor = sequencer?.tempoFactor ?: 1.0f

@@ -135,7 +135,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     fun noteAt(voice: Int, idx: Int): String? = N.getOrNull(voice)?.oneVoiceNote?.getOrNull(idx)?.note
 
                     val allPrevSilent = N.indices.all { v -> isSilent(noteAt(v, nextNIndex)) }
-                    if (!allPrevSilent) {
+                    val isExplicitDottedSilence = templateCharArray.getOrNull(index - 1)?.lowercaseChar() == 'z'
+
+                    if (!allPrevSilent || isExplicitDottedSilence) {
                         if (unitObject.tuNotes.isEmpty()) {
                             unitObject.addMarker(it)
                         } else {

@@ -135,7 +135,7 @@ class ParseULine (var line: String, var measure: Int) {
         val indexByFour = cursorX % 4
         var sequence = mapXLate[codeChar]!![indexByFour]!!
         if (charX == 'z') {
-            sequence = sequence.replace('-', charX)
+            sequence = if (sequence == ".") "z." else sequence.replace('-', charX)
         }
         if (codeChar == 't') {
             cursorX += 4
