@@ -23,6 +23,7 @@ import kotlin.math.min
 //@todo: ews-80.txt ${m:12/4}
 //@todo: bug ffpm-629.txt sssszd au lieu de ssss-d(-rrrrtdr)
 //@todo: bug ffpm-167-1.txt shoud start with : and not |
+//@todo: bug ffpm-540.txt ${O:10}${O:9}
 
 class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository: FileRepository) {
     private val T: MutableList<PTemplate> = mutableListOf()
