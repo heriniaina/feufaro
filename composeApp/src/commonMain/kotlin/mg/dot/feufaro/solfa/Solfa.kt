@@ -31,6 +31,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private val L: MutableList<POneStanzaLyrics> = mutableListOf()
     private val O: MutableMap<Int, MutableList<String>> = mutableMapOf()
     private val unparsedNote = mutableListOf<String>()
+    private val voiceMarkers: MutableMap<Int, MutableMap<Int, String>> = mutableMapOf()
     private var refrainBeginsAt = -1
     private var refrainEndsAt = -1
     private var refrainMaxStanza = -1
@@ -66,6 +67,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_DC_REFRAIN = Regex("""\$\{R=\}\$\{D:(.*?)\}""")
         val REGEX_D_BLOCK = Regex("""\$\{D=\}(.*?)\$\{D!\}""", RegexOption.DOT_MATCHES_ALL)
         val REGEX_OVERRIDE_TOKEN = Regex("""\$\{O:\d+\}""")
+        val REGEX_VOICE_MARKER = Regex("\\$\\{v:([^\\}]+)\\}")
         val KEEP_MARKERS = listOf("\${L}", "\$T")
     }
 
@@ -125,6 +127,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     N.forEachIndexed { voiceNumber, pOneVoiceNote ->
                         run {
                             unitObject.addNote(voiceNumber, pOneVoiceNote.oneVoiceNote, nextNIndex, nextMarker)
+                            val vMarker = voiceMarkers[voiceNumber]?.get(nextNIndex)
+                            if (vMarker != null) {
+                                unitObject.addVoiceMarker(voiceNumber, vMarker)
+                            }
                         }
                     }
                     nextMarker = '0'
@@ -275,6 +281,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             refrainEndsAt = -1
             refrainMaxStanza = -1
             unparsedNote.clear()
+            voiceMarkers.clear()
             templateString = ""
             nextTIndex = -1
             nextNIndex = -1
@@ -455,6 +462,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             pitches.clear()
             refrainBeginsAt = -1
             unparsedNote.clear()
+            voiceMarkers.clear()
             templateString = ""
             nextTIndex = -1
             nextNIndex = -1
@@ -1983,7 +1991,41 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
     private fun preloadN(noteLine: String) {
         val voiceNumber = noteLine.substring(0, 1).toInt()
-        val parsedNoteLine = parseNoteSplit(noteLine)
+        val rawBody = noteLine.substring(1)
+
+        val vMap = voiceMarkers.getOrPut(voiceNumber) { mutableMapOf() }
+        var lastIdx = 0
+        val cleanBuilder = StringBuilder()
+
+        fun countNotesInSegment(segment: String): Int {
+            val withoutComments = segment
+                .replace(REGEX_TEMPLATE_COMMENT, "")
+                .replace(Regex("#[drmfsltDRFSTz][',]*"), "")
+                .replace(Regex("<\\s*\\{[^\\}]*\\}"), "")
+                .replace(" ", "")
+            val expanded = REGEX_REPETITION.replace(withoutComments) { m ->
+                m.groupValues[1].repeat(m.groupValues[2].toInt())
+            }
+            return expanded.count {
+                it in listOf(
+                    'd', 'r', 'm', 'f', 's', 'l', 't',
+                    'D', 'R', 'M', 'F', 'S', 'L', 'T',
+                    'z', 'Z'
+                )
+            }
+        }
+
+        REGEX_VOICE_MARKER.findAll(rawBody).forEach { match ->
+            val beforeText = rawBody.substring(lastIdx, match.range.first)
+            cleanBuilder.append(beforeText)
+            val noteOffset = countNotesInSegment(cleanBuilder.toString())
+            vMap[noteOffset] = match.groupValues[1].trim()
+            lastIdx = match.range.last + 1
+        }
+        cleanBuilder.append(rawBody.substring(lastIdx))
+        val cleanLineContent = cleanBuilder.toString()
+
+        val parsedNoteLine = parseNoteSplit(voiceNumber.toString() + cleanLineContent)
         val templateComments = mutableListOf<String>()
         val templateStripped = REGEX_TEMPLATE_COMMENT.replace(templateString) { matchResult ->
             templateComments.add(matchResult.value)
