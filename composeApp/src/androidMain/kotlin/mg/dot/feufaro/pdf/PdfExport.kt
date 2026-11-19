@@ -17,6 +17,7 @@ import mg.dot.feufaro.data.GridTUOData
 import mg.dot.feufaro.solfa.TimeUnitObject
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import kotlin.math.ceil
 
 private data class PdfColor(val r: Float, val g: Float, val b: Float)
 
@@ -25,6 +26,7 @@ private val COLOR_SOPRANO  = PdfColor(180 / 255f,   0f,           0f)
 private val COLOR_ALTO     = PdfColor(0f,           120 / 255f,   0f)
 private val COLOR_TENOR    = PdfColor(0f,           0f,           180 / 255f)
 private val COLOR_BASSE    = PdfColor(0f,           100 / 255f,   120 / 255f)
+private val COLOR_VOICE_LABEL = PdfColor(80 / 255f,    80 / 255f,    80 / 255f)
 
 private fun PDPageContentStream.setNonStrokingPdfColor(c: PdfColor) =
     setNonStrokingColor(c.r, c.g, c.b)
@@ -435,6 +437,74 @@ private fun drawFooterLogo(
     }
 }
 
+private fun collectVoiceLabelMap(tuoList: List<TimeUnitObject>): Map<Int, String> {
+    val aggregatedMarkers = mutableMapOf<Int, String>()
+    tuoList.take(10).forEach { tuo ->
+        tuo.voiceMarkers.forEach { (voiceNum, text) ->
+            if (text.isNotBlank() && !aggregatedMarkers.containsKey(voiceNum)) {
+                aggregatedMarkers[voiceNum] = text.trim()
+            }
+        }
+    }
+    return aggregatedMarkers.toSortedMap()
+}
+
+private fun computeVoiceLabelColumnWidth(
+    voiceLabelMap: Map<Int, String>,
+    italicFont: PDType0Font,
+    labelFontSize: Float,
+    satbBlockWidth: Float
+): Float {
+    if (voiceLabelMap.isEmpty()) return 0f
+
+    var maxRequiredWidth = 0f
+    voiceLabelMap.values.forEach { rawLabel ->
+        val clean = rawLabel.trim()
+        if (clean.isEmpty()) return@forEach
+        val wordCount = clean.split(Regex("\\s+")).count { it.isNotEmpty() }
+        val measuredTextW = textWidth(italicFont, labelFontSize, clean)
+        val wordSpacingAllowance = (wordCount - 1).coerceAtLeast(0) * (labelFontSize * 0.35f)
+        val totalNeeded = measuredTextW + wordSpacingAllowance + 8f
+        if (totalNeeded > maxRequiredWidth) {
+            maxRequiredWidth = totalNeeded
+        }
+    }
+
+    return (maxRequiredWidth + satbBlockWidth).coerceAtLeast(65f)
+}
+
+private fun drawVoiceLabels(
+    cs: PDPageContentStream,
+    voiceLabelMap: Map<Int, String>,
+    italicFont: PDType0Font,
+    labelFontSize: Float,
+    startX: Float,
+    notesStartY: Float,
+    noteLineH: Float,
+    customSpacing: List<Int>
+) {
+    if (voiceLabelMap.isEmpty()) return
+
+    val maxVoiceNum = maxOf(voiceLabelMap.keys.maxOrNull() ?: 4, 4)
+    val voiceNumbers = (1..maxVoiceNum).toList()
+
+    voiceNumbers.forEach { voiceNum ->
+        val labelText = voiceLabelMap[voiceNum]?.trim().orEmpty()
+        val voiceLineIndex = voiceNum - 1
+        val vLi = getVirtualLineIndex(voiceLineIndex, customSpacing)
+        val labelY = notesStartY - (vLi * noteLineH)
+
+        cs.saveGraphicsState()
+        cs.beginText()
+        cs.setFont(italicFont, labelFontSize)
+        cs.setNonStrokingPdfColor(COLOR_VOICE_LABEL)
+        cs.newLineAtOffset(startX, labelY)
+        cs.showText(labelText.sanitize())
+        cs.endText()
+        cs.restoreGraphicsState()
+    }
+}
+
 // ── actual fun ────────────────────────────────────────────────────────────────
 actual fun rememberPdfExportAction(
     scope: CoroutineScope,
@@ -535,6 +605,35 @@ private suspend fun generatePdfToBytes(
             customNbGrid
         }
         val colWidth = usableWidth / colCount
+
+        val hasVoiceLabels = tuoList.any { it.voiceMarkers.isNotEmpty() }
+        val voiceLabelMap = if (hasVoiceLabels) collectVoiceLabelMap(tuoList) else emptyMap()
+        val voiceLabelFontSize = noteFontSize * 0.85f
+        val satbLabelFont = lyricFont
+        val satbLabelSize = noteFontSize * 0.85f
+        val maxSatbCharW = listOf("S", "A", "T", "B").maxOfOrNull {
+            textWidth(satbLabelFont, satbLabelSize, it)
+        } ?: 8f
+        val estimatedBraceW = 14f
+        val satbBlockWidth = if (hasVoiceLabels) maxSatbCharW + estimatedBraceW + 6f else 0f
+
+        val voiceLabelColumnWidth = if (hasVoiceLabels) {
+            computeVoiceLabelColumnWidth(
+                voiceLabelMap = voiceLabelMap,
+                italicFont = markerItalicFont,
+                labelFontSize = voiceLabelFontSize,
+                satbBlockWidth = satbBlockWidth
+            )
+        } else {
+            0f
+        }
+
+        val reductionCols = if (hasVoiceLabels && colWidth > 0f) {
+            ceil(voiceLabelColumnWidth / colWidth).toInt().coerceAtLeast(1)
+        } else {
+            0
+        }
+        val firstRowColCount = if (hasVoiceLabels) (colCount - reductionCols).coerceAtLeast(1) else colCount
 
         val maxSylsSize = tuoList.maxOfOrNull { tuo ->
             (1..nbStanza).maxOfOrNull { sz -> tuo.getSingleSyllable(sz).size } ?: 1
@@ -773,7 +872,20 @@ private suspend fun generatePdfToBytes(
                 !pitchPattern.containsMatchIn(noteContent)
             }
         }
-        val allRows = tuoList.chunked(colCount)
+
+        val allRows: List<List<TimeUnitObject>> = buildList {
+            if (tuoList.isNotEmpty()) {
+                val firstChunkSize = minOf(tuoList.size, firstRowColCount)
+                add(tuoList.take(firstChunkSize))
+                var idx = firstChunkSize
+                while (idx < tuoList.size) {
+                    val nextSize = minOf(tuoList.size - idx, colCount)
+                    add(tuoList.subList(idx, idx + nextSize))
+                    idx += nextSize
+                }
+            }
+        }
+
         val rows = if (allRows.size > 1 && isRowEmptyOrSeparatorOnly(allRows.last())) {
             allRows.dropLastWhile { isRowEmptyOrSeparatorOnly(it) }
         } else {
@@ -781,6 +893,18 @@ private suspend fun generatePdfToBytes(
         }
 
         rows.forEachIndexed { rowIdx, rowTuos ->
+            val isFirstRow = (rowIdx == 0)
+            val isFirstRowWithVoiceLabels = isFirstRow && hasVoiceLabels
+
+            val currentRowColCount = if (isFirstRowWithVoiceLabels) firstRowColCount else colCount
+            val notesStartX = if (isFirstRowWithVoiceLabels) marginX + voiceLabelColumnWidth else marginX
+            val currentRowUsableWidth = if (isFirstRowWithVoiceLabels) {
+                (usableWidth - voiceLabelColumnWidth).coerceAtLeast(1f)
+            } else {
+                usableWidth
+            }
+            val currentRowColWidth = currentRowUsableWidth / currentRowColCount
+
             val maxNoteLines  = (rowTuos.maxOfOrNull { it.noteAsMultiString().split("\n").size } ?: 1) + 1
             val maxLyricLines = rowTuos.maxOfOrNull { it.getSingleSyllable(stanza).size } ?: 0
 
@@ -866,26 +990,36 @@ private suspend fun generatePdfToBytes(
             // ---- 1. Marqueurs ----
             if (rowHasMarkers) {
                 rowTuos.forEachIndexed { colIdx, tuo ->
-                    val x = marginX + colIdx * colWidth
+                    val x = notesStartX + colIdx * currentRowColWidth
                     // ⚠️ Pas de emmentalerTTF sur Android → signature sans ce param
-                    drawMarkers(cs, tuo, x, colWidth, y, markerBoldFont, markerItalicFont, markerEmmetFont, noteFontSize)
-                    drawHairPinForTUO(cs, tuo, colCount, x, colWidth, y, noteLineH)
+                    drawMarkers(cs, tuo, x, currentRowColWidth, y, markerBoldFont, markerItalicFont, markerEmmetFont, noteFontSize)
+                    drawHairPinForTUO(cs, tuo, currentRowColCount, x, currentRowColWidth, y, noteLineH)
                 }
             }
 
-            // ---- 2. Accolade & étiquettes SATB ----
+            // ---- Voice label 2. Accolade & étiquettes SATB ----
             val braceTop         = notesStartY + noteLineH * 0.85f
             val lastVoiceIdx     = (maxNoteLines - 1).coerceIn(0, 3)
             val totalVirtualSlots = getVirtualLineIndex(lastVoiceIdx, customSpacings) + 1
             val braceBottom      = notesStartY - (totalVirtualSlots - 1) * noteLineH
-            drawCurlyBrace(cs, marginX, braceTop, braceBottom)
+            val braceW            = ((braceTop - braceBottom) * 0.12f).coerceIn(8f, 22f)
 
-            val lineBottom   = braceBottom
-            val voiceLabels  = listOf("S", "A", "T", "B")
-            val labelFont    = lyricFont
-            val labelSize    = noteFontSize * 0.85f
-            val braceW       = ((braceTop - braceBottom) * 0.12f).coerceIn(8f, 22f)
-            val labelX       = marginX - braceW - 3f
+
+            if (isFirstRowWithVoiceLabels) {
+                drawVoiceLabels(
+                    cs = cs,
+                    voiceLabelMap = voiceLabelMap,
+                    italicFont = markerItalicFont,
+                    labelFontSize = voiceLabelFontSize,
+                    startX = marginX,
+                    notesStartY = notesStartY,
+                    noteLineH = noteLineH,
+                    customSpacing = customSpacings
+                )
+            }
+
+            val satbRightEdge = notesStartX - braceW - 3f
+            val voiceLabels   = listOf("S", "A", "T", "B")
 
             voiceLabels.take(maxNoteLines).forEachIndexed { li, label ->
                 val vLi    = getVirtualLineIndex(li, customSpacings)
@@ -900,19 +1034,22 @@ private suspend fun generatePdfToBytes(
                 }
                 cs.saveGraphicsState()
                 cs.beginText()
-                cs.setFont(labelFont, labelSize)
+                cs.setFont(satbLabelFont, satbLabelSize)
                 cs.setNonStrokingPdfColor(labelColor)
-                cs.newLineAtOffset(labelX - textWidth(labelFont, labelSize, label), labelY)
+                cs.newLineAtOffset(satbRightEdge - textWidth(satbLabelFont, satbLabelSize, label), labelY)
                 cs.showText(label)
                 cs.endText()
                 cs.restoreGraphicsState()
             }
 
+            drawCurlyBrace(cs, notesStartX, braceTop, braceBottom)
+
+            val lineBottom = braceBottom
             // ---- 3. Notes ----
             val lineTop = notesStartY + noteLineH * 0.85f
 
             rowTuos.forEachIndexed { colIdx, tuo ->
-                val x    = marginX + colIdx * colWidth
+                val x    = notesStartX + colIdx * currentRowColWidth
                 val sepW = textWidth(customFont, noteFontSize, "|")
                 val noteX = when (tuo.sep0) {
                     "/", "|" -> {
@@ -936,7 +1073,7 @@ private suspend fun generatePdfToBytes(
                     }
                 }
 
-                drawTUOUnderlines(cs, tuo, customFont, noteFontSize, x, notesStartY, noteLineH, colWidth, customSpacings)
+                drawTUOUnderlines(cs, tuo, customFont, noteFontSize, x, notesStartY, noteLineH, currentRowColWidth, customSpacings)
             }
 
             // ---- 4. Paroles ----
@@ -963,7 +1100,7 @@ private suspend fun generatePdfToBytes(
                 val stanzaNumW    = try { lyricFont.getStringWidth(stanzaNumTxt) / 1000f * stanzaNumSize } catch (e: Exception) { 0f }
                 cs.beginText(); cs.setFont(lyricFont, stanzaNumSize)
                 cs.setNonStrokingColor(0f, 0f, 0f)   // ← remplace setNonStrokingColor(Color.BLACK)
-                cs.newLineAtOffset(marginX - stanzaNumW - 4f, currentYLyric)
+                cs.newLineAtOffset(notesStartX - stanzaNumW - 4f, currentYLyric)
                 cs.showText(stanzaNumTxt); cs.endText()
 
                 // ── drawInOverrideSlot (closure locale) ───────────────────────
@@ -975,7 +1112,7 @@ private suspend fun generatePdfToBytes(
                     lineIdx: Int,
                     allTemps: List<List<String>>,
                     noteX: Float,
-                    colWidth: Float,
+                    colWidthPt: Float,
                     customFont: PDType0Font,
                     lyricFontSize: Float,
                     notesStartY: Float,
@@ -996,7 +1133,7 @@ private suspend fun generatePdfToBytes(
                         val vLi = getVirtualLineIndex(targetIdx, customSpacings)
                         notesStartY - ((vLi + 1) * noteLineH) + 2f
                     }
-                    val (spacedSyl, offsetX) = spacedSyllable(cleanSyl, allTemps, sIdx, lineIdx, colWidth, customFont, lyricFontSize)
+                    val (spacedSyl, offsetX) = spacedSyllable(cleanSyl, allTemps, sIdx, lineIdx, colWidthPt, customFont, lyricFontSize)
                     val lyricX = noteX + offsetX
 
                     cs.saveGraphicsState()
@@ -1011,14 +1148,14 @@ private suspend fun generatePdfToBytes(
 
                 // Syllabes
                 allTemps.forEachIndexed { sIdx, syllables ->
-                    val x     = marginX + sIdx * colWidth
+                    val x     = notesStartX + sIdx * currentRowColWidth
                     val noteX = if (rowTuos.getOrNull(sIdx)?.sep0 in listOf("/", "|")) x + 3f else x
                     val filledSlots          = mutableSetOf<Int>()
                     val isStandardLayout     = customSpacings.all { it == 0 }
 
                     syllables.forEachIndexed { lineIdx, rawSyl ->
                         if (lineIdx == 0) {
-                            val (spacedSyl, offsetX) = spacedSyllable(rawSyl, allTemps, sIdx, lineIdx, colWidth, customFont, lyricFontSize)
+                            val (spacedSyl, offsetX) = spacedSyllable(rawSyl, allTemps, sIdx, lineIdx, currentRowColWidth, customFont, lyricFontSize)
                             val lyricX = noteX + offsetX
                             cs.beginText()
                             cs.setFont(lyricFont, lyricFontSize)
@@ -1041,8 +1178,8 @@ private suspend fun generatePdfToBytes(
 
                             if (prefixes.contains(1) && isAllZeroSpacing && lignePrincipaleEstLibre) {
                                 // FORCE LE DESSIN SUR LA LIGNE PRINCIPALE (SYL0)
-                                val (spacedSyl, offsetX) = spacedSyllable(cleanSyl, allTemps, sIdx, lineIdx, colWidth, customFont, lyricFontSize)
-                                val lyricX = noteX + offsetX /*if (alignLeft) noteX else noteX + (colWidth / 2f) - (textWidth(customFont, lyricFontSize, spacedSyl) / 2f)*/
+                                val (spacedSyl, offsetX) = spacedSyllable(cleanSyl, allTemps, sIdx, lineIdx, currentRowColWidth, customFont, lyricFontSize)
+                                val lyricX = noteX + offsetX /*if (alignLeft) noteX else noteX + (currentRowColWidth / 2f) - (textWidth(customFont, lyricFontSize, spacedSyl) / 2f)*/
 
                                 cs.beginText()
                                 cs.setFont(if (lyricFont is PDType0Font) lyricFont else customFont, lyricFontSize)
@@ -1054,7 +1191,7 @@ private suspend fun generatePdfToBytes(
                                 val cleanSyl = cleanSyllable(rawSyl)
                                 if (cleanSyl.isNotBlank()) {
                                     val thisLineY = currentYLyric - lineIdx * extraSylLineH
-                                    val (spacedSyl, offsetX) = spacedSyllable(cleanSyl, allTemps, sIdx, lineIdx, colWidth, customFont, lyricFontSize)
+                                    val (spacedSyl, offsetX) = spacedSyllable(cleanSyl, allTemps, sIdx, lineIdx, currentRowColWidth, customFont, lyricFontSize)
                                     val lyricX = noteX + offsetX
                                     cs.beginText()
                                     cs.setFont(lyricFont, lyricFontSize)
@@ -1064,31 +1201,26 @@ private suspend fun generatePdfToBytes(
                                     cs.endText()
                                 }
                             } else {
-                                val prefixes  = REGEX_PREFIX_DIGITS2.findAll(rawSyl).map { it.groupValues[1].toInt() }.toList()
-                                val cleanSyl  = cleanSyllable(rawSyl)
-                                val rawSyl0   = syllables.getOrNull(0) ?: ""
-                                val cleanSyl0 = cleanSyllable(rawSyl0)
-                                val lignePrincipaleEstLibre = !REGEX_HAS_LYRIC.containsMatchIn(cleanSyl0) ||
-                                        cleanSyl0.all { it == '―' || it == '-' || it == '—' }
+                                val prefixes2 = REGEX_PREFIX_DIGITS2.findAll(rawSyl).map { it.groupValues[1].toInt() }.toList()
                                 val hasActualText = REGEX_HAS_LYRIC.containsMatchIn(cleanSyl) &&
                                         !cleanSyl.all { it == '―' || it == '-' }
 
-                                if (prefixes.isNotEmpty() && hasActualText) {
-                                    prefixes.forEach { voiceNum ->
+                                if (prefixes2.isNotEmpty() && hasActualText) {
+                                    prefixes2.forEach { voiceNum ->
                                         val targetIdx = voiceNum - 1
                                         if (voiceNum == 1) {
                                             if (lignePrincipaleEstLibre && !filledSlots.contains(-1)) {
-                                                drawInOverrideSlot(cs, -1, cleanSyl, sIdx, lineIdx, allTemps, noteX, colWidth,
+                                                drawInOverrideSlot(cs, -1, cleanSyl, sIdx, lineIdx, allTemps, noteX, currentRowColWidth,
                                                     customFont, lyricFontSize, currentYLyric, noteLineH, customSpacings, isDirectY = true)
                                                 filledSlots.add(-1)
                                             } else if (customSpacings.getOrElse(0) { 0 } == 1 && !filledSlots.contains(0)) {
-                                                drawInOverrideSlot(cs, 0, cleanSyl, sIdx, lineIdx, allTemps, noteX, colWidth,
+                                                drawInOverrideSlot(cs, 0, cleanSyl, sIdx, lineIdx, allTemps, noteX, currentRowColWidth,
                                                     customFont, lyricFontSize, notesStartY - yLyricOffset, noteLineH, customSpacings)
                                                 filledSlots.add(0)
                                             }
                                         } else {
                                             if (customSpacings.getOrElse(targetIdx) { 0 } == 1 && !filledSlots.contains(targetIdx)) {
-                                                drawInOverrideSlot(cs, targetIdx, cleanSyl, sIdx, lineIdx, allTemps, noteX, colWidth,
+                                                drawInOverrideSlot(cs, targetIdx, cleanSyl, sIdx, lineIdx, allTemps, noteX, currentRowColWidth,
                                                     customFont, lyricFontSize, notesStartY, noteLineH, customSpacings)
                                                 filledSlots.add(targetIdx)
                                             }
