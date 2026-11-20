@@ -95,7 +95,7 @@ private fun bestColWidthPt(
                 .split("\n")
                 .forEach { line ->
                     val trimmedLine = cleanSyllable(line)
-                    val x = measureNoteWidth(font, lyricFontSize, trimmedLine)
+                    val x = measureNoteWidth(lyricFont, lyricFontSize, trimmedLine)
                     if (x > maxLyrW) {
                         maxLyrW = x
                     }

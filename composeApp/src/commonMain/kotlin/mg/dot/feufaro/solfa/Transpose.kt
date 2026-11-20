@@ -21,6 +21,9 @@ import androidx.compose.ui.unit.dp
 class Transpose {
     companion object {
         val REGEX_ONE_NOTE = Regex("^([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)(.*)")
+        private val MODULATION_REGEX = Regex(">([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)>([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)")
+        private val NOTE_UNIT_REGEX = Regex("([drmfslt][ia]?)([₄₃₂₁¹²³⁴]*)")
+        private val TOKEN_SPLIT_REGEX = Regex("(?<=[:|•\\s])|(?=[:|•\\s])")
         val octaveSigns = listOf("₄", "₃", "₂", "₁", "", "¹", "²", "³", "⁴")
         val noteToNumber = listOf("d", "di", "r", "ri", "m", "f", "fi", "s", "si", "l", "ta", "t")
         val keyToNumber = listOf("C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B" )
@@ -29,14 +32,12 @@ class Transpose {
             if (text.isEmpty()) return text
 
             var currentModulationInterval = initialModulationInterval
-            val MODULATION_REGEX = Regex(">([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)>([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)")
-            val NOTE_UNIT_REGEX = Regex("([drmfslt][ia]?)([₄₃₂₁¹²³⁴]*)")
-            val tokens = text.split(Regex("(?<=[:|•\\s])|(?=[:|•\\s])"))
+            val tokens = text.split(TOKEN_SPLIT_REGEX)
 
             val finalResult = tokens.joinToString("") { token ->
                 val trimmed = token.trim()
 
-                if (trimmed.isEmpty() || trimmed.matches(Regex("[:|•\\s]+"))) {
+                if (trimmed.isEmpty() || trimmed.all { it == ':' || it == '|' || it == '•' || it.isWhitespace() }) {
                     token
                 } else {
                     val modMatch = MODULATION_REGEX.matchEntire(trimmed)

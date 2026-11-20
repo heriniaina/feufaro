@@ -10,6 +10,10 @@ import java.io.File
 fun String.normalizeForSearch(): String {
     return this.lowercase().filter { it.isLetterOrDigit() }
 }
+
+private val TITLE_COMPONENTS_REGEX = Regex("""^([a-zA-Z]+)[-_\s]*(\d+)(?:[-_\s]*(\d+))?""")
+private val DIGIT_BLOCKS_REGEX = Regex("\\d+")
+
 data class DrawerItem(
     val id: Int,
     val title: String,
@@ -26,24 +30,32 @@ data class DrawerItem(
 
     private fun parseComponents(str: String): TitleComponents? {
         // préfixe (lettres), numéro (chiffres), version optionnelle
-        val regex = Regex("""^([a-zA-Z]+)[-_\s]*(\d+)(?:[-_\s]*(\d+))?""")
-        val match = regex.find(str.trim()) ?: return null
+        val match = TITLE_COMPONENTS_REGEX.find(str.trim()) ?: return null
         val prefix = match.groupValues[1].lowercase()
         val number = match.groupValues[2]
         val version = match.groupValues[3].ifEmpty { null }
         return TitleComponents(prefix, number, version)
     }
+
+    private val cleanTitle: String by lazy { title.normalizeForSearch() }
+    private val cleanContent: String by lazy { contentTitle.normalizeForSearch() }
+    private val titleComponents: TitleComponents? by lazy { parseComponents(title) }
+    private val titleDigitBlocks: List<String> by lazy {
+        DIGIT_BLOCKS_REGEX.findAll(title).map { it.value }.toList()
+    }
+
     fun matchesQuery(query: String): Boolean {
         if (query.isBlank()) return true
         val cleanQuery = query.normalizeForSearch()
-        val cleanTitle = title.normalizeForSearch()
-        val cleanContent = contentTitle.normalizeForSearch()
+
 
         if ((cleanTitle + cleanContent).contains(cleanQuery) || (cleanContent + cleanTitle).contains(cleanQuery)) {
             return true
         }
 
         val queryComponents = parseComponents(query)
+        val cleanTitle = title.normalizeForSearch()
+        val cleanContent = contentTitle.normalizeForSearch()
         val titleComponents = parseComponents(title)
         if (queryComponents != null && titleComponents != null) {
             if (queryComponents.prefix == titleComponents.prefix) {
@@ -69,11 +81,12 @@ data class DrawerItem(
         if (query.isBlank()) return 0
 
         val cleanQuery = query.normalizeForSearch()
+        val queryComponents = parseComponents(query)
+
         val cleanTitle = title.normalizeForSearch()
         val cleanContent = contentTitle.normalizeForSearch()
-
-        val queryComponents = parseComponents(query)
         val titleComponents = parseComponents(title)
+        val titleDigitBlocks = Regex("\\d+").findAll(title).map { it.value }.toList()
 
         if (queryComponents != null && titleComponents != null) {
             val samePrefix = queryComponents.prefix == titleComponents.prefix
@@ -99,7 +112,6 @@ data class DrawerItem(
 
         if (cleanTitle == cleanQuery) return 1000
 
-        val titleDigitBlocks = Regex("\\d+").findAll(title).map { it.value }.toList()
         val queryDigits = query.filter { it.isDigit() }
         val queryLetters = query.filter { it.isLetter() }.lowercase()
 

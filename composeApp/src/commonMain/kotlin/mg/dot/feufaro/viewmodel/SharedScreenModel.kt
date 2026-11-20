@@ -665,8 +665,10 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         if (query.isBlank()) {
             items
             } else {
-                items.filter { item -> item.matchesQuery(query) }
-                    .sortedByDescending { item -> item.getSearchScore(query) }
+                items.filter { it.matchesQuery(query) }
+                    .map { it to it.getSearchScore(query) }
+                    .sortedByDescending { it.second }
+                    .map { it.first }
             }
         }.stateIn (
             scope = CoroutineScope(Dispatchers.Default),

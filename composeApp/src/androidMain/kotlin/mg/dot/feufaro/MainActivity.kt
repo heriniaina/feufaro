@@ -44,11 +44,11 @@ class MainActivity : ComponentActivity() {
             else -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         }
 
-        ActivityCompat.requestPermissions(
+        /*ActivityCompat.requestPermissions(
             this,
             arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
             1
-        )
+        )*/
         enableEdgeToEdge()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             window.attributes.layoutInDisplayCutoutMode =
@@ -82,11 +82,13 @@ class MainActivity : ComponentActivity() {
 
         AppContext.instance = applicationContext
 
-        ActivityCompat.requestPermissions(
-            this,
-            arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
-            1
-        )
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                1
+            )
+        }
 
         setContent {
             KoinAndroidContext {
@@ -130,12 +132,12 @@ class MainActivity : ComponentActivity() {
             windowInsetsController.isAppearanceLightNavigationBars = !isNightMode
         }
     }
-    @Suppress("OVERRIDE_DEPRECATION")
+    /*@Suppress("OVERRIDE_DEPRECATION")
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         handleDeepLinkIntent(intent)
-    }
+    }*/
     override fun onNewIntent(intent: Intent, caller: ComponentCaller) {
         super.onNewIntent(intent, caller)
         setIntent(intent)

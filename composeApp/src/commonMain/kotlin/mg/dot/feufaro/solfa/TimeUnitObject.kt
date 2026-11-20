@@ -55,6 +55,7 @@ import feufaro.composeapp.generated.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 import mg.dot.feufaro.ContextualMenu
 import mg.dot.feufaro.DisplayConfigManager
 import mg.dot.feufaro.FileRepository
@@ -238,7 +239,7 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
             return "$separatorBefore\n$separatorBefore\n$separatorBefore\n$separatorBefore"
         }
         val retour = tuNotes.drop(1).joinToString (separator = "\n"){
-            separatorBefore + markersBefore + it.toString(transposeFrom, transposeTo).replace(Regex("[\\(\\)\\[\\]]"), "")
+            separatorBefore + markersBefore + it.toString(transposeFrom, transposeTo).replace(BRACKETS_REGEX, "")
         }
         return retour
     }
@@ -288,43 +289,33 @@ class TimeUnitObject (val pTemplate: PTemplate, val prevTUO: TimeUnitObject?, co
 
                 return finalLines
             }
+    private var cachedCumulativeMod: Int? = null
+
     fun getCumulativeModulationInterval(): Int {
+        cachedCumulativeMod?.let { return it }
         val notes = noteAsMultiString()
-        val MODULATION_REGEX = Regex(">([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)>([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)")
-        val tokens = notes.split(Regex("(?<=[:|•\\s])|(?=[:|•\\s])"))
         var modDelta = 0
-
-        for (token in tokens) {
-            val trimmed = token.trim()
-            val modMatch = MODULATION_REGEX.matchEntire(trimmed)
-            if (modMatch != null) {
-                val oldNoteCore = modMatch.groupValues[1]
-                val oldOctaveStr = modMatch.groupValues[2]
-                val newNoteCore = modMatch.groupValues[3]
-                val newOctaveStr = modMatch.groupValues[4]
-
-                val oldIdx = Transpose.noteToNumber.indexOf(oldNoteCore)
-                val newIdx = Transpose.noteToNumber.indexOf(newNoteCore)
-
-                if (oldIdx != -1 && newIdx != -1) {
-                    val oldOctaveVal = Transpose.octaveToInt(oldOctaveStr)
-                    val newOctaveVal = Transpose.octaveToInt(newOctaveStr)
-
-                    val oldTotalSemitones = oldIdx + (oldOctaveVal * 12)
-                    val newTotalSemitones = newIdx + (newOctaveVal * 12)
-
-                    modDelta = oldTotalSemitones - newTotalSemitones
-                    break
-                }
+        for (token in notes.split(MOD_TOKEN_SPLIT_REGEX)) {
+            val modMatch = MODULATION_REGEX.matchEntire(token.trim()) ?: continue
+            val oldIdx = Transpose.noteToNumber.indexOf(modMatch.groupValues[1])
+            val newIdx = Transpose.noteToNumber.indexOf(modMatch.groupValues[3])
+            if (oldIdx != -1 && newIdx != -1) {
+                val oldTotal = oldIdx + Transpose.octaveToInt(modMatch.groupValues[2]) * 12
+                val newTotal = newIdx + Transpose.octaveToInt(modMatch.groupValues[4]) * 12
+                modDelta = oldTotal - newTotal
+                break
             }
         }
-
-        val prevDelta = prevTUO?.getCumulativeModulationInterval() ?: 0
-        return prevDelta + modDelta
+        val result = (prevTUO?.getCumulativeModulationInterval() ?: 0) + modDelta
+        cachedCumulativeMod = result
+        return result
     }
 }
 
 private val REGEX_CLEAN_PREFIX = Regex("(\\d+\\.)+")
+private val BRACKETS_REGEX = Regex("[\\(\\)\\[\\]]")
+private val MODULATION_REGEX = Regex(">([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)>([drmfslt][ia]?)([₄₃₂₁¹²³⁴',]*)")
+private val MOD_TOKEN_SPLIT_REGEX = Regex("(?<=[:|•\\s])|(?=[:|•\\s])")
 private val musicForPtSerifBIRegex = Regex("""^(Largh\.|Grave|Largo|Lento|Adagio|And\.|Andantino|Mod\.|Moderato|Alleg\.|All\.|Viv\.|Vivacissimo|Presto|Prestiss\.|accel\.|rit\.|rall\.|riten\.|string\.|allarg\.|a tempo|Tempo I|rubato|meno mosso|più mosso|cres\.|<|decresc\.|dim\.|>|rfz|fp|pf|sub\.p|sub\.f)""",RegexOption.IGNORE_CASE)
 private val musicForEmmentRegex = Regex(
     """^(?:[mfp]+|sfz|sf|fz|rfz)$""",
@@ -364,14 +355,11 @@ fun TimeUnitComposable(
 
     val focusRequesters = remember { List(4) { FocusRequester() } }
     val isLitany = tuo.isLitany()
-    val notes = tuo.noteAsMultiString()
-    val initialMod = tuo.prevTUO?.getCumulativeModulationInterval() ?: 0
-    // Mettre en cache les annotations et les chaînes transposées
     val rawText = remember(tuo, transpositionInterval) {
-        Transpose.transposeText(
-            text = notes, interval = transpositionInterval,
-            initialModulationInterval = initialMod
-        )
+        val notes = tuo.noteAsMultiString()
+        val initialMod = tuo.prevTUO?.getCumulativeModulationInterval() ?: 0
+        // Mettre en cache les annotations et les chaînes transposées
+        Transpose.transposeText(text = notes, interval = transpositionInterval, initialModulationInterval = initialMod)
     }
     val rawLines = remember(rawText) { rawText.lines() }
     val multiLineText = remember(tuo, transpositionInterval, isLitany) {
@@ -533,44 +521,28 @@ fun bestTUOWidth(
 
     LaunchedEffect(items, noteStyle, transpositionInterval) {
         isReady = false
-        var max = 0.dp
-//        println("=== [DEBUG TUO] Début mesure de ${items.size} blocs TUO ===")
-
-        items.forEach { tuo ->
+        val widthCache = HashMap<String, Int>()
+        var maxPx = 0
+        items.forEachIndexed { i, tuo ->
             val prevMod = tuo.prevTUO?.getCumulativeModulationInterval() ?: 0
             val rawNotes =  Transpose.transposeText(
                 text = tuo.noteAsMultiString(),
                 interval = transpositionInterval,
                 initialModulationInterval = prevMod
             )
-            val transposedNotes = if (tuo.isLitany()) SolfaLabels.toLabels(rawNotes) else rawNotes
-            val noteLines = transposedNotes.lines()
-            var maxNoteWidthPx = 0
-
-            noteLines.forEachIndexed { lineIdx, line ->
-                val annotatedNote = parseNoteToAnnotatedString(line)
-                val noteResult = textMeasurer.measure(
-                    text = annotatedNote,
-                    style = noteStyle,
-                    maxLines = 1,
-                    softWrap = false
-                )
-                val widthPx = noteResult.size.width
-                if (widthPx > maxNoteWidthPx) {
-                    maxNoteWidthPx = widthPx
+            val transposed = if (tuo.isLitany()) SolfaLabels.toLabels(rawNotes) else rawNotes
+            transposed.lines().forEach { line ->
+                val w = widthCache.getOrPut(line) {
+                    textMeasurer.measure(
+                        text = parseNoteToAnnotatedString(line),
+                        style = noteStyle, maxLines = 1, softWrap = false
+                    ).size.width
                 }
-//                println("TUO #${tuo.getNum()} | Ligne $lineIdx | Brut: \"$line\" | Annoté: \"${annotatedNote.text}\" -> Largeur: ${widthPx}px")
+                if (w > maxPx) maxPx = w
             }
-
-            val tuoMaxWidthDp = with(density) { maxNoteWidthPx.toDp() }
-//            println("--> TUO #${tuo.getNum()} | Largeur max du bloc: $tuoMaxWidthDp ou ${maxNoteWidthPx}px")
-
-            if (tuoMaxWidthDp > max) {
-                max = tuoMaxWidthDp
-            }
+            if (i % 8 == 7) yield()
         }
-
-        maxWidth = max + 5.dp //marge
+        maxWidth = with(density) { maxPx.toDp() } + 5.dp
         isReady = true
 //        println("=== [DEBUG TUO] Largeur retenue (maxWidth finale) : $maxWidth ===")
     }
@@ -669,7 +641,7 @@ fun LazyVerticalGridTUO(
     val currentDisplayConfig by displayConfigManager.displayConfig.collectAsState()
 
     val tuoList  = viewModel.tuoList
-    key(tuoList) {
+    /*key(tuoList)*/ /*{*/
 
     var menuPosition by remember { mutableStateOf(Offset.Zero) }
     var showAddDialog by remember { mutableStateOf(false) }
@@ -706,7 +678,7 @@ fun LazyVerticalGridTUO(
     val loopState by produceState(Triple(-1L, -1L, false), sharedScreenModel.mediaPlayer) {
         while (true) {
             value = sharedScreenModel.mediaPlayer?.getLoopState() ?: Triple(-1L, -1L, false)
-            kotlinx.coroutines.delay(100)
+            kotlinx.coroutines.delay(250)
         }
     }
     val prefs: Settings = provideSettings()
@@ -894,7 +866,7 @@ fun LazyVerticalGridTUO(
 
     val textMeasurer = rememberTextMeasurer()
     val containerWidthDp = gridWidthDp / gridColumnCount
-    val isAnySyllableTooLong = remember(currentStanza, gridWidthDp, gridColumnCount) {
+    /*val isAnySyllableTooLong = remember(currentStanza, gridWidthDp, gridColumnCount) {
         val allMeasuresSyllables = tuoList.drop(1).chunked(gridColumnCount).map { measureTUOss ->
             measureTUOss.map { it.getSingleSyllable(currentStanza) }.map { column ->
                 column.map { syllable -> syllable.replace(REGEX_CLEAN_PREFIX, "").trim() }
@@ -914,7 +886,7 @@ fun LazyVerticalGridTUO(
                 }
             }
         }
-    }
+    }*/
 
     val litanyLabels: Map<Int, Pair<String, String>> = remember(tuoList, currentStanza) {
         val map = LinkedHashMap<Int, Pair<String, String>>()
@@ -1112,11 +1084,16 @@ fun LazyVerticalGridTUO(
                                         if (isHovered) MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.05f) else Color.Transparent,
                                         RoundedCornerShape(4.dp)
                                     )
-                                    .combinedClickable(
+                                    .then(if (isSelectedByKeyboard && editMode)
+                                        Modifier.border(2.dp, MaterialTheme.colorScheme.error, RoundedCornerShape(4.dp)) else Modifier)
+                                    .then(if (isHovered)
+                                        Modifier.background(MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.05f), RoundedCornerShape(4.dp)) else Modifier)
+                                    .hoverable(interactionSource)
+                                    /*.combinedClickable(
                                         interactionSource = interactionSource,
                                         indication = LocalIndication.current,
                                         onClick = { }
-                                    )
+                                    )*/
                                     .pointerInput(globalIndex) {
                                         detectTapGestures(
                                             onTap = { offset ->
@@ -1296,6 +1273,23 @@ fun LazyVerticalGridTUO(
                                 syllable.replace(REGEX_CLEAN_PREFIX, "").trim()
                             }
                         }
+                        val isAnySyllableTooLong = remember(cleanAllTemps, columnWidthDp, density) {
+                            cleanAllTemps.any { column ->
+                                column.any { syl ->
+                                    if (syl.isEmpty()) false
+                                    else {
+                                        val measuredDp = with(density) {
+                                            textMeasurer.measure(
+                                                text = syl,
+                                                maxLines = 1,
+                                                softWrap = false
+                                            ).size.width.toDp()
+                                        }
+                                        measuredDp > columnWidthDp
+                                    }
+                                }
+                            }
+                        }
                         allTemps.forEachIndexed { syls_i, syllables ->
                             /*val fragmentU0 = measureTUOs[syls_i].pTemplate.template
                             println("Fragment=[$fragmentU0] -> Syllabes=$syllables")*/
@@ -1372,7 +1366,7 @@ fun LazyVerticalGridTUO(
         }
     }
     }
-}
+/*}*/
 }
 
 @Composable
@@ -1654,44 +1648,59 @@ fun makeSpaceBetweenSyllables(
     fontSize: TextUnit = 16.sp
 ): (String, List<List<String>>, Int, Int) -> Pair<String,  Alignment> {
     val density = LocalDensity.current
-    val noteWidthPx = with(density) { noteWidthDp.toPx() }
-    val style = TextStyle(fontSize = fontSize)
+    val noteWidthPx = remember(density, noteWidthDp) {
+        with(density) { noteWidthDp.toPx() }
+    }
+    val style = remember(fontSize) {
+        TextStyle(fontSize = fontSize)
+    }
     val spaceWidthPx = remember(textMeasurer, style) {
-        textMeasurer.measure("\u00A0", style).size.width
+        textMeasurer.measure(
+            text = "\u00A0",
+            style = style,
+            maxLines = 1,
+            softWrap = false
+        ).size.width
     }
 
     return { currentSyl, allT, s_i, index ->
-        var textAlign = Alignment.Center
-        if (currentSyl.isEmpty()) "" to textAlign
-        else {
-            val currentWidth = textMeasurer.measure(currentSyl, style).size.width
+        val textAlign = Alignment.Center
+        if (currentSyl.isEmpty() || noteWidthPx <= 0f || spaceWidthPx <= 0) {
+            currentSyl to textAlign
+        } else {
+            val currentWidth = textMeasurer.measure(
+                text = currentSyl,
+                style = style,
+                maxLines = 1,
+                softWrap = false
+            ).size.width
             val next_syl = allT.getOrNull(s_i + 1)?.getOrNull(index) ?: ""
             val prev_syl = if (s_i > 0) allT.getOrNull(s_i - 1)?.getOrNull(index) ?: "" else ""
 
             val excessPx = currentWidth - noteWidthPx
-            val isExcess = (excessPx > 0)
-            val neededSpaces = if (isExcess && spaceWidthPx > 0) (excessPx / spaceWidthPx).toInt() + 1 else 0
+            val isExcess = excessPx > 0
+            val neededSpaces = if (isExcess) (excessPx / spaceWidthPx).toInt() + 1 else 0
 
+            var resultAlign = textAlign
             val resultText = when {
-                !isExcess && (noteWidthPx > 0 && spaceWidthPx > 0) -> {
+                !isExcess -> {
                     val totalSpacesPossible = (noteWidthPx / spaceWidthPx).toInt()
                     val paddingNeeded = totalSpacesPossible - (currentSyl.length + 4)
                     if (paddingNeeded > 0) {
-                        textAlign = Alignment.TopStart
+                        resultAlign = Alignment.TopStart
                         currentSyl + "\u00A0".repeat(paddingNeeded)
                     } else {
                         currentSyl
                     }
                 }
-                isExcess && spaceWidthPx > 0 && next_syl.length < prev_syl.length -> {
+                next_syl.length < prev_syl.length -> {
                     "\u00A0".repeat(neededSpaces) + currentSyl
                 }
-                isExcess && spaceWidthPx > 0 -> {
+                else -> {
                     currentSyl + "\u00A0".repeat(neededSpaces)
                 }
-                else -> currentSyl
             }
-            resultText to textAlign
+            resultText to resultAlign
         }
     }
 }

@@ -39,6 +39,9 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private val pitches = mutableListOf<MidiPitch>()
     private val globalDComments = mutableListOf<String>()
 
+    private var currentJob: Job? = null
+    private val solfaScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     companion object {
         var currentFile = ""
         val REGEX_SHIFT_PAREN_UPWARD = Regex("([^a-yA-Y\\(\\[]+)([\\)\\]])")
@@ -69,6 +72,24 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val REGEX_OVERRIDE_TOKEN = Regex("""\$\{O:\d+\}""")
         val REGEX_VOICE_MARKER = Regex("\\$\\{v:([^\\}]+)\\}")
         val KEEP_MARKERS = listOf("\${L}", "\$T")
+        val REGEX_TARGET_CHAR = Regex("\\$\\{.*?\\}|\\$.")
+        val REGEX_SPLIT_BRACE = Regex("<\\s*\\{[^\\}]*\\}")
+        val REGEX_ANCHOR_NOTE = Regex("#[drmfsltDRFSTz][',]*")
+        val REGEX_NOTA_NOTE = Regex("[^drmfsltDRFSTzw]")
+        val REGEX_NOTE_W_OCT = Regex("([drmfsltDRFSTzw])([,']*)(\\d+)")
+        const val DELIM = "/:!|"
+        val REGEX_INSERT_Z = Regex("[$DELIM](?=[$DELIM])")
+        val REGEX_ANCHOR_SUFFIX = Regex("^[drmfslt]")
+        val REGEX_BRACES_CONTENT = Regex("\\{([^\\}]+)\\}")
+        val REGEX_NOTE_OCTAVE = Regex("([drmfsltDRFSTz])([,']*)")
+        val REGEX_OVERRIDE = Regex("\\$\\{O:(\\d+)\\}")
+        val REGEX_VOICE_OVERRIDE = Regex("v(\\d+):(.*)")
+        val REGEX_ADD_HYPHENS1 = Regex("(?<![\\?:,\\.; ])_")
+        val REGEX_ADD_HYPHENS2 = Regex("_-(?=_)")
+        val REGEX_ADD_HYPHENS3 = Regex("_$")
+        val REGEX_SILENT_DUR = Regex("""z([^:]):""")
+        val validKeys = Transpose.keyToNumber.sortedByDescending { it.length }
+        val REGEX_KEY= Regex("\\b(${validKeys.joinToString("|")})(m)?\\b", RegexOption.IGNORE_CASE)
     }
 
     fun parseNoteSplit(input: String): String {
@@ -90,10 +111,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val lastTUO = accumulator.lastOrNull()
         nextTIndex++
         if (T.getOrNull(nextTIndex) == null) {
-            withContext(Dispatchers.Main) {
+            //withContext(Dispatchers.Main) {
                 sharedScreenModel.updateFullTUOList(accumulator)
                 //sharedScreenModel.doneTUOList()
-            }
+            //}
             return
         }
         /*if (nextTIndex == 5) {
@@ -257,15 +278,15 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     fun parse(sourceFile: String) {
         //println("37: lFL bien reçu $sourceFile")
         currentFile = sourceFile
-        val parseScope = CoroutineScope(Dispatchers.Default)
-        parseScope.launch {
+        currentJob?.cancel()
+        currentJob = solfaScope.launch {
             val lines = try {
                 fileRepository.readFileLines(sourceFile)
             } catch (e: Exception) {
                 println("Opening $sourceFile raised exception {${e.message}")
                 emptyList()
             }
-            val contentString = fileRepository.readFileLines(sourceFile).joinToString("\n")
+            val contentString = lines.joinToString("\n")
             sharedScreenModel.setFileContent(contentString, sourceFile)
             O.clear()
             T.clear()
@@ -293,9 +314,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             sharedScreenModel.setNbStanzas(0)
             TimeUnitObject.hasMarker(false)
             lines.forEach { line ->
-                run {
-                    parseOneLine(line)
-                }
+                parseOneLine(line)
             }
             unparsedNote.forEach {
                 preloadN(it)
@@ -330,8 +349,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     private val prefs: Settings = provideSettings()
 
     fun generateMidiFile(bpm: Float, outputPath: String = "whawyd3.mid", transpI: Int = 0) {
-        val parseScope = CoroutineScope(Dispatchers.Default)
-        parseScope.launch {
+        currentJob?.cancel()
+        currentJob = solfaScope.launch {
             val nbStanzas = sharedScreenModel.nbStanzas.value.takeIf { it > 0 } ?: 1
             val currentTuoList = sharedScreenModel.tuoList.value
             val basePitches = pitches.filter { it.metaType != 0x05 }.map { it.copy() }
@@ -440,15 +459,15 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
     fun justBuild(sourceFile: String, sourceContent: String)  {
         currentFile = sourceFile
-        val parseScope = CoroutineScope(Dispatchers.Default)
-        parseScope.launch {
+        currentJob?.cancel()
+        currentJob = solfaScope.launch {
             val lines = try {
                 fileRepository.readFileLines(sourceFile)
             } catch (e: Exception) {
                 println("Opening $sourceFile raised exception {${e.message}")
                 emptyList()
             }
-            val contentString = fileRepository.readFileLines(sourceFile).joinToString("\n")
+            val contentString = lines.joinToString("\n")
             sharedScreenModel.setFileContent(contentString, sourceFile)
             O.clear()
             T.clear()
@@ -470,9 +489,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             lyricsComment.clear()
             TimeUnitObject.hasMarker(false)
             lines.forEach { line ->
-                run {
-                    parseOneLine(line)
-                }
+                parseOneLine(line)
             }
             unparsedNote.forEach {
                 preloadN(it)
@@ -702,7 +719,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             return "// Erreur lecture: $filePath"
         }
 
-        val inclusionRegex = Regex("""I\d+:[^ \n\r]+""")
+        val inclusionRegex = try {
+            Regex("""I\d+:[^ \n\r]+""")
+        } catch (e: Exception) {
+            return "// Erreur regex inclusion: ${e.message}"
+        }
 
         myLines.forEach { line ->
             var lastIndex = 0
@@ -718,7 +739,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                         val parts = fullTag.split(":", limit = 3)
 
                         if (parts.size >= 2) {
-                            val fileName = parts[1]
+                            val fileName = parts[1].trim()
+                            if (fileName.isEmpty() || fileName.contains("..")) {
+                                lineBuilder.append("// Chemin d'inclusion interdit: $fileName")
+                            } else {
                             val fullPath = directory + fileName
                             val rawIncludedContent = fileRepository.readFileLines(fullPath)
 
@@ -738,6 +762,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                                 lineBuilder.append(filteredLines.joinToString("\n"))
                             } else {
                                 lineBuilder.append(rawIncludedContent.joinToString("\n"))
+                                }
                             }
                         }
                     } catch (e: Exception) {
@@ -1473,7 +1498,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     }
 
     private fun parseNoteAndOctave(s: String): Pair<String, Int> {
-        val base = s.replace(Regex("[^drmfsltDRFSTzw]"), "")
+        val base = s.replace(REGEX_NOTA_NOTE, "")
         var level = 0
 
         level += s.count { it == '\'' || it == '¹' || it == '²' || it == '³' }
@@ -1691,11 +1716,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             val consumedBlocks = mutableSetOf<Int>()
 
             fun getDurationAt(targetStr: String, targetCharIdx: Int, blockIdx: Int): Int {
-                val cleanStr = targetStr.replace(Regex("\\$\\{.*?\\}|\\$."), "")
+                val cleanStr = targetStr.replace(REGEX_TARGET_CHAR, "")
                 val charAtIdx = targetStr[targetCharIdx]
 
                 if (blockIdx > 0) {
-                    val prevBlock = buff[blockIdx - 1].replace(Regex("\\$\\{.*?\\}|\\$."), "")
+                    val prevBlock = buff[blockIdx - 1].replace(REGEX_TARGET_CHAR, "")
                     val isFirstActiveChar = targetCharIdx == 0 || targetStr.substring(0, targetCharIdx).all {
                         "., !:|(){}$".contains(it) || consumedGlobally.contains(blockIdx to targetStr.indexOf(it))
                     }
@@ -1716,7 +1741,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
                 if (charAtIdx == 'D' || charAtIdx == 'z') {
                     val textAfter = targetStr.substring(targetCharIdx + 1)
-                    val cleanAfter = textAfter.replace(Regex("\\$\\{.*?\\}|\\$."), "")
+                    val cleanAfter = textAfter.replace(REGEX_TARGET_CHAR, "")
                     if (cleanAfter.startsWith(".") && !cleanAfter.substring(1).any { it == 'D' || it == 'z' || it == '-' }) {
                         return 4
                     }
@@ -1725,7 +1750,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 if (!cleanStr.contains(".") && !cleanStr.contains(",")) return 4
 
                 val pByPoint = cleanStr.split(".")
-                val prefixBefore = targetStr.substring(0, targetCharIdx).replace(Regex("\\$\\{.*?\\}|\\$."), "")
+                val prefixBefore = targetStr.substring(0, targetCharIdx).replace(REGEX_TARGET_CHAR, "")
                 val cleanIdx = prefixBefore.length
 
                 var curPos = 0
@@ -1760,8 +1785,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 //                println("Pour $k = $currentStr")
 
                 if (k > 0) {
-                    val prevBlock = buff[k - 1].replace(Regex("\\$\\{.*?\\}|\\$."), "")
-                    val cleanCurrent = currentStr.replace(Regex("\\$\\{.*?\\}|\\$."), "")
+                    val prevBlock = buff[k - 1].replace(REGEX_TARGET_CHAR, "")
+                    val cleanCurrent = currentStr.replace(REGEX_TARGET_CHAR, "")
 
                     if (prevBlock.endsWith("-./") || prevBlock.endsWith("-.)/")) {
                         if (cleanCurrent.contains(".") && cleanCurrent.startsWith("D") && cleanCurrent.count { it == 'D' } >= 2) {
@@ -1842,7 +1867,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                                         } else {
                                             var hasFutureResonance = false
                                             if (k + 1 < buff.size) {
-                                                if (buff[k + 1].replace(Regex("\\$\\{.*?\\}|\\$."), "")
+                                                if (buff[k + 1].replace(REGEX_TARGET_CHAR, "")
                                                         .startsWith("-")
                                                 ) hasFutureResonance = true
                                             }
@@ -1871,7 +1896,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
                                 while (lookingForSilence && nextBlockIdx < buff.size) {
                                     val nextBlockRaw = buff[nextBlockIdx]
-                                    val nextBlockClean = nextBlockRaw.replace(Regex("\\$\\{.*?\\}|\\$."), "").trim()
+                                    val nextBlockClean = nextBlockRaw.replace(REGEX_TARGET_CHAR, "").trim()
 
                                     if (nextBlockClean.isNotEmpty() && nextBlockClean.all {
                                             it == 'z' || "., !:|()/{}".contains(
@@ -1959,8 +1984,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     }
 
     private fun expandNotes(text: String): String {
-        val regex = Regex("([drmfsltDRFSTzw])([,']*)(\\d+)")
-        return regex.replace(text) { matchResult ->
+        return REGEX_NOTE_W_OCT.replace(text) { matchResult ->
             val note = matchResult.groupValues[1]
             val octaves = matchResult.groupValues[2]
             val count = matchResult.groupValues[3].toInt()
@@ -2000,8 +2024,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         fun countNotesInSegment(segment: String): Int {
             val withoutComments = segment
                 .replace(REGEX_TEMPLATE_COMMENT, "")
-                .replace(Regex("#[drmfsltDRFSTz][',]*"), "")
-                .replace(Regex("<\\s*\\{[^\\}]*\\}"), "")
+                .replace(REGEX_ANCHOR_NOTE, "")
+                .replace(REGEX_SPLIT_BRACE, "")
                 .replace(" ", "")
             val expanded = REGEX_REPETITION.replace(withoutComments) { m ->
                 m.groupValues[1].repeat(m.groupValues[2].toInt())
@@ -2034,14 +2058,12 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val splitBlocks = mutableListOf<String>()
         val noteLineWithoutSplits = parsedNoteLine
             .replace(REGEX_TEMPLATE_COMMENT, "")
-            .replace(Regex("<\\s*\\{[^\\}]*\\}")) { matchResult ->
+            .replace(REGEX_SPLIT_BRACE) { matchResult ->
                 splitBlocks.add(matchResult.value)
                 "§"
             }
         fun insertZToCharArray(input: String): CharArray {
-            val delim = "/:!|"
-            val reDelim = "[$delim](?=[$delim])".toRegex()
-            val insertedZ = input.replace(reDelim) { it.value + "z"}
+            val insertedZ = input.replace(REGEX_INSERT_Z) { it.value + "z"}
             return insertedZ.toCharArray()
         }
         val templateCharArray = insertZToCharArray(templateStripped)
@@ -2059,10 +2081,10 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         lineRepeated.toCharArray().forEach {
             if (it == '§') {
                 val rawSplit = splitBlocks.removeAt(0)
-                val anchorSuffix = anchor.replace(Regex("^[drmfslt]"), "")
-                val processedSplit = rawSplit.replace(Regex("\\{([^\\}]+)\\}")) { match ->
+                val anchorSuffix = anchor.replace(REGEX_ANCHOR_SUFFIX, "")
+                val processedSplit = rawSplit.replace(REGEX_BRACES_CONTENT) { match ->
                     val innerContent = match.groupValues[1]
-                    val updatedInner = innerContent.replace(Regex("([drmfsltDRFSTz])([,']*)")) { noteMatch ->
+                    val updatedInner = innerContent.replace(REGEX_NOTE_OCTAVE) { noteMatch ->
                         val n = noteMatch.groupValues[1]
                         val oct = noteMatch.groupValues[2]
                         var res = n
@@ -2238,38 +2260,45 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
     suspend fun loadI(line: String, regexIgnoreString: String = "") {
         val lineSplit = line.split(":")
+        val fileName = lineSplit.firstOrNull().orEmpty().trim()
+        if (fileName.isEmpty() || fileName.contains("..")) {
+            println("Chemin d'inclusion invalide ou interdit : $fileName")
+            return
+        }
         val lastSlashInFilename = currentFile.lastIndexOf('/')
         val fileNamePrefix = if (lastSlashInFilename != -1) {
             currentFile.substring(0, lastSlashInFilename + 1)
         } else {
             ""
         }
-        val regexIgnoreString = try {
-            if (regexIgnoreString != "") {
-                regexIgnoreString + "|" + lineSplit[1]
-            } else {
+        val combinedIgnore = try {
+            if (regexIgnoreString.isNotEmpty() && lineSplit.size > 1 && lineSplit[1].isNotEmpty()) {
+                "$regexIgnoreString|${lineSplit[1]}"
+            } else if (lineSplit.size > 1 && lineSplit[1].isNotEmpty()) {
                 lineSplit[1]
+            } else {
+                regexIgnoreString.ifEmpty { "^:" }
             }
         } catch (e: Exception) {
             "^:"
         }
-        val filePath = fileNamePrefix + lineSplit[0]
+        val ignoredLines = try {
+            Regex(combinedIgnore)
+        } catch (e: Exception) {
+            println("Regex invalide dans loadI ($combinedIgnore) : ${e.message}")
+            Regex("^:")
+        }
+        val filePath = fileNamePrefix + fileName
         val lines = try {
             fileRepository.readFileLines(filePath)
         } catch (e: Exception) {
             println("Opening $filePath raised exception {${e.message}")
             emptyList()
         }
-        try {
-            val ignoredLines = Regex(regexIgnoreString)
-            lines.forEach {
-                val match = ignoredLines.find(it)
-                if (match == null) {
-                    parseOneLine(it, regexIgnoreString)
-                }
+        lines.forEach { itemLine ->
+            if (ignoredLines.find(itemLine) == null) {
+                parseOneLine(itemLine, combinedIgnore)
             }
-        } catch (e: Exception) {
-
         }
     }
 
@@ -2692,8 +2721,7 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         val parsedULine = uObject.parsed()
         loadT(parsedULine)
 
-        val regex = Regex("""z([^:]):""")
-        val match = regex.find(line)
+        val match = REGEX_SILENT_DUR.find(line)
         val silentDuration = match?.groupValues?.get(1) ?: "0"
 
         sharedScreenModel.setMeasureInt(measure)
@@ -2728,10 +2756,8 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
             meta[subKey] = line.substring(2)
         }
         if ("c" == subKey) {
-            val validKeys = Transpose.keyToNumber.sortedByDescending { it.length }
-            val keyRegex = Regex("\\b(${validKeys.joinToString("|")})(m)?\\b", RegexOption.IGNORE_CASE)
             val rawText = line.substringAfter("c:")
-            val matchResult = keyRegex.find(rawText)
+            val matchResult = REGEX_KEY.find(rawText)
 
             if (matchResult != null) {
                 val rawBaseKey = matchResult.groupValues[1]
@@ -2756,11 +2782,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
 
     private fun String.addHyphens(): String {
         return this
-            .replace(Regex("(?<![\\?:,\\.; ])_"), "-_")
-            .replace(Regex("_-(?=_)"), "_")
+            .replace(REGEX_ADD_HYPHENS1, "-_")
+            .replace(REGEX_ADD_HYPHENS2, "_")
             .replace(" -_", "_")
             .replace("--_", "-_")
-            .replace(Regex("_$"), "")
+            .replace(REGEX_ADD_HYPHENS3, "")
     }
 
     private fun unpackLyrics(lyrics: String): String {
@@ -2802,12 +2828,11 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                     positionDS.add(i)
                 }
                 val originalLyrics = REGEX_STRIP_DC.replace(lyricsItem, "")
-                val REGEX_OVERRIDE = Regex("\\$\\{O:(\\d+)\\}")
                 REGEX_OVERRIDE.findAll(lyricsItem).forEach { matchResult ->
                     val overrideNumber = matchResult.groupValues[1].toInt()
                     val override = O.getOrElse(overrideNumber) { null }
                     override?.forEachIndexed { index, value ->
-                        val matchResult = Regex("v(\\d+):(.*)").find(value)
+                        val matchResult = REGEX_VOICE_OVERRIDE.find(value)
                         // 1. Extraire le numéro de voix (ex: "2")
                         val voiceNum = matchResult?.groupValues?.get(1) ?: ""
                         val prefix = if (voiceNum.isNotEmpty()) {

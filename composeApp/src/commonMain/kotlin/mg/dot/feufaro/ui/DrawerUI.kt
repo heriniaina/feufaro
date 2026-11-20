@@ -1522,6 +1522,8 @@ private fun LandscapeFloatingActionButtons(
     }
 }
 
+private val NATURAL_SPLIT_REGEX = Regex("(?<=\\D)(?=\\d)|(?<=\\d)(?=\\D)")
+
 @Composable
 private fun SearchOverlayCard(
     isSearchActive: Boolean,
@@ -1549,42 +1551,56 @@ private fun SearchOverlayCard(
         var sortedSongs by remember { mutableStateOf(emptyList<DrawerItem>()) }
         var isSearching by remember { mutableStateOf(true) }
 
-        LaunchedEffect(filteredSongs, textInput.text) {
+        val tokenizedSongs = remember(filteredSongs) {
+            filteredSongs.map { item ->
+                val tokens = NATURAL_SPLIT_REGEX.split(item.title.lowercase())
+                    .filter { it.isNotEmpty() }
+                    .map { part -> part.toLongOrNull() ?: part }
+                item to tokens
+            }
+        }
+
+        LaunchedEffect(tokenizedSongs, textInput.text) {
             isSearching = true
             val query = textInput.text
+            if (query.isNotEmpty()) {
+                kotlinx.coroutines.delay(60L)
+            }
             val result = withContext(Dispatchers.Default) {
-                val naturalComparator = Comparator<DrawerItem> { a, b ->
-                    val regex = Regex("(?<=\\D)(?=\\d)|(?<=\\d)(?=\\D)")
-                    val chunksA = a.title.lowercase().split(regex)
-                    val chunksB = b.title.lowercase().split(regex)
-                    var result = 0
-                    val size = minOf(chunksA.size, chunksB.size)
+                val tokenComparator = Comparator<Pair<DrawerItem, List<Comparable<*>>>> { (_, tokensA), (_, tokensB) ->
+                    var cmp = 0
+                    val size = minOf(tokensA.size, tokensB.size)
                     for (i in 0 until size) {
-                        val chunkA = chunksA[i]
-                        val chunkB = chunksB[i]
-                        val numA = chunkA.toLongOrNull()
-                        val numB = chunkB.toLongOrNull()
-                        result = if (numA != null && numB != null) {
-                            numA.compareTo(numB)
+                        val aPart = tokensA[i]
+                        val bPart = tokensB[i]
+                        cmp = if (aPart is Long && bPart is Long) {
+                            aPart.compareTo(bPart)
                         } else {
-                            chunkA.compareTo(chunkB)
+                            aPart.toString().compareTo(bPart.toString())
                         }
-                        if (result != 0) break
+                        if (cmp != 0) break
                     }
-                    if (result == 0) chunksA.size.compareTo(chunksB.size) else result
+                    if (cmp == 0) tokensA.size.compareTo(tokensB.size) else cmp
                 }
 
                 if (query.isBlank()) {
-                    filteredSongs.sortedWith(
-                        compareBy<DrawerItem> { item -> !item.path.startsWith("assets://") }
-                            .thenComparing(naturalComparator)
-                    )
+                    tokenizedSongs
+                        .sortedWith(
+                            compareBy<Pair<DrawerItem, List<Comparable<*>>>> { (item, _) -> !item.path.startsWith("assets://") }
+                                .thenComparing(tokenComparator)
+                        )
+                        .map { it.first }
                 } else {
-                    filteredSongs.sortedWith(
-                        compareByDescending<DrawerItem> { item -> item.getSearchScore(query) }
-                            .thenBy { item -> !item.path.startsWith("assets://") }
-                            .thenComparing(naturalComparator)
-                    )
+                    val scores = HashMap<String, Int>(tokenizedSongs.size).also { m ->
+                        tokenizedSongs.forEach { (item, _) -> m[item.path] = item.getSearchScore(query) }
+                    }
+                    tokenizedSongs
+                        .sortedWith(
+                            compareByDescending<Pair<DrawerItem, List<Comparable<*>>>> { (item, _) -> scores[item.path] ?: 0 }
+                                .thenBy { (item, _) -> !item.path.startsWith("assets://") }
+                                .thenComparing(tokenComparator)
+                        )
+                        .map { it.first }
                 }
             }
             sortedSongs = result
