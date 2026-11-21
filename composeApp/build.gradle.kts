@@ -1,9 +1,163 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.io.ByteArrayOutputStream
-import java.util.Properties
 import java.io.FileInputStream
+import java.util.Properties
+import javax.inject.Inject
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.Optional
+import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.TaskAction
+import org.gradle.process.ExecOperations
+import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+
+abstract class FinalizeApkTask @Inject constructor(
+    private val execOperations: ExecOperations
+) : DefaultTask() {
+
+    @get:Input
+    abstract val alignmentTool: Property<String>
+
+    @get:Input
+    abstract val apksignerTool: Property<String>
+
+    @get:Input
+    abstract val adbTool: Property<String>
+
+    @get:InputFile
+    abstract val inputApk: RegularFileProperty
+
+    @get:OutputFile
+    abstract val alignedApk: RegularFileProperty
+
+    @get:OutputFile
+    abstract val finalApk: RegularFileProperty
+
+    @get:Input
+    @get:Optional
+    abstract val storeFilePath: Property<String>
+
+    @get:Input
+    @get:Optional
+    abstract val storePassword: Property<String>
+
+    @get:Input
+    @get:Optional
+    abstract val keyAlias: Property<String>
+
+    @get:Input
+    @get:Optional
+    abstract val keyPassword: Property<String>
+
+    @TaskAction
+    fun run() {
+        println("=== Début de la finalisation de l'APK (Alignement & Signature) ===")
+
+        val input = inputApk.get().asFile
+        val aligned = alignedApk.get().asFile
+        val signed = finalApk.get().asFile
+
+        if (!input.exists()) {
+            println("Erreur : L'APK non signé est introuvable à l'emplacement : ${input.absolutePath}")
+            return
+        }
+
+        // Étape 1 : Zipalign
+        println("1. Exécution de zipalign...")
+        val alignResult = execOperations.exec {
+            commandLine(alignmentTool.get(), "-f", "4", input.absolutePath, aligned.absolutePath)
+            isIgnoreExitValue = true
+        }
+
+        if (alignResult.exitValue != 0) {
+            println("Erreur lors de l'alignement zipalign (code ${alignResult.exitValue}).")
+            return
+        }
+        println("-> Zipalign réussi.")
+
+        // Étape 2 : Signature
+        println("2. Signature de l'APK...")
+        val signResult = execOperations.exec {
+            commandLine(
+                apksignerTool.get(), "sign",
+                "--ks", storeFilePath.orElse("").get(),
+                "--ks-pass", "pass:${storePassword.orElse("").get()}",
+                "--key-pass", "pass:${keyPassword.orElse("").get()}",
+                "--ks-key-alias", keyAlias.orElse("").get(),
+                "--out", signed.absolutePath,
+                aligned.absolutePath
+            )
+            isIgnoreExitValue = true
+        }
+
+        if (signResult.exitValue != 0) {
+            println("Erreur lors de la signature de l'APK (code ${signResult.exitValue}).")
+            return
+        }
+        println("-> APK signé avec succès : ${signed.absolutePath}")
+
+        // Étape 3 : Vérification et installation via ADB
+        println("3. Vérification des appareils connectés...")
+        val stdout = ByteArrayOutputStream()
+        val devicesResult = execOperations.exec {
+            commandLine(adbTool.get(), "devices")
+            standardOutput = stdout
+            isIgnoreExitValue = true
+        }
+
+        if (devicesResult.exitValue != 0) {
+            println("Avertissement : Impossible d'interroger adb devices (code ${devicesResult.exitValue}).")
+            return
+        }
+
+        val connectedDevices = stdout.toString()
+            .lines()
+            .drop(1)
+            .filter { it.isNotBlank() && it.contains("device") && !it.contains("offline") }
+
+        if (connectedDevices.isNotEmpty()) {
+            println("-> Appareil(s) détecté(s). Installation de l'APK en cours...")
+            val installResult = execOperations.exec {
+                commandLine(adbTool.get(), "install", "-r", signed.absolutePath)
+                isIgnoreExitValue = true
+            }
+            if (installResult.exitValue == 0) {
+                println("-> Application installée avec succès sur le téléphone !")
+            } else {
+                println("Avertissement : Échec de l'installation via adb (code ${installResult.exitValue}).")
+            }
+        } else {
+            println("-> Aucun appareil connecté. Installation ignorée.")
+        }
+        println("=== Processus terminé ===")
+    }
+}
+
+tasks.register<FinalizeApkTask>("finalizeApk") {
+    dependsOn("assembleRelease")
+
+    val apkReleaseDir = layout.buildDirectory.dir("outputs/apk/release")
+    val buildToolsVersion = android.buildToolsVersion
+    val sdkDir = android.sdkDirectory
+    val releaseSigning = android.signingConfigs.getByName("release")
+
+    alignmentTool.set(sdkDir.resolve("build-tools/$buildToolsVersion/zipalign").absolutePath)
+    apksignerTool.set(sdkDir.resolve("build-tools/$buildToolsVersion/apksigner").absolutePath)
+    adbTool.set(sdkDir.resolve("platform-tools/adb").absolutePath)
+
+    inputApk.set(apkReleaseDir.map { it.file("composeApp-release.apk") })
+    alignedApk.set(apkReleaseDir.map { it.file("app-release-aligned.apk") })
+    finalApk.set(apkReleaseDir.map { it.file("app-release-signed.apk") })
+
+    storeFilePath.set(releaseSigning.storeFile?.absolutePath ?: "")
+    storePassword.set(releaseSigning.storePassword ?: "")
+    keyAlias.set(releaseSigning.keyAlias ?: "")
+    keyPassword.set(releaseSigning.keyPassword ?: "")
+}
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -64,7 +218,6 @@ kotlin {
             implementation("androidx.camera:camera-camera2:1.3.4")
             implementation("androidx.camera:camera-lifecycle:1.3.4")
             implementation("androidx.camera:camera-view:1.3.4")
-            implementation("com.google.mlkit:barcode-scanning:17.3.0")
         }
         commonMain.dependencies {
 //            implementation(compose.components.resources)
@@ -155,8 +308,8 @@ val localProperties = Properties().apply {
     buildTypes {
         getByName("release") {
             val enableR8 = project.hasProperty("enableR8") && project.property("enableR8") == "true"
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = enableR8
+            isShrinkResources = enableR8
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
         }
@@ -263,97 +416,7 @@ tasks.configureEach {
         dependsOn(generateFilesIndex)
     }
 }
-tasks.register("finalizeApk") {
-    dependsOn("assembleRelease")
 
-        val apkUnsignedDir = layout.buildDirectory.dir("outputs/apk/release").get().asFile
-        val buildToolsVersion = android.buildToolsVersion
-        val sdkDir = android.sdkDirectory
-
-        val alignmentTool = sdkDir.resolve("build-tools/$buildToolsVersion/zipalign").absolutePath
-        val apksignerTool = sdkDir.resolve("build-tools/$buildToolsVersion/apksigner").absolutePath
-        val adbTool = sdkDir.resolve("platform-tools/adb").absolutePath
-
-        val inputApk = File(apkUnsignedDir, "composeApp-release.apk")
-        val alignedApk = File(apkUnsignedDir, "app-release-aligned.apk")
-        val finalApk = File(apkUnsignedDir, "app-release-signed.apk")
-
-    doLast {
-        println("=== Début de la finalisation de l'APK (Alignement & Signature) ===")
-
-        if (!inputApk.exists()) {
-            println("Erreur : L'APK non signé est introuvable à l'emplacement : ${inputApk.absolutePath}")
-            return@doLast
-        }
-
-        // Étape 1 : Zipalign
-        println("1. Exécution de zipalign...")
-        val alignResult = exec {
-            commandLine(alignmentTool, "-f", "4", inputApk.absolutePath, alignedApk.absolutePath)
-        }
-
-        if (alignResult.exitValue != 0) {
-            println("Erreur lors de l'alignement zipalign.")
-            return@doLast
-        }
-        println("-> Zipalign réussi.")
-
-        // Étape 2 : Signature
-        println("2. Signature de l'APK...")
-        val releaseConfig = android.signingConfigs.getByName("release")
-        val storeFile = releaseConfig.storeFile?.absolutePath ?: ""
-        val storePassword = releaseConfig.storePassword ?: ""
-        val keyAlias = releaseConfig.keyAlias ?: ""
-        val keyPassword = releaseConfig.keyPassword ?: ""
-
-        val signResult = exec {
-            commandLine(
-                apksignerTool, "sign",
-                "--ks", storeFile,
-                "--ks-pass", "pass:$storePassword",
-                "--key-pass", "pass:$keyPassword",
-                "--ks-key-alias", keyAlias,
-                "--out", finalApk.absolutePath,
-                alignedApk.absolutePath
-            )
-        }
-
-        if (signResult.exitValue != 0) {
-            println("Erreur lors de la signature de l'APK.")
-            return@doLast
-        }
-        println("-> APK signé avec succès : ${finalApk.absolutePath}")
-
-        // Étape 3 : Vérification et installation via ADB
-        println("3. Vérification des appareils connectés...")
-        val stdout = ByteArrayOutputStream()
-        exec {
-            commandLine(adbTool, "devices")
-            standardOutput = stdout
-        }
-
-        val deviceOutput = stdout.toString()
-        // Analyse des lignes de la sortie 'adb devices' (on ignore l'en-tête et les lignes vides)
-        val connectedDevices = deviceOutput.lines()
-            .drop(1)
-            .filter { it.isNotBlank() && it.contains("device") && !it.contains("offline") }
-
-        if (connectedDevices.isNotEmpty()) {
-            println("-> Appareil(s) détecté(s). Installation de l'APK en cours...")
-            val installResult = exec {
-                commandLine(adbTool, "install", "-r", finalApk.absolutePath)
-            }
-            if (installResult.exitValue == 0) {
-                println("-> Application installée avec succès sur le téléphone !")
-            } else {
-                println("Avertissement : Échec de l'installation via adb.")
-            }
-        } else {
-            println("-> Aucun appareil connecté. Installation ignorée.")
-        }
-        println("=== Processus terminé ===")
-    }
-}
 tasks.register<Copy>("exportLibs") {
     group = "distribution"
     description = "Copie les bibliothèques partagées pour le Thin JAR"
