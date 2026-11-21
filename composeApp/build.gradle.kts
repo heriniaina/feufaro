@@ -143,7 +143,10 @@ val localProperties = Properties().apply {
     }
     packaging {
         resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            excludes += listOf("/META-INF/{AL2.0,LGPL2.1}",
+            "org/bouncycastle/pqc/**",
+            "assets/com/tom_roush/fontbox/resources/cmap/**"
+            )
         }
         jniLibs {
             useLegacyPackaging = false
@@ -152,8 +155,8 @@ val localProperties = Properties().apply {
     buildTypes {
         getByName("release") {
             val enableR8 = project.hasProperty("enableR8") && project.property("enableR8") == "true"
-            isMinifyEnabled = enableR8
-            isShrinkResources = enableR8
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
         }
