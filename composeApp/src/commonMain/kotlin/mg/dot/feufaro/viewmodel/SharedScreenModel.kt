@@ -846,6 +846,17 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         }
     }
 
+    private val _missingMetadataModalMessage = MutableStateFlow<String?>(null)
+    val missingMetadataModalMessage: StateFlow<String?> = _missingMetadataModalMessage.asStateFlow()
+
+    fun showMissingMetadataModal(message: String) {
+        _missingMetadataModalMessage.value = message
+    }
+
+    fun dismissMissingMetadataModal() {
+        _missingMetadataModalMessage.value = null
+    }
+
     private var _mediaPlayer by mutableStateOf<FMediaPlayer?>(null)
     val mediaPlayer: FMediaPlayer? get() = _mediaPlayer
 

@@ -277,7 +277,6 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
     }
     fun parse(sourceFile: String) {
         //println("37: lFL bien reçu $sourceFile")
-        currentFile = sourceFile
         currentJob?.cancel()
         currentJob = solfaScope.launch {
             val lines = try {
@@ -286,6 +285,14 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
                 println("Opening $sourceFile raised exception {${e.message}")
                 emptyList()
             }
+            if (!hasRequiredM0Metadata(lines)) {
+                withContext(Dispatchers.Main) {
+                    sharedScreenModel.showMissingMetadataModal(MISSING_M0_METADATA_MESSAGE)
+                }
+                return@launch
+            }
+
+            currentFile = sourceFile
             val contentString = lines.joinToString("\n")
             sharedScreenModel.setFileContent(contentString, sourceFile)
             O.clear()
@@ -3365,4 +3372,33 @@ private fun finalizeMarkers(listTuos: List<TimeUnitObject>, sharedScreenModel: S
 
     sharedScreenModel.updateAndFinalizeMidiData(rawMarkers)
     return sharedScreenModel.getFullMarkers()
+}
+
+private const val MISSING_M0_METADATA_MESSAGE = "La partition ne contient pas les informations nécessaire au Feufar.ooo"
+
+private fun hasRequiredM0Metadata(lines: List<String>): Boolean {
+    return lines.any { rawLine ->
+        val trimmed = rawLine.trimStart()
+        if (!trimmed.startsWith("M0:")) return@any false
+
+        val afterPrefix = trimmed.removePrefix("M0:")
+        val fields = afterPrefix.split("|")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .mapNotNull { chunk ->
+                val colonIdx = chunk.indexOf(':')
+                if (colonIdx <= 0) null
+                else {
+                    val key = chunk.substring(0, colonIdx).trim()
+                    val valPart = chunk.substring(colonIdx + 1).trim()
+                    key to valPart
+                }
+            }
+            .toMap()
+
+        val hasTitle = !fields["t"].isNullOrBlank()
+        val hasKey = !fields["c"].isNullOrBlank()
+        val hasMeasure = !fields["m"].isNullOrBlank()
+        hasTitle && hasKey && hasMeasure
+    }
 }

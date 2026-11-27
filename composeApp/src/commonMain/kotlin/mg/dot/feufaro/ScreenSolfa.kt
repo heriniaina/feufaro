@@ -58,7 +58,7 @@ object ScreenSolfa : Screen {
         val tuoList by sharedScreenModel.tuoList.collectAsState()
         val measure by sharedScreenModel.measure.collectAsState()
         val stanza by sharedScreenModel.stanza.collectAsState()
-        val nbStanzas: Int by sharedScreenModel.nbStanzas.collectAsState()
+        val missingMetadataModalMessage by sharedScreenModel.missingMetadataModalMessage.collectAsState()
         val gridTUOData = remember(tuoList, measure, stanza) { GridTUOData(measure, tuoList, stanza) }
         val coroutineScope = rememberCoroutineScope()
         val scrollState = rememberScrollState()
@@ -634,6 +634,25 @@ object ScreenSolfa : Screen {
                     scrollState = scrollState,
                     modifier = Modifier.align(Alignment.CenterEnd)
                 ) {}
+
+                missingMetadataModalMessage?.let { modalMessage ->
+                    AlertDialog(
+                        onDismissRequest = { sharedScreenModel.dismissMissingMetadataModal() },
+                        text = {
+                            Text(
+                                text = modalMessage,
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = { sharedScreenModel.dismissMissingMetadataModal() }
+                            ) {
+                                Text("OK")
+                            }
+                        }
+                    )
+                }
             }
         }
     }
