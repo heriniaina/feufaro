@@ -1,12 +1,3 @@
-M0:|c:G|m:4/4|t:FFPM 705 (2) Ry Tompo, Zanaharinay, Jereo|a:Rainitovo 1852-1943|h:Wilhelm Richard Wagner 1813-1883|u:https://hymnary.org/tune/flag_of_the_free_fairest_to_see_wagner|r:LM
-U0:z0:4y44 (42)z116z2/ 4y4(y) (211)(y)(44)/ 4y44 (42)z116z2/ 4y4(1111)(42)z118
-N1:#s, sddddsrtd sdffmrdrdtdr- sd,d,ddsrtd smdl'sfmrdrtd
-N2:#m, m5f-fm 3llsfm--F-sf m5f-fm dTTll-3s-ss
-N3:#s, ds4tfrd 6td--l-tr ds4tfrd ms'mddrs'fmfrm
-Q0:${N:New}N4:#d, d5s-sd dlffdsl--r-s- d5s-sd d3ff-3s-sd
-N4:#d, d5s-sd dlffdsl--r-s- d5s-sd d'3ff-3s-sd
-Y1:Ry Tompo Zanaharinay!/Jereo ny fivori_anay,/I\zao fampakaram-bady\ izao/Tahio sy hamasinonao.
-Y2:Ireo zatovo roa ireo/Manketo anatrehanao,/Fa mifanaiky izy\ izao/Hivady sy hifanasoa.
-Y3:Mangataka\ aminao i\zahay/Hitahy\ ire_o havanay,/Ra\ha ory, mba ononinao;/Ra\ha faly, aza\ ilaozanao.
-Y4:Arovinao ny tenany,/Tsinjovy ny taranany;/Ho tsara fara\ anie ireo,/Ho ravoravo toy izao.
-Y5:Ny fifali_anay anio/Hitohy hatrarỳ anie!/I\ty andro lehibe ity/Ho santatry ny soa arỳ.
+M0:|t:FFPM 705 (2) Ry Tompo Zanaharinay|a:Rainitovo, 1852-1943|r:L.M.|h:L. Mason 1792-1872|c:Bb|m:2/4
+I0:ffpm-242-2.txt:^[MY]
+I0:ffpm-705-3.txt:^[MUN]
