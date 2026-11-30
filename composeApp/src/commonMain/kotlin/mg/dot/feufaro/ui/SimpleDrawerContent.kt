@@ -214,6 +214,7 @@ fun SimpleDrawerContent(
                                     onClick = {
                                         scope.launch { drawerState.close() }
                                         sharedScreenModel.reset()
+                                        sharedScreenModel.setPlaylistActive(null)
                                         solfaScreenModel.loadFromFile(item.path)
                                         onSongSelected(midi)
                                     },
@@ -269,6 +270,7 @@ fun SimpleDrawerContent(
                                         onClick = {
                                             scope.launch { drawerState.close() }
                                             sharedScreenModel.reset()
+                                            sharedScreenModel.setPlaylistActive(null)
                                             solfaScreenModel.loadFromFile(item.path)
                                             onSongSelected(midi)
                                         },
@@ -404,6 +406,7 @@ fun SimpleDrawerContent(
                                         onClick = {
                                             scope.launch { drawerState.close() }
                                             sharedScreenModel.reset()
+                                            sharedScreenModel.setPlaylistActive(null)
                                             solfaScreenModel.loadFromFile(item.path)
                                             onSongSelected(midi)
                                         },

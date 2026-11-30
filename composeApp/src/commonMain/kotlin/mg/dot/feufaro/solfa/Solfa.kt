@@ -279,76 +279,81 @@ class Solfa(val sharedScreenModel: SharedScreenModel, private val fileRepository
         //println("37: lFL bien reçu $sourceFile")
         currentJob?.cancel()
         currentJob = solfaScope.launch {
-            val lines = try {
-                fileRepository.readFileLines(sourceFile)
-            } catch (e: Exception) {
-                println("Opening $sourceFile raised exception {${e.message}")
-                emptyList()
-            }
-            if (!hasRequiredM0Metadata(lines)) {
-                withContext(Dispatchers.Main) {
-                    sharedScreenModel.showMissingMetadataModal(MISSING_M0_METADATA_MESSAGE)
-                }
-                return@launch
-            }
-
-            currentFile = sourceFile
-            val contentString = lines.joinToString("\n")
-            sharedScreenModel.setFileContent(contentString, sourceFile)
-            O.clear()
-            T.clear()
-            N.clear()
-            L.clear()
-            globalDComments.clear()
-            meta.clear()
-            if (pitches.isNotEmpty()) {
-                pitches[0].reset()
-            }
-            pitches.clear()
-            refrainBeginsAt = -1
-            refrainEndsAt = -1
-            refrainMaxStanza = -1
-            unparsedNote.clear()
-            voiceMarkers.clear()
-            templateString = ""
-            nextTIndex = -1
-            nextNIndex = -1
-            nextLIndex = -1
-            lyricsComment.clear()
-            if (sharedScreenModel.stanza.value == 0) {
-                sharedScreenModel.setStanza(1)
-            }
-            sharedScreenModel.setNbStanzas(0)
-            TimeUnitObject.hasMarker(false)
-            lines.forEach { line ->
-                parseOneLine(line)
-            }
-            unparsedNote.forEach {
-                preloadN(it)
-            }
-            val localAccumulator = mutableListOf<TimeUnitObject>()
+            sharedScreenModel.setParsing(true)
             try {
-                withContext(Dispatchers.Main) {
-                    sharedScreenModel.updateFullTUOList(emptyList())
+                val lines = try {
+                    fileRepository.readFileLines(sourceFile)
+                } catch (e: Exception) {
+                    println("Opening $sourceFile raised exception {${e.message}")
+                    emptyList()
                 }
-                nextTimeUnitObject(localAccumulator)
-            } catch (e: Exception) {
-                println("Erreur parseScope Solfa:150 : ${e.message} iter: ${TimeUnitObject.nbBlock}")
-            }
-            attachLyricsToPitches(localAccumulator)
-            val pitches = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
-            val midiWriter = MidiWriterKotlin(fileRepository)
-            val markers = finalizeMarkers(localAccumulator, sharedScreenModel)
-            val originalKey = sharedScreenModel.songKey.value.ifEmpty { meta["C"] ?: "C" }
+                if (!hasRequiredM0Metadata(lines)) {
+                    withContext(Dispatchers.Main) {
+                        sharedScreenModel.showMissingMetadataModal(MISSING_M0_METADATA_MESSAGE)
+                    }
+                    return@launch
+                }
 
-            midiWriter.process(pitches, markers, originalKey)
-            midiWriter.save("whawyd3.mid")
-            val allowed = sharedScreenModel.allowedStanzas.value
-            val currentStz = sharedScreenModel.stanza.value
-            if (currentStz !in allowed && allowed.isNotEmpty()) {
-                sharedScreenModel.setStanza(allowed.first())
-            } else if (currentStz == 0) {
-                sharedScreenModel.setStanza(1)
+                currentFile = sourceFile
+                val contentString = lines.joinToString("\n")
+                sharedScreenModel.setFileContent(contentString, sourceFile)
+                O.clear()
+                T.clear()
+                N.clear()
+                L.clear()
+                globalDComments.clear()
+                meta.clear()
+                if (pitches.isNotEmpty()) {
+                    pitches[0].reset()
+                }
+                pitches.clear()
+                refrainBeginsAt = -1
+                refrainEndsAt = -1
+                refrainMaxStanza = -1
+                unparsedNote.clear()
+                voiceMarkers.clear()
+                templateString = ""
+                nextTIndex = -1
+                nextNIndex = -1
+                nextLIndex = -1
+                lyricsComment.clear()
+                if (sharedScreenModel.stanza.value == 0) {
+                    sharedScreenModel.setStanza(1)
+                }
+                sharedScreenModel.setNbStanzas(0)
+                TimeUnitObject.hasMarker(false)
+                lines.forEach { line ->
+                    parseOneLine(line)
+                }
+                unparsedNote.forEach {
+                    preloadN(it)
+                }
+                val localAccumulator = mutableListOf<TimeUnitObject>()
+                try {
+                    withContext(Dispatchers.Main) {
+                        sharedScreenModel.updateFullTUOList(emptyList())
+                    }
+                    nextTimeUnitObject(localAccumulator)
+                } catch (e: Exception) {
+                    println("Erreur parseScope Solfa:150 : ${e.message} iter: ${TimeUnitObject.nbBlock}")
+                }
+                attachLyricsToPitches(localAccumulator)
+                val pitches = pitches.sortedWith(compareBy({ it.tick }, { it.voiceNumber }))
+                val midiWriter = MidiWriterKotlin(fileRepository)
+                val markers = finalizeMarkers(localAccumulator, sharedScreenModel)
+                val originalKey = sharedScreenModel.songKey.value.ifEmpty { meta["C"] ?: "C" }
+
+                midiWriter.process(pitches, markers, originalKey)
+                midiWriter.save("whawyd3.mid")
+                val allowed = sharedScreenModel.allowedStanzas.value
+                val currentStz = sharedScreenModel.stanza.value
+                if (currentStz !in allowed && allowed.isNotEmpty()) {
+                    sharedScreenModel.setStanza(allowed.first())
+                } else if (currentStz == 0) {
+                    sharedScreenModel.setStanza(1)
+                }
+            } finally {
+                sharedScreenModel.setParsing(false)
             }
         }
     }

@@ -103,9 +103,20 @@ object ScreenSolfa : Screen {
         val hasSongBorder by sharedScreenModel.hasSongBorder.collectAsState()
         val playlistActive by sharedScreenModel.playlistActive.collectAsState()
 
-        LaunchedEffect(playlistStanzas, activeFilePath) {
-            if (playlistStanzas.isNotEmpty() && stanza !in playlistStanzas) {
-                sharedScreenModel.setStanza(playlistStanzas.first())
+        val nbStanzas by sharedScreenModel.nbStanzas.collectAsState()
+        val isParsing by sharedScreenModel.isParsing.collectAsState()
+
+        LaunchedEffect(activeFilePath, nbStanzas, playlistStanzas, isParsing, stanza) {
+            if (isParsing || activeFilePath.isBlank() || nbStanzas <= 0) return@LaunchedEffect
+
+            val effectiveAllowed = if (playlistStanzas.isEmpty()) {
+                (1..nbStanzas).toList()
+            } else {
+                playlistStanzas.filter { it in 1..nbStanzas }
+            }
+
+            if (effectiveAllowed.isNotEmpty() && stanza !in effectiveAllowed) {
+                sharedScreenModel.setStanza(effectiveAllowed.first())
                 scrollState.scrollTo(0)
             }
         }
@@ -311,7 +322,7 @@ object ScreenSolfa : Screen {
 
                                                 if (dragPressed.isEmpty()) {
                                                     val totalDragX = currentX - startPos.x
-                                                    val threshold = screenWidthPx * 0.30f
+                                                    val threshold = screenWidthPx * 0.10f
 
 //                                                    println("DEBUG END DRAG -> totalDragX: ${totalDragX}f, threshold requis: ${threshold}f")
 

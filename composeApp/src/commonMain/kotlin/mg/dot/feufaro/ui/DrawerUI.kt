@@ -232,7 +232,8 @@ fun MainScreenWithDrawer(
         scope.launch { drawerState.close() }
     }
 
-    ModalNavigationDrawer(drawerState = drawerState, drawerContent = {
+    val playlistActive by sharedScreenModel.playlistActive.collectAsState()
+    ModalNavigationDrawer(drawerState = drawerState, gesturesEnabled = playlistActive == null, drawerContent = {
         SimpleDrawerContent(
             items,
             solfaScreenModel,

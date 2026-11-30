@@ -783,15 +783,19 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
     val activeFilePath: State<String> = _activeFilePath
 
     fun setFileContent(content: String?, path: String) {
+        val isNewSong = !samePath(_activeFilePathFlow.value, path)
         _fileContent.value = content
         _activeFilePath.value = path
         _activeFilePathFlow.value = path
 
         val active = _activePlaylist.value
         val entry = active.find { samePath(it.path, path) }
+        if (isNewSong) {
+            _nbStanzas.value = 0
+        }
         if (entry != null && entry.stanzas.isNotEmpty()) {
             _stanza.value = entry.stanzas.sorted().first()
-        } else if (_stanza.value == 0) {
+        } else if (isNewSong || _stanza.value <= 0) {
             _stanza.value = 1
         }
 
@@ -1287,6 +1291,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _showSearchMenu.value = false
         _sourceModeState.value = false
         _harmonyView.value = false
+        _stanza.value = 0
         setTranspositionInterval(0)
         setTranspToC(0)
         setSilentDurBefr(0)
@@ -1321,6 +1326,12 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _songTitle.value = theTitle
     }
 
+    private val _isParsing = MutableStateFlow(false)
+    val isParsing: StateFlow<Boolean> = _isParsing.asStateFlow()
+
+    fun setParsing(parsing: Boolean) {
+        _isParsing.value = parsing
+    }
     fun setStanza(theStanza: Int) {
         try {
             _stanza.value = theStanza
