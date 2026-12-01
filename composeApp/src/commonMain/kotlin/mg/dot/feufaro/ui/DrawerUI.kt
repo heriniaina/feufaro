@@ -128,14 +128,11 @@ fun MainScreenWithDrawer(
 
     val isFullScreenEnabled by sharedScreenModel.isFullScreen.collectAsState()
     val fullscreenController = LocalFullscreenController.current
-
-    LaunchedEffect(isFullScreenEnabled, isSearchActive) {
-        fullscreenController(isFullScreenEnabled)
-    }
     val isImeVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
-    LaunchedEffect(isImeVisible) {
-        if (!isImeVisible && isFullScreenEnabled) {
-            fullscreenController(true)
+
+    LaunchedEffect(isFullScreenEnabled, isSearchActive, isImeVisible) {
+        if (!isImeVisible) {
+            fullscreenController(isFullScreenEnabled)
         }
     }
 

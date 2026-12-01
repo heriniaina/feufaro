@@ -15,6 +15,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.app.ActivityCompat
@@ -91,6 +92,11 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
+            val isFullScreenEnabled = sharedScreenModel.isFullScreen.value
+
+            LaunchedEffect(isFullScreenEnabled) {
+                updateSystemBarsVisibility(isFullScreenEnabled)
+            }
             KoinAndroidContext {
                 CompositionLocalProvider(
                     LocalFullscreenController provides  { isFullScreen ->

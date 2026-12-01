@@ -737,12 +737,14 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _harmonyView.value = enabled
     }
 
-    private val _isFullScreen = MutableStateFlow(false)
-    val isFullScreen = _isFullScreen.asStateFlow()
+        val isFullScreenV = prefs.getBoolean("isFullScreen", false)
+        private val _isFullScreen = MutableStateFlow(isFullScreenV)
+        val isFullScreen = _isFullScreen.asStateFlow()
 
-    fun toggleFullScreen(enabled: Boolean) {
-        _isFullScreen.value = enabled
-    }
+        fun toggleFullScreen(enabled: Boolean) {
+            _isFullScreen.value = enabled
+            prefs.putBoolean("isFullScreen", enabled)
+        }
     val transpositionInterval = MutableStateFlow(0)
 
     fun setTranspositionInterval(interval: Int) {
