@@ -1355,8 +1355,9 @@ fun LazyVerticalGridTUO(
                     .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 8.dp)
             ) {
                 litanyLabels.values.forEach { (stars, fullText) ->
+                    val cleanedFullText = fullText.replace(Regex("[_/]"), "")
                     Text(
-                        text = "$stars$fullText",
+                        text = "$stars$cleanedFullText",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onBackground.copy(0.7f)
                     )
