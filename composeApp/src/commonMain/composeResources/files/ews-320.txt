@@ -1,10 +1,10 @@
 M0:|c:G|m:6/4|r:66666655|t:EWS 320 - Now raise your happy voice|a:Peter of Dresden ~1365-1421; tr: Frederik William Herzberger 1859-1930|h:IN DULCI JUBILO (German melody)|u:https://hymnary.org/hymn/SSBD1926/page/374
 U0:zK:48484 (4448)/4 8484 (444$QC)/ 8484 C 8/4 84 84 (444$QC)/ 8484 (624)8/4 84 84 (444$QC)/ 8484 (444C) / 84 (44)4 $Q8
-N1:dddmfsls dddmfsls slsfmd drrmrd-rm slsfm--d drrmrd-rm #l, llttd--s mmrdrd
+N1:    dddmfs-ls dddmfs-ls slsfmd drrmrd-rm slsfm--d drrmrd-rm #l, llttd--s mmrdrd
 N2:#s, sslddt-rt sslddt-rt dddlll lltdtls-- ddtlSFsl sltdtl-td f,f,ssl--t sdtsts
-N3:mmfsdrsFs mmfsdrsFs mfmrdm ffsssm--d mfrrt-mm dfsssmdss drrmmrdr dssmrm
-N4:#d, ddfd'ls-rs d'dfd'ls-rs d'fdrll frsd'slmsd d'fsrm--l mrsd'sl-sd frsml--s d'ds-sd
-E1:NOW raise your hap_py voice,/Sing all and loud re_joice,/Low_ly there re_clin_eth/Our heart's de_light so blest,/As the sun He shin_eth/Up_on His moth_er's breast;/Thou art All in all!/Thou art All in all!
+N3:    mmfsdrsFs mmfsdrsFs mfmrdm ffsssm--d mfrrt-mm dfsssmdss drrmmrdr dssmrm
+N4:#d,ddfd'ls-rs d'dfd'ls-rs d'fdrll frsd'slmsd d'fsrm--l mrsd'sl-sd frsml--s d'ds-sd
+E1:Now raise your hap_py voice,/Sing all and loud re_joice,/Low_ly there re_clin_eth/Our heart's de_light so blest,/As the sun He shin_eth/Up_on His moth_er's breast;/Thou art All in all!/Thou art All in all!
 E2:O Son of God on high,/For Thee I weep and sigh;/Com_fort my sad spi_rit,/O fair_est, pur_est Child./Through Thy grace and me_rit,/O Je_sus meek and mild,/Draw me hence to Thee,/Draw me hence to Thee.
 E3:How rich His love God proves!/The Son our guilt re_moves./When man's sin_ful na_tion/Lay dead in va_ni_ty,/He brought us sal_va_tion,/All hea_ven's ecs_ta_sy./O that we were there!/O that we were there!
 E4:Where are those man_sions fair?/In that blest yon_der, where/Ang_el choirs are sing_ing/A_round the Christ-_child dear,/And their harps keep ring_ing/In hea_ven sweet and clear./O that we were there!/O that we were there!

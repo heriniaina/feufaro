@@ -4,10 +4,10 @@ N1:  mmrrffmm ssmdmr mfslllss mssfrd
 N2:#s,ddttrrdd mmdsdt dddddddd dttttd
 N3:#r ssssssss ddssss sfmfffmm mrrsfm
 N4:#f,ddssstdd dddmds dlsffddd dssssd
-Y1:‘Lay ora tao Getsemane/Tsy mba hadino re,/Ra\ha Hi_anao no tsembo-drà,/Ry Tompon’avotra./${R=}Tsahiviko; Tsahiviko./Ny fahori_anao./Ra\ha tsinjoko ny ady be,/I\lay tao Getsemane.
+Y1:‘Lay ora tao Getsemane/Tsy mba hadino re,/Ra\ha Hi_anao no tsembo-drà,/Ry Tompon’avotra./${R=}${D:Tsahiviko; Tsahiviko./Ny fahori_anao./Ra\ha tsinjoko ny ady be,/I\lay tao Getsemane.}
 Y2:Nafo_in-dRay irery tao./Nilaozan-kavanao./Handraisana anay indray/Ho zanaky ny Ray.
 Y3:Nandroso mba hijaly tao,/Ry Tompo, Hi_anao;/Fadiranovana sy may/Hanavotra anay.
-Y4:Fa vinitra Jehovah Ray/Noho ny ditranay;/Nini_anay nolavina/Ny didy masina.
+Y4:Fa vinitra Jehova\h Ray/Noho ny ditranay;/Nini_anay nolavina/Ny didy masina.
 Y5:Ka Hi_anao nasi_ana/Ho solo vo_ina;/Ny dinitrao, ry Tomponay,/Dia valin’otanay.
-Y6:Fa sitrakao, ho afaka/Ny olo-_meloka;/Endrey ny fiti_avanao/Anay navotanao!
-Y7:Raha mila hangatsi_a-_po/Izaho, Tompo ô,/Mba ampisaino ahy re/Ny tao Getsemane
+Y6:Fa sitrakao, ho afaka/Ny olo-meloka;/Endrey ny fiti_avanao/Anay navotanao!
+Y7:Ra\ha mila hangatsi_a-po/Izaho, Tompo ô,/Mba ampisaino ahy re/Ny tao Getsemane

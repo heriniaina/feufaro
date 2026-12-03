@@ -1,4 +1,4 @@
-M0:|c:D|m:3/4 Milantolanto|t:FFPM 133 Efa namangy ny olony|h:O. Malling 1848-1915|a:N.F.S. Grundtvig 1783-1872 nad. M.J. Meeg 1851-1924
+M0:|c:D|m:3/4 Milantolanto|t:FFPM 133 Efa namangy ny olony|h:Otto Valdemar Malling 1848-1915|a:N.F.S. Grundtvig 1783-1872 nad. M.J. Meeg 1851-1924
 U0:z0:624444 84C/ 444624 (444)C/ 624444 (44)4C/ 444444 (84)C/ 444444 (84)C
 N1:#t, mfrddmsfm/ rtdrmrF--s/ #m fsfmmslwtd/ sdtllfmr,m/ sdtllrdtd
 N2:#s, drtdddrtd/ tsstdtdwwr/ ttrd4wfm/ dmmddrdtd/ d5fmrm
