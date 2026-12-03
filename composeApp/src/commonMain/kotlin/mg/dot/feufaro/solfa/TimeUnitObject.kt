@@ -1821,7 +1821,10 @@ fun EditSourceCompose(
         Column(modifier = Modifier.fillMaxSize()) {
             if (isEditorVisible) {
                 Card(
-                    modifier = Modifier.fillMaxSize().padding(4.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 240.dp, max = 460.dp)
+                        .padding(4.dp),
                     shape = RoundedCornerShape(12.dp),
                     elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
                 ) {
@@ -1911,7 +1914,7 @@ fun EditSourceCompose(
                             )
                         }
 
-                        Row(modifier = Modifier.fillMaxSize().background(Color.White)) {
+                        Row(modifier = Modifier.fillMaxWidth().weight(1f).background(Color.White)) {
                             BasicTextField(
                                 value = codeContent,
                                 onValueChange = { codeContent = it },

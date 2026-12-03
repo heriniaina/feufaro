@@ -94,18 +94,64 @@ fun MidiControlPanel(
     val coroutineScope = rememberCoroutineScope()
 
     val prefs: Settings = provideSettings()
-    LaunchedEffect(currentPos, duration, solfaScrollState.viewportSize, solfaScrollState.maxValue) {
-        if (duration > 0f && solfaScrollState.maxValue > 0) {
-            val progress = (currentPos / duration).coerceIn(0f, 1f)
-            val viewportHeight = solfaScrollState.viewportSize.toFloat()
-            val totalContentHeight = solfaScrollState.maxValue + viewportHeight
+    val activeIndex by sharedScreenModel.activeIndex.collectAsState()
+    val tuoTimestamps by sharedScreenModel.tuoTimestamps.collectAsState()
+    val tuoList by sharedScreenModel.tuoList.collectAsState()
 
-            val targetY = (progress * (totalContentHeight-200)) - (viewportHeight / 2)
-            val finalTarget = targetY.coerceIn(0f, solfaScrollState.maxValue.toFloat())
+    val targetAutoScrollY by remember(
+        isPause,
+        currentPos,
+        duration,
+        activeIndex,
+        tuoTimestamps,
+        tuoList,
+        solfaScrollState.viewportSize,
+        solfaScrollState.maxValue,
+        platform
+    ) {
+        derivedStateOf {
+            val maxScroll = solfaScrollState.maxValue
+            val viewport = solfaScrollState.viewportSize
+            if (isPause || maxScroll <= 0 || viewport <= 0) {
+                null
+            } else {
+                val isAndroidLandscapeNow = platform.startsWith("Android") && viewport < 650
+                val totalTuos = (tuoList.size - 1).coerceAtLeast(1)
+
+                val progress = if (activeIndex >= 0 && totalTuos > 0) {
+                    (activeIndex.toFloat() / totalTuos.toFloat()).coerceIn(0f, 1f)
+                } else if (duration > 0f) {
+                    (currentPos / duration).coerceIn(0f, 1f)
+                } else {
+                    0f
+                }
+
+                val bottomGuardPx = if (isAndroidLandscapeNow) {
+                    (viewport * 0.35f).coerceAtLeast(120f)
+                } else {
+                    (viewport * 0.25f).coerceAtLeast(140f)
+                }
+                val focusOffsetPx = if (isAndroidLandscapeNow) {
+                    viewport * 0.22f
+                } else {
+                    viewport * 0.42f
+                }
+
+                val effectiveMaxScroll = (maxScroll.toFloat() - bottomGuardPx).coerceAtLeast(0f)
+                val rawTarget = (progress * (maxScroll.toFloat() + viewport * 0.2f)) - focusOffsetPx
+                rawTarget.coerceIn(0f, effectiveMaxScroll).toInt()
+            }
+        }
+    }
+
+    LaunchedEffect(targetAutoScrollY) {
+        val target = targetAutoScrollY ?: return@LaunchedEffect
+        val delta = kotlin.math.abs(solfaScrollState.value - target)
+        if (delta > 6) {
             solfaScrollState.animateScrollTo(
-                value = finalTarget.toInt(),
-                animationSpec = tween (
-                    durationMillis = 300,
+                value = target,
+                animationSpec = tween(
+                    durationMillis = 180,
                     easing = LinearEasing
                 )
             )

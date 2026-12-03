@@ -1208,6 +1208,7 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
             })
 //            synchro
             _mediaPlayer?.requestSync(this)
+            syncDurationFromPlayer()
             //finalizeMarkers()
             _mediaPlayer?.syncNavigationMonitor(this)
         } catch(e: Exception) {
@@ -1257,14 +1258,21 @@ class SharedScreenModel(private val fileRepository: FileRepository) : ScreenMode
         _mediaPlayer?.let { player ->
             player.setVolume(level) }
     }
+    fun syncDurationFromPlayer() {
+        _mediaPlayer?.let { player ->
+            val d = player.getDuration().toFloat()
+            if (d > 0f && _duration.value != d) {
+                _duration.value = d
+            }
+        }
+    }
     fun updateProgress(){
         _mediaPlayer?.let { player->
+            val d = player.getDuration().toFloat()
+            if ((d > 0f) && _duration.value != d) _duration.value = d
             if (_isPlay.value) {
                 val p = player.getCurrentPosition().toFloat()
-                val d = player.getDuration().toFloat()
-
-                if (p >= 0) _currentPos.value = p
-                if ((d > 0) && _duration.value != d) _duration.value = d
+                if (p >= 0f) _currentPos.value = p
             }
         }
     }
