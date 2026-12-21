@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import feufaro.composeapp.generated.resources.Res
@@ -47,11 +48,13 @@ fun QRDisplay(
     fileRepository: FileRepository,
     playlistName: String? = null,
     playlistRawText: String? = null,
+    isAndroidLandscape: Boolean? = false,
     onClose: () -> Unit = { sharedScreenModel.toggleQRCodeVisibility() }
 ) {
     val content by sharedScreenModel.fileContent
     val path by sharedScreenModel.activeFilePath
     val fileName = path.substringAfterLast('/').substringAfterLast(':')
+    val isLandscape = isAndroidLandscape == true
 
     val qrCodeImage by produceState<ImageBitmap?>(initialValue = null, content, path, playlistName, playlistRawText) {
         if (!playlistName.isNullOrEmpty() && !playlistRawText.isNullOrEmpty()) {
@@ -82,11 +85,18 @@ fun QRDisplay(
         }
     }
 
+    val titleText = if (!playlistName.isNullOrEmpty()) "Playlist : $playlistName" else "Scanner ce QR Code"
+    val subtitleText = if (!playlistName.isNullOrEmpty()) {
+        "Partager la playlist complète"
+    } else {
+        "Partager et charger rapidement cette partition"
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black.copy(alpha = 0.4f))
-            .clickable { sharedScreenModel.toggleQRCodeVisibility() },
+            .clickable { onClose() },
         contentAlignment = Alignment.BottomCenter
     ) {
         BoxWithConstraints(
@@ -94,120 +104,204 @@ fun QRDisplay(
             contentAlignment = Alignment.BottomCenter
         ) {
             val screenHeight = maxHeight
-            Card(
-                modifier = Modifier
+            val screenWidth = maxWidth
+            val cardHeight = if (isLandscape) screenHeight * 0.95f else screenHeight * 0.85f
+            val cardWidthModifier = if (isLandscape) {
+                Modifier
+                    .widthIn(min = 320.dp, max = (screenWidth * 0.94f).coerceAtMost(760.dp))
+                    .fillMaxWidth(0.92f)
+            } else {
+                Modifier
                     .fillMaxWidth()
                     .widthIn(max = 450.dp)
-                    .height(screenHeight * 0.85f)
+            }
+
+            Card(
+                modifier = cardWidthModifier
+                    .height(cardHeight)
                     .clickable(enabled = false) {}
                     .shadow(16.dp, shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)),
                 shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .padding(top = 12.dp, bottom = 32.dp)
-                ) {
-                    Box(
+                if (isLandscape) {
+                    Row(
                         modifier = Modifier
-                            .size(width = 40.dp, height = 4.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f))
-                    )
+                            .fillMaxSize()
+                            .padding(horizontal = 24.dp, vertical = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(24.dp)
+                    ) {
+                        BoxWithConstraints(
+                            modifier = Modifier
+                                .weight(1.15f)
+                                .fillMaxHeight(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            val qrSize = minOf(maxWidth, maxHeight)
+                            QRCodeContent(
+                                qrCodeImage = qrCodeImage,
+                                modifier = Modifier.size(qrSize)
+                            )
+                        }
 
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(
-                        text = if (!playlistName.isNullOrEmpty()) "Playlist : $playlistName" else "Scanner ce QR Code",
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 22.sp
-                        )
-                    )
-
-                    Spacer(modifier = Modifier.height(5.dp))
-
-                    if (qrCodeImage != null) {
+                        Column(
+                            modifier = Modifier
+                                .weight(0.85f)
+                                .fillMaxHeight(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                text = titleText,
+                                style = MaterialTheme.typography.titleLarge.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 20.sp
+                                ),
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Text(
+                                text = subtitleText,
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                    letterSpacing = 0.2.sp
+                                ),
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(modifier = Modifier.height(24.dp))
+                            Button(
+                                onClick = onClose,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = "Fermer",
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 16.sp
+                                )
+                            }
+                        }
+                    }
+                } else {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 24.dp)
+                            .padding(top = 12.dp, bottom = 32.dp)
+                    ) {
                         Box(
-                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(width = 40.dp, height = 4.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f))
+                        )
+
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = titleText,
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 22.sp
+                            ),
+                            textAlign = TextAlign.Center
+                        )
+
+                        Spacer(modifier = Modifier.height(5.dp))
+
+                        QRCodeContent(
+                            qrCodeImage = qrCodeImage,
                             modifier = Modifier
                                 .weight(10f)
                                 .fillMaxHeight(1f)
                                 .aspectRatio(1f)
-                                .clip(RoundedCornerShape(24.dp))
-                                .padding(12.dp)
-                        ) {
-                            Image(
-                                bitmap = qrCodeImage!!,
-                                contentDescription = "Code QR du fichier actif",
-                                modifier = Modifier.fillMaxSize()
-                            )
-
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxHeight(0.18f)
-                                    .aspectRatio(1f)
-                                    .background(Color.White, shape = RoundedCornerShape(12.dp))
-                                    .padding(4.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Image(
-                                    painter = painterResource(Res.drawable.icon),
-                                    contentDescription = "App Logo",
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .clip(RoundedCornerShape(8.dp))
-                                )
-                            }
-                        }
-                    } else {
-                        Box(
-                            modifier = Modifier.size(280.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(48.dp),
-                                    color = ColorPrefixA,
-                                    strokeWidth = 4.dp,
-                                    trackColor = ColorPrefixB.copy(alpha = 0.2f)
-                                )
-                                Spacer(modifier = Modifier.height(16.dp))
-                                Text(
-                                    text = "Génération du QR Code...",
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                                    )
-                                )
-                            }
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(2.dp))
-
-                    Text(
-                        text = if (!playlistName.isNullOrEmpty()) "Partager la playlist complète" else "Partager et charger rapidement cette partition",
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                            letterSpacing = 0.2.sp
                         )
-                    )
 
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Button(
-                        onClick = { sharedScreenModel.toggleQRCodeVisibility() },
-                        modifier = Modifier
-                            .width(450.dp),
+                        Spacer(modifier = Modifier.height(2.dp))
 
-                    ) {
                         Text(
-                            text = "Fermer",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp
+                            text = subtitleText,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                letterSpacing = 0.2.sp
+                            ),
+                            textAlign = TextAlign.Center
                         )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Button(
+                            onClick = onClose,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .widthIn(max = 450.dp)
+                        ) {
+                            Text(
+                                text = "Fermer",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp
+                            )
+                        }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun QRCodeContent(
+    qrCodeImage: ImageBitmap?,
+    modifier: Modifier = Modifier
+) {
+    if (qrCodeImage != null) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = modifier
+                .clip(RoundedCornerShape(24.dp))
+                .padding(8.dp)
+        ) {
+            Image(
+                bitmap = qrCodeImage,
+                contentDescription = "Code QR du fichier actif",
+                modifier = Modifier.fillMaxSize()
+            )
+
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight(0.18f)
+                    .aspectRatio(1f)
+                    .background(Color.White, shape = RoundedCornerShape(12.dp))
+                    .padding(4.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(Res.drawable.icon),
+                    contentDescription = "App Logo",
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(RoundedCornerShape(8.dp))
+                )
+            }
+        }
+    } else {
+        Box(
+            modifier = modifier.size(280.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(48.dp),
+                    color = ColorPrefixA,
+                    strokeWidth = 4.dp,
+                    trackColor = ColorPrefixB.copy(alpha = 0.2f)
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "Génération du QR Code...",
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                    )
+                )
             }
         }
     }
@@ -218,7 +312,7 @@ private suspend fun expandInclusions(
     currentFilePath: String,
     fileRepository: FileRepository
 ): String {
-    if(content.isNullOrEmpty()) return ""
+    if (content.isNullOrEmpty()) return ""
     val lines = content.split("\n")
     val result = StringBuilder()
     val lastSlash = currentFilePath.lastIndexOf('/')

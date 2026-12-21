@@ -745,6 +745,7 @@ fun MainScreenWithDrawer(
                                             fileRepository = solfaScreenModel.fileRepository,
                                             playlistName = qrData?.playlistName,
                                             playlistRawText = qrData?.rawText,
+                                            isAndroidLandscape = isAndroidLandscape,
                                             onClose = { sharedScreenModel.hideQRCode() }
                                         )
                                     }
@@ -876,6 +877,7 @@ fun MainScreenWithDrawer(
                                         fileRepository = solfaScreenModel.fileRepository,
                                         playlistName = qrData?.playlistName,
                                         playlistRawText = qrData?.rawText,
+                                        isAndroidLandscape = isAndroidLandscape,
                                         onClose = { sharedScreenModel.hideQRCode() }
                                     )
                                 }
