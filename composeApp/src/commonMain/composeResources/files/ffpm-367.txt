@@ -4,7 +4,7 @@ N1:#l, m5s3d4m mldtls,d ms6m4sfm ml'sfmf ffrmfsd'd' dmrd
 N2:#m, d5t3l4S lflsfmm dt4d7-d dDmrDr rttdrm's'f' ddtd
 N3:s6f fm5 d8rrf${S:f}rm ms4tls l7s4T-llsfm
 N4:#m, d5s3l4m lf4d,d, dstrsd7-dl5r rs'f'm'rdm'ffssd
-Y1:Ry zanako mania!/Henoinao izao./Izaho be fitia/Mangora-po anao;/Ry zanako! Modia,/Sao maty hianao,/Fa be ny bibidia;/Modia re!
-Y2:Ny zavatry ny tany/Sao mahasimba anao/Harena mety lany/Tsy mahavonjy anao;/Izaho irery ihany/No hiadananao;/Ka mbola manontany:/Tsy hody va?
-Y3:Mamiratra jerena/Ny lalan-tsitrapo,/Fa ankoso-bolamena,/Mamitaka ny fo;/Ny sitrapon’ny tena/Mamery ny ainao,/Ario ka miverena,/Modia re!
-Y4:Izaho Tompon’aina,/Nijaly ho anao,/Ka, he, nanolotra aina/Mba hamonjena anao;/Ny rako mitaraina,/Modia hianao;/Ka aza mba malaina,/Modia re!//
+Y1:Ry zanako mani_a!/Heno_inao izao./Izaho be fiti_a/Mangora-po anao;/Ry zanako! Modi_a,/Sao maty hi_anao,/Fa be ny bibidi_a;/Modi_a re!
+Y2:Ny zavatry ny tany/Sao mahasimba\ anao/Harena mety lany/Tsy mahavonjy\ anao;/Izaho\ irery\ ihany/No hi_adananao;/Ka mbola manontany:/Tsy hody va?
+Y3:Mamiratra jerena/Ny lalan-tsitrapo,/Fa\ ankoso-bolamena,/Mamitaka ny fo;/Ny sitrapon’ny tena/Mamery ny ainao,/Ario ka miverena,/Modi_a re!
+Y4:Izaho Tompon’aina,/Nijaly ho anao,/Ka, he, nanolotra\ aina/Mba hamonjena\ anao;/Ny rako mitaraina,/Modi_a hi_anao;/Ka aza mba malaina,/Modi_a re!

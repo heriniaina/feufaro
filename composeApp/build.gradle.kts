@@ -239,6 +239,7 @@ kotlin {
             implementation(libs.multiplatform.settings)
             implementation(compose.materialIconsExtended)
             //implementation(kotlin("stdlib-jdk8"))
+            implementation(kotlin("stdlib"))
             //implementation("org.jetbrains.compose.foundation:foundation-desktop")
             implementation("com.russhwolf:multiplatform-settings-no-arg:1.3.0")
             implementation("io.github.pdvrieze.xmlutil:serialization:0.91.3") // Dépendance sous-jacente pour XML
@@ -248,6 +249,7 @@ kotlin {
             implementation(libs.kotlin.test)
         }
         desktopMain.dependencies {
+            implementation(kotlin("stdlib"))
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
             implementation("com.google.zxing:core:3.5.4")

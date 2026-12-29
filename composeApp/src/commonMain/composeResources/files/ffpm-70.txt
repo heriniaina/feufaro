@@ -1,7 +1,7 @@
 M0:|c:Ab|m:4/4 Faingana|t:FFPM 70 Iza moa io Zazakely|a:Ramboatiana 1850-1945|h:William Batchelder Bradbury 1816-1868 (Voice of Praise 86)
 U0:z0:422422 84z4/ 4224z4 4224z4/ 422422 84/4 4462 C/4 4444 444/(22) 444(22) 444/4 4444 444/(22) 444(22) 448/ 422422 84z4/ 422422 84z4/ 4444 4444/ 4444 88 G/ 4444 4444/ 4444 88 G
 N1:ddddmfsm rrrr mmmm ddddmfsm drrmrd s,2ddrmmm fmrrrdrmdl, s,2ddrmmm fmrrrdrmrd f8 m7s ssmmdds,2 drmfmrm ssmmdds,2 drmfmrd
-N2:#m, s20 ddds ssssfm 5fsss lsfffmfsmf m4fsss lsfffmfsfm l8  s7d s's'mm'dds5 ldtd s's'm'm'dds5 lsfm
+N2:#m, s20 ddds ssssfm 5fsss lsfffmfsmf m4fsss lsfffmfsfm l8  s7d s's'm'm'dds5 ldtd s's'm'm'dds5 lsfm
 N3:#t, mmmmdrmd t4d4 m4s4 mttdtd z36 d15m ssmmdds,s, dtddds 4mmdds,s, dtdddtd
 N4:#m, d8 s4d9rm'd ds4d, z36 f8 d8 s's'm'm'ddss msdfssd s's'm'm'ddss msdfssd
 Y1:Iza moa io Zazakely/Ao Betlehe\ma/Ao Betlehe\ma/Ankalazain’ny anjely/Misasaka\ alim-be?/Injao mihira avokoa/Ny mponina\ ao an-danitra,/Ka iza re io Zaza soa?/Moa Zanak’Andriamanitra?/${R=}Io no Mpanjaka voatendry/Sady mahery no hendry,/Zanak’Andriamanitsika/Koa hobio sy ifalio!/Zanak’Andriamanitsika/Koa hobio sy ifalio!

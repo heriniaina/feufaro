@@ -1,7 +1,10 @@
-O1:v1234:Izay mba vitanao
-O2:v1234:Hanao ny sitrakao
 I0:ffpm-110.txt:^(M|Y|N3|N4)
-I0:ffpm-353-2.txt:^[UN]
-M0:|c:C|m:6/4|t:FFPM 353 (1) Mba sainonao ange|a:Frances Ridley Harvegal 1836-1879 Nad. Rabary 1864-1947|h:Philip Paul Bliss (1838-1876)|
+X0:ffpm-353-2.txt:^[UN]
+M0:|c:C|m:6/4|t:FFPM 353 (1) Mba sainonao ange|a:Frances Ridley Harvegal 1836-1879 Nad. Rabary 1864-1947|h:Philip Paul Bliss (1838-1876)
 N3:#f dddsdd-- dddtss dddsdd-- ddmr-rd dtttdrddd drrr-ss
 N4:d5f-- fssssd 6f-- fsss-sd dsss-sddd dsss-sd
+Y1:Mba sainonao ange,/Sao tsy mba fantatrao,/Ny zava-dehibe/Nataoko ho anao:/${R=}Hevero ka lazao, lazao/Izay mba vitanao.
+Y2:Ny lapako tary,/Ny fahefako tao,/Nilaozako taty/Hanavotra\ aina\ anao:
+Y3:Heveronao ange,/Ny nisoloana\ anao;/Nangidy\ indrindra\ anie/Ny nahazoana\ anao:
+Y4:Endrey! Ny aiko koa/Nomeko ho anao:/Tsy misy zava-tsoa/Tsy foiko ho anao:
+Y5:Ry Tompo be fitia!/Endrey, ‘ty vitanao;/Izaho ‘zay mpania/Tsy mahavaly ‘zao:/${R!}Ny aiko no mba raisonao/Hanao ny sitrakao.
